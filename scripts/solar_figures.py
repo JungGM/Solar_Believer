@@ -18,6 +18,16 @@ def main():
     figures = dest / "figures"
     figures.mkdir(parents=True, exist_ok=True)
     report = json.loads((root / "evaluation.json").read_text(encoding="utf-8"))
+    parallel_log = root / "parallel_fit_log.json"
+    if parallel_log.exists():
+        primary = json.loads((root / "fit_log.json").read_text(encoding="utf-8"))
+        extra = json.loads(parallel_log.read_text(encoding="utf-8"))
+        merged = {r["checkpoint"]: r for r in extra + primary}
+        save_json(root / "fit_log.json", list(merged.values()))
+        save_json(dest / "fit_log.json", list(merged.values()))
+        execution = root / "parallel_execution.json"
+        if execution.exists():
+            (dest / "parallel_execution.json").write_bytes(execution.read_bytes())
     manifest = json.loads((root / "snapshot/snapshot.json").read_text(encoding="utf-8"))
     summary = {k: v for k, v in manifest.items() if k not in {"mapping", "weather"}}
     summary["weather"] = [{k: v for k, v in w.items() if k != "request_ids"} |
