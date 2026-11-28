@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 
 from scripts.solar_dataset import WEATHER, features
-from scripts.solar_experts import DynamicStack, FinalSolarModel, feature_columns
+from scripts.solar_experts import DynamicStack, Expert, FinalSolarModel, feature_columns
 
 
 def weather_frame():
@@ -109,3 +109,14 @@ def test_db_inference_joins_hour_end_without_requesting_generation_labels(tmp_pa
     assert result.jma1_temperature_2m.iloc[0] == 10
     assert "generation_raw" not in result
     assert not any("observations" in query for query in queries)
+
+
+def test_extreme_training_response_cannot_dominate_without_modifying_source_labels():
+    x = pd.DataFrame({"clear_ghi": np.full(10001, 500.), "solar_elevation": np.full(10001, 45.),
+                      "hour_sin": np.linspace(-1, 1, 10001), "plant_solar_a": np.ones(10001)})
+    y = np.ones(10001)
+    y[-1] = 1e6
+    model = Expert("태양주기_Ridge", {"alpha": 1}).fit(x, y)
+    assert y[-1] == 1e6
+    assert model.response_upper_bound < 2
+    assert np.max(model.predict(x)) < 2

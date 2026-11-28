@@ -1,0 +1,11 @@
+{
+  "review_period": "training prefix only, before 2025-01-01 KST",
+  "training_rows_reviewed": 1908087,
+  "rows_above_5_times_plant_training_p99": 3,
+  "largest_ratio_to_plant_training_p99": 157.340663,
+  "decision": "retain source and evaluation labels; winsorize training responses at each fit-only 99.99th percentile",
+  "test_labels_changed": false,
+  "initial_experiment": "artifacts/jma_20261031_before_response_review; archived, not final",
+  "final_experiment": "artifacts/jma_20261031",
+  "forecast_radiation_availability": "JMA shortwave/direct/diffuse all NULL in snapshot; clear-sky/cloud proxies are computed, not observed"
+}

@@ -18,12 +18,37 @@ def main():
     figures = dest / "figures"
     figures.mkdir(parents=True, exist_ok=True)
     report = json.loads((root / "evaluation.json").read_text(encoding="utf-8"))
+    manifest = json.loads((root / "snapshot/snapshot.json").read_text(encoding="utf-8"))
+    summary = {k: v for k, v in manifest.items() if k not in {"mapping", "weather"}}
+    summary["weather"] = [{k: v for k, v in w.items() if k != "request_ids"} |
+                          {"unique_source_requests": len(w["request_ids"])} for w in manifest["weather"]]
+    summary["training_plants"] = report["plants"]
+    summary["test_plants"] = report["test_plants"]
+    save_json(dest / "snapshot_summary.json", summary)
     architecture = json.loads((dest / "architecture.json").read_text(encoding="utf-8"))
     for i, expert in enumerate(architecture["specialists"]):
         fitted = joblib.load(root / "checkpoints" / f"expert{i}_full_20261031.joblib")
         expert["estimator_class"] = type(fitted.model).__name__
         expert["fitted_estimator_params"] = fitted.model.get_params()
-        expert["input_feature_count"] = len(fitted.columns)
+        expert["training_response_winsorization"] = dict(quantile=fitted.response_quantile,
+            fitted_upper_bound=fitted.response_upper_bound, evaluation_targets_modified=False)
+        transformed_names = list(fitted.columns)
+        if hasattr(fitted, "imputer"):
+            transformed_names = fitted.imputer.get_feature_names_out(fitted.columns).tolist()
+        if fitted.family == "catboost":
+            transformed_names.append("plant_category")
+        expert["transformed_feature_names"] = transformed_names
+        expert["input_feature_count"] = len(transformed_names)
+        if hasattr(fitted.model, "feature_importances_"):
+            importance = np.asarray(fitted.model.feature_importances_)
+            expert["native_feature_importance"] = sorted(
+                [dict(feature=n, value=float(v)) for n, v in zip(transformed_names, importance)],
+                key=lambda r: r["value"], reverse=True)
+            expert["importance_note"] = "algorithm-native importance; scale differs across algorithms, not causal"
+        if fitted.family == "mlp":
+            expert["neural_structure"] = dict(hidden_layers=fitted.model.hidden_layer_sizes,
+                fitted_iterations=int(fitted.model.n_iter_), max_iterations=fitted.model.max_iter,
+                final_training_loss=float(fitted.model.loss_))
         expert["preprocessing"] = dict(
             median_imputation=hasattr(fitted, "imputer"), standard_scaling=hasattr(fitted, "scaler"),
             native_plant_category=fitted.family == "catboost", physical_residual=fitted.family == "hist")

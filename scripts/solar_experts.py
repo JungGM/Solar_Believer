@@ -122,7 +122,11 @@ class Expert:
             self.model = MLPRegressor(hidden_layer_sizes=(p["width"], p["width"] // 2),
                 alpha=p["alpha"], learning_rate_init=p["learning_rate"], batch_size=2048,
                 max_iter=35, early_stopping=False, random_state=42, tol=1e-4)
-        response = np.asarray(y)
+        # Training-only response winsorization prevents a handful of extreme source
+        # readings from dominating squared losses. Evaluation targets remain untouched.
+        self.response_quantile = .9999
+        self.response_upper_bound = float(np.quantile(y, self.response_quantile))
+        response = np.minimum(np.asarray(y), self.response_upper_bound)
         if f == "hist":
             response = response - self.physical(X)
         self.model.fit(v, response)
