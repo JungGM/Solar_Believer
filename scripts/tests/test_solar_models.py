@@ -1,5 +1,6 @@
 """Protect forecast-only features, specialist views and final prediction contracts."""
 import joblib
+import json
 import numpy as np
 import pandas as pd
 import pytest
@@ -74,3 +75,37 @@ def test_final_serialized_predictor_scales_and_reports_convex_weights(tmp_path):
     assert (prediction[x.solar_elevation < -6] == 0).all()
     with pytest.raises(ValueError, match="Untrained plants"):
         loaded.predict_features(x, ["unknown"] * len(x))
+
+
+def test_db_inference_joins_hour_end_without_requesting_generation_labels(tmp_path, monkeypatch):
+    from scripts import predict_solar_jma
+
+    (tmp_path / "snapshot").mkdir()
+    (tmp_path / "split.json").write_text(json.dumps({"scales": {"solar:a": 100}}))
+    (tmp_path / "snapshot/snapshot.json").write_text(json.dumps({"mapping": [
+        {"scope_id": "solar:a", "location_id": "loc", "latitude": 35, "longitude": 127}]}))
+    endpoint = pd.Timestamp("2026-11-01T01:00:00+09:00")
+    queries = []
+
+    class Connection:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def execute(self, query, params=None):
+            queries.append(query)
+            if params:
+                self.lead = params[0]
+            return self
+
+        def fetchall(self):
+            return [("loc", endpoint, endpoint - pd.Timedelta(days=self.lead), *([10.] * len(WEATHER)))]
+
+    monkeypatch.setattr(predict_solar_jma, "connect_postgres", Connection)
+    result = predict_solar_jma.forecast_frame(endpoint.normalize(), endpoint.normalize() + pd.Timedelta(days=1), tmp_path)
+    assert result.target_start.iloc[0] == endpoint - pd.Timedelta(hours=1)
+    assert result.jma1_temperature_2m.iloc[0] == 10
+    assert "generation_raw" not in result
+    assert not any("observations" in query for query in queries)

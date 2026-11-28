@@ -84,6 +84,13 @@ model = joblib.load("artifacts/jma_20261031/Ver1.joblib")
 prediction, weights = model.predict(frame)
 ```
 
+DB 예보만 조회하여 최종 모델의 예측값과 각 전문가 비중을 CSV로 출력할 수도 있다.
+이 경로는 발전량 실측을 조회하지 않는다. 날짜에 해당하는 JMA 고정 lead 예보가 DB에 있어야 한다.
+
+```powershell
+.venv/Scripts/python.exe -m scripts.predict_solar_jma --date 2026-11-01
+```
+
 전체 기간으로 재학습한 최종 모델과 재학습 전 평가 모델을 구분한다.
 평가 지표는 평가 당시의 과거 전용 모델에서 산출하며, 전체 기간으로 재학습한 joblib을 같은 시험 구간에
 다시 넣어 얻은 수치를 독립 시험 성능으로 보고하지 않는다.
