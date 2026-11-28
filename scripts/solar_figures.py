@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 
+import joblib
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -17,6 +18,23 @@ def main():
     figures = dest / "figures"
     figures.mkdir(parents=True, exist_ok=True)
     report = json.loads((root / "evaluation.json").read_text(encoding="utf-8"))
+    architecture = json.loads((dest / "architecture.json").read_text(encoding="utf-8"))
+    for i, expert in enumerate(architecture["specialists"]):
+        fitted = joblib.load(root / "checkpoints" / f"expert{i}_full_20261031.joblib")
+        expert["estimator_class"] = type(fitted.model).__name__
+        expert["fitted_estimator_params"] = fitted.model.get_params()
+        expert["input_feature_count"] = len(fitted.columns)
+        expert["preprocessing"] = dict(
+            median_imputation=hasattr(fitted, "imputer"), standard_scaling=hasattr(fitted, "scaler"),
+            native_plant_category=fitted.family == "catboost", physical_residual=fitted.family == "hist")
+        del fitted
+    architecture["evaluation_gates"] = {}
+    for version in ("Ver1", "Ver2"):
+        stack = joblib.load(root / f"{version}_evaluation_stack.joblib")
+        architecture["evaluation_gates"][version] = dict(
+            count=len(stack.gates), temperature=stack.temperature,
+            estimator_params=stack.gates[0].get_params(), features=stack.gates[0].feature_name_)
+    save_json(dest / "architecture.json", architecture)
     plt.rcParams.update({"font.family": "Malgun Gothic", "axes.unicode_minus": False,
                          "figure.dpi": 140, "savefig.dpi": 180, "font.size": 10})
     metrics = {**report["experts"], **report["final_models"], "계절 기준모델": report["baseline"]}
