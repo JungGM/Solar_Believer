@@ -1,0 +1,12 @@
+# Isolated optional model-training environment; serving/collector dependencies unchanged.
+numpy==2.3.5
+pandas==2.3.3
+scikit-learn==1.9.1
+xgboost==3.4.1
+catboost==1.2.10
+lightgbm==4.7.0
+optuna==5.1.0
+pvlib==0.16.1
+pyarrow==26.0.1
+joblib==1.6.0
+threadpoolctl==3.8.0

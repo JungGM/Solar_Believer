@@ -1,0 +1,103 @@
+"""Export presentation-ready figures and paired daily-block uncertainty estimates."""
+from pathlib import Path
+import json
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+from scripts.solar_dataset import save_json
+
+
+def main():
+    root = Path("artifacts/jma_20261031")
+    dest = Path("docs/reports/jma_20261031")
+    figures = dest / "figures"
+    figures.mkdir(parents=True, exist_ok=True)
+    report = json.loads((root / "evaluation.json").read_text(encoding="utf-8"))
+    plt.rcParams.update({"font.family": "Malgun Gothic", "axes.unicode_minus": False,
+                         "figure.dpi": 140, "savefig.dpi": 180, "font.size": 10})
+    metrics = {**report["experts"], **report["final_models"], "계절 기준모델": report["baseline"]}
+    order = sorted(metrics, key=lambda n: metrics[n]["daylight_scale_normalized_mae"], reverse=True)
+    colors = ["#dc7633" if n.startswith("Ver") else "#85929e" if n == "계절 기준모델" else "#2874a6" for n in order]
+    fig, ax = plt.subplots(figsize=(10, 6), layout="constrained")
+    values = [metrics[n]["daylight_scale_normalized_mae"] for n in order]
+    bars = ax.barh(order, values, color=colors)
+    ax.bar_label(bars, fmt="%.4f", padding=5)
+    ax.set_xlim(0, max(values) * 1.15)
+    ax.set_xlabel("주간 MAE / 발전소별 학습구간 원시 발전량 99백분위 (낮을수록 좋음)")
+    ax.set_title("JMA 태양광 모델 독립 시험: 2026년 7~10월")
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.savefig(figures / "model_comparison.png")
+    plt.close(fig)
+    names = list(report["experts"])
+    # Daylight weights have direct predictive relevance; night output is physically zeroed.
+    daylight_weights = {r["version"]: {n: r[n] for n in names} for r in
+                        report["conditional_weights"]["daylight"] if r["daylight"]}
+    report["mean_daylight_weights"] = daylight_weights
+    arr = np.asarray([[daylight_weights[v][n] for n in names] for v in ("Ver1", "Ver2")])
+    fig, ax = plt.subplots(figsize=(12, 3.3), layout="constrained")
+    im = ax.imshow(arr, cmap="Blues", vmin=0, vmax=max(.25, arr.max()), aspect="auto")
+    ax.set_xticks(range(len(names)), names, rotation=25, ha="right")
+    ax.set_yticks([0, 1], ["최종 Ver1", "최종 Ver2"])
+    for i in range(2):
+        for j in range(len(names)):
+            ax.text(j, i, f"{arr[i,j]:.1%}", ha="center", va="center", color="white" if arr[i,j] > arr.max() * .65 else "black")
+    ax.set_title("주간 동적 스태킹 비중의 시험 구간 평균 — 실제 비중은 입력마다 변함")
+    fig.colorbar(im, ax=ax, label="평균 비중")
+    fig.savefig(figures / "daylight_stacking_weights.png")
+    plt.close(fig)
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.2), layout="constrained", sharey=True)
+    cloud_order = ["clear", "mixed", "cloudy"]
+    for ax, version in zip(axes, ("Ver1", "Ver2")):
+        rows = {r["cloud_regime"]: r for r in report["conditional_weights"]["cloud_regime"] if r["version"] == version}
+        bottom = np.zeros(3)
+        for name in names:
+            values = np.asarray([rows.get(c, {}).get(name, 0) for c in cloud_order])
+            ax.bar(["맑음 <30%", "혼합 30~70%", "흐림 ≥70%"], values, bottom=bottom, label=name)
+            bottom += values
+        ax.set_ylim(0, 1)
+        ax.set_title(version)
+        ax.tick_params(axis="x", rotation=15)
+    axes[0].set_ylabel("동적 비중의 조건별 평균")
+    axes[1].legend(loc="upper left", bbox_to_anchor=(1.01, 1), fontsize=8)
+    fig.suptitle("운량에 따라 달라지는 전문가 비중 (전체 시간 기준)")
+    fig.savefig(figures / "cloud_regime_weights.png")
+    plt.close(fig)
+
+    predictions = pd.read_parquet(root / "test_predictions.parquet")
+    split = json.loads((root / "split.json").read_text(encoding="utf-8"))
+    frame = pd.read_parquet(root / "snapshot/dataset.parquet", columns=["scope_id", "target_start"])
+    frame = frame[frame.scope_id.isin(split["scales"])].reset_index(drop=True)
+    select = (frame.target_start >= pd.Timestamp("2026-07-01", tz="Asia/Seoul"))
+    elevation = pd.read_parquet(root / "features.parquet", columns=["solar_elevation"]).solar_elevation.to_numpy()[select]
+    if len(elevation) != len(predictions):
+        raise ValueError("Prediction/features axis mismatch")
+    predictions["daylight"] = elevation > 0
+    selected = report["selected_before_test"]
+    raw_error = predictions[[selected, "seasonal_baseline"]].sub(predictions.generation_raw, axis=0).abs()
+    normalized_error = raw_error.div(predictions.scale, axis=0)
+    day_error = normalized_error[predictions.daylight].copy()
+    day_error["day"] = predictions.target_start[predictions.daylight].dt.tz_convert("Asia/Seoul").dt.date
+    sums = day_error.groupby("day")[[selected, "seasonal_baseline"]].sum()
+    counts = day_error.groupby("day").size().reindex(sums.index).to_numpy()
+    rng = np.random.default_rng(42)
+    samples = rng.integers(0, len(sums), size=(2000, len(sums)))
+    means = sums.to_numpy()[samples].sum(axis=1) / counts[samples].sum(axis=1)[:, None]
+    improvement = 1 - means[:, 0] / means[:, 1]
+    uncertainty = dict(selected_before_test=selected, independent_calendar_days=len(sums), replicates=2000,
+        method="paired KST calendar-day block bootstrap, sampled with replacement; all plants share each block",
+        selected_daylight_mae_95_interval=np.quantile(means[:, 0], [.025, .975]).tolist(),
+        baseline_daylight_mae_95_interval=np.quantile(means[:, 1], [.025, .975]).tolist(),
+        daylight_mae_reduction_fraction_95_interval=np.quantile(improvement, [.025, .975]).tolist(),
+        note="error reduction is NOT prediction accuracy or capacity NMAE; historical test only")
+    save_json(dest / "uncertainty.json", uncertainty)
+    save_json(root / "evaluation.json", report)
+    save_json(dest / "evaluation.json", report)
+    print(json.dumps(uncertainty, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
