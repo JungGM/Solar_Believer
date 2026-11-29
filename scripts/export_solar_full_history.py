@@ -190,11 +190,13 @@ def main():
             if hasattr(expert, "region_members"):
                 from scripts.solar_transfer_models import regional_trend_audit
                 record.update(region_members=expert.region_members, group_support=expert.group_support,
+                              region_members_used_for_prediction=expert.spec.get("expert_kind") == "regional",
                               regional_model_count=len(expert.group_models),
                               group_blend="group_rows/(group_rows+group_shrink_rows)",
                               grouping="bounded geographic diameter" if expert.spec.get("expert_kind") == "regional" else "four cloud regimes plus missing",
                               common_normalization="own-plant positive training p99 shared by group and global models")
-                record["regional_daylight_trends"] = regional_trend_audit(f,X.solar_elevation,expert)
+                if expert.spec.get("expert_kind") == "regional":
+                    record["regional_daylight_trends"] = regional_trend_audit(f,X.solar_elevation,expert)
             if expert.spec.get("expert_kind") == "gru":
                 record.update(network=str(expert.model), training_loss=expert.training_loss,
                               forecast_context_offsets_hours=[-3,-1,0], generation_lags_used=False)
