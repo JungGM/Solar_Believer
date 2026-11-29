@@ -355,6 +355,24 @@ class FullHistoryModel:
         self.feature_names, self.excluded = columns, excluded
         self.training_start, self.training_end = "2022-01-01", "2026-10-31"
 
+    def complete_meta_scales(self, raw_y, plants):
+        """Fill missing unit-normalization scales from final training data only.
+
+        An asset with observations only before the OOF window has fitted base
+        experts but no meta normalization. Keep every already fitted meta scale.
+        """
+        means = pd.DataFrame({"plant": np.asarray(plants), "y": np.asarray(raw_y)}).groupby("plant").y.mean()
+        added = []
+        for plant, mean in means.items():
+            if plant in self.stack.scales:
+                continue
+            self.stack.scales[plant] = float(mean) if mean > 0 else self.stack.fallback_scale
+            if mean <= 0:
+                self.stack.zero_only_plants.add(plant)
+            added.append(plant)
+        self.additional_meta_scale_plants = sorted(set(getattr(self, "additional_meta_scale_plants", [])) | set(added))
+        return added
+
     def predict(self, frame):
         from scripts.solar_dataset import features
         forbidden = set(frame.scope_id) & set(self.excluded)

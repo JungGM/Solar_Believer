@@ -213,3 +213,16 @@ def test_saved_final_model_predicts_without_labels_and_preserves_subset_order(tm
     subset.loc[subset.index[0], "scope_id"] = "never_fitted"
     with pytest.raises(ValueError, match="not fitted"):
         restored.predict(subset)
+
+
+def test_final_unit_scales_cover_assets_without_oof_rows_without_changing_fitted_scales():
+    from types import SimpleNamespace
+    from scripts.solar_macro_models import FullHistoryModel
+    stack = SimpleNamespace(scales={"known": 7.}, fallback_scale=3., zero_only_plants=set())
+    model = FullHistoryModel("test_only", {}, stack, [], [])
+    added = model.complete_meta_scales([999., 10., 30., 0.], ["known", "old", "old", "zero"])
+    assert set(added) == {"old", "zero"}
+    assert stack.scales == {"known": 7., "old": 20., "zero": 3.}
+    assert "zero" in stack.zero_only_plants
+    assert model.complete_meta_scales([100.], ["old"]) == []
+    assert stack.scales["old"] == 20.

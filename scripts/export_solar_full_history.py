@@ -126,6 +126,11 @@ def main():
     for version in ("Ver2_1", "Ver2_2"):
         path = out / f"{version}.joblib"
         model = joblib.load(path)
+        if model.complete_meta_scales(f.generation_raw, f.scope_id):
+            temporary = path.with_suffix(".finalizing.joblib")
+            joblib.dump(model, temporary, compress=3)
+            temporary.replace(path)
+        assert set(f.scope_id).issubset(model.stack.scales)
         fit_records = []
         for name, expert in model.experts.items():
             assert expert.training_rows == len(f), "Final model did not fit every retained row"
@@ -149,6 +154,8 @@ def main():
                            signed_error_gate_template=model.stack.signed_gates[0].get_params(),
                            error_gate_count=len(model.stack.gates), signed_error_gate_count=len(model.stack.signed_gates),
                            residual_model_params=model.stack.residual.get_params() if model.stack.correction else None,
+                           meta_unit_normalization_scales=model.stack.scales,
+                           meta_scales_added_from_full_training=model.additional_meta_scale_plants,
                            correction_strength=model.stack.correction_strength))
         # Reuse the common raw-forecast join; the split file is only its resource membership contract.
         known = set().union(*(set(e.scales) for e in model.experts.values()))
@@ -219,6 +226,7 @@ def main():
         "오차율은 실제 달성한 수치를 그대로 표시하며, 6% 미만 여부를 별도로 판정한다."]
     (dest / "RESULTS.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
     save_json(dest / "verification.json", dict(all_final_experts_fitted_every_retained_row=True,
+        all_final_plants_have_meta_unit_scales=True,
         retained_rows=len(f), final_artifact_inference_verified=True, final_versions=[r["version"] for r in fitted],
         post_training_november_matched_rows=forward["matched_rows"], november_used_for_model_selection=False,
         acceptance={v: m["passes_macro_6pct"] for v, m in report["final_models"].items()}))
