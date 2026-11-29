@@ -126,7 +126,6 @@ def main():
     predictions["seasonal_median"] = np.concatenate(baseline_parts)
     predictions["equal_mean"] = test_P.mean(axis=1)
     scored = predictions[predictions.evaluation_eligible]
-    report["same_scored_cv_outputs"] = bool(np.allclose(scored[first_version],scored[second_version]))
     report["baselines"] = {name: macro_wape(scored.scope_id, scored.generation_raw,
         scored[name], scored.target_start) for name in ["seasonal_median", "equal_mean"]}
     save_json(out / "evaluation.json", report)
@@ -150,6 +149,7 @@ def main():
     scored = predictions[predictions.evaluation_eligible]
     capacity_scores = {version: macro_capacity_nmae(scored.scope_id, scored.generation_raw,
                        scored[version], contracts) for version in versions}
+    report["same_scored_cv_outputs"] = bool(np.allclose(scored[first_version],scored[second_version]))
     save_json(dest / "capacity_nmae_evaluation.json", dict(cv_2026=capacity_scores, policy=metric_note))
     save_json(out / "evaluation.json", report)
     save_json(dest / "conditional_cv_weights.json", prediction_weights)
