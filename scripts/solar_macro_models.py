@@ -326,9 +326,10 @@ class MacroStack:
             w = cancellation_weights(w, signed, self.cancellation_strength)
         return w
 
-    def predict(self, Praw, X, plants, signals=None):
+    def predict(self, Praw, X, plants, signals=None, weights=None):
         signals = self.signals(Praw, X, plants) if signals is None else signals
-        pred = (self.weights(Praw, X, plants, signals) * Praw).sum(axis=1)
+        weights = self.weights(Praw, X, plants, signals) if weights is None else weights
+        pred = (weights * Praw).sum(axis=1)
         if self.correction:
             # Residual is centered on the equal expert mean used in its training response.
             corrected = signals[2]
@@ -336,9 +337,9 @@ class MacroStack:
         pred[np.isin(np.asarray(plants), list(self.zero_only_plants))] = 0
         return np.where(X.solar_elevation.to_numpy() < -6, 0, np.maximum(pred, 0))
 
-    def contributions(self, Praw, X, plants):
+    def contributions(self, Praw, X, plants, signals=None):
         """Exact expert coefficients and additive correction before output clipping."""
-        signals = self.signals(Praw, X, plants)
+        signals = self.signals(Praw, X, plants) if signals is None else signals
         weights = self.weights(Praw, X, plants, signals)
         correction = np.zeros(len(Praw))
         if self.correction:
@@ -366,9 +367,10 @@ class FullHistoryModel:
         X = features(frame).reindex(columns=self.feature_names, fill_value=0)
         plants = frame.scope_id.to_numpy()
         P = np.column_stack([expert.predict(X, plants) for expert in self.experts.values()])
-        values = self.stack.predict(P, X, plants)
+        signals = self.stack.signals(P, X, plants)
+        values = self.stack.predict(P, X, plants, signals=signals)
         result = frame[["scope_id", "target_start"]].reset_index(drop=True)
         result["prediction_raw"], result["model_version"] = values, self.version
-        weights, correction = self.stack.contributions(P, X, plants)
+        weights, correction = self.stack.contributions(P, X, plants, signals=signals)
         result["additive_correction_raw"] = correction
         return result, pd.DataFrame(weights, columns=self.stack.names)

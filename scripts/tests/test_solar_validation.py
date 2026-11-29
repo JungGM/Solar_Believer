@@ -134,6 +134,9 @@ def test_meta_error_learning_does_not_divide_zero_energy_plant_by_tiny_epsilon()
     reconstructed = np.maximum((weights*P).sum(axis=1)+correction, 0)
     assert np.allclose(stack.predict(P, X, plants)[:150], reconstructed[:150])
     assert np.allclose(weights.sum(axis=1), 1)
+    signals = stack.signals(P, X, plants)
+    cached_weights = stack.weights(P, X, plants, signals)
+    assert np.allclose(stack.predict(P, X, plants), stack.predict(P, X, plants, signals, cached_weights))
 
 
 def test_signed_error_cancellation_preserves_convex_weights_and_reduces_bias():

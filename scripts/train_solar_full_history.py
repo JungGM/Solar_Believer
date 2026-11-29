@@ -272,7 +272,7 @@ class FullRun:
         cv_times = self.times.iloc[all_indices]
         fit_meta = (cv_times < pd.Timestamp("2025-01-01", tz="Asia/Seoul")-pd.Timedelta(days=2)).to_numpy()
         select = ((cv_times >= pd.Timestamp("2025-01-01", tz="Asia/Seoul")) &
-                  (cv_times < pd.Timestamp("2026-01-01", tz="Asia/Seoul"))).to_numpy()
+                  (cv_times < pd.Timestamp("2026-01-01", tz="Asia/Seoul")-pd.Timedelta(days=2))).to_numpy()
         evaluate = (cv_times >= pd.Timestamp("2026-01-01", tz="Asia/Seoul")).to_numpy()
         scores = [macro_wape(self.plants[all_indices[select]], self.y[all_indices[select]], P[select, i])[
             "macro_plant_wape_pct"] for i in range(len(SPECS))]
@@ -296,6 +296,7 @@ class FullRun:
             count = len(columns)
             names = [SPECS[i]["name"] for i in columns]
             for correction in (False, True):
+                self.progress("stack_selection", expert_count=count, nonlinear_correction=correction)
                 stack = MacroStack(names, depth=3 if not correction else 5, correction=correction,
                                    threads=self.args.threads)
                 stack.fit(P[fit_meta][:, columns], self.X.iloc[all_indices[fit_meta]], self.y[all_indices[fit_meta]],
@@ -305,21 +306,23 @@ class FullRun:
                 signals = stack.signals(selection_P, selection_X, selection_plants)
                 for temperature in (.005, .01, .025, .05, .1, .25, .5, 1., 2.):
                     stack.temperature = temperature
-                    combinations = [(s, c) for s in ([.25, .5, .75, 1.] if correction else [0.])
-                                    for c in (0., 1.)]
-                    for strength, cancellation in combinations:
-                        stack.correction_strength, stack.cancellation_strength = strength, cancellation
-                        pred = stack.predict(selection_P, selection_X, selection_plants, signals=signals)
-                        score = macro_wape(self.plants[all_indices[select]], self.y[all_indices[select]], pred)["macro_plant_wape_pct"]
-                        record = dict(count=count, columns=columns.tolist(), correction=correction,
-                                      temperature=temperature, strength=strength,
-                                      cancellation_strength=cancellation, macro_wape_pct=score)
-                        selection_results.append(record)
-                        if best_config is None or score < best_config["macro_wape_pct"]:
-                            best_config = record
+                    for cancellation in (0., 1.):
+                        stack.cancellation_strength = cancellation
+                        weights = stack.weights(selection_P, selection_X, selection_plants, signals=signals)
+                        for strength in ([.25, .5, .75, 1.] if correction else [0.]):
+                            stack.correction_strength = strength
+                            pred = stack.predict(selection_P, selection_X, selection_plants, signals=signals, weights=weights)
+                            score = macro_wape(selection_plants, self.y[all_indices[select]], pred)["macro_plant_wape_pct"]
+                            record = dict(count=count, columns=columns.tolist(), correction=correction,
+                                          temperature=temperature, strength=strength,
+                                          cancellation_strength=cancellation, macro_wape_pct=score)
+                            selection_results.append(record)
+                            if best_config is None or score < best_config["macro_wape_pct"]:
+                                best_config = record
                 del stack
                 gc.collect()
         save_json(self.out / "selection.json", dict(best=best_config, candidates=selection_results,
+            selection_start="2025-01-01T00:00:00+09:00", selection_end_exclusive="2025-12-30T00:00:00+09:00",
             individual_models=[dict(name=s["name"], selection_macro_wape=w) for s, w in zip(SPECS, scores)]))
         columns = best_config["columns"]
         names = [SPECS[i]["name"] for i in columns]
@@ -332,6 +335,7 @@ class FullRun:
                 self.y[all_indices[evaluate]], P[evaluate, i], self.times.iloc[all_indices[evaluate]])
         configurations = {}
         for variant, correction in [("Ver2_1", False), ("Ver2_2", True)]:
+            self.progress("stack_evaluation", variant=variant)
             candidates = [c for c in selection_results if c["columns"] == columns and c["correction"] == correction]
             config = min(candidates, key=lambda c: c["macro_wape_pct"])
             configurations[variant] = config
@@ -359,6 +363,7 @@ class FullRun:
             joblib.dump(model, path, compress=3)
             experts[SPECS[i]["name"]] = model
         for variant, config in configurations.items():
+            self.progress("full_history_stack_fit", variant=variant, out_of_fold_rows=len(all_indices))
             stack = MacroStack(names, depth=3 if not config["correction"] else 5,
                                correction=config["correction"], threads=self.args.threads)
             stack.fit(P[:, columns], self.X.iloc[all_indices], self.y[all_indices], self.plants[all_indices])
