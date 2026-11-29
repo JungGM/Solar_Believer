@@ -17,6 +17,7 @@ from scripts.solar_dataset import features, save_json
 from scripts.solar_macro_models import SPECS
 from scripts.solar_validation import macro_wape, quarter_windows
 from scripts.solar_error_diversity import error_diversity
+from scripts.solar_forward_validation import evaluate_forward
 
 
 def main():
@@ -167,6 +168,10 @@ def main():
         del model
     save_json(dest / "fitted_architecture.json", fitted)
     save_json(dest / "final_artifact_weight_profiles.json", inference_profiles)
+    forward = evaluate_forward(out, dest)
+    report["forward_evaluation"] = forward
+    save_json(out / "evaluation.json", report)
+    save_json(dest / "evaluation.json", report)
     (dest / "tuning").mkdir(exist_ok=True)
     for i in range(len(SPECS)):
         shutil.copy2(out / "tuning" / f"expert{i}.json", dest / "tuning" / f"expert{i}.json")
@@ -191,6 +196,12 @@ def main():
              "| 모델 | 발전소 평균 WAPE | 6% 미만 여부 |", "|---|---:|---|"]
     for name, metric in metrics.items():
         lines.append(f"| {name} | {metric['macro_plant_wape_pct']:.3f}% | {'충족' if metric['passes_macro_6pct'] else '미달'} |")
+    lines += ["", "## 최종 파일의 11월 추가 평가", "",
+        f"2026-11-03~11-28 실측과 일치한 {forward['matched_rows']:,}행 / {forward['matched_plants']}개 발전소. "
+        "모델 파일을 다시 적합하거나 선택에 사용하지 않고 평가했다. 사계절 CV와 별도의 기간이다.", "",
+        "| 최종 모델 | 11월 발전소 평균 WAPE | 6% 미만 |", "|---|---:|---|"]
+    for name, metric in forward["models"].items():
+        lines.append(f"| {name} | {metric['macro_plant_wape_pct']:.3f}% | {'충족' if metric['passes_macro_6pct'] else '미달'} |")
     lines += ["", "![모델 비교](model_comparison.png)", "", "## 기간 사용", "",
         "모든 기간은 최종 학습에 사용한다. 최적화·비교 중에만 과거 전용 임시 교차검증을 수행했다. "
         "2023년 네 계절로 최적화, 2024년 OOF로 메타학습, 2025년으로 구조 선택, 2026년 1~10월로 비교했다. "
@@ -205,6 +216,7 @@ def main():
     (dest / "RESULTS.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
     save_json(dest / "verification.json", dict(all_final_experts_fitted_every_retained_row=True,
         retained_rows=len(f), final_artifact_inference_verified=True, final_versions=[r["version"] for r in fitted],
+        post_training_november_matched_rows=forward["matched_rows"], november_used_for_model_selection=False,
         acceptance={v: m["passes_macro_6pct"] for v, m in report["final_models"].items()}))
     presentation = ["# 발표용 모델 구조와 근거", "", "## 학습·평가", "",
         f"JMA 전용, 2022-01-01~2026-10-31 정상 자료 {len(f):,}행, {f.scope_id.nunique()}개 발전소.",
@@ -223,6 +235,12 @@ def main():
         presentation.append(f'| {record["version"]} | {metric["macro_plant_wape_pct"]:.3f}% | '
             f'{"충족" if metric["passes_macro_6pct"] else "미달"} | {record["cancellation_strength"]} | '
             f'{record["correction_strength"] if record["correction"] else 0} |')
+    presentation += ["", "## 최종 파일의 11월 추가 비교", "",
+        f"2026-11-03~11-28, {forward['matched_rows']:,}행 / {forward['matched_plants']}개 발전소. "
+        "학습·선택에는 사용하지 않고 저장된 최종 파일을 평가했다. 이 기간은 가을만 포함한다.", "",
+        "| 모델 | 11월 발전소 평균 WAPE | 6% 미만 |", "|---|---:|---|"]
+    for name, metric in forward["models"].items():
+        presentation.append(f"| {name} | {metric['macro_plant_wape_pct']:.3f}% | {'충족' if metric['passes_macro_6pct'] else '미달'} |")
     presentation += ["", "## 비중 해석", "",
         "비중은 고정값이 아니다. conditional_cv_weights.json은 시간·월·구름 조건별 평균 유효 비중이다.",
         "Ver2_2의 유효 비중은 (1-보정강도)×게이트비중 + 보정강도÷모델수다. 비선형 가산 보정은 별도다.",
@@ -230,6 +248,8 @@ def main():
         "signed_error_diversity.json: 편향, 과대·과소 기여, 오차 상관, 반대 부호 비율, 결합 개선.",
         "fitted_architecture.json: 실제 구조·입력 변수·설정·학습 범위·파일 해시.",
         "evaluation.json: 발전소별·계절별 결과. 목표 미달 결과도 수치 그대로 사용한다."]
+    presentation += ["source_coverage.json: 발전소별 자료 기간·행 수와 CV 시점에 처음 등장한 발전소 목록. "
+        "새 발전소를 주 지표에서 빼지 않고, 자료량과 오차의 관계를 별도 확인한다."]
     (dest / "PRESENTATION_NOTES.md").write_text("\n".join(presentation)+"\n", encoding="utf-8")
     handoff = ["# 웹 연결용 최종 모델", "", "이번 재학습의 최종 산출물: **Ver2_1, Ver2_2**.", "",
         "같은 전문가 구성의 두 결합 방식이다. 과거 artifacts/jma_20261031의 Ver1/Ver2는 별도 구버전이다.", "",
