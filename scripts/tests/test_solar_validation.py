@@ -112,3 +112,42 @@ def test_local_expert_preserves_independent_plant_scales():
     assert np.allclose(pred[:n], 10, atol=.01)
     assert np.allclose(pred[n:], 1000, atol=.01)
     assert model.training_rows == 2*n
+
+
+def test_meta_error_learning_does_not_divide_zero_energy_plant_by_tiny_epsilon():
+    from scripts.solar_macro_models import MacroStack
+    n = 300
+    X = pd.DataFrame({"solar_elevation": 45., "clear_ghi": np.ones(n)*500,
+                      "plant_a": [1.]*150+[0.]*150, "plant_b": [0.]*150+[1.]*150})
+    y = np.r_[np.ones(150), np.zeros(150)]
+    P = np.column_stack([np.r_[np.ones(150), np.full(150, 1e6)],
+                         np.r_[np.full(150, 1.2), np.full(150, 2e6)]])
+    plants = np.array(["a"]*150+["b"]*150)
+    stack = MacroStack(["a", "b"], correction=True, threads=2).fit(P, X, y, plants)
+    pred = stack.predict(P, X, plants)
+    assert np.isfinite(pred).all()
+    assert np.all(pred[150:] == 0)
+    assert np.allclose(stack.weights(P, X, plants).sum(axis=1), 1)
+
+
+def test_signed_error_cancellation_preserves_convex_weights_and_reduces_bias():
+    from scripts.solar_macro_models import cancellation_weights
+    base = np.array([[.8, .2], [.8, .2], [.5, .5]])
+    signed = np.array([[1., -1.], [1., 1.], [0., 0.]])
+    weights = cancellation_weights(base, signed, 1.)
+    assert np.all(weights >= 0)
+    assert np.allclose(weights.sum(axis=1), 1)
+    assert abs(weights[0] @ signed[0]) < abs(base[0] @ signed[0])
+    assert np.allclose(weights[1:], base[1:])
+    assert np.array_equal(cancellation_weights(base, signed, 0), base)
+
+
+def test_diversity_uses_plant_equal_errors_and_measures_real_cancellation():
+    from scripts.solar_error_diversity import error_diversity
+    result = error_diversity(["small", "large", "large", "zero"], [1., 100., 100., 0.],
+                            np.array([[1.2, .8], [120., 80.], [120., 80.], [999., 999.]]), ["over", "under"])
+    assert result["models"]["over"]["signed_bias_pct"] == pytest.approx(20)
+    assert result["models"]["under"]["signed_bias_pct"] == pytest.approx(-20)
+    assert result["pairs"][0]["equal_blend_macro_wape_pct"] == pytest.approx(0)
+    assert result["pairs"][0]["cancellation_gain_percentage_points"] == pytest.approx(20)
+    assert result["zero_energy_plants_excluded"] == 1

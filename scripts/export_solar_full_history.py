@@ -16,6 +16,7 @@ from scripts.predict_solar_jma import forecast_frame
 from scripts.solar_dataset import features, save_json
 from scripts.solar_macro_models import SPECS
 from scripts.solar_validation import macro_wape, quarter_windows
+from scripts.solar_error_diversity import error_diversity
 
 
 def main():
@@ -45,6 +46,27 @@ def main():
     test_P = P[test_mask][:, columns]
     predictions = f.iloc[target][["scope_id", "target_start", "generation_raw"]].reset_index(drop=True)
     predictions["solar_elevation"] = X.solar_elevation.iloc[target].to_numpy()
+    local_times = f.target_start.dt.tz_convert("Asia/Seoul")
+    keys = pd.DataFrame({"scope_id": f.scope_id, "month": local_times.dt.month, "hour": local_times.dt.hour})
+    baseline_parts = []
+    for a, b in windows:
+        if a.year != 2026:
+            continue
+        history_mask = (f.target_start < a-pd.Timedelta(days=2)) & (f.target_start >= a-pd.Timedelta(days=367))
+        future = np.flatnonzero((f.target_start >= a) & (f.target_start < b))
+        history = keys.loc[history_mask].copy()
+        history["y"] = f.generation_raw.loc[history_mask]
+        seasonal = history.groupby(["scope_id", "month", "hour"]).y.median()
+        hourly = history.groupby(["scope_id", "hour"]).y.median()
+        estimate = keys.iloc[future].join(seasonal.rename("seasonal"), on=["scope_id", "month", "hour"])
+        estimate = estimate.join(hourly.rename("hourly"), on=["scope_id", "hour"])
+        value = estimate.seasonal.fillna(estimate.hourly).fillna(0).to_numpy()
+        baseline_parts.append(np.where(X.solar_elevation.iloc[future].to_numpy() < -6, 0, value))
+    predictions["seasonal_median"] = np.concatenate(baseline_parts)
+    predictions["equal_mean"] = test_P.mean(axis=1)
+    report["baselines"] = {name: macro_wape(predictions.scope_id, predictions.generation_raw,
+        predictions[name], predictions.target_start) for name in ["seasonal_median", "equal_mean"]}
+    save_json(out / "evaluation.json", report)
     prediction_weights = {}
     for version in ("Ver2_1", "Ver2_2"):
         stack = joblib.load(out / f"{version}_cv_stack.joblib")
@@ -70,6 +92,12 @@ def main():
         year_scores[str(year)] = {s["name"]: macro_wape(f.scope_id.iloc[idx[mask]].to_numpy(),
             f.generation_raw.iloc[idx[mask]].to_numpy(), P[mask, i], f.target_start.iloc[idx[mask]]) for i, s in enumerate(SPECS)}
     save_json(dest / "individual_models_by_year.json", year_scores)
+    diagnostics = {}
+    for year in (2024, 2025, 2026):
+        mask = years == year
+        diagnostics[str(year)] = error_diversity(f.scope_id.iloc[idx[mask]],
+            f.generation_raw.iloc[idx[mask]], P[mask], [s["name"] for s in SPECS])
+    save_json(dest / "signed_error_diversity.json", diagnostics)
     fitted, inference_profiles = [], {}
     for version in ("Ver2_1", "Ver2_2"):
         path = out / f"{version}.joblib"
@@ -88,6 +116,7 @@ def main():
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         fitted.append(dict(version=version, sha256=digest, bytes=path.stat().st_size, experts=fit_records,
                            temperature=model.stack.temperature, correction=model.stack.correction,
+                           cancellation_strength=model.stack.cancellation_strength,
                            correction_strength=model.stack.correction_strength))
         # Reuse the common raw-forecast join; the split file is only its resource membership contract.
         known = set().union(*(set(e.scales) for e in model.experts.values()))
@@ -109,7 +138,9 @@ def main():
     for i in range(len(SPECS)):
         shutil.copy2(out / "tuning" / f"expert{i}.json", dest / "tuning" / f"expert{i}.json")
     plt.rcParams.update({"font.family": "Malgun Gothic", "axes.unicode_minus": False, "font.size": 10})
-    metrics = {**report["individual_models"], **report["final_models"]}
+    metrics = {**report["individual_models"], **report["final_models"],
+               "계절중앙값_기준": report["baselines"]["seasonal_median"],
+               "동일비중_평균": report["baselines"]["equal_mean"]}
     ordered = sorted(metrics, key=lambda n: metrics[n]["macro_plant_wape_pct"], reverse=True)
     fig, ax = plt.subplots(figsize=(12, 8), layout="constrained")
     bars = ax.barh(ordered, [metrics[n]["macro_plant_wape_pct"] for n in ordered],

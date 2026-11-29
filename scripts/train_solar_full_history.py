@@ -8,6 +8,8 @@ from __future__ import annotations
 import argparse
 from contextlib import contextmanager
 import gc
+import hashlib
+import inspect
 import json
 import os
 import time
@@ -97,6 +99,11 @@ class FullRun:
             self.X.to_parquet(x_path, index=False)
         self.progress("data_ready", rows=len(self.f), plants=self.f.scope_id.nunique(), excluded=self.excluded,
                       final_training="all retained 2022-01-01 through 2026-10-31 rows")
+        raw_manifest = json.loads((self.out / "snapshot/snapshot.json").read_text(encoding="utf-8"))
+        identity = dict(snapshot=raw_manifest["sha256"], excluded=sorted(self.excluded), rows=len(self.f),
+                        model_code=inspect.getsource(MacroExpert)+inspect.getsource(LocalMacroExpert),
+                        feature_code=inspect.getsource(features), metric_code=inspect.getsource(macro_wape))
+        self.data_signature = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
         save_json(self.out / "plan.json", dict(final_training_start="2022-01-01", final_training_end="2026-10-31",
             final_training_rows=len(self.f), final_training_reserves_no_holdout_rows=True,
             primary_metric="equal arithmetic mean of per-plant WAPE percentages", strict_target_less_than_pct=6,
@@ -168,15 +175,24 @@ class FullRun:
 
         def objective(trial):
             params = suggest(spec, trial)
+            identity = json.dumps(dict(params=params, spec=spec, rows=self.args.hpo_rows,
+                                       data=self.data_signature), sort_keys=True)
+            cache_id = hashlib.sha256(identity.encode()).hexdigest()[:20]
             scores = []
             for fold, (a, b) in enumerate(windows):
                 train, val = self.indices(a, b)
-                model = self.fit(spec, params, train, self.args.hpo_rows)
-                pred = self.predict_chunks(model, val)
-                score = macro_wape(self.plants[val], self.y[val], pred)["macro_plant_wape_pct"]
-                scores.append(float(score) if score is not None else 10000.)
-                del model
-                gc.collect()
+                fold_cache = self.out / "tuning/fold_cache" / f"expert{number}" / cache_id / f"fold{fold}.json"
+                if fold_cache.exists():
+                    score = json.loads(fold_cache.read_text(encoding="utf-8"))["macro_wape_pct"]
+                else:
+                    model = self.fit(spec, params, train, self.args.hpo_rows)
+                    pred = self.predict_chunks(model, val)
+                    score = macro_wape(self.plants[val], self.y[val], pred)["macro_plant_wape_pct"]
+                    score = float(score) if score is not None else 10000.
+                    save_json(fold_cache, dict(macro_wape_pct=score, start=a, end=b, data_signature=self.data_signature))
+                    del model
+                    gc.collect()
+                scores.append(score)
                 trial.report(float(np.mean(scores)), fold)
                 if trial.should_prune():
                     raise optuna.TrialPruned()
@@ -201,8 +217,14 @@ class FullRun:
         for k, (a, b) in enumerate(quarter_windows("2024-01-01")):
             train, target = self.indices(a, b)
             path = self.out / "cv" / f"expert{i}_fold{k}.npz"
+            identity = json.dumps(dict(params=config["params"], spec=spec, rows=self.args.cv_rows,
+                                       data=self.data_signature), sort_keys=True)
+            signature = hashlib.sha256(identity.encode()).hexdigest()
             with checkpoint_lock(path.with_suffix(".lock")):
-                if path.exists():
+                meta_path = path.with_suffix(".json")
+                cache_valid = path.exists() and meta_path.exists() and json.loads(
+                    meta_path.read_text(encoding="utf-8")).get("cache_signature") == signature
+                if cache_valid:
                     pred = np.load(path)["predictions"]
                 else:
                     self.progress("cross_validation", model=spec["name"], first=a, last=b,
@@ -211,7 +233,8 @@ class FullRun:
                     pred = self.predict_chunks(model, target)
                     path.parent.mkdir(parents=True, exist_ok=True)
                     np.savez_compressed(path, predictions=pred)
-                    save_json(path.with_suffix(".json"), dict(train_start=model.training_start, train_end=model.training_end,
+                    save_json(path.with_suffix(".json"), dict(cache_signature=signature,
+                        train_start=model.training_start, train_end=model.training_end,
                         training_rows=model.training_rows, validation_start=a, validation_end=b,
                         metric=macro_wape(self.plants[target], self.y[target], pred, self.times.iloc[target])))
                     del model
@@ -254,24 +277,43 @@ class FullRun:
         scores = [macro_wape(self.plants[all_indices[select]], self.y[all_indices[select]], P[select, i])[
             "macro_plant_wape_pct"] for i in range(len(SPECS))]
         ranking = np.argsort(scores)
+        # Complementarity is measured on 2024 OOF only, then checked on 2025.
+        diversity_columns = [int(np.argmin([macro_wape(self.plants[all_indices[fit_meta]],
+            self.y[all_indices[fit_meta]], P[fit_meta, i])["macro_plant_wape_pct"] for i in range(len(SPECS))]))]
+        while len(diversity_columns) < 5:
+            remaining = [i for i in range(len(SPECS)) if i not in diversity_columns]
+            addition = min(remaining, key=lambda i: macro_wape(self.plants[all_indices[fit_meta]],
+                self.y[all_indices[fit_meta]], P[fit_meta][:, diversity_columns+[i]].mean(axis=1))[
+                    "macro_plant_wape_pct"])
+            diversity_columns.append(addition)
+        pools = [ranking[:count].tolist() for count in sorted({3, 5, 8, len(SPECS)})]
+        if diversity_columns not in pools:
+            pools.append(diversity_columns)
         selection_results = []
         best_config = None
-        for count in sorted({3, 5, 8, len(SPECS)}):
-            columns = ranking[:count]
+        for pool in pools:
+            columns = np.asarray(pool)
+            count = len(columns)
             names = [SPECS[i]["name"] for i in columns]
             for correction in (False, True):
                 stack = MacroStack(names, depth=3 if not correction else 5, correction=correction,
                                    threads=self.args.threads)
                 stack.fit(P[fit_meta][:, columns], self.X.iloc[all_indices[fit_meta]], self.y[all_indices[fit_meta]],
                           self.plants[all_indices[fit_meta]])
+                selection_P, selection_X = P[select][:, columns], self.X.iloc[all_indices[select]]
+                selection_plants = self.plants[all_indices[select]]
+                signals = stack.signals(selection_P, selection_X, selection_plants)
                 for temperature in (.005, .01, .025, .05, .1, .25, .5, 1., 2.):
                     stack.temperature = temperature
-                    for strength in ([.25, .5, .75, 1.] if correction else [0.]):
-                        stack.correction_strength = strength
-                        pred = stack.predict(P[select][:, columns], self.X.iloc[all_indices[select]], self.plants[all_indices[select]])
+                    combinations = [(s, c) for s in ([.25, .5, .75, 1.] if correction else [0.])
+                                    for c in (0., 1.)]
+                    for strength, cancellation in combinations:
+                        stack.correction_strength, stack.cancellation_strength = strength, cancellation
+                        pred = stack.predict(selection_P, selection_X, selection_plants, signals=signals)
                         score = macro_wape(self.plants[all_indices[select]], self.y[all_indices[select]], pred)["macro_plant_wape_pct"]
                         record = dict(count=count, columns=columns.tolist(), correction=correction,
-                                      temperature=temperature, strength=strength, macro_wape_pct=score)
+                                      temperature=temperature, strength=strength,
+                                      cancellation_strength=cancellation, macro_wape_pct=score)
                         selection_results.append(record)
                         if best_config is None or score < best_config["macro_wape_pct"]:
                             best_config = record
@@ -290,13 +332,14 @@ class FullRun:
                 self.y[all_indices[evaluate]], P[evaluate, i], self.times.iloc[all_indices[evaluate]])
         configurations = {}
         for variant, correction in [("Ver2_1", False), ("Ver2_2", True)]:
-            candidates = [c for c in selection_results if c["count"] == len(columns) and c["correction"] == correction]
+            candidates = [c for c in selection_results if c["columns"] == columns and c["correction"] == correction]
             config = min(candidates, key=lambda c: c["macro_wape_pct"])
             configurations[variant] = config
             stack = MacroStack(names, depth=3 if not correction else 5, correction=correction, threads=self.args.threads)
             stack.fit(P[meta_before][:, columns], self.X.iloc[all_indices[meta_before]], self.y[all_indices[meta_before]],
                       self.plants[all_indices[meta_before]])
             stack.temperature, stack.correction_strength = config["temperature"], config["strength"]
+            stack.cancellation_strength = config["cancellation_strength"]
             pred = stack.predict(P[evaluate][:, columns], self.X.iloc[all_indices[evaluate]], self.plants[all_indices[evaluate]])
             report["final_models"][variant] = macro_wape(self.plants[all_indices[evaluate]],
                 self.y[all_indices[evaluate]], pred, self.times.iloc[all_indices[evaluate]])
@@ -320,6 +363,7 @@ class FullRun:
                                correction=config["correction"], threads=self.args.threads)
             stack.fit(P[:, columns], self.X.iloc[all_indices], self.y[all_indices], self.plants[all_indices])
             stack.temperature, stack.correction_strength = config["temperature"], config["strength"]
+            stack.cancellation_strength = config["cancellation_strength"]
             final = FullHistoryModel(variant, experts, stack, list(self.X.columns), self.excluded)
             joblib.dump(final, self.out / f"{variant}.joblib", compress=3)
         self.progress("complete", metrics=report["final_models"], final_training_rows=len(self.f))

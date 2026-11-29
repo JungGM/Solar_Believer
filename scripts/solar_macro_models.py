@@ -228,10 +228,35 @@ class LocalMacroExpert:
         return result
 
 
+def cancellation_weights(base, signed_errors, strength):
+    """Approximate KL-regularized minimization of predicted mixture bias squared.
+
+    Keeps nonnegative unit-sum weights; zero strength exactly preserves accuracy gates.
+    Predictions of signed errors use weather and model outputs, never inference truth.
+    """
+    weights = np.asarray(base, dtype=float).copy()
+    if strength <= 0:
+        return weights
+    signed_errors = np.asarray(signed_errors, dtype=float)
+    # Bounded gradient step for each row, including extreme normalized errors.
+    step = .2 / (1 + strength * np.max(signed_errors**2, axis=1))
+    log_base = np.log(np.maximum(weights, 1e-30))
+    for _ in range(12):
+        bias = (weights * signed_errors).sum(axis=1)
+        gradient = np.log(np.maximum(weights, 1e-30)) - log_base
+        gradient += 2 * strength * signed_errors * bias[:, None]
+        logits = np.log(np.maximum(weights, 1e-30)) - step[:, None] * gradient
+        logits -= logits.max(axis=1, keepdims=True)
+        weights = np.exp(logits)
+        weights /= weights.sum(axis=1, keepdims=True)
+    return weights
+
+
 class MacroStack:
     def __init__(self, names, depth=4, correction=False, threads=6):
         self.names, self.depth, self.correction, self.threads = names, depth, correction, threads
         self.temperature, self.correction_strength = .1, 1.0
+        self.cancellation_strength = 0.
 
     def design(self, P, X):
         columns = [c for c in X if c in {"year", "hour_sin", "hour_cos", "year_day_sin", "year_day_cos",
@@ -249,20 +274,32 @@ class MacroStack:
     def fit(self, Praw, X, raw_y, plants):
         from lightgbm import LGBMRegressor
         data = pd.DataFrame({"plant": np.asarray(plants), "y": np.asarray(raw_y)})
-        self.scales = data.groupby("plant").y.mean().clip(lower=1e-6).to_dict()
-        self.fallback_scale = float(np.median(list(self.scales.values())))
+        means = data.groupby("plant").y.mean()
+        self.zero_only_plants = set(means[means <= 0].index)
+        positive = means[means > 0]
+        self.fallback_scale = float(positive.median()) if len(positive) else 1.
+        self.scales = {p: value if value > 0 else self.fallback_scale for p, value in means.items()}
         scale = self.scale_for(plants)
         y, P = np.asarray(raw_y) / scale, Praw / scale[:, None]
         weight = 1 / data.groupby("plant").plant.transform("size").to_numpy()
-        weight /= weight.mean()
+        weight[np.isin(np.asarray(plants), list(self.zero_only_plants))] = 0
+        weight = weight / weight.mean() if weight.sum() > 0 else np.ones_like(weight)
         design = self.design(P, X)
         self.gates = []
+        self.signed_gates = []
         for i in range(len(self.names)):
             model = LGBMRegressor(n_estimators=300, max_depth=self.depth, num_leaves=2**self.depth-1,
                 learning_rate=.03, min_child_samples=120, reg_lambda=15, verbosity=-1,
                 random_state=2026, n_jobs=self.threads)
             model.fit(design, np.abs(P[:, i] - y), sample_weight=weight)
             self.gates.append(model)
+            signed = LGBMRegressor(objective="regression_l1", n_estimators=300,
+                max_depth=self.depth, num_leaves=2**self.depth-1, learning_rate=.03,
+                min_child_samples=120, reg_lambda=15, verbosity=-1,
+                random_state=2026, n_jobs=self.threads)
+            # Positive = overprediction. All labels are causal out-of-fold errors.
+            signed.fit(design, P[:, i] - y, sample_weight=weight)
+            self.signed_gates.append(signed)
         if self.correction:
             self.residual = LGBMRegressor(objective="regression_l1", n_estimators=350, max_depth=4,
                 num_leaves=15, learning_rate=.025, min_child_samples=150, reg_lambda=15,
@@ -270,23 +307,32 @@ class MacroStack:
             self.residual.fit(design, y - P.mean(axis=1), sample_weight=weight)
         return self
 
-    def weights(self, Praw, X, plants):
+    def signals(self, Praw, X, plants):
         scale = self.scale_for(plants)
-        P = Praw / scale[:, None]
-        design = self.design(P, X)
+        design = self.design(Praw / scale[:, None], X)
         error = np.column_stack([np.maximum(g.predict(design), 0) for g in self.gates])
+        signed = np.column_stack([g.predict(design) for g in self.signed_gates])
+        corrected = Praw.mean(axis=1) + scale*self.residual.predict(design) if self.correction else None
+        return error, signed, corrected
+
+    def weights(self, Praw, X, plants, signals=None):
+        error, signed, _ = self.signals(Praw, X, plants) if signals is None else signals
         z = -error / self.temperature
         z -= z.max(axis=1, keepdims=True)
         w = np.exp(z)
-        return w / w.sum(axis=1, keepdims=True)
+        w /= w.sum(axis=1, keepdims=True)
+        if self.cancellation_strength > 0:
+            w = cancellation_weights(w, signed, self.cancellation_strength)
+        return w
 
-    def predict(self, Praw, X, plants):
-        scale = self.scale_for(plants)
-        pred = (self.weights(Praw, X, plants) * Praw).sum(axis=1)
+    def predict(self, Praw, X, plants, signals=None):
+        signals = self.signals(Praw, X, plants) if signals is None else signals
+        pred = (self.weights(Praw, X, plants, signals) * Praw).sum(axis=1)
         if self.correction:
             # Residual is centered on the equal expert mean used in its training response.
-            corrected = Praw.mean(axis=1) + scale * self.residual.predict(self.design(Praw / scale[:, None], X))
+            corrected = signals[2]
             pred = (1 - self.correction_strength) * pred + self.correction_strength * corrected
+        pred[np.isin(np.asarray(plants), list(self.zero_only_plants))] = 0
         return np.where(X.solar_elevation.to_numpy() < -6, 0, np.maximum(pred, 0))
 
 
