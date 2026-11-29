@@ -1,6 +1,7 @@
 """Evaluate saved October-cutoff models on November records without refitting."""
 from pathlib import Path
 import hashlib
+import json
 
 import joblib
 import numpy as np
@@ -12,12 +13,28 @@ from scripts.solar_validation import macro_wape
 from scripts.solar_dataset import save_json
 
 
-def evaluate_forward(directory, destination, start="2026-11-03", end_exclusive="2026-11-29"):
+def evaluate_forward(directory, destination, start="2026-11-03", end_exclusive="2026-11-29",
+                     versions=("Ver2_1", "Ver2_2"), forecast_builder=forecast_frame,
+                     frozen_labels=None, frozen_forecast_base=None):
     directory, destination = Path(directory), Path(destination)
     first, last = pd.Timestamp(start, tz="Asia/Seoul"), pd.Timestamp(end_exclusive, tz="Asia/Seoul")
-    frame = forecast_frame(first.to_pydatetime(), last.to_pydatetime(), directory)
+    if frozen_forecast_base is not None:
+        from scripts.solar_multinwp_data import augment_gfs_forecast
+        frame = augment_gfs_forecast(pd.read_parquet(frozen_forecast_base), first.to_pydatetime(), last.to_pydatetime())
+    else:
+        frame = forecast_builder(first.to_pydatetime(), last.to_pydatetime(), directory)
     if frame.empty:
         raise ValueError("No forward JMA forecast input")
+    if frozen_labels is not None:
+        actual = pd.read_parquet(frozen_labels)
+        baseline = json.loads((Path(frozen_labels).parent.parent / "evaluation.json").read_text(encoding="utf-8"))["forward_evaluation"]
+        stamp = baseline["db_snapshot_at"], baseline["db_transaction_snapshot"]
+    else:
+        actual, stamp = read_labels(frame, first, last)
+    return score_forward(directory, destination, frame, actual, stamp, first, last, versions, frozen_labels)
+
+
+def read_labels(frame, first, last):
     with connect_postgres() as conn:
         conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
         conn.execute("SET statement_timeout='5min'")
@@ -27,7 +44,10 @@ def evaluate_forward(directory, destination, start="2026-11-03", end_exclusive="
             WHERE kind='generation' AND NOT is_demo AND scope_id=ANY(%s)
             AND observed_at >= %s AND observed_at < %s AND values->>'generation_raw' IS NOT NULL""",
             (frame.scope_id.unique().tolist(), first.to_pydatetime(), last.to_pydatetime())).fetchall()
-    actual = pd.DataFrame(rows, columns=["scope_id", "target_start", "generation_raw"])
+    return pd.DataFrame(rows, columns=["scope_id", "target_start", "generation_raw"]), stamp
+
+
+def score_forward(directory, destination, frame, actual, stamp, first, last, versions, frozen_labels):
     if actual.empty:
         raise ValueError("No forward generation labels")
     actual.target_start = pd.to_datetime(actual.target_start, utc=True)
@@ -42,13 +62,14 @@ def evaluate_forward(directory, destination, start="2026-11-03", end_exclusive="
     actual.to_parquet(frozen / "actual.parquet", index=False)
     evidence = dict(start=str(first), end_exclusive=str(last), db_snapshot_at=stamp[0],
         db_transaction_snapshot=stamp[1], training_end="2026-10-31", model_refitted=False,
+        labels_reused_from_jma=bool(frozen_labels),
         used_for_model_selection=False, forecast_input_has_generation_labels="generation_raw" in frame,
         forecast_rows=len(frame), forecast_plants=frame.scope_id.nunique(),
         actual_rows=len(actual), actual_plants=actual.scope_id.nunique(), invalid_actual_rows=invalid_rows,
         models={}, primary_metric="equal arithmetic mean of per-plant WAPE percentages")
     assert not evidence["forecast_input_has_generation_labels"]
     predictions = frame[["scope_id", "target_start"]].copy()
-    for version in ("Ver2_1", "Ver2_2"):
+    for version in versions:
         model = joblib.load(directory / f"{version}.joblib")
         assert pd.Timestamp(model.training_end, tz="Asia/Seoul")+pd.Timedelta(days=1) <= first-pd.Timedelta(days=2)
         values, _ = model.predict(frame)
@@ -60,7 +81,7 @@ def evaluate_forward(directory, destination, start="2026-11-03", end_exclusive="
         raise ValueError("No matched forecast/generation rows in forward evaluation")
     evidence.update(matched_rows=len(matched), matched_plants=matched.scope_id.nunique(),
                     actual_rows_without_forecast=len(actual)-len(matched))
-    for version in ("Ver2_1", "Ver2_2"):
+    for version in versions:
         evidence["models"][version] = macro_wape(matched.scope_id, matched.generation_raw,
                                                  matched[version], matched.target_start)
     matched.to_parquet(frozen / "matched_predictions.parquet", index=False)

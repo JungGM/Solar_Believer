@@ -22,10 +22,26 @@ from scripts.solar_forward_validation import evaluate_forward
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", default="artifacts/jma_macro_v2")
-    parser.add_argument("--destination", default="docs/reports/jma_macro_v2")
+    parser.add_argument("--output")
+    parser.add_argument("--destination")
+    parser.add_argument("--family", choices=["Ver2", "Ver3"], default="Ver2")
+    parser.add_argument("--jma-baseline", default="artifacts/jma_macro_v2")
     args = parser.parse_args()
-    out, dest = Path(args.output), Path(args.destination)
+    specs, versions = SPECS, ("Ver2_1", "Ver2_2")
+    feature_builder, forecast_builder = features, forecast_frame
+    source_label, folder = "JMA", "jma_macro_v2"
+    if args.family == "Ver3":
+        from scripts.solar_multinwp_models import MULTI_SPECS
+        from scripts.solar_multinwp_data import multi_features, forecast_frame as multi_forecast_frame
+        specs, versions = MULTI_SPECS, ("Ver3_1", "Ver3_2")
+        feature_builder, forecast_builder = multi_features, multi_forecast_frame
+        source_label, folder = "JMA + GFS", "jma_gfs_macro_v3"
+    first_version, second_version = versions
+    period_note = ("JMA 후보는 2023년 최적화 결과를 재사용하고 GFS 신규 후보는 2024년 사계절로 최적화했다. "
+        "2024년 OOF는 개발·메타학습 자료이며 독립 평가가 아니다. 2025년 구조 선택, 2026년 1~10월 비교다."
+        if args.family == "Ver3" else "2023년 네 계절로 최적화, 2024년 OOF로 메타학습, 2025년 구조 선택, 2026년 1~10월 비교다.")
+    out = Path(args.output or "artifacts/"+folder)
+    dest = Path(args.destination or "docs/reports/"+folder)
     dest.mkdir(parents=True, exist_ok=True)
     report = json.loads((out / "evaluation.json").read_text(encoding="utf-8"))
     plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))
@@ -51,17 +67,20 @@ def main():
         cold_start.append(dict(start=a, end_exclusive=b, unseen_plants=novel,
             unseen_plant_count=len(novel), unseen_rows=int(future.scope_id.isin(novel).sum())))
     save_json(dest / "source_coverage.json", dict(years=coverage.reset_index().to_dict(orient="records"),
+        gfs_field_coverage=json.loads((out / "snapshot/snapshot.json").read_text(encoding="utf-8")).get("gfs"),
         plants=plant_coverage.reset_index().to_dict(orient="records"),
         causal_cv_cold_start_coverage=cold_start,
         cold_start_note="Primary WAPE retains these plants; this is diagnostic coverage, not an accuracy-based exclusion.",
-        weather_model="jma_gsm", forecast_mode="historical_fixed_lead", lead_days=[1, 2],
+        weather_models=["jma_gsm", "gfs_global"] if args.family == "Ver3" else ["jma_gsm"], forecast_mode="historical_fixed_lead", lead_days=[1, 2],
         coordinate_status_by_plant=f[["scope_id", "coordinate_status"]].drop_duplicates().coordinate_status.value_counts().to_dict(),
         unavailable_radiation_fields=[c for c in X if ("radiation" in c or "irradiance" in c) and X[c].isna().all()]))
     windows = quarter_windows("2024-01-01")
     parts = [np.flatnonzero((f.target_start >= a) & (f.target_start < b)) for a, b in windows]
     idx = np.concatenate(parts)
     P = np.column_stack([np.concatenate([np.load(out / "cv" / f"expert{i}_fold{k}.npz")["predictions"]
-                          for k in range(len(windows))]) for i in range(len(SPECS))])
+                          for k in range(len(windows))]) for i in range(len(specs))])
+    if not np.isfinite(P).all():
+        raise ValueError("Non-finite CV predictions must not enter an error average")
     selection = json.loads((out / "selection.json").read_text(encoding="utf-8"))
     columns = selection["best"]["columns"]
     test_mask = f.target_start.iloc[idx].dt.tz_convert("Asia/Seoul").dt.year.to_numpy() == 2026
@@ -91,7 +110,7 @@ def main():
         predictions[name], predictions.target_start) for name in ["seasonal_median", "equal_mean"]}
     save_json(out / "evaluation.json", report)
     prediction_weights = {}
-    for version in ("Ver2_1", "Ver2_2"):
+    for version in versions:
         stack = joblib.load(out / f"{version}_cv_stack.joblib")
         predictions[version] = stack.predict(test_P, X.iloc[target], f.scope_id.iloc[target].to_numpy())
         weights, correction = stack.contributions(test_P, X.iloc[target], f.scope_id.iloc[target].to_numpy())
@@ -114,16 +133,16 @@ def main():
     for year in (2024, 2025, 2026):
         mask = years == year
         year_scores[str(year)] = {s["name"]: macro_wape(f.scope_id.iloc[idx[mask]].to_numpy(),
-            f.generation_raw.iloc[idx[mask]].to_numpy(), P[mask, i], f.target_start.iloc[idx[mask]]) for i, s in enumerate(SPECS)}
+            f.generation_raw.iloc[idx[mask]].to_numpy(), P[mask, i], f.target_start.iloc[idx[mask]]) for i, s in enumerate(specs)}
     save_json(dest / "individual_models_by_year.json", year_scores)
     diagnostics = {}
     for year in (2024, 2025, 2026):
         mask = years == year
         diagnostics[str(year)] = error_diversity(f.scope_id.iloc[idx[mask]],
-            f.generation_raw.iloc[idx[mask]], P[mask], [s["name"] for s in SPECS])
+            f.generation_raw.iloc[idx[mask]], P[mask], [s["name"] for s in specs])
     save_json(dest / "signed_error_diversity.json", diagnostics)
     fitted, inference_profiles = [], {}
-    for version in ("Ver2_1", "Ver2_2"):
+    for version in versions:
         path = out / f"{version}.joblib"
         model = joblib.load(path)
         if model.complete_meta_scales(f.generation_raw, f.scope_id):
@@ -161,30 +180,37 @@ def main():
         known = set().union(*(set(e.scales) for e in model.experts.values()))
         save_json(out / "split.json", {"scales": {p: 1. for p in known}})
         start = pd.Timestamp("2026-11-03", tz="Asia/Seoul")
-        frame = forecast_frame(start.to_pydatetime(), (start+pd.Timedelta(days=1)).to_pydatetime(), out)
+        frame = forecast_builder(start.to_pydatetime(), (start+pd.Timedelta(days=1)).to_pydatetime(), out)
         values, weights = model.predict(frame)
         assert np.isfinite(values.prediction_raw).all() and np.allclose(weights.sum(axis=1), 1)
         assert (values.prediction_raw >= 0).all() and (weights.to_numpy() >= 0).all()
         assert (values.prediction_raw > 0).any(), "Final forecast is identically zero"
-        subset = np.arange(1, min(len(frame), 100), 2)
+        day = feature_builder(frame).solar_elevation.to_numpy() > 0
+        daylight_indices = np.flatnonzero(day)
+        assert len(daylight_indices), "No daylight forecast rows for inference verification"
+        subset = daylight_indices[np.linspace(0, len(daylight_indices)-1, min(50, len(daylight_indices)), dtype=int)]
         subset_values, subset_weights = model.predict(frame.iloc[subset])
         assert subset_values.index.equals(subset_weights.index)
-        assert np.allclose(subset_values.prediction_raw, values.prediction_raw.iloc[subset])
+        reference_scale = next(iter(model.experts.values())).scales
+        numerical_tolerance = np.array([reference_scale[p] for p in frame.scope_id.iloc[subset]])*1e-5
+        assert np.all(np.abs(subset_values.prediction_raw.to_numpy()-values.prediction_raw.iloc[subset].to_numpy()) <= numerical_tolerance)
         profile_dir = out / "predictions"
         profile_dir.mkdir(exist_ok=True)
         pd.concat([values, weights.add_prefix("weight_")], axis=1).to_csv(profile_dir / f"2026-11-03_{version}.csv", index=False, encoding="utf-8-sig")
-        day = features(frame).solar_elevation.to_numpy() > 0
         inference_profiles[version] = dict(rows=len(values), plants=frame.scope_id.nunique(), actual_generation_used=False,
             forecast_date="2026-11-03", daylight_mean_weights=weights.loc[day].mean().to_dict())
         del model
     save_json(dest / "fitted_architecture.json", fitted)
     save_json(dest / "final_artifact_weight_profiles.json", inference_profiles)
-    forward = evaluate_forward(out, dest)
+    baseline_forward = Path(args.jma_baseline) / "forward_validation"
+    forward = evaluate_forward(out, dest, versions=versions, forecast_builder=forecast_builder,
+        frozen_labels=baseline_forward/"actual.parquet" if args.family == "Ver3" else None,
+        frozen_forecast_base=baseline_forward/"forecasts.parquet" if args.family == "Ver3" else None)
     report["forward_evaluation"] = forward
     save_json(out / "evaluation.json", report)
     save_json(dest / "evaluation.json", report)
     (dest / "tuning").mkdir(exist_ok=True)
-    for i in range(len(SPECS)):
+    for i in range(len(specs)):
         shutil.copy2(out / "tuning" / f"expert{i}.json", dest / "tuning" / f"expert{i}.json")
     plt.rcParams.update({"font.family": "Malgun Gothic", "axes.unicode_minus": False, "font.size": 10})
     metrics = {**report["individual_models"], **report["final_models"],
@@ -215,31 +241,32 @@ def main():
         lines.append(f"| {name} | {metric['macro_plant_wape_pct']:.3f}% | {'충족' if metric['passes_macro_6pct'] else '미달'} |")
     lines += ["", "![모델 비교](model_comparison.png)", "", "## 기간 사용", "",
         "모든 기간은 최종 학습에 사용한다. 최적화·비교 중에만 과거 전용 임시 교차검증을 수행했다. "
-        "2023년 네 계절로 최적화, 2024년 OOF로 메타학습, 2025년으로 구조 선택, 2026년 1~10월로 비교했다. "
+        +period_note+" "
         "과거 개발에서 본 기간이 겹치므로 새로운 운영 독립 시험으로 표시하지 않는다.", "",
         "## 산출물", "", "권장 후보: **" + report["selected_from_2025_cv"] + "** (2025년 CV로 선택).", "",
-        f"파일: `{out.resolve()}/Ver2_1.joblib`, `Ver2_2.joblib`. 각 최종 전문가가 정상 자료 전 행으로 적합됐음을 검사했다.", "",
+        f"파일: `{out.resolve()}/{first_version}.joblib`, `{second_version}.joblib`. 각 최종 전문가가 정상 자료 전 행으로 적합됐음을 검사했다.", "",
         "구조·변수·하이퍼파라미터·해시는 fitted_architecture.json, 계절/발전소별 오차는 evaluation.json, "
         "비중은 conditional_cv_weights.json 및 final_artifact_weight_profiles.json에 있다.", "",
-        "JMA 고정 24/48시간 전 예보의 과거 모의 검증이다. 실제 발표·입수시각을 인증한 운영 성능과 구분한다. "
+        f"{source_label} 고정 24/48시간 전 예보의 과거 모의 검증이다. 실제 발표·입수시각을 인증한 운영 성능과 구분한다. "
         "실측 합이 0인 발전소 WAPE는 미정의로 표시하고 잘못 예측한 출력은 따로 기록한다. "
         "오차율은 실제 달성한 수치를 그대로 표시하며, 6% 미만 여부를 별도로 판정한다."]
     (dest / "RESULTS.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
     save_json(dest / "verification.json", dict(all_final_experts_fitted_every_retained_row=True,
+        all_cv_predictions_verified_finite=True,
         all_final_plants_have_meta_unit_scales=True,
         retained_rows=len(f), final_artifact_inference_verified=True, final_versions=[r["version"] for r in fitted],
         post_training_november_matched_rows=forward["matched_rows"], november_used_for_model_selection=False,
         acceptance={v: m["passes_macro_6pct"] for v, m in report["final_models"].items()}))
     presentation = ["# 발표용 모델 구조와 근거", "", "## 학습·평가", "",
-        f"JMA 전용, 2022-01-01~2026-10-31 정상 자료 {len(f):,}행, {f.scope_id.nunique()}개 발전소.",
+        f"{source_label} 예보, 2022-01-01~2026-10-31 정상 자료 {len(f):,}행, {f.scope_id.nunique()}개 발전소.",
         "최종 전문가 재학습에는 전 행을 사용했다. 비교 지표는 발전소별 WAPE의 동일 비중 평균이다.",
-        "임시 과거 전용 CV: 2023년 탐색, 2024년 메타학습, 2025년 선택, 2026년 1~10월 비교.", "",
-        "## 결합 원리", "", "```mermaid", "flowchart LR", 'J["JMA 예보 + 태양 위치 + 주제별 특성공학"]']
+        period_note, "",
+        "## 결합 원리", "", "```mermaid", "flowchart LR", f'J["{source_label} 예보 + 태양 위치 + 주제별 특성공학"]']
     for i, expert in enumerate(fitted[0]["experts"]):
         presentation += [f'J --> E{i}["{expert["name"]}"]', f'E{i} --> M["정확도·과대과소 예상 오차 → 동적 비중"]']
-    presentation += ['M --> A["Ver2_1: 동적 가중 결합"]',
-        'M --> B["Ver2_2: 동적 결합 + 비선형 잔차 보정"]', "```", "",
-        "미래 실제 발전량은 가중치 계산에 넣지 않는다. JMA 예보와 모델 출력으로 예상 오차를 추정한다.",
+    presentation += ['J --> M', f'M --> A["{first_version}: 동적 가중 결합"]',
+        f'M --> B["{second_version}: 비선형 잔차 스태킹"]', "```", "",
+        f"미래 실제 발전량은 가중치 계산에 넣지 않는다. {source_label} 예보와 모델 출력으로 예상 오차를 추정한다.",
         "오차가 반대인 모델이 항상 좋은 조합은 아니므로, 가장 정확한 단일 모델 대비 개선도 함께 확인한다.", "",
         "## 최종 모델", "", "| 모델 | 2026 비교 WAPE | 6% 미만 | 상쇄 강도 | 보정 강도 |", "|---|---:|---|---:|---:|"]
     for record in fitted:
@@ -255,7 +282,7 @@ def main():
         presentation.append(f"| {name} | {metric['macro_plant_wape_pct']:.3f}% | {'충족' if metric['passes_macro_6pct'] else '미달'} |")
     presentation += ["", "## 비중 해석", "",
         "비중은 고정값이 아니다. conditional_cv_weights.json은 시간·월·구름 조건별 평균 유효 비중이다.",
-        "Ver2_2의 유효 비중은 (1-보정강도)×게이트비중 + 보정강도÷모델수다. 비선형 가산 보정은 별도다.",
+        f"{second_version}의 유효 비중은 (1-보정강도)×게이트비중 + 보정강도÷모델수다. 비선형 가산 보정은 별도다.",
         "가산 보정·음수 절삭·야간/전기간 0 발전소 규칙까지 포함해야 최종 출력을 재현할 수 있다.",
         "signed_error_diversity.json: 편향, 과대·과소 기여, 오차 상관, 반대 부호 비율, 결합 개선.",
         "fitted_architecture.json: 실제 구조·입력 변수·설정·학습 범위·파일 해시.",
@@ -263,14 +290,14 @@ def main():
     presentation += ["source_coverage.json: 발전소별 자료 기간·행 수와 CV 시점에 처음 등장한 발전소 목록. "
         "새 발전소를 주 지표에서 빼지 않고, 자료량과 오차의 관계를 별도 확인한다."]
     (dest / "PRESENTATION_NOTES.md").write_text("\n".join(presentation)+"\n", encoding="utf-8")
-    handoff = ["# 웹 연결용 최종 모델", "", "이번 재학습의 최종 산출물: **Ver2_1, Ver2_2**.", "",
+    handoff = ["# 웹 연결용 최종 모델", "", f"이번 재학습의 최종 산출물: **{first_version}, {second_version}**.", "",
         "같은 전문가 구성의 두 결합 방식이다. 과거 artifacts/jma_20261031의 Ver1/Ver2는 별도 구버전이다.", "",
-        "```python", "import joblib", f'model = joblib.load(r"{out.resolve()}/Ver2_1.joblib")',
+        "```python", "import joblib", f'model = joblib.load(r"{out.resolve()}/{first_version}.joblib")',
         "values, effective_weights = model.predict(forecast_frame)", "```", "",
         "실행 환경: 이 저장소의 scripts 패키지와 requirements-models.txt가 설치된 Python 환경.",
-        "CLI 예: .venv/Scripts/python.exe -m scripts.predict_solar_jma --models artifacts/jma_macro_v2 --version Ver2_1 --date 2026-11-03",
-        "입력 스키마·시간 결합은 scripts/predict_solar_jma.py의 forecast_frame을 따른다.",
-        "실제 발전량 입력 없이 JMA 예보와 발전소 메타데이터로 추론한다.",
+        f"CLI 예: .venv/Scripts/python.exe -m scripts.predict_solar_jma --models {out} --version {first_version} --date 2026-11-03",
+        "입력 스키마·시간 결합은 scripts/predict_solar_jma.py의 계열별 forecast builder를 따른다.",
+        f"실제 발전량 입력 없이 {source_label} 예보와 발전소 메타데이터로 추론한다.",
         "학습하지 않은 발전소와 이상 자료로 제외된 발전소는 예외로 거부한다.",
         "values.prediction_raw가 최종 출력이며 원시 발전량과 같은 발전소별 단위를 사용한다.",
         "values.additive_correction_raw는 절삭 전 가산 보정량이다. effective_weights는 합 1의 실제 전문가 계수다.",
@@ -279,6 +306,9 @@ def main():
         "정확도는 evaluation.json을 사용한다. 6% 미만 충족 여부는 acceptance로 명시한다.",
         "웹 DB 등록·기본 모델 변경은 수행하지 않았다. 바이너리는 로컬 artifacts에, 구조와 근거는 Git에 저장한다."]
     (dest / "WEB_HANDOFF.md").write_text("\n".join(handoff)+"\n", encoding="utf-8")
+    save_json(out / "experiment_complete.json", dict(family=args.family, versions=list(versions),
+        verified=True, report_directory=str(dest.resolve()),
+        artifact_sha256={r["version"]: r["sha256"] for r in fitted}))
     print(json.dumps({v: m["macro_plant_wape_pct"] for v, m in report["final_models"].items()}, ensure_ascii=False))
 
 

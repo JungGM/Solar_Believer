@@ -51,7 +51,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--models", default="artifacts/jma_20261031")
     parser.add_argument("--date", required=True, help="KST generation interval date, e.g. 2026-11-03")
-    parser.add_argument("--version", choices=["Ver1", "Ver2", "Ver2_1", "Ver2_2"])
+    parser.add_argument("--version", choices=["Ver1", "Ver2", "Ver2_1", "Ver2_2", "Ver3_1", "Ver3_2"])
     args = parser.parse_args()
     directory = Path(args.models)
     version = args.version
@@ -62,7 +62,11 @@ def main():
             version = json.loads((directory / "stack_selection.json").read_text(encoding="utf-8"))["selected_before_test"]
     start = pd.Timestamp(args.date, tz="Asia/Seoul")
     end = start + pd.Timedelta(days=1)
-    frame = forecast_frame(start.to_pydatetime(), end.to_pydatetime(), directory)
+    builder = forecast_frame
+    if version.startswith("Ver3_"):
+        from scripts.solar_multinwp_data import forecast_frame as multi_forecast_frame
+        builder = multi_forecast_frame
+    frame = builder(start.to_pydatetime(), end.to_pydatetime(), directory)
     if frame.empty:
         raise ValueError("No usable DB forecast rows")
     model = joblib.load(directory / f"{version}.joblib")

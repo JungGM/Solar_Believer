@@ -1,0 +1,67 @@
+"""Compare Ver2 and Ver3 only after verifying their paired evaluation targets."""
+import argparse
+import json
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import pandas as pd
+
+from scripts.solar_dataset import save_json
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--jma", default="artifacts/jma_macro_v2")
+    parser.add_argument("--combined", default="artifacts/jma_gfs_macro_v3")
+    parser.add_argument("--destination", default="docs/reports/jma_gfs_macro_v3")
+    args = parser.parse_args()
+    jma, combined, dest = Path(args.jma), Path(args.combined), Path(args.destination)
+    keys = ["scope_id", "target_start", "generation_raw"]
+    for filename in ["cv_final_predictions.parquet", "forward_validation/matched_predictions.parquet"]:
+        a = pd.read_parquet(jma / filename, columns=keys).sort_values(keys[:2]).reset_index(drop=True)
+        b = pd.read_parquet(combined / filename, columns=keys).sort_values(keys[:2]).reset_index(drop=True)
+        pd.testing.assert_frame_equal(a, b)
+    old = json.loads((jma / "evaluation.json").read_text(encoding="utf-8"))
+    new = json.loads((combined / "evaluation.json").read_text(encoding="utf-8"))
+    rows = []
+    for family, report in [("Ver2", old), ("Ver3", new)]:
+        for name, metric in report["final_models"].items():
+            forward = report["forward_evaluation"]["models"][name]
+            rows.append(dict(family=family, model=name, cv_macro_wape_pct=metric["macro_plant_wape_pct"],
+                november_macro_wape_pct=forward["macro_plant_wape_pct"],
+                selected_using_2025_only=name == report["selected_from_2025_cv"],
+                cv_under_6pct=metric["passes_macro_6pct"], november_under_6pct=forward["passes_macro_6pct"]))
+    result = dict(paired_cv_targets_identical=True, paired_november_targets_identical=True,
+        metric="equal arithmetic mean of per-plant WAPE percentages", rows=rows,
+        note="Different forecast inputs and optimized configurations; this compares full pipelines, not a causal ablation.")
+    save_json(dest / "family_comparison.json", result)
+    lines = ["# Ver2·Ver3 동일 자료 비교", "", "Ver1은 기존 파일과 구조를 그대로 보존한다.", "",
+        "Ver2와 Ver3의 CV·11월 실측 행과 발전소가 정확히 같은지 검사했다. 오차가 큰 발전소를 비교에서 빼지 않았다.", "",
+        "| 모델 | 2026년 1~10월 CV WAPE | 11월 3~28일 WAPE | 2025년 선택 후보 |", "|---|---:|---:|---|"]
+    for r in rows:
+        lines.append(f"| {r['model']} | {r['cv_macro_wape_pct']:.3f}% | {r['november_macro_wape_pct']:.3f}% | {'예' if r['selected_using_2025_only'] else ''} |")
+    lines += ["", "목표는 평균 WAPE 6% 미만이다. 11월은 가을만 포함하므로 사계절 CV와 구분한다.",
+        "신규 GFS 모델은 일사량 제공 시기에 맞춰 2024년으로 최적화했으며, 2024년 OOF는 독립 평가로 취급하지 않는다.",
+        "예보 입력과 최적화 설정이 함께 달라진 전체 파이프라인 비교다. 차이 전부를 GFS 하나의 인과 효과로 해석하지 않는다."]
+    (dest / "FAMILY_COMPARISON.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
+    plt.rcParams.update({"font.family": "Malgun Gothic", "axes.unicode_minus": False})
+    fig, axes = plt.subplots(1, 2, figsize=(11, 5), layout="constrained")
+    for ax, field, title in zip(axes, ["cv_macro_wape_pct", "november_macro_wape_pct"],
+                               ["2026년 사계절 CV", "최종 파일의 11월 추가 평가"]):
+        bars = ax.bar([r["model"] for r in rows], [r[field] for r in rows],
+                      color=["#2874a6" if r["family"] == "Ver2" else "#d97732" for r in rows])
+        ax.bar_label(bars, fmt="%.2f%%", padding=3)
+        ax.axhline(6, color="#b42318", linestyle="--", label="목표: 6% 미만")
+        ax.set_title(title)
+        ax.set_ylabel("발전소 평균 WAPE (%)")
+        ax.margins(y=.15)
+        ax.legend()
+    fig.savefig(dest / "family_comparison.png", dpi=180)
+    plt.close(fig)
+    print(json.dumps(result, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

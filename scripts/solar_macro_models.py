@@ -373,8 +373,11 @@ class FullHistoryModel:
         self.additional_meta_scale_plants = sorted(set(getattr(self, "additional_meta_scale_plants", [])) | set(added))
         return added
 
-    def predict(self, frame):
+    def feature_frame(self, frame):
         from scripts.solar_dataset import features
+        return features(frame)
+
+    def predict(self, frame):
         forbidden = set(frame.scope_id) & set(self.excluded)
         if forbidden:
             raise ValueError(f"Excluded source-quality resources: {sorted(forbidden)}")
@@ -382,7 +385,7 @@ class FullHistoryModel:
         unknown = set(frame.scope_id) - known
         if unknown:
             raise ValueError(f"Resources not fitted in this final model: {sorted(unknown)}")
-        X = features(frame).reindex(columns=self.feature_names, fill_value=0)
+        X = self.feature_frame(frame).reindex(columns=self.feature_names, fill_value=0)
         plants = frame.scope_id.to_numpy()
         P = np.column_stack([expert.predict(X, plants) for expert in self.experts.values()])
         signals = self.stack.signals(P, X, plants)

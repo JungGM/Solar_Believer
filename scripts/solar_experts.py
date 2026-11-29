@@ -23,6 +23,9 @@ def feature_columns(X, topic):
     common = [c for c in X if c.startswith("plant_") or c in {
         "latitude", "longitude", "hour_sin", "hour_cos", "year_day_sin", "year_day_cos",
         "solar_elevation", "solar_azimuth_sin", "solar_azimuth_cos", "clear_ghi"}]
+    multi = topic.startswith("multi_")
+    if multi:
+        topic = topic.removeprefix("multi_")
     tokens = {
         "radiation": ("radiation", "irradiance", "cloud", "temperature", "humidity", "pv_temperature"),
         "revision": ("revision_", "jma1_", "jma2_"),
@@ -31,6 +34,10 @@ def feature_columns(X, topic):
         "cloud": ("cloud", "humidity", "precipitation", "sunshine", "revision_"),
         "weather": ("wind_", "precipitation", "snow", "pressure", "cloud_clear", "temperature", "humidity"),
     }[topic]
+    if multi and topic == "revision":
+        tokens = ("jma1_", "jma2_", "gfs1_", "gfs2_", "revision_", "nwp_")
+    elif multi and topic == "physics":
+        tokens = tokens + ("radiation", "irradiance", "nwp_")
     return list(dict.fromkeys(common + [c for c in X if any(t in c for t in tokens)]))
 
 

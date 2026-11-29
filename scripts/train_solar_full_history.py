@@ -58,6 +58,12 @@ def checkpoint_lock(path, wait=True):
 
 
 class FullRun:
+    specs = SPECS
+    stack_class = MacroStack
+    final_model_class = FullHistoryModel
+    feature_builder = staticmethod(features)
+    variants = (("Ver2_1", False), ("Ver2_2", True))
+
     def __init__(self, args):
         self.args, self.out = args, Path(args.output)
         self.out.mkdir(parents=True, exist_ok=True)
@@ -95,24 +101,24 @@ class FullRun:
             if len(self.X) != len(self.f):
                 raise ValueError("Incompatible feature cache")
         else:
-            self.X = features(self.f)
+            self.X = self.feature_builder(self.f)
             self.X.to_parquet(x_path, index=False)
         self.progress("data_ready", rows=len(self.f), plants=self.f.scope_id.nunique(), excluded=self.excluded,
                       final_training="all retained 2022-01-01 through 2026-10-31 rows")
         raw_manifest = json.loads((self.out / "snapshot/snapshot.json").read_text(encoding="utf-8"))
         identity = dict(snapshot=raw_manifest["sha256"], excluded=sorted(self.excluded), rows=len(self.f),
                         model_code=inspect.getsource(MacroExpert)+inspect.getsource(LocalMacroExpert),
-                        feature_code=inspect.getsource(features), metric_code=inspect.getsource(macro_wape))
+                        feature_code=inspect.getsource(self.feature_builder), metric_code=inspect.getsource(macro_wape))
         self.data_signature = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
         save_json(self.out / "plan.json", dict(final_training_start="2022-01-01", final_training_end="2026-10-31",
             final_training_rows=len(self.f), final_training_reserves_no_holdout_rows=True,
             primary_metric="equal arithmetic mean of per-plant WAPE percentages", strict_target_less_than_pct=6,
-            hpo_temporary_folds=[(str(a), str(b)) for a, b in quarter_windows("2023-01-01", "2024-01-01")],
+            hpo_temporary_folds=[(str(a), str(b)) for a, b in self.hpo_windows()],
             model_comparison_temporary_folds=[(str(a), str(b)) for a, b in quarter_windows("2024-01-01")],
             note="past-only chronological cross-validation; final models then refit using the entire historical range",
             source_quality_exclusions=self.excluded, hpo_trials=self.args.trials,
             tuning_sample_rows=self.args.hpo_rows, cv_sample_rows=self.args.cv_rows,
-            final_fit_sample_limit=None, specs=SPECS))
+            final_fit_sample_limit=None, specs=self.specs))
 
     def indices(self, first, last):
         first, last = pd.Timestamp(first), pd.Timestamp(last)
@@ -126,11 +132,24 @@ class FullRun:
 
     def fit(self, spec, params, train, maximum):
         selected = plant_balanced_indices(train, self.plants, maximum)
-        cls = LocalMacroExpert if spec["family"] == "local_lightgbm" else MacroExpert
-        model = cls(spec, params, self.args.threads)
+        model = self.make_expert(spec, params)
         with threadpool_limits(limits=self.args.threads):
-            model.fit(self.X.iloc[selected], self.y[selected], self.plants[selected], self.times.iloc[selected])
+            model.fit(self.training_features(spec, self.X.iloc[selected]), self.y[selected],
+                      self.plants[selected], self.times.iloc[selected])
         return model
+
+    def training_features(self, spec, X):
+        return X
+
+    def make_expert(self, spec, params):
+        cls = LocalMacroExpert if spec["family"] == "local_lightgbm" else MacroExpert
+        return cls(spec, params, self.args.threads)
+
+    def initial_params(self, number, spec):
+        return None
+
+    def hpo_windows(self):
+        return quarter_windows("2023-01-01", "2024-01-01")
 
     def tune(self, number, spec, wait=True):
         try:
@@ -146,7 +165,7 @@ class FullRun:
             old = json.loads(destination.read_text(encoding="utf-8"))
             if len(old["trials"]) >= trials:
                 return old
-        windows = quarter_windows("2023-01-01", "2024-01-01")
+        windows = self.hpo_windows()
         study = optuna.create_study(direction="minimize", sampler=optuna.samplers.TPESampler(seed=2026+number,
             n_startup_trials=5), pruner=optuna.pruners.MedianPruner(n_startup_trials=6, n_warmup_steps=2))
         partial = destination.with_suffix(".partial.json")
@@ -161,6 +180,11 @@ class FullRun:
                     state=optuna.trial.TrialState[t["state"]], value=t["value"],
                     intermediate_values={int(k): v for k, v in t["intermediate_values"].items()}))
             study.sampler.reseed_rng()
+
+        if not len(study.trials):
+            initial = self.initial_params(number, spec)
+            if initial:
+                study.enqueue_trial(initial)
 
         def persist_trial(study, trial):
             values = [dict(state=t.state.name, value=t.value, params=t.params,
@@ -201,7 +225,8 @@ class FullRun:
             return value
 
         self.progress("hpo", model=spec["name"], trials=trials, seasons=4)
-        study.optimize(objective, n_trials=max(0, trials-len(study.trials)), gc_after_trial=True,
+        started_trials = sum(t.state != optuna.trial.TrialState.WAITING for t in study.trials)
+        study.optimize(objective, n_trials=max(0, trials-started_trials), gc_after_trial=True,
                        callbacks=[persist_trial])
         result = dict(spec=spec, params=study.best_params, selection_macro_wape=study.best_value,
             completed_trials=sum(t.state == optuna.trial.TrialState.COMPLETE for t in study.trials),
@@ -249,12 +274,12 @@ class FullRun:
     def execute(self):
         optuna.logging.set_verbosity(optuna.logging.WARNING)
         self.load()
-        tuned = [None] * len(SPECS)
-        pending = set(range(len(SPECS)))
+        tuned = [None] * len(self.specs)
+        pending = set(range(len(self.specs)))
         while pending:
             progressed = False
             for i in list(sorted(pending)):
-                config = self.tune(i, SPECS[i], wait=False)
+                config = self.tune(i, self.specs[i], wait=False)
                 if config is not None:
                     tuned[i] = config
                     pending.remove(i)
@@ -265,19 +290,19 @@ class FullRun:
                          not (self.out / "cv" / f"expert{i}_fold11.npz").exists()]
                 if ready:
                     i = ready[0]
-                    self.cv_expert(i, SPECS[i], tuned[i])
+                    self.cv_expert(i, self.specs[i], tuned[i])
                 else:
                     time.sleep(5)
         windows = quarter_windows("2024-01-01")
         all_indices = np.concatenate([self.indices(a, b)[1] for a, b in windows])
-        P = np.empty((len(all_indices), len(SPECS)), dtype=np.float64)
-        pending_cv = set(range(len(SPECS)))
+        P = np.empty((len(all_indices), len(self.specs)), dtype=np.float64)
+        pending_cv = set(range(len(self.specs)))
         waiting = False
         while pending_cv:
             progressed = False
             for i in sorted(pending_cv):
                 try:
-                    P[:, i] = self.cv_expert(i, SPECS[i], tuned[i], wait=False)
+                    P[:, i] = self.cv_expert(i, self.specs[i], tuned[i], wait=False)
                 except BlockingIOError:
                     continue
                 pending_cv.remove(i)
@@ -293,18 +318,18 @@ class FullRun:
                   (cv_times < pd.Timestamp("2026-01-01", tz="Asia/Seoul")-pd.Timedelta(days=2))).to_numpy()
         evaluate = (cv_times >= pd.Timestamp("2026-01-01", tz="Asia/Seoul")).to_numpy()
         scores = [macro_wape(self.plants[all_indices[select]], self.y[all_indices[select]], P[select, i])[
-            "macro_plant_wape_pct"] for i in range(len(SPECS))]
+            "macro_plant_wape_pct"] for i in range(len(self.specs))]
         ranking = np.argsort(scores)
         # Complementarity is measured on 2024 OOF only, then checked on 2025.
         diversity_columns = [int(np.argmin([macro_wape(self.plants[all_indices[fit_meta]],
-            self.y[all_indices[fit_meta]], P[fit_meta, i])["macro_plant_wape_pct"] for i in range(len(SPECS))]))]
+            self.y[all_indices[fit_meta]], P[fit_meta, i])["macro_plant_wape_pct"] for i in range(len(self.specs))]))]
         while len(diversity_columns) < 5:
-            remaining = [i for i in range(len(SPECS)) if i not in diversity_columns]
+            remaining = [i for i in range(len(self.specs)) if i not in diversity_columns]
             addition = min(remaining, key=lambda i: macro_wape(self.plants[all_indices[fit_meta]],
                 self.y[all_indices[fit_meta]], P[fit_meta][:, diversity_columns+[i]].mean(axis=1))[
                     "macro_plant_wape_pct"])
             diversity_columns.append(addition)
-        pools = [ranking[:count].tolist() for count in sorted({3, 5, 8, len(SPECS)})]
+        pools = [ranking[:count].tolist() for count in sorted({3, 5, 8, len(self.specs)})]
         if diversity_columns not in pools:
             pools.append(diversity_columns)
         selection_results = []
@@ -312,10 +337,10 @@ class FullRun:
         for pool in pools:
             columns = np.asarray(pool)
             count = len(columns)
-            names = [SPECS[i]["name"] for i in columns]
+            names = [self.specs[i]["name"] for i in columns]
             for correction in (False, True):
                 self.progress("stack_selection", expert_count=count, nonlinear_correction=correction)
-                stack = MacroStack(names, depth=3 if not correction else 5, correction=correction,
+                stack = self.stack_class(names, depth=3 if not correction else 5, correction=correction,
                                    threads=self.args.threads)
                 stack.fit(P[fit_meta][:, columns], self.X.iloc[all_indices[fit_meta]], self.y[all_indices[fit_meta]],
                           self.plants[all_indices[fit_meta]])
@@ -341,23 +366,23 @@ class FullRun:
                 gc.collect()
         save_json(self.out / "selection.json", dict(best=best_config, candidates=selection_results,
             selection_start="2025-01-01T00:00:00+09:00", selection_end_exclusive="2025-12-30T00:00:00+09:00",
-            individual_models=[dict(name=s["name"], selection_macro_wape=w) for s, w in zip(SPECS, scores)]))
+            individual_models=[dict(name=s["name"], selection_macro_wape=w) for s, w in zip(self.specs, scores)]))
         columns = best_config["columns"]
-        names = [SPECS[i]["name"] for i in columns]
+        names = [self.specs[i]["name"] for i in columns]
         meta_before = (cv_times < pd.Timestamp("2026-01-01", tz="Asia/Seoul")-pd.Timedelta(days=2)).to_numpy()
         report = dict(primary_metric="macro equal-plant WAPE percent", target_less_than_pct=6.,
             final_training_range=["2022-01-01", "2026-10-31"], final_training_rows=len(self.f),
             quality_exclusions=self.excluded, individual_models={}, final_models={})
-        for i, spec in enumerate(SPECS):
+        for i, spec in enumerate(self.specs):
             report["individual_models"][spec["name"]] = macro_wape(self.plants[all_indices[evaluate]],
                 self.y[all_indices[evaluate]], P[evaluate, i], self.times.iloc[all_indices[evaluate]])
         configurations = {}
-        for variant, correction in [("Ver2_1", False), ("Ver2_2", True)]:
+        for variant, correction in self.variants:
             self.progress("stack_evaluation", variant=variant)
             candidates = [c for c in selection_results if c["columns"] == columns and c["correction"] == correction]
             config = min(candidates, key=lambda c: c["macro_wape_pct"])
             configurations[variant] = config
-            stack = MacroStack(names, depth=3 if not correction else 5, correction=correction, threads=self.args.threads)
+            stack = self.stack_class(names, depth=3 if not correction else 5, correction=correction, threads=self.args.threads)
             stack.fit(P[meta_before][:, columns], self.X.iloc[all_indices[meta_before]], self.y[all_indices[meta_before]],
                       self.plants[all_indices[meta_before]])
             stack.temperature, stack.correction_strength = config["temperature"], config["strength"]
@@ -366,28 +391,28 @@ class FullRun:
             report["final_models"][variant] = macro_wape(self.plants[all_indices[evaluate]],
                 self.y[all_indices[evaluate]], pred, self.times.iloc[all_indices[evaluate]])
             joblib.dump(stack, self.out / f"{variant}_cv_stack.joblib", compress=3)
-        report["selected_from_2025_cv"] = "Ver2_2" if best_config["correction"] else "Ver2_1"
+        report["selected_from_2025_cv"] = self.variants[1 if best_config["correction"] else 0][0]
         save_json(self.out / "evaluation.json", report)
         experts = {}
         for i in columns:
             path = self.out / "full" / f"expert{i}.joblib"
             if path.exists():
-                experts[SPECS[i]["name"]] = joblib.load(path)
+                experts[self.specs[i]["name"]] = joblib.load(path)
                 continue
-            self.progress("full_history_fit", model=SPECS[i]["name"], ALL_RETAINED_ROWS=len(self.f),
+            self.progress("full_history_fit", model=self.specs[i]["name"], ALL_RETAINED_ROWS=len(self.f),
                           start=self.times.min(), end=self.times.max())
-            model = self.fit(SPECS[i], tuned[i]["params"], np.arange(len(self.f)), maximum=0)
+            model = self.fit(self.specs[i], tuned[i]["params"], np.arange(len(self.f)), maximum=0)
             path.parent.mkdir(parents=True, exist_ok=True)
             joblib.dump(model, path, compress=3)
-            experts[SPECS[i]["name"]] = model
+            experts[self.specs[i]["name"]] = model
         for variant, config in configurations.items():
             self.progress("full_history_stack_fit", variant=variant, out_of_fold_rows=len(all_indices))
-            stack = MacroStack(names, depth=3 if not config["correction"] else 5,
+            stack = self.stack_class(names, depth=3 if not config["correction"] else 5,
                                correction=config["correction"], threads=self.args.threads)
             stack.fit(P[:, columns], self.X.iloc[all_indices], self.y[all_indices], self.plants[all_indices])
             stack.temperature, stack.correction_strength = config["temperature"], config["strength"]
             stack.cancellation_strength = config["cancellation_strength"]
-            final = FullHistoryModel(variant, experts, stack, list(self.X.columns), self.excluded)
+            final = self.final_model_class(variant, experts, stack, list(self.X.columns), self.excluded)
             joblib.dump(final, self.out / f"{variant}.joblib", compress=3)
         self.progress("complete", metrics=report["final_models"], final_training_rows=len(self.f))
         return report
