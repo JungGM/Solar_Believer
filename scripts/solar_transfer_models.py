@@ -62,19 +62,23 @@ class RegionalExpert:
         scale = np.array([self.scales[p] for p in plants])
         y = np.minimum(raw_y/scale, self.global_model.response_cap)
         v = self.global_model._input(self.global_model.with_state(X, plants))
-        totals = pd.Series(raw_y/scale).groupby(plants).sum().to_dict()
-        weights = np.array([1/max(totals[p],1e-6) for p in plants])
-        weights /= weights.mean()
+        dates = pd.DatetimeIndex(pd.to_datetime(times,utc=True))
+        age = (dates.max()-dates).total_seconds().to_numpy()/86400
+        recency = np.exp2(-age/self.params.get("half_life",365))
+        totals = pd.Series(recency*raw_y/scale).groupby(plants).sum().to_dict()
+        weights = np.array([r/totals[p] if totals[p]>0 else 0 for p,r in zip(plants,recency)])
+        weights /= max(weights.mean(),1e-12)
         self.group_models, self.group_support = {}, {}
         for group in sorted(set(groups)):
             rows = np.flatnonzero(groups == group)
-            nplants = len(set(plants[rows]))
-            if len(rows) < 300 or nplants < 2:
+            supported = rows[weights[rows]>0]
+            nplants = len(set(plants[supported]))
+            if len(supported) < 300 or nplants < 2:
                 continue
             child = clone(self.global_model.model)
             child.fit(v[rows], y[rows], sample_weight=weights[rows])
             self.group_models[int(group)] = child
-            self.group_support[int(group)] = dict(rows=len(rows), plants=nplants)
+            self.group_support[int(group)] = dict(rows=len(supported), plants=nplants)
         return self
 
     def groups(self, X, plants):

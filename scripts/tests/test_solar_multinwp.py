@@ -136,6 +136,18 @@ def test_regional_sharing_preserves_own_units_and_serialized_subset_predictions(
     sites = pd.DataFrame(dict(latitude=[35.,35.,35.],longitude=[127.,127.3,127.6]),index=["a","b","c"])
     groups = bounded_regions(sites,40)
     assert groups["a"] != groups["c"]  # No chain merging beyond the diameter cap.
+    zero_frame = frame[frame.scope_id == "a"].copy()
+    zero_frame.scope_id = "zero"
+    augmented = pd.concat([frame,zero_frame],ignore_index=True)
+    ax = multi_features(augmented)
+    ay = np.r_[y,np.zeros(len(zero_frame))]
+    with_zero = RegionalExpert(spec,params,2).fit(ax,ay,augmented.scope_id,augmented.target_start)
+    daytime = ax.clear_ghi > 500
+    positive = augmented.scope_id != "zero"
+    predictions = with_zero.predict(ax,augmented.scope_id)
+    assert predictions[daytime & positive].mean() > 10
+    assert np.all(predictions[augmented.scope_id == "zero"] == 0)
+    assert next(iter(with_zero.group_support.values()))["plants"] == 2
 
 
 def test_gru_uses_forecast_context_and_survives_label_free_round_trip(tmp_path):
