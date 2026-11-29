@@ -1,0 +1,4754 @@
+[
+  {
+    "scope_id": "KOEN_84S1",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 97.38053764987085,
+    "raw_rmse": 172.26034410314725,
+    "scale_normalized_mae": 0.12606560663640337
+  },
+  {
+    "scope_id": "KOEN_84S1",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 89.44154761990373,
+    "raw_rmse": 162.56688622528776,
+    "scale_normalized_mae": 0.11578805407444655
+  },
+  {
+    "scope_id": "KOEN_84S1",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 82.99885082187052,
+    "raw_rmse": 161.53737400193762,
+    "scale_normalized_mae": 0.10744755298644965
+  },
+  {
+    "scope_id": "KOEN_84S1",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 88.14666490775537,
+    "raw_rmse": 164.26888754715895,
+    "scale_normalized_mae": 0.1141117419635307
+  },
+  {
+    "scope_id": "KOEN_84S1",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 111.1404115280533,
+    "raw_rmse": 180.2907970452241,
+    "scale_normalized_mae": 0.14387868191362507
+  },
+  {
+    "scope_id": "KOEN_84S1",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 108.6730190076095,
+    "raw_rmse": 179.62204007706165,
+    "scale_normalized_mae": 0.1406844775848478
+  },
+  {
+    "scope_id": "KOEN_84S1",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 139.34706585923738,
+    "raw_rmse": 236.28479270986935,
+    "scale_normalized_mae": 0.18039407888369685
+  },
+  {
+    "scope_id": "KOEN_84S1",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 88.9008407801497,
+    "raw_rmse": 162.6922635960953,
+    "scale_normalized_mae": 0.11508807297543958
+  },
+  {
+    "scope_id": "KOEN_84S1",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 84.36531651242136,
+    "raw_rmse": 160.46481968608813,
+    "scale_normalized_mae": 0.1092165340414372
+  },
+  {
+    "scope_id": "KOEN_84S1",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 80.49182509817331,
+    "raw_rmse": 157.25066153469606,
+    "scale_normalized_mae": 0.10420204083034197
+  },
+  {
+    "scope_id": "KOEN_84S1",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 103.05315241415904,
+    "raw_rmse": 161.47127854205652,
+    "scale_normalized_mae": 0.13340918512480535
+  },
+  {
+    "scope_id": "KOEN_855A",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 361.7331409429972,
+    "raw_rmse": 620.7936840793194,
+    "scale_normalized_mae": 0.12321953849943461
+  },
+  {
+    "scope_id": "KOEN_855A",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 332.28014146501425,
+    "raw_rmse": 579.9577021320133,
+    "scale_normalized_mae": 0.113186769608975
+  },
+  {
+    "scope_id": "KOEN_855A",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 286.3282413677521,
+    "raw_rmse": 521.3164296987536,
+    "scale_normalized_mae": 0.09753387170640482
+  },
+  {
+    "scope_id": "KOEN_855A",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 335.4859466595678,
+    "raw_rmse": 587.1716656611122,
+    "scale_normalized_mae": 0.11427878411326457
+  },
+  {
+    "scope_id": "KOEN_855A",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 390.5229793062425,
+    "raw_rmse": 647.9906268513658,
+    "scale_normalized_mae": 0.13302641045853839
+  },
+  {
+    "scope_id": "KOEN_855A",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 386.20457075106526,
+    "raw_rmse": 677.8607257449352,
+    "scale_normalized_mae": 0.13155540255521553
+  },
+  {
+    "scope_id": "KOEN_855A",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 481.12203591029447,
+    "raw_rmse": 810.8597669873391,
+    "scale_normalized_mae": 0.1638877628746683
+  },
+  {
+    "scope_id": "KOEN_855A",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 304.81230947487927,
+    "raw_rmse": 516.5719193000667,
+    "scale_normalized_mae": 0.103830221374049
+  },
+  {
+    "scope_id": "KOEN_855A",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 309.30548562435246,
+    "raw_rmse": 556.3569095452066,
+    "scale_normalized_mae": 0.105360761512261
+  },
+  {
+    "scope_id": "KOEN_855A",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 298.28485321904077,
+    "raw_rmse": 544.0083187011376,
+    "scale_normalized_mae": 0.101606731026101
+  },
+  {
+    "scope_id": "KOEN_855A",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 375.0571083003711,
+    "raw_rmse": 603.339628056925,
+    "scale_normalized_mae": 0.12775816911668253
+  },
+  {
+    "scope_id": "KOEN_855B",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 564.0820218012115,
+    "raw_rmse": 942.8364637370634,
+    "scale_normalized_mae": 0.11274461084694713
+  },
+  {
+    "scope_id": "KOEN_855B",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 507.22029082121054,
+    "raw_rmse": 869.8498188569496,
+    "scale_normalized_mae": 0.10137950172513355
+  },
+  {
+    "scope_id": "KOEN_855B",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 504.97469358823906,
+    "raw_rmse": 866.2359590431578,
+    "scale_normalized_mae": 0.10093066808682345
+  },
+  {
+    "scope_id": "KOEN_855B",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 517.1931865784937,
+    "raw_rmse": 890.1442519034778,
+    "scale_normalized_mae": 0.10337281157674287
+  },
+  {
+    "scope_id": "KOEN_855B",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 613.8739832848707,
+    "raw_rmse": 1003.1978971297467,
+    "scale_normalized_mae": 0.1226966658740788
+  },
+  {
+    "scope_id": "KOEN_855B",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 582.3295902952237,
+    "raw_rmse": 991.9037235578404,
+    "scale_normalized_mae": 0.11639180208731155
+  },
+  {
+    "scope_id": "KOEN_855B",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 772.6871296768874,
+    "raw_rmse": 1272.242545570349,
+    "scale_normalized_mae": 0.15443908221660352
+  },
+  {
+    "scope_id": "KOEN_855B",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 502.41063970485976,
+    "raw_rmse": 854.5571163099748,
+    "scale_normalized_mae": 0.10041818364998728
+  },
+  {
+    "scope_id": "KOEN_855B",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 493.98720770248275,
+    "raw_rmse": 861.0558510326601,
+    "scale_normalized_mae": 0.09873456934143128
+  },
+  {
+    "scope_id": "KOEN_855B",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 481.95627545136256,
+    "raw_rmse": 849.9458810863437,
+    "scale_normalized_mae": 0.09632991412755433
+  },
+  {
+    "scope_id": "KOEN_855B",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 585.0234369397923,
+    "raw_rmse": 931.0845129112632,
+    "scale_normalized_mae": 0.11693022855701789
+  },
+  {
+    "scope_id": "KOEN_85G1",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 124.84468229609597,
+    "raw_rmse": 233.27860940558838,
+    "scale_normalized_mae": 0.06252237695116986
+  },
+  {
+    "scope_id": "KOEN_85G1",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 113.5350472201313,
+    "raw_rmse": 215.6583375390982,
+    "scale_normalized_mae": 0.056858497205594605
+  },
+  {
+    "scope_id": "KOEN_85G1",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 107.78014049440985,
+    "raw_rmse": 210.4145713108331,
+    "scale_normalized_mae": 0.05397643253926775
+  },
+  {
+    "scope_id": "KOEN_85G1",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 115.35209161963435,
+    "raw_rmse": 216.59616252216537,
+    "scale_normalized_mae": 0.057768475370409834
+  },
+  {
+    "scope_id": "KOEN_85G1",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 128.47362474123608,
+    "raw_rmse": 239.7600159683739,
+    "scale_normalized_mae": 0.06433975598018633
+  },
+  {
+    "scope_id": "KOEN_85G1",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 124.51876530931256,
+    "raw_rmse": 232.20934351000707,
+    "scale_normalized_mae": 0.06235915730634643
+  },
+  {
+    "scope_id": "KOEN_85G1",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 154.15064800619112,
+    "raw_rmse": 260.1142575848784,
+    "scale_normalized_mae": 0.07719884215053642
+  },
+  {
+    "scope_id": "KOEN_85G1",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 121.39416827845382,
+    "raw_rmse": 227.90300090748377,
+    "scale_normalized_mae": 0.06079435510739875
+  },
+  {
+    "scope_id": "KOEN_85G1",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 114.27730972240832,
+    "raw_rmse": 220.19819005967736,
+    "scale_normalized_mae": 0.057230223218353526
+  },
+  {
+    "scope_id": "KOEN_85G1",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 114.07656758847777,
+    "raw_rmse": 221.32912496229306,
+    "scale_normalized_mae": 0.0571296913003194
+  },
+  {
+    "scope_id": "KOEN_85G1",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 165.63670223592953,
+    "raw_rmse": 295.33828130012347,
+    "scale_normalized_mae": 0.08295107283449997
+  },
+  {
+    "scope_id": "KOEN_85M1",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 3.808782716236355,
+    "raw_rmse": 6.939405720976032,
+    "scale_normalized_mae": 0.06661040077363335
+  },
+  {
+    "scope_id": "KOEN_85M1",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 3.3275832748984966,
+    "raw_rmse": 6.223376395447865,
+    "scale_normalized_mae": 0.05819488063830879
+  },
+  {
+    "scope_id": "KOEN_85M1",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 3.695444828698271,
+    "raw_rmse": 6.751998378090341,
+    "scale_normalized_mae": 0.06462827612273997
+  },
+  {
+    "scope_id": "KOEN_85M1",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 3.3929285020440907,
+    "raw_rmse": 6.403985963586445,
+    "scale_normalized_mae": 0.05933767929423034
+  },
+  {
+    "scope_id": "KOEN_85M1",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 3.6842416003171286,
+    "raw_rmse": 6.7281786890260715,
+    "scale_normalized_mae": 0.06443234698001274
+  },
+  {
+    "scope_id": "KOEN_85M1",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 3.806974476114426,
+    "raw_rmse": 6.843725148381357,
+    "scale_normalized_mae": 0.06657877712686999
+  },
+  {
+    "scope_id": "KOEN_85M1",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 4.103393724601625,
+    "raw_rmse": 7.182035381702867,
+    "scale_normalized_mae": 0.07176274439667062
+  },
+  {
+    "scope_id": "KOEN_85M1",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 3.711770372321087,
+    "raw_rmse": 6.577972084835292,
+    "scale_normalized_mae": 0.0649137875537091
+  },
+  {
+    "scope_id": "KOEN_85M1",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 3.4570523598335745,
+    "raw_rmse": 6.395945233193911,
+    "scale_normalized_mae": 0.06045911787047175
+  },
+  {
+    "scope_id": "KOEN_85M1",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 3.4250825346857168,
+    "raw_rmse": 6.36621850357483,
+    "scale_normalized_mae": 0.05990000935092194
+  },
+  {
+    "scope_id": "KOEN_85M1",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 4.960155125281087,
+    "raw_rmse": 8.399405360694612,
+    "scale_normalized_mae": 0.0867463295781932
+  },
+  {
+    "scope_id": "KOEN_85S1",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 2.2747207084645416,
+    "raw_rmse": 4.187368500945594,
+    "scale_normalized_mae": 0.04294081007570858
+  },
+  {
+    "scope_id": "KOEN_85S1",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 2.258082277657018,
+    "raw_rmse": 4.246757443089921,
+    "scale_normalized_mae": 0.0426267197811924
+  },
+  {
+    "scope_id": "KOEN_85S1",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 2.1329144117279952,
+    "raw_rmse": 4.070336525220114,
+    "scale_normalized_mae": 0.04026387605341539
+  },
+  {
+    "scope_id": "KOEN_85S1",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 2.1800965859162567,
+    "raw_rmse": 4.130803341011175,
+    "scale_normalized_mae": 0.041154552773963085
+  },
+  {
+    "scope_id": "KOEN_85S1",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 2.9591859754916294,
+    "raw_rmse": 5.158705249380792,
+    "scale_normalized_mae": 0.05586173391724203
+  },
+  {
+    "scope_id": "KOEN_85S1",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 2.90358110729835,
+    "raw_rmse": 5.0718732626182295,
+    "scale_normalized_mae": 0.05481205864260836
+  },
+  {
+    "scope_id": "KOEN_85S1",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 2.775262931105986,
+    "raw_rmse": 4.927472605235171,
+    "scale_normalized_mae": 0.05238974525150331
+  },
+  {
+    "scope_id": "KOEN_85S1",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 2.1159340885401803,
+    "raw_rmse": 4.007351956618736,
+    "scale_normalized_mae": 0.03994333172007422
+  },
+  {
+    "scope_id": "KOEN_85S1",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 2.0877232596856667,
+    "raw_rmse": 3.9461473741016566,
+    "scale_normalized_mae": 0.039410784652026604
+  },
+  {
+    "scope_id": "KOEN_85S1",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 2.0489591367684965,
+    "raw_rmse": 3.9283286916310036,
+    "scale_normalized_mae": 0.03867901884282481
+  },
+  {
+    "scope_id": "KOEN_85S1",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 2.742732502520775,
+    "raw_rmse": 5.4036353955230325,
+    "scale_normalized_mae": 0.05177565537648658
+  },
+  {
+    "scope_id": "KOEN_85S2",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 36.32080970653535,
+    "raw_rmse": 69.80340266798545,
+    "scale_normalized_mae": 0.04979557085199987
+  },
+  {
+    "scope_id": "KOEN_85S2",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 34.52329326116785,
+    "raw_rmse": 68.19382749183006,
+    "scale_normalized_mae": 0.0473311886359606
+  },
+  {
+    "scope_id": "KOEN_85S2",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 32.64779373263758,
+    "raw_rmse": 65.54275365856749,
+    "scale_normalized_mae": 0.04475989216954352
+  },
+  {
+    "scope_id": "KOEN_85S2",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 33.93769338815849,
+    "raw_rmse": 68.15883044054954,
+    "scale_normalized_mae": 0.04652833539003991
+  },
+  {
+    "scope_id": "KOEN_85S2",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 39.352380790083295,
+    "raw_rmse": 72.68242569960906,
+    "scale_normalized_mae": 0.05395183316837998
+  },
+  {
+    "scope_id": "KOEN_85S2",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 42.85564527785186,
+    "raw_rmse": 79.305965182537,
+    "scale_normalized_mae": 0.05875478377502864
+  },
+  {
+    "scope_id": "KOEN_85S2",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 51.402847973403446,
+    "raw_rmse": 85.62757996213621,
+    "scale_normalized_mae": 0.07047293766123347
+  },
+  {
+    "scope_id": "KOEN_85S2",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 34.53470891010795,
+    "raw_rmse": 69.02184287219322,
+    "scale_normalized_mae": 0.047346839409173294
+  },
+  {
+    "scope_id": "KOEN_85S2",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 32.52947716227441,
+    "raw_rmse": 66.56915350668119,
+    "scale_normalized_mae": 0.04459768099611187
+  },
+  {
+    "scope_id": "KOEN_85S2",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 32.284242154211654,
+    "raw_rmse": 67.21440989347249,
+    "scale_normalized_mae": 0.04426146555052993
+  },
+  {
+    "scope_id": "KOEN_85S2",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 51.188586914380245,
+    "raw_rmse": 93.45141546832548,
+    "scale_normalized_mae": 0.07017918727869465
+  },
+  {
+    "scope_id": "KOEN_85S3",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 16.838316712163415,
+    "raw_rmse": 29.64205783705113,
+    "scale_normalized_mae": 0.0650177260988222
+  },
+  {
+    "scope_id": "KOEN_85S3",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 14.621561540369965,
+    "raw_rmse": 27.00935855292296,
+    "scale_normalized_mae": 0.05645817807204701
+  },
+  {
+    "scope_id": "KOEN_85S3",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 13.563075524463203,
+    "raw_rmse": 25.757765174310073,
+    "scale_normalized_mae": 0.05237105018164773
+  },
+  {
+    "scope_id": "KOEN_85S3",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 15.264056512781584,
+    "raw_rmse": 27.767929923424255,
+    "scale_normalized_mae": 0.058939041382211094
+  },
+  {
+    "scope_id": "KOEN_85S3",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 16.433103579856933,
+    "raw_rmse": 29.03841939523357,
+    "scale_normalized_mae": 0.06345307822467233
+  },
+  {
+    "scope_id": "KOEN_85S3",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 17.50484102943914,
+    "raw_rmse": 31.136203170787123,
+    "scale_normalized_mae": 0.06759137382380728
+  },
+  {
+    "scope_id": "KOEN_85S3",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 20.304069847409153,
+    "raw_rmse": 33.445613640887295,
+    "scale_normalized_mae": 0.07840002504980743
+  },
+  {
+    "scope_id": "KOEN_85S3",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 13.697283910314523,
+    "raw_rmse": 26.263748240989802,
+    "scale_normalized_mae": 0.052889268494119714
+  },
+  {
+    "scope_id": "KOEN_85S3",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 14.05332674627403,
+    "raw_rmse": 26.314268291702778,
+    "scale_normalized_mae": 0.0542640552963623
+  },
+  {
+    "scope_id": "KOEN_85S3",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 13.696915980715298,
+    "raw_rmse": 26.2506205934634,
+    "scale_normalized_mae": 0.052887847809005226
+  },
+  {
+    "scope_id": "KOEN_85S3",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 20.088780808822836,
+    "raw_rmse": 36.35885908407128,
+    "scale_normalized_mae": 0.07756873033180439
+  },
+  {
+    "scope_id": "KOEN_85S4",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 127.33229444558299,
+    "raw_rmse": 228.87186547411298,
+    "scale_normalized_mae": 0.10326827658269426
+  },
+  {
+    "scope_id": "KOEN_85S4",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 119.24210377622208,
+    "raw_rmse": 217.33406547475076,
+    "scale_normalized_mae": 0.09670701848797471
+  },
+  {
+    "scope_id": "KOEN_85S4",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 109.3289777822496,
+    "raw_rmse": 206.18730442934464,
+    "scale_normalized_mae": 0.08866733427901591
+  },
+  {
+    "scope_id": "KOEN_85S4",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 119.97095778789162,
+    "raw_rmse": 222.89864737600047,
+    "scale_normalized_mae": 0.09729812931334088
+  },
+  {
+    "scope_id": "KOEN_85S4",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 146.80232389534106,
+    "raw_rmse": 244.7610374066416,
+    "scale_normalized_mae": 0.11905874352625577
+  },
+  {
+    "scope_id": "KOEN_85S4",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 147.08950441116474,
+    "raw_rmse": 254.75769504633456,
+    "scale_normalized_mae": 0.11929165095218702
+  },
+  {
+    "scope_id": "KOEN_85S4",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 202.0071165891165,
+    "raw_rmse": 348.44254634691526,
+    "scale_normalized_mae": 0.16383060462727012
+  },
+  {
+    "scope_id": "KOEN_85S4",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 108.65085525236799,
+    "raw_rmse": 198.99079496675859,
+    "scale_normalized_mae": 0.08811736739686962
+  },
+  {
+    "scope_id": "KOEN_85S4",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 109.42910615020544,
+    "raw_rmse": 206.79127081988813,
+    "scale_normalized_mae": 0.08874853978969063
+  },
+  {
+    "scope_id": "KOEN_85S4",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 106.69011465159689,
+    "raw_rmse": 204.6869538449728,
+    "scale_normalized_mae": 0.08652717927099805
+  },
+  {
+    "scope_id": "KOEN_85S4",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 150.834059354717,
+    "raw_rmse": 255.35808705314972,
+    "scale_normalized_mae": 0.12232853752737638
+  },
+  {
+    "scope_id": "KOEN_85S5",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 40.36065826555993,
+    "raw_rmse": 74.88158865118557,
+    "scale_normalized_mae": 0.05773005612219678
+  },
+  {
+    "scope_id": "KOEN_85S5",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 37.62442392884923,
+    "raw_rmse": 70.97301393362045,
+    "scale_normalized_mae": 0.05381627055451735
+  },
+  {
+    "scope_id": "KOEN_85S5",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 36.551364514663234,
+    "raw_rmse": 70.09773217547227,
+    "scale_normalized_mae": 0.05228141500791518
+  },
+  {
+    "scope_id": "KOEN_85S5",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 38.69007502188728,
+    "raw_rmse": 72.20018902998234,
+    "scale_normalized_mae": 0.05534052957435257
+  },
+  {
+    "scope_id": "KOEN_85S5",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 39.41125828709458,
+    "raw_rmse": 72.43844142545812,
+    "scale_normalized_mae": 0.05637207742723616
+  },
+  {
+    "scope_id": "KOEN_85S5",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 40.11180999682102,
+    "raw_rmse": 73.55092492043923,
+    "scale_normalized_mae": 0.05737411483834347
+  },
+  {
+    "scope_id": "KOEN_85S5",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 51.48936439971673,
+    "raw_rmse": 83.56775411228186,
+    "scale_normalized_mae": 0.07364805293644906
+  },
+  {
+    "scope_id": "KOEN_85S5",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 38.43782381434026,
+    "raw_rmse": 69.73499932402488,
+    "scale_normalized_mae": 0.054979720881075944
+  },
+  {
+    "scope_id": "KOEN_85S5",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 36.75276543583533,
+    "raw_rmse": 69.67253483236976,
+    "scale_normalized_mae": 0.052569489756494
+  },
+  {
+    "scope_id": "KOEN_85S5",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 36.76478267993535,
+    "raw_rmse": 70.16322688798964,
+    "scale_normalized_mae": 0.05258667867773914
+  },
+  {
+    "scope_id": "KOEN_85S5",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 51.84814146843238,
+    "raw_rmse": 93.46951970493156,
+    "scale_normalized_mae": 0.0741612313929557
+  },
+  {
+    "scope_id": "KOEN_85S6",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 93.41148113084978,
+    "raw_rmse": 154.81289131003285,
+    "scale_normalized_mae": 0.1435724947847626
+  },
+  {
+    "scope_id": "KOEN_85S6",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 91.39359101353777,
+    "raw_rmse": 154.5141486802145,
+    "scale_normalized_mae": 0.14047101823352182
+  },
+  {
+    "scope_id": "KOEN_85S6",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 90.51964438754189,
+    "raw_rmse": 157.62049468873897,
+    "scale_normalized_mae": 0.13912777117348227
+  },
+  {
+    "scope_id": "KOEN_85S6",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 87.35787660614018,
+    "raw_rmse": 154.36212772564858,
+    "scale_normalized_mae": 0.13426816630681657
+  },
+  {
+    "scope_id": "KOEN_85S6",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 82.948977569187,
+    "raw_rmse": 129.666340143339,
+    "scale_normalized_mae": 0.12749173340663794
+  },
+  {
+    "scope_id": "KOEN_85S6",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 81.40877136664162,
+    "raw_rmse": 131.84156915221897,
+    "scale_normalized_mae": 0.1251244521655596
+  },
+  {
+    "scope_id": "KOEN_85S6",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 75.78884975545633,
+    "raw_rmse": 132.9104968014342,
+    "scale_normalized_mae": 0.11648668990716626
+  },
+  {
+    "scope_id": "KOEN_85S6",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 98.99212382599444,
+    "raw_rmse": 165.3718481313796,
+    "scale_normalized_mae": 0.15214988574939073
+  },
+  {
+    "scope_id": "KOEN_85S6",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 83.38768768156079,
+    "raw_rmse": 148.63612450423233,
+    "scale_normalized_mae": 0.1281660263796032
+  },
+  {
+    "scope_id": "KOEN_85S6",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 80.43514558597715,
+    "raw_rmse": 147.74325684691973,
+    "scale_normalized_mae": 0.12362799926036533
+  },
+  {
+    "scope_id": "KOEN_85S6",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 102.0050752257477,
+    "raw_rmse": 159.61772680792862,
+    "scale_normalized_mae": 0.15678076135366328
+  },
+  {
+    "scope_id": "KOEN_9875",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 194.46267887365676,
+    "raw_rmse": 351.6982120449068,
+    "scale_normalized_mae": 0.07064123634397469
+  },
+  {
+    "scope_id": "KOEN_9875",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 179.85291106058793,
+    "raw_rmse": 342.59488635497337,
+    "scale_normalized_mae": 0.06533403772369796
+  },
+  {
+    "scope_id": "KOEN_9875",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 182.17917486106825,
+    "raw_rmse": 349.55615288535523,
+    "scale_normalized_mae": 0.06617908496813568
+  },
+  {
+    "scope_id": "KOEN_9875",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 192.25410156361406,
+    "raw_rmse": 357.8202633986103,
+    "scale_normalized_mae": 0.0698389403319773
+  },
+  {
+    "scope_id": "KOEN_9875",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 190.21179124780178,
+    "raw_rmse": 332.8863652615724,
+    "scale_normalized_mae": 0.06909704308700122
+  },
+  {
+    "scope_id": "KOEN_9875",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 192.2139083698619,
+    "raw_rmse": 337.72849641393896,
+    "scale_normalized_mae": 0.06982433960285174
+  },
+  {
+    "scope_id": "KOEN_9875",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 246.22149615811227,
+    "raw_rmse": 395.64390291733446,
+    "scale_normalized_mae": 0.08944333691079524
+  },
+  {
+    "scope_id": "KOEN_9875",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 195.74674710006812,
+    "raw_rmse": 347.5543822929744,
+    "scale_normalized_mae": 0.07110769174605545
+  },
+  {
+    "scope_id": "KOEN_9875",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 175.0430269231617,
+    "raw_rmse": 328.9261828952326,
+    "scale_normalized_mae": 0.06358678131384558
+  },
+  {
+    "scope_id": "KOEN_9875",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 174.58560651174983,
+    "raw_rmse": 329.57043898001973,
+    "scale_normalized_mae": 0.06342061707308606
+  },
+  {
+    "scope_id": "KOEN_9875",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 210.37578900626121,
+    "raw_rmse": 402.24260078004846,
+    "scale_normalized_mae": 0.07642189194512147
+  },
+  {
+    "scope_id": "KOEN_987A",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 297.3578720570987,
+    "raw_rmse": 513.7793218490093,
+    "scale_normalized_mae": 0.1279625645958662
+  },
+  {
+    "scope_id": "KOEN_987A",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 301.7979014101583,
+    "raw_rmse": 525.0442044522672,
+    "scale_normalized_mae": 0.12987325066234887
+  },
+  {
+    "scope_id": "KOEN_987A",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 316.874091667111,
+    "raw_rmse": 548.4103518028187,
+    "scale_normalized_mae": 0.13636101557763056
+  },
+  {
+    "scope_id": "KOEN_987A",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 318.1346143934036,
+    "raw_rmse": 544.0299510838311,
+    "scale_normalized_mae": 0.13690345866034406
+  },
+  {
+    "scope_id": "KOEN_987A",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 224.78245510493798,
+    "raw_rmse": 407.074488898595,
+    "scale_normalized_mae": 0.09673105081226772
+  },
+  {
+    "scope_id": "KOEN_987A",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 220.42811478899603,
+    "raw_rmse": 404.2722591577998,
+    "scale_normalized_mae": 0.09485723946805648
+  },
+  {
+    "scope_id": "KOEN_987A",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 210.47418453933668,
+    "raw_rmse": 380.51131436487185,
+    "scale_normalized_mae": 0.09057374620203593
+  },
+  {
+    "scope_id": "KOEN_987A",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 328.77860630781356,
+    "raw_rmse": 550.062159896671,
+    "scale_normalized_mae": 0.14148390744242312
+  },
+  {
+    "scope_id": "KOEN_987A",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 288.53295732387414,
+    "raw_rmse": 518.5556692136015,
+    "scale_normalized_mae": 0.12416492267103288
+  },
+  {
+    "scope_id": "KOEN_987A",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 233.17478905610213,
+    "raw_rmse": 429.273263154107,
+    "scale_normalized_mae": 0.10034253944684374
+  },
+  {
+    "scope_id": "KOEN_987A",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 378.5299408307604,
+    "raw_rmse": 596.3209402858992,
+    "scale_normalized_mae": 0.16289349150213375
+  },
+  {
+    "scope_id": "KOEN_987B",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 85.29586838678912,
+    "raw_rmse": 149.37776724207086,
+    "scale_normalized_mae": 0.09286341991147945
+  },
+  {
+    "scope_id": "KOEN_987B",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 82.31818800133723,
+    "raw_rmse": 149.9621059758402,
+    "scale_normalized_mae": 0.08962155615856615
+  },
+  {
+    "scope_id": "KOEN_987B",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 97.69421722227519,
+    "raw_rmse": 169.95298735213498,
+    "scale_normalized_mae": 0.10636176509389475
+  },
+  {
+    "scope_id": "KOEN_987B",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 90.02234499247848,
+    "raw_rmse": 156.28446507837847,
+    "scale_normalized_mae": 0.09800923517823504
+  },
+  {
+    "scope_id": "KOEN_987B",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 61.35851051095708,
+    "raw_rmse": 107.41845173078158,
+    "scale_normalized_mae": 0.06680231099686477
+  },
+  {
+    "scope_id": "KOEN_987B",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 57.769884870500704,
+    "raw_rmse": 100.5410997332368,
+    "scale_normalized_mae": 0.06289529819474858
+  },
+  {
+    "scope_id": "KOEN_987B",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 57.72274313545014,
+    "raw_rmse": 104.210485954624,
+    "scale_normalized_mae": 0.06284397398854548
+  },
+  {
+    "scope_id": "KOEN_987B",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 96.3362444884371,
+    "raw_rmse": 167.0940302572434,
+    "scale_normalized_mae": 0.10488331139389963
+  },
+  {
+    "scope_id": "KOEN_987B",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 84.1686259039561,
+    "raw_rmse": 154.60620911409612,
+    "scale_normalized_mae": 0.09163616712649468
+  },
+  {
+    "scope_id": "KOEN_987B",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 63.15024310839466,
+    "raw_rmse": 114.4675074535123,
+    "scale_normalized_mae": 0.06875300825467828
+  },
+  {
+    "scope_id": "KOEN_987B",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 114.35743923980512,
+    "raw_rmse": 181.46290063531248,
+    "scale_normalized_mae": 0.12450336811123103
+  },
+  {
+    "scope_id": "KOEN_987C",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 149.06406092322652,
+    "raw_rmse": 263.98784903382773,
+    "scale_normalized_mae": 0.13687104109804796
+  },
+  {
+    "scope_id": "KOEN_987C",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 140.92614049789952,
+    "raw_rmse": 255.24990453732474,
+    "scale_normalized_mae": 0.12939877961470322
+  },
+  {
+    "scope_id": "KOEN_987C",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 155.94078405427175,
+    "raw_rmse": 277.278989092989,
+    "scale_normalized_mae": 0.14318526766922632
+  },
+  {
+    "scope_id": "KOEN_987C",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 156.96487866464412,
+    "raw_rmse": 277.2004248942364,
+    "scale_normalized_mae": 0.14412559422840115
+  },
+  {
+    "scope_id": "KOEN_987C",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 112.9684308125507,
+    "raw_rmse": 204.24898708354362,
+    "scale_normalized_mae": 0.10372793174130795
+  },
+  {
+    "scope_id": "KOEN_987C",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 108.69864488922255,
+    "raw_rmse": 196.23640345834917,
+    "scale_normalized_mae": 0.09980740226577793
+  },
+  {
+    "scope_id": "KOEN_987C",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 123.96878308972627,
+    "raw_rmse": 223.12220236038587,
+    "scale_normalized_mae": 0.1138284862230335
+  },
+  {
+    "scope_id": "KOEN_987C",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 167.7841359720492,
+    "raw_rmse": 283.5954385668898,
+    "scale_normalized_mae": 0.1540598667981984
+  },
+  {
+    "scope_id": "KOEN_987C",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 142.72076718834307,
+    "raw_rmse": 262.8713898180456,
+    "scale_normalized_mae": 0.13104661090268796
+  },
+  {
+    "scope_id": "KOEN_987C",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 120.91494049660187,
+    "raw_rmse": 222.63004793086,
+    "scale_normalized_mae": 0.1110244393422379
+  },
+  {
+    "scope_id": "KOEN_987C",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 187.0557141638569,
+    "raw_rmse": 309.9705882724078,
+    "scale_normalized_mae": 0.17175508423946803
+  },
+  {
+    "scope_id": "KOEN_9973",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 47.144656730431244,
+    "raw_rmse": 89.83048926489107,
+    "scale_normalized_mae": 0.0667808232047255
+  },
+  {
+    "scope_id": "KOEN_9973",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 45.54451638059185,
+    "raw_rmse": 86.16765785909269,
+    "scale_normalized_mae": 0.06451421024758
+  },
+  {
+    "scope_id": "KOEN_9973",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 44.5353218737864,
+    "raw_rmse": 90.30087811777688,
+    "scale_normalized_mae": 0.06308467730340114
+  },
+  {
+    "scope_id": "KOEN_9973",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 47.14678627048948,
+    "raw_rmse": 90.69075134805024,
+    "scale_normalized_mae": 0.06678383971705158
+  },
+  {
+    "scope_id": "KOEN_9973",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 46.65008801174907,
+    "raw_rmse": 85.47038179927668,
+    "scale_normalized_mae": 0.06608026224075983
+  },
+  {
+    "scope_id": "KOEN_9973",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 46.45960140479511,
+    "raw_rmse": 84.48064001136797,
+    "scale_normalized_mae": 0.06581043627735114
+  },
+  {
+    "scope_id": "KOEN_9973",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 57.775758688862936,
+    "raw_rmse": 97.35292945253093,
+    "scale_normalized_mae": 0.08183987315002232
+  },
+  {
+    "scope_id": "KOEN_9973",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 49.53802598065741,
+    "raw_rmse": 91.86732869342323,
+    "scale_normalized_mae": 0.07017105191456381
+  },
+  {
+    "scope_id": "KOEN_9973",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 43.07818848496233,
+    "raw_rmse": 83.66033148016037,
+    "scale_normalized_mae": 0.06102063497128356
+  },
+  {
+    "scope_id": "KOEN_9973",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 42.899932647644164,
+    "raw_rmse": 83.10796156490534,
+    "scale_normalized_mae": 0.060768134001232564
+  },
+  {
+    "scope_id": "KOEN_9973",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 55.817164973644736,
+    "raw_rmse": 108.48947554556146,
+    "scale_normalized_mae": 0.07906550783066588
+  },
+  {
+    "scope_id": "KOEN_9978",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 85.14220620462211,
+    "raw_rmse": 157.53439421317898,
+    "scale_normalized_mae": 0.05854561323917741
+  },
+  {
+    "scope_id": "KOEN_9978",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 78.40059980373628,
+    "raw_rmse": 146.5136205885033,
+    "scale_normalized_mae": 0.05390993959914436
+  },
+  {
+    "scope_id": "KOEN_9978",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 80.6688055559263,
+    "raw_rmse": 151.10780683384397,
+    "scale_normalized_mae": 0.05546960668594091
+  },
+  {
+    "scope_id": "KOEN_9978",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 85.91471380115938,
+    "raw_rmse": 158.9604927026341,
+    "scale_normalized_mae": 0.059076806086852784
+  },
+  {
+    "scope_id": "KOEN_9978",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 84.95229395888687,
+    "raw_rmse": 148.78053867158278,
+    "scale_normalized_mae": 0.05841502549211483
+  },
+  {
+    "scope_id": "KOEN_9978",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 85.57657754883233,
+    "raw_rmse": 149.3091670150729,
+    "scale_normalized_mae": 0.05884429632308994
+  },
+  {
+    "scope_id": "KOEN_9978",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 106.20376199113173,
+    "raw_rmse": 179.42286371115148,
+    "scale_normalized_mae": 0.07302799224083184
+  },
+  {
+    "scope_id": "KOEN_9978",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 88.81317124232696,
+    "raw_rmse": 155.81401940792995,
+    "scale_normalized_mae": 0.06106984779795189
+  },
+  {
+    "scope_id": "KOEN_9978",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 78.31526541721168,
+    "raw_rmse": 145.4204985541048,
+    "scale_normalized_mae": 0.053851261838581466
+  },
+  {
+    "scope_id": "KOEN_9978",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 77.89894913620422,
+    "raw_rmse": 145.45013122372035,
+    "scale_normalized_mae": 0.053564993804670544
+  },
+  {
+    "scope_id": "KOEN_9978",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 119.1942939722929,
+    "raw_rmse": 214.36102696787134,
+    "scale_normalized_mae": 0.0819605615861977
+  },
+  {
+    "scope_id": "KOEN_997I",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 29.901762148825014,
+    "raw_rmse": 112.01811331103525,
+    "scale_normalized_mae": 0.040029556067360035
+  },
+  {
+    "scope_id": "KOEN_997I",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 25.14919273188884,
+    "raw_rmse": 110.45874612400011,
+    "scale_normalized_mae": 0.03366728072745192
+  },
+  {
+    "scope_id": "KOEN_997I",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 29.07405620015134,
+    "raw_rmse": 111.78633940108337,
+    "scale_normalized_mae": 0.038921504257074926
+  },
+  {
+    "scope_id": "KOEN_997I",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 24.76635061431691,
+    "raw_rmse": 110.70000039137746,
+    "scale_normalized_mae": 0.033154769125827314
+  },
+  {
+    "scope_id": "KOEN_997I",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 39.10651524175972,
+    "raw_rmse": 115.04638778470759,
+    "scale_normalized_mae": 0.05235197968192665
+  },
+  {
+    "scope_id": "KOEN_997I",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 46.625317161903375,
+    "raw_rmse": 122.53262010344248,
+    "scale_normalized_mae": 0.062417416679377696
+  },
+  {
+    "scope_id": "KOEN_997I",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 47.77432001547791,
+    "raw_rmse": 127.7718174079869,
+    "scale_normalized_mae": 0.06395558937702006
+  },
+  {
+    "scope_id": "KOEN_997I",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 23.911237371394215,
+    "raw_rmse": 110.24000209479314,
+    "scale_normalized_mae": 0.03201002710924816
+  },
+  {
+    "scope_id": "KOEN_997I",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 25.82542031046037,
+    "raw_rmse": 110.15105158303831,
+    "scale_normalized_mae": 0.03457254810386933
+  },
+  {
+    "scope_id": "KOEN_997I",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 24.21509555723983,
+    "raw_rmse": 109.95693834454794,
+    "scale_normalized_mae": 0.03241680274428582
+  },
+  {
+    "scope_id": "KOEN_997I",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 9.573660639862455,
+    "raw_rmse": 54.95614723901563,
+    "scale_normalized_mae": 0.012816280975210386
+  },
+  {
+    "scope_id": "KOEN_997J",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 46.683134328136525,
+    "raw_rmse": 85.50417155007497,
+    "scale_normalized_mae": 0.0686750984573215
+  },
+  {
+    "scope_id": "KOEN_997J",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 43.01261313579564,
+    "raw_rmse": 80.8665850515595,
+    "scale_normalized_mae": 0.06327543093495963
+  },
+  {
+    "scope_id": "KOEN_997J",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 40.56012028747932,
+    "raw_rmse": 84.27560567272286,
+    "scale_normalized_mae": 0.05966759289563398
+  },
+  {
+    "scope_id": "KOEN_997J",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 42.480618467337294,
+    "raw_rmse": 83.43965014869615,
+    "scale_normalized_mae": 0.06249281882544823
+  },
+  {
+    "scope_id": "KOEN_997J",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 43.462958134783555,
+    "raw_rmse": 79.44583592997964,
+    "scale_normalized_mae": 0.06393792902105358
+  },
+  {
+    "scope_id": "KOEN_997J",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 43.47396104589017,
+    "raw_rmse": 80.38871250835618,
+    "scale_normalized_mae": 0.06395411529505679
+  },
+  {
+    "scope_id": "KOEN_997J",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 51.27527315637885,
+    "raw_rmse": 86.8211379924091,
+    "scale_normalized_mae": 0.07543054859360672
+  },
+  {
+    "scope_id": "KOEN_997J",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 41.01129765392771,
+    "raw_rmse": 79.49461089901604,
+    "scale_normalized_mae": 0.0603313154692891
+  },
+  {
+    "scope_id": "KOEN_997J",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 40.05256302058102,
+    "raw_rmse": 78.920803892418,
+    "scale_normalized_mae": 0.05892093040652254
+  },
+  {
+    "scope_id": "KOEN_997J",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 39.29792445413047,
+    "raw_rmse": 77.93149218027007,
+    "scale_normalized_mae": 0.05781078905469288
+  },
+  {
+    "scope_id": "KOEN_997J",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 50.71966897221955,
+    "raw_rmse": 94.34247013205513,
+    "scale_normalized_mae": 0.07461320475841692
+  },
+  {
+    "scope_id": "KOEN_C005",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 32.513754008118156,
+    "raw_rmse": 62.58639590026867,
+    "scale_normalized_mae": 0.05311798772908372
+  },
+  {
+    "scope_id": "KOEN_C005",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 30.35064596167935,
+    "raw_rmse": 59.96898964482714,
+    "scale_normalized_mae": 0.0495841002967457
+  },
+  {
+    "scope_id": "KOEN_C005",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 30.08006499189965,
+    "raw_rmse": 59.60256861337919,
+    "scale_normalized_mae": 0.04914204993772247
+  },
+  {
+    "scope_id": "KOEN_C005",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 32.047188308474844,
+    "raw_rmse": 61.380983173900304,
+    "scale_normalized_mae": 0.05235575550261498
+  },
+  {
+    "scope_id": "KOEN_C005",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 33.867197148400535,
+    "raw_rmse": 63.40382820413204,
+    "scale_normalized_mae": 0.05532911893526747
+  },
+  {
+    "scope_id": "KOEN_C005",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 33.90966776425618,
+    "raw_rmse": 64.07423607753117,
+    "scale_normalized_mae": 0.05539850353020853
+  },
+  {
+    "scope_id": "KOEN_C005",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 43.61785335173623,
+    "raw_rmse": 71.79840916281236,
+    "scale_normalized_mae": 0.07125884628788198
+  },
+  {
+    "scope_id": "KOEN_C005",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 31.772048178730515,
+    "raw_rmse": 59.15542816468258,
+    "scale_normalized_mae": 0.0519062568064051
+  },
+  {
+    "scope_id": "KOEN_C005",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 30.428229857144792,
+    "raw_rmse": 59.53275384505668,
+    "scale_normalized_mae": 0.049710849745802824
+  },
+  {
+    "scope_id": "KOEN_C005",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 30.39477919045834,
+    "raw_rmse": 59.7505565387415,
+    "scale_normalized_mae": 0.04965620111611408
+  },
+  {
+    "scope_id": "KOEN_C005",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 45.87937205971049,
+    "raw_rmse": 82.46206738726221,
+    "scale_normalized_mae": 0.07495350802854953
+  },
+  {
+    "scope_id": "KOEN_K001",
+    "model": "일사구름_LightGBM",
+    "rows": 2952,
+    "raw_mae": 2680.7336469217253,
+    "raw_rmse": 4840.711635235316,
+    "scale_normalized_mae": 0.05433776307010318
+  },
+  {
+    "scope_id": "KOEN_K001",
+    "model": "예보변화_XGBoost",
+    "rows": 2952,
+    "raw_mae": 2380.674086696973,
+    "raw_rmse": 4597.8579966017805,
+    "scale_normalized_mae": 0.0482556350268586
+  },
+  {
+    "scope_id": "KOEN_K001",
+    "model": "온습도_CatBoost",
+    "rows": 2952,
+    "raw_mae": 2388.900897684272,
+    "raw_rmse": 4491.61902526871,
+    "scale_normalized_mae": 0.04842239031295861
+  },
+  {
+    "scope_id": "KOEN_K001",
+    "model": "태양물리_HistGBR",
+    "rows": 2952,
+    "raw_mae": 2508.42683961625,
+    "raw_rmse": 4775.734978919784,
+    "scale_normalized_mae": 0.05084514959040069
+  },
+  {
+    "scope_id": "KOEN_K001",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2952,
+    "raw_mae": 3305.6800039202667,
+    "raw_rmse": 5795.026897579431,
+    "scale_normalized_mae": 0.06700526068483446
+  },
+  {
+    "scope_id": "KOEN_K001",
+    "model": "풍속강수_RandomForest",
+    "rows": 2952,
+    "raw_mae": 3275.2423602241397,
+    "raw_rmse": 5723.280618716937,
+    "scale_normalized_mae": 0.06638829768536918
+  },
+  {
+    "scope_id": "KOEN_K001",
+    "model": "태양주기_Ridge",
+    "rows": 2952,
+    "raw_mae": 4039.9865075916064,
+    "raw_rmse": 6350.453210800811,
+    "scale_normalized_mae": 0.08188945959178173
+  },
+  {
+    "scope_id": "KOEN_K001",
+    "model": "온도일사_MLP",
+    "rows": 2952,
+    "raw_mae": 2553.0702808182923,
+    "raw_rmse": 4743.836140002936,
+    "scale_normalized_mae": 0.05175006035371215
+  },
+  {
+    "scope_id": "KOEN_K001",
+    "model": "Ver1",
+    "rows": 2952,
+    "raw_mae": 2414.188149517649,
+    "raw_rmse": 4560.548782977589,
+    "scale_normalized_mae": 0.04893495622952921
+  },
+  {
+    "scope_id": "KOEN_K001",
+    "model": "Ver2",
+    "rows": 2952,
+    "raw_mae": 2383.972863716041,
+    "raw_rmse": 4533.434290781276,
+    "scale_normalized_mae": 0.04832250036586348
+  },
+  {
+    "scope_id": "KOEN_K001",
+    "model": "seasonal_baseline",
+    "rows": 2952,
+    "raw_mae": 3909.1132432617333,
+    "raw_rmse": 7127.006452674247,
+    "scale_normalized_mae": 0.07923669308604045
+  },
+  {
+    "scope_id": "komipo:59aaf30eec3d6679cc95df3e",
+    "model": "일사구름_LightGBM",
+    "rows": 408,
+    "raw_mae": 222.81512784003922,
+    "raw_rmse": 370.7387100701397,
+    "scale_normalized_mae": 0.1104900851898272
+  },
+  {
+    "scope_id": "komipo:59aaf30eec3d6679cc95df3e",
+    "model": "예보변화_XGBoost",
+    "rows": 408,
+    "raw_mae": 224.03670502595054,
+    "raw_rmse": 363.0755201821994,
+    "scale_normalized_mae": 0.11109584373344901
+  },
+  {
+    "scope_id": "komipo:59aaf30eec3d6679cc95df3e",
+    "model": "온습도_CatBoost",
+    "rows": 408,
+    "raw_mae": 225.44672245670824,
+    "raw_rmse": 365.4205580337681,
+    "scale_normalized_mae": 0.11179504646512083
+  },
+  {
+    "scope_id": "komipo:59aaf30eec3d6679cc95df3e",
+    "model": "태양물리_HistGBR",
+    "rows": 408,
+    "raw_mae": 218.67417092107527,
+    "raw_rmse": 348.31185452287275,
+    "scale_normalized_mae": 0.10843665781629536
+  },
+  {
+    "scope_id": "komipo:59aaf30eec3d6679cc95df3e",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 408,
+    "raw_mae": 243.74445861535378,
+    "raw_rmse": 413.6078576249003,
+    "scale_normalized_mae": 0.12086857054110338
+  },
+  {
+    "scope_id": "komipo:59aaf30eec3d6679cc95df3e",
+    "model": "풍속강수_RandomForest",
+    "rows": 408,
+    "raw_mae": 256.571951998628,
+    "raw_rmse": 437.24295705513305,
+    "scale_normalized_mae": 0.12722949787323412
+  },
+  {
+    "scope_id": "komipo:59aaf30eec3d6679cc95df3e",
+    "model": "태양주기_Ridge",
+    "rows": 408,
+    "raw_mae": 268.8644995067066,
+    "raw_rmse": 435.1380675991001,
+    "scale_normalized_mae": 0.1333251549972992
+  },
+  {
+    "scope_id": "komipo:59aaf30eec3d6679cc95df3e",
+    "model": "온도일사_MLP",
+    "rows": 408,
+    "raw_mae": 241.3210307912992,
+    "raw_rmse": 377.0109691737036,
+    "scale_normalized_mae": 0.11966683550036854
+  },
+  {
+    "scope_id": "komipo:59aaf30eec3d6679cc95df3e",
+    "model": "Ver1",
+    "rows": 408,
+    "raw_mae": 221.56981625940927,
+    "raw_rmse": 357.90518445459537,
+    "scale_normalized_mae": 0.10987255717920458
+  },
+  {
+    "scope_id": "komipo:59aaf30eec3d6679cc95df3e",
+    "model": "Ver2",
+    "rows": 408,
+    "raw_mae": 220.058990768538,
+    "raw_rmse": 359.51803421075897,
+    "scale_normalized_mae": 0.10912336551160304
+  },
+  {
+    "scope_id": "komipo:59aaf30eec3d6679cc95df3e",
+    "model": "seasonal_baseline",
+    "rows": 408,
+    "raw_mae": 262.63546061744773,
+    "raw_rmse": 427.13004976572154,
+    "scale_normalized_mae": 0.1302362846670088
+  },
+  {
+    "scope_id": "komipo:7298ac5263b586f1e695d724",
+    "model": "일사구름_LightGBM",
+    "rows": 408,
+    "raw_mae": 54.88942187587406,
+    "raw_rmse": 110.33570109179279,
+    "scale_normalized_mae": 0.06147602463084772
+  },
+  {
+    "scope_id": "komipo:7298ac5263b586f1e695d724",
+    "model": "예보변화_XGBoost",
+    "rows": 408,
+    "raw_mae": 56.4879711465461,
+    "raw_rmse": 122.03858237702131,
+    "scale_normalized_mae": 0.06326639609002777
+  },
+  {
+    "scope_id": "komipo:7298ac5263b586f1e695d724",
+    "model": "온습도_CatBoost",
+    "rows": 408,
+    "raw_mae": 47.0842946912062,
+    "raw_rmse": 109.10888193315503,
+    "scale_normalized_mae": 0.05273430036680618
+  },
+  {
+    "scope_id": "komipo:7298ac5263b586f1e695d724",
+    "model": "태양물리_HistGBR",
+    "rows": 408,
+    "raw_mae": 54.91971700998101,
+    "raw_rmse": 113.30083032745327,
+    "scale_normalized_mae": 0.061509955110472095
+  },
+  {
+    "scope_id": "komipo:7298ac5263b586f1e695d724",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 408,
+    "raw_mae": 57.67393544871566,
+    "raw_rmse": 114.3938074613909,
+    "scale_normalized_mae": 0.06459467334564098
+  },
+  {
+    "scope_id": "komipo:7298ac5263b586f1e695d724",
+    "model": "풍속강수_RandomForest",
+    "rows": 408,
+    "raw_mae": 61.470867010796894,
+    "raw_rmse": 121.95176738699065,
+    "scale_normalized_mae": 0.0688472278498586
+  },
+  {
+    "scope_id": "komipo:7298ac5263b586f1e695d724",
+    "model": "태양주기_Ridge",
+    "rows": 408,
+    "raw_mae": 76.65059668687263,
+    "raw_rmse": 130.24262602666056,
+    "scale_normalized_mae": 0.08584848972443872
+  },
+  {
+    "scope_id": "komipo:7298ac5263b586f1e695d724",
+    "model": "온도일사_MLP",
+    "rows": 408,
+    "raw_mae": 50.62605554673397,
+    "raw_rmse": 113.85245839951699,
+    "scale_normalized_mae": 0.056701064274128354
+  },
+  {
+    "scope_id": "komipo:7298ac5263b586f1e695d724",
+    "model": "Ver1",
+    "rows": 408,
+    "raw_mae": 48.62508343018968,
+    "raw_rmse": 110.09295271085094,
+    "scale_normalized_mae": 0.0544599801650537
+  },
+  {
+    "scope_id": "komipo:7298ac5263b586f1e695d724",
+    "model": "Ver2",
+    "rows": 408,
+    "raw_mae": 47.810500834806135,
+    "raw_rmse": 110.18800575772045,
+    "scale_normalized_mae": 0.053547649555871796
+  },
+  {
+    "scope_id": "komipo:7298ac5263b586f1e695d724",
+    "model": "seasonal_baseline",
+    "rows": 408,
+    "raw_mae": 83.48390562365353,
+    "raw_rmse": 158.0961531845357,
+    "scale_normalized_mae": 0.09350177981478994
+  },
+  {
+    "scope_id": "komipo:7de3df476aa2270c958fd5a3",
+    "model": "일사구름_LightGBM",
+    "rows": 144,
+    "raw_mae": 22.39972579366544,
+    "raw_rmse": 40.68842217637582,
+    "scale_normalized_mae": 0.04180427167186647
+  },
+  {
+    "scope_id": "komipo:7de3df476aa2270c958fd5a3",
+    "model": "예보변화_XGBoost",
+    "rows": 144,
+    "raw_mae": 25.60777771714643,
+    "raw_rmse": 49.602768803476195,
+    "scale_normalized_mae": 0.04779141077267542
+  },
+  {
+    "scope_id": "komipo:7de3df476aa2270c958fd5a3",
+    "model": "온습도_CatBoost",
+    "rows": 144,
+    "raw_mae": 19.88711602920292,
+    "raw_rmse": 37.635381206108896,
+    "scale_normalized_mae": 0.037115025822764165
+  },
+  {
+    "scope_id": "komipo:7de3df476aa2270c958fd5a3",
+    "model": "태양물리_HistGBR",
+    "rows": 144,
+    "raw_mae": 22.644112196248216,
+    "raw_rmse": 44.04658267924435,
+    "scale_normalized_mae": 0.04226036634287221
+  },
+  {
+    "scope_id": "komipo:7de3df476aa2270c958fd5a3",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 144,
+    "raw_mae": 29.8416417143522,
+    "raw_rmse": 51.02001114117694,
+    "scale_normalized_mae": 0.055693007532890124
+  },
+  {
+    "scope_id": "komipo:7de3df476aa2270c958fd5a3",
+    "model": "풍속강수_RandomForest",
+    "rows": 144,
+    "raw_mae": 30.155506267547953,
+    "raw_rmse": 50.53329149751979,
+    "scale_normalized_mae": 0.0562787682324106
+  },
+  {
+    "scope_id": "komipo:7de3df476aa2270c958fd5a3",
+    "model": "태양주기_Ridge",
+    "rows": 144,
+    "raw_mae": 41.22642230186675,
+    "raw_rmse": 65.89864524479265,
+    "scale_normalized_mae": 0.07694025247638143
+  },
+  {
+    "scope_id": "komipo:7de3df476aa2270c958fd5a3",
+    "model": "온도일사_MLP",
+    "rows": 144,
+    "raw_mae": 28.74393367246805,
+    "raw_rmse": 48.32405990850342,
+    "scale_normalized_mae": 0.053644371508412766
+  },
+  {
+    "scope_id": "komipo:7de3df476aa2270c958fd5a3",
+    "model": "Ver1",
+    "rows": 144,
+    "raw_mae": 22.058455183876717,
+    "raw_rmse": 42.82474315091286,
+    "scale_normalized_mae": 0.0411673634607282
+  },
+  {
+    "scope_id": "komipo:7de3df476aa2270c958fd5a3",
+    "model": "Ver2",
+    "rows": 144,
+    "raw_mae": 21.085564091658487,
+    "raw_rmse": 40.4864307108687,
+    "scale_normalized_mae": 0.03935167143392083
+  },
+  {
+    "scope_id": "komipo:7de3df476aa2270c958fd5a3",
+    "model": "seasonal_baseline",
+    "rows": 144,
+    "raw_mae": 30.746059087191888,
+    "raw_rmse": 55.308830433857224,
+    "scale_normalized_mae": 0.057380908086103063
+  },
+  {
+    "scope_id": "komipo:7fc927c6818983469a96126f",
+    "model": "일사구름_LightGBM",
+    "rows": 264,
+    "raw_mae": 72.44286510629696,
+    "raw_rmse": 125.01112147623894,
+    "scale_normalized_mae": 0.09590488198803995
+  },
+  {
+    "scope_id": "komipo:7fc927c6818983469a96126f",
+    "model": "예보변화_XGBoost",
+    "rows": 264,
+    "raw_mae": 60.91878014302106,
+    "raw_rmse": 107.63598798186077,
+    "scale_normalized_mae": 0.08064850019251855
+  },
+  {
+    "scope_id": "komipo:7fc927c6818983469a96126f",
+    "model": "온습도_CatBoost",
+    "rows": 264,
+    "raw_mae": 74.35760758322165,
+    "raw_rmse": 131.57866090873097,
+    "scale_normalized_mae": 0.09843975068791123
+  },
+  {
+    "scope_id": "komipo:7fc927c6818983469a96126f",
+    "model": "태양물리_HistGBR",
+    "rows": 264,
+    "raw_mae": 71.36214042547222,
+    "raw_rmse": 124.24504778400522,
+    "scale_normalized_mae": 0.09447414380804148
+  },
+  {
+    "scope_id": "komipo:7fc927c6818983469a96126f",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 264,
+    "raw_mae": 73.89402525211243,
+    "raw_rmse": 123.55137471330993,
+    "scale_normalized_mae": 0.09782602829176451
+  },
+  {
+    "scope_id": "komipo:7fc927c6818983469a96126f",
+    "model": "풍속강수_RandomForest",
+    "rows": 264,
+    "raw_mae": 77.8362250869666,
+    "raw_rmse": 124.7933567110741,
+    "scale_normalized_mae": 0.10304498545725212
+  },
+  {
+    "scope_id": "komipo:7fc927c6818983469a96126f",
+    "model": "태양주기_Ridge",
+    "rows": 264,
+    "raw_mae": 82.0598402082644,
+    "raw_rmse": 133.0526481882236,
+    "scale_normalized_mae": 0.10863649966885329
+  },
+  {
+    "scope_id": "komipo:7fc927c6818983469a96126f",
+    "model": "온도일사_MLP",
+    "rows": 264,
+    "raw_mae": 62.057472716355356,
+    "raw_rmse": 122.38770776449441,
+    "scale_normalized_mae": 0.08215598028329138
+  },
+  {
+    "scope_id": "komipo:7fc927c6818983469a96126f",
+    "model": "Ver1",
+    "rows": 264,
+    "raw_mae": 67.1740560180046,
+    "raw_rmse": 119.61781955692173,
+    "scale_normalized_mae": 0.0889296676161519
+  },
+  {
+    "scope_id": "komipo:7fc927c6818983469a96126f",
+    "model": "Ver2",
+    "rows": 264,
+    "raw_mae": 66.87618742932852,
+    "raw_rmse": 118.93936497060557,
+    "scale_normalized_mae": 0.08853532854904009
+  },
+  {
+    "scope_id": "komipo:7fc927c6818983469a96126f",
+    "model": "seasonal_baseline",
+    "rows": 264,
+    "raw_mae": 61.719169546055305,
+    "raw_rmse": 128.60896327679848,
+    "scale_normalized_mae": 0.0817081111166564
+  },
+  {
+    "scope_id": "komipo:82d40ae7828e406d86e4a601",
+    "model": "일사구름_LightGBM",
+    "rows": 216,
+    "raw_mae": 67.23713654613016,
+    "raw_rmse": 122.61206999597695,
+    "scale_normalized_mae": 0.08483314203359676
+  },
+  {
+    "scope_id": "komipo:82d40ae7828e406d86e4a601",
+    "model": "예보변화_XGBoost",
+    "rows": 216,
+    "raw_mae": 59.21436843000351,
+    "raw_rmse": 113.66238332365737,
+    "scale_normalized_mae": 0.07471080991091573
+  },
+  {
+    "scope_id": "komipo:82d40ae7828e406d86e4a601",
+    "model": "온습도_CatBoost",
+    "rows": 216,
+    "raw_mae": 60.123954491855116,
+    "raw_rmse": 115.97903530255607,
+    "scale_normalized_mae": 0.0758584352789874
+  },
+  {
+    "scope_id": "komipo:82d40ae7828e406d86e4a601",
+    "model": "태양물리_HistGBR",
+    "rows": 216,
+    "raw_mae": 68.9575054829253,
+    "raw_rmse": 127.41589763623045,
+    "scale_normalized_mae": 0.08700373271996843
+  },
+  {
+    "scope_id": "komipo:82d40ae7828e406d86e4a601",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 216,
+    "raw_mae": 69.06305154521368,
+    "raw_rmse": 127.70936841843553,
+    "scale_normalized_mae": 0.08713690026030611
+  },
+  {
+    "scope_id": "komipo:82d40ae7828e406d86e4a601",
+    "model": "풍속강수_RandomForest",
+    "rows": 216,
+    "raw_mae": 67.00586328391981,
+    "raw_rmse": 124.26749557217668,
+    "scale_normalized_mae": 0.08454134439750613
+  },
+  {
+    "scope_id": "komipo:82d40ae7828e406d86e4a601",
+    "model": "태양주기_Ridge",
+    "rows": 216,
+    "raw_mae": 77.99111444407191,
+    "raw_rmse": 135.74777090365944,
+    "scale_normalized_mae": 0.09840144344120275
+  },
+  {
+    "scope_id": "komipo:82d40ae7828e406d86e4a601",
+    "model": "온도일사_MLP",
+    "rows": 216,
+    "raw_mae": 71.06060545781723,
+    "raw_rmse": 125.33775529731327,
+    "scale_normalized_mae": 0.08965721542380808
+  },
+  {
+    "scope_id": "komipo:82d40ae7828e406d86e4a601",
+    "model": "Ver1",
+    "rows": 216,
+    "raw_mae": 62.51681052849084,
+    "raw_rmse": 119.35123400580969,
+    "scale_normalized_mae": 0.07887750340784203
+  },
+  {
+    "scope_id": "komipo:82d40ae7828e406d86e4a601",
+    "model": "Ver2",
+    "rows": 216,
+    "raw_mae": 61.822830657595354,
+    "raw_rmse": 119.0425616055657,
+    "scale_normalized_mae": 0.07800190852114214
+  },
+  {
+    "scope_id": "komipo:82d40ae7828e406d86e4a601",
+    "model": "seasonal_baseline",
+    "rows": 216,
+    "raw_mae": 65.77191937100895,
+    "raw_rmse": 125.33637022957858,
+    "scale_normalized_mae": 0.08298447650272836
+  },
+  {
+    "scope_id": "komipo:85fd3de1301321d261b20f4e",
+    "model": "일사구름_LightGBM",
+    "rows": 192,
+    "raw_mae": 56.585491687731384,
+    "raw_rmse": 98.79763576108664,
+    "scale_normalized_mae": 0.07099170935162949
+  },
+  {
+    "scope_id": "komipo:85fd3de1301321d261b20f4e",
+    "model": "예보변화_XGBoost",
+    "rows": 192,
+    "raw_mae": 46.15144314501327,
+    "raw_rmse": 81.99104748688849,
+    "scale_normalized_mae": 0.05790123475448042
+  },
+  {
+    "scope_id": "komipo:85fd3de1301321d261b20f4e",
+    "model": "온습도_CatBoost",
+    "rows": 192,
+    "raw_mae": 48.37568813200446,
+    "raw_rmse": 86.63685879414906,
+    "scale_normalized_mae": 0.06069175488488222
+  },
+  {
+    "scope_id": "komipo:85fd3de1301321d261b20f4e",
+    "model": "태양물리_HistGBR",
+    "rows": 192,
+    "raw_mae": 56.65444806546257,
+    "raw_rmse": 98.01269656568815,
+    "scale_normalized_mae": 0.07107822147655453
+  },
+  {
+    "scope_id": "komipo:85fd3de1301321d261b20f4e",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 192,
+    "raw_mae": 56.877026311204894,
+    "raw_rmse": 98.33664135702095,
+    "scale_normalized_mae": 0.07135746637941645
+  },
+  {
+    "scope_id": "komipo:85fd3de1301321d261b20f4e",
+    "model": "풍속강수_RandomForest",
+    "rows": 192,
+    "raw_mae": 53.66365053565471,
+    "raw_rmse": 91.19827410227201,
+    "scale_normalized_mae": 0.06732599060194457
+  },
+  {
+    "scope_id": "komipo:85fd3de1301321d261b20f4e",
+    "model": "태양주기_Ridge",
+    "rows": 192,
+    "raw_mae": 66.71218494217611,
+    "raw_rmse": 109.5832543152622,
+    "scale_normalized_mae": 0.08369657844033475
+  },
+  {
+    "scope_id": "komipo:85fd3de1301321d261b20f4e",
+    "model": "온도일사_MLP",
+    "rows": 192,
+    "raw_mae": 54.23304442805115,
+    "raw_rmse": 96.85509398588071,
+    "scale_normalized_mae": 0.06804034766609579
+  },
+  {
+    "scope_id": "komipo:85fd3de1301321d261b20f4e",
+    "model": "Ver1",
+    "rows": 192,
+    "raw_mae": 49.699989619629115,
+    "raw_rmse": 88.15453597187998,
+    "scale_normalized_mae": 0.062353213034299755
+  },
+  {
+    "scope_id": "komipo:85fd3de1301321d261b20f4e",
+    "model": "Ver2",
+    "rows": 192,
+    "raw_mae": 49.31542114375862,
+    "raw_rmse": 87.7412758212171,
+    "scale_normalized_mae": 0.061870736472719984
+  },
+  {
+    "scope_id": "komipo:85fd3de1301321d261b20f4e",
+    "model": "seasonal_baseline",
+    "rows": 192,
+    "raw_mae": 54.61971998034164,
+    "raw_rmse": 100.40416882777537,
+    "scale_normalized_mae": 0.06852546774905054
+  },
+  {
+    "scope_id": "komipo:8f2bc168697d6f323234dc01",
+    "model": "일사구름_LightGBM",
+    "rows": 192,
+    "raw_mae": 64.56947689788565,
+    "raw_rmse": 115.08000957773393,
+    "scale_normalized_mae": 0.08940738485488062
+  },
+  {
+    "scope_id": "komipo:8f2bc168697d6f323234dc01",
+    "model": "예보변화_XGBoost",
+    "rows": 192,
+    "raw_mae": 67.28874983522957,
+    "raw_rmse": 121.24919606767801,
+    "scale_normalized_mae": 0.09317267913501022
+  },
+  {
+    "scope_id": "komipo:8f2bc168697d6f323234dc01",
+    "model": "온습도_CatBoost",
+    "rows": 192,
+    "raw_mae": 67.49985396580952,
+    "raw_rmse": 119.11096522898085,
+    "scale_normalized_mae": 0.09346498858452096
+  },
+  {
+    "scope_id": "komipo:8f2bc168697d6f323234dc01",
+    "model": "태양물리_HistGBR",
+    "rows": 192,
+    "raw_mae": 63.94605795519194,
+    "raw_rmse": 115.59490500335441,
+    "scale_normalized_mae": 0.08854415566342554
+  },
+  {
+    "scope_id": "komipo:8f2bc168697d6f323234dc01",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 192,
+    "raw_mae": 92.20200099588142,
+    "raw_rmse": 140.26613927717528,
+    "scale_normalized_mae": 0.12766929799455745
+  },
+  {
+    "scope_id": "komipo:8f2bc168697d6f323234dc01",
+    "model": "풍속강수_RandomForest",
+    "rows": 192,
+    "raw_mae": 85.10335297148174,
+    "raw_rmse": 135.09295711435055,
+    "scale_normalized_mae": 0.11784001663193235
+  },
+  {
+    "scope_id": "komipo:8f2bc168697d6f323234dc01",
+    "model": "태양주기_Ridge",
+    "rows": 192,
+    "raw_mae": 84.41927993797604,
+    "raw_rmse": 135.3521424499165,
+    "scale_normalized_mae": 0.11689280157128977
+  },
+  {
+    "scope_id": "komipo:8f2bc168697d6f323234dc01",
+    "model": "온도일사_MLP",
+    "rows": 192,
+    "raw_mae": 83.4298771895015,
+    "raw_rmse": 134.02066228818177,
+    "scale_normalized_mae": 0.11552280576895059
+  },
+  {
+    "scope_id": "komipo:8f2bc168697d6f323234dc01",
+    "model": "Ver1",
+    "rows": 192,
+    "raw_mae": 65.29727331579217,
+    "raw_rmse": 117.66046987213369,
+    "scale_normalized_mae": 0.09041514235204415
+  },
+  {
+    "scope_id": "komipo:8f2bc168697d6f323234dc01",
+    "model": "Ver2",
+    "rows": 192,
+    "raw_mae": 64.84887525250592,
+    "raw_rmse": 117.75758888647752,
+    "scale_normalized_mae": 0.08979425923298438
+  },
+  {
+    "scope_id": "komipo:8f2bc168697d6f323234dc01",
+    "model": "seasonal_baseline",
+    "rows": 192,
+    "raw_mae": 60.076322661340924,
+    "raw_rmse": 107.29413036881567,
+    "scale_normalized_mae": 0.0831858512551211
+  },
+  {
+    "scope_id": "komipo:91a9eb0ef03500e07c8e3ab1",
+    "model": "일사구름_LightGBM",
+    "rows": 96,
+    "raw_mae": 98.41473413916079,
+    "raw_rmse": 170.71696680250767,
+    "scale_normalized_mae": 0.12583124942356544
+  },
+  {
+    "scope_id": "komipo:91a9eb0ef03500e07c8e3ab1",
+    "model": "예보변화_XGBoost",
+    "rows": 96,
+    "raw_mae": 90.99886579306987,
+    "raw_rmse": 162.39193107225066,
+    "scale_normalized_mae": 0.11634945802605176
+  },
+  {
+    "scope_id": "komipo:91a9eb0ef03500e07c8e3ab1",
+    "model": "온습도_CatBoost",
+    "rows": 96,
+    "raw_mae": 92.13335960817267,
+    "raw_rmse": 169.54769459597287,
+    "scale_normalized_mae": 0.11780000072645508
+  },
+  {
+    "scope_id": "komipo:91a9eb0ef03500e07c8e3ab1",
+    "model": "태양물리_HistGBR",
+    "rows": 96,
+    "raw_mae": 85.87464601168243,
+    "raw_rmse": 160.36768426437067,
+    "scale_normalized_mae": 0.10979772587890003
+  },
+  {
+    "scope_id": "komipo:91a9eb0ef03500e07c8e3ab1",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 96,
+    "raw_mae": 107.48289238756217,
+    "raw_rmse": 180.53099786747146,
+    "scale_normalized_mae": 0.13742562797214206
+  },
+  {
+    "scope_id": "komipo:91a9eb0ef03500e07c8e3ab1",
+    "model": "풍속강수_RandomForest",
+    "rows": 96,
+    "raw_mae": 110.0003847039237,
+    "raw_rmse": 187.01724860902996,
+    "scale_normalized_mae": 0.14064444684467048
+  },
+  {
+    "scope_id": "komipo:91a9eb0ef03500e07c8e3ab1",
+    "model": "태양주기_Ridge",
+    "rows": 96,
+    "raw_mae": 114.92216232214497,
+    "raw_rmse": 207.34677793843548,
+    "scale_normalized_mae": 0.14693734020563812
+  },
+  {
+    "scope_id": "komipo:91a9eb0ef03500e07c8e3ab1",
+    "model": "온도일사_MLP",
+    "rows": 96,
+    "raw_mae": 85.35208364858927,
+    "raw_rmse": 172.12602875513963,
+    "scale_normalized_mae": 0.10912958735650394
+  },
+  {
+    "scope_id": "komipo:91a9eb0ef03500e07c8e3ab1",
+    "model": "Ver1",
+    "rows": 96,
+    "raw_mae": 83.40522244142677,
+    "raw_rmse": 164.10717503710157,
+    "scale_normalized_mae": 0.10664036681148752
+  },
+  {
+    "scope_id": "komipo:91a9eb0ef03500e07c8e3ab1",
+    "model": "Ver2",
+    "rows": 96,
+    "raw_mae": 83.54720272914862,
+    "raw_rmse": 166.19319885126217,
+    "scale_normalized_mae": 0.10682190016778653
+  },
+  {
+    "scope_id": "komipo:91a9eb0ef03500e07c8e3ab1",
+    "model": "seasonal_baseline",
+    "rows": 96,
+    "raw_mae": 90.89998933129858,
+    "raw_rmse": 177.13434750851508,
+    "scale_normalized_mae": 0.11622303642026183
+  },
+  {
+    "scope_id": "komipo:acb3f156359006766d5cdeca",
+    "model": "일사구름_LightGBM",
+    "rows": 312,
+    "raw_mae": 186.89676684681064,
+    "raw_rmse": 339.9431830423491,
+    "scale_normalized_mae": 0.12346356014477836
+  },
+  {
+    "scope_id": "komipo:acb3f156359006766d5cdeca",
+    "model": "예보변화_XGBoost",
+    "rows": 312,
+    "raw_mae": 172.3462551700404,
+    "raw_rmse": 326.828466039073,
+    "scale_normalized_mae": 0.11385152670058997
+  },
+  {
+    "scope_id": "komipo:acb3f156359006766d5cdeca",
+    "model": "온습도_CatBoost",
+    "rows": 312,
+    "raw_mae": 157.73494696302478,
+    "raw_rmse": 315.7249405155309,
+    "scale_normalized_mae": 0.10419933121296349
+  },
+  {
+    "scope_id": "komipo:acb3f156359006766d5cdeca",
+    "model": "태양물리_HistGBR",
+    "rows": 312,
+    "raw_mae": 168.54395852679778,
+    "raw_rmse": 320.55997443237345,
+    "scale_normalized_mae": 0.11133973857165967
+  },
+  {
+    "scope_id": "komipo:acb3f156359006766d5cdeca",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 312,
+    "raw_mae": 247.7791228728861,
+    "raw_rmse": 408.72271780937984,
+    "scale_normalized_mae": 0.1636822998897107
+  },
+  {
+    "scope_id": "komipo:acb3f156359006766d5cdeca",
+    "model": "풍속강수_RandomForest",
+    "rows": 312,
+    "raw_mae": 235.3464396638344,
+    "raw_rmse": 403.60493027412616,
+    "scale_normalized_mae": 0.15546929889970493
+  },
+  {
+    "scope_id": "komipo:acb3f156359006766d5cdeca",
+    "model": "태양주기_Ridge",
+    "rows": 312,
+    "raw_mae": 305.8276709867326,
+    "raw_rmse": 481.9062892162205,
+    "scale_normalized_mae": 0.2020290328604595
+  },
+  {
+    "scope_id": "komipo:acb3f156359006766d5cdeca",
+    "model": "온도일사_MLP",
+    "rows": 312,
+    "raw_mae": 199.06994226909435,
+    "raw_rmse": 347.7755266234582,
+    "scale_normalized_mae": 0.13150513090739058
+  },
+  {
+    "scope_id": "komipo:acb3f156359006766d5cdeca",
+    "model": "Ver1",
+    "rows": 312,
+    "raw_mae": 160.36332051989152,
+    "raw_rmse": 323.11585360606097,
+    "scale_normalized_mae": 0.10593562854007103
+  },
+  {
+    "scope_id": "komipo:acb3f156359006766d5cdeca",
+    "model": "Ver2",
+    "rows": 312,
+    "raw_mae": 157.0430733008092,
+    "raw_rmse": 318.7887066217241,
+    "scale_normalized_mae": 0.1037422811154754
+  },
+  {
+    "scope_id": "komipo:acb3f156359006766d5cdeca",
+    "model": "seasonal_baseline",
+    "rows": 312,
+    "raw_mae": 137.41168710320022,
+    "raw_rmse": 257.25897925664816,
+    "scale_normalized_mae": 0.09077383403409547
+  },
+  {
+    "scope_id": "komipo:c2146058fc2699f87f1c8946",
+    "model": "일사구름_LightGBM",
+    "rows": 72,
+    "raw_mae": 54.10781164410859,
+    "raw_rmse": 91.10870589636362,
+    "scale_normalized_mae": 0.05439974187490869
+  },
+  {
+    "scope_id": "komipo:c2146058fc2699f87f1c8946",
+    "model": "예보변화_XGBoost",
+    "rows": 72,
+    "raw_mae": 48.785552318307914,
+    "raw_rmse": 80.96616263284409,
+    "scale_normalized_mae": 0.04904876713175611
+  },
+  {
+    "scope_id": "komipo:c2146058fc2699f87f1c8946",
+    "model": "온습도_CatBoost",
+    "rows": 72,
+    "raw_mae": 44.845740097402185,
+    "raw_rmse": 77.8756343803214,
+    "scale_normalized_mae": 0.045087698270524154
+  },
+  {
+    "scope_id": "komipo:c2146058fc2699f87f1c8946",
+    "model": "태양물리_HistGBR",
+    "rows": 72,
+    "raw_mae": 45.99274845742341,
+    "raw_rmse": 80.7980238592506,
+    "scale_normalized_mae": 0.04624089513466514
+  },
+  {
+    "scope_id": "komipo:c2146058fc2699f87f1c8946",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 72,
+    "raw_mae": 55.055001757786776,
+    "raw_rmse": 95.98237468562318,
+    "scale_normalized_mae": 0.05535204240462655
+  },
+  {
+    "scope_id": "komipo:c2146058fc2699f87f1c8946",
+    "model": "풍속강수_RandomForest",
+    "rows": 72,
+    "raw_mae": 52.191852102331545,
+    "raw_rmse": 88.03438490264833,
+    "scale_normalized_mae": 0.05247344507323813
+  },
+  {
+    "scope_id": "komipo:c2146058fc2699f87f1c8946",
+    "model": "태양주기_Ridge",
+    "rows": 72,
+    "raw_mae": 65.43174790258587,
+    "raw_rmse": 107.03756925978068,
+    "scale_normalized_mae": 0.06578477465947072
+  },
+  {
+    "scope_id": "komipo:c2146058fc2699f87f1c8946",
+    "model": "온도일사_MLP",
+    "rows": 72,
+    "raw_mae": 65.05187060446578,
+    "raw_rmse": 106.57445553493135,
+    "scale_normalized_mae": 0.06540284779283277
+  },
+  {
+    "scope_id": "komipo:c2146058fc2699f87f1c8946",
+    "model": "Ver1",
+    "rows": 72,
+    "raw_mae": 48.380756808138734,
+    "raw_rmse": 84.58873232748404,
+    "scale_normalized_mae": 0.04864178761075523
+  },
+  {
+    "scope_id": "komipo:c2146058fc2699f87f1c8946",
+    "model": "Ver2",
+    "rows": 72,
+    "raw_mae": 47.98764165290051,
+    "raw_rmse": 83.3841312055855,
+    "scale_normalized_mae": 0.048246551464212556
+  },
+  {
+    "scope_id": "komipo:c2146058fc2699f87f1c8946",
+    "model": "seasonal_baseline",
+    "rows": 72,
+    "raw_mae": 69.40143959163281,
+    "raw_rmse": 133.19729014237157,
+    "scale_normalized_mae": 0.06977588419883864
+  },
+  {
+    "scope_id": "komipo:d32c3659ac0fe8b3e43d1c47",
+    "model": "일사구름_LightGBM",
+    "rows": 408,
+    "raw_mae": 37.97666995381051,
+    "raw_rmse": 75.92142993720977,
+    "scale_normalized_mae": 0.08070955392013454
+  },
+  {
+    "scope_id": "komipo:d32c3659ac0fe8b3e43d1c47",
+    "model": "예보변화_XGBoost",
+    "rows": 408,
+    "raw_mae": 36.42422206087042,
+    "raw_rmse": 77.7173834364409,
+    "scale_normalized_mae": 0.07741022891149525
+  },
+  {
+    "scope_id": "komipo:d32c3659ac0fe8b3e43d1c47",
+    "model": "온습도_CatBoost",
+    "rows": 408,
+    "raw_mae": 34.493967316436624,
+    "raw_rmse": 74.8850786424432,
+    "scale_normalized_mae": 0.07330797351193136
+  },
+  {
+    "scope_id": "komipo:d32c3659ac0fe8b3e43d1c47",
+    "model": "태양물리_HistGBR",
+    "rows": 408,
+    "raw_mae": 38.5521588672187,
+    "raw_rmse": 78.94915669112633,
+    "scale_normalized_mae": 0.08193260621891825
+  },
+  {
+    "scope_id": "komipo:d32c3659ac0fe8b3e43d1c47",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 408,
+    "raw_mae": 37.63607778811004,
+    "raw_rmse": 73.97558349923301,
+    "scale_normalized_mae": 0.07998571368359429
+  },
+  {
+    "scope_id": "komipo:d32c3659ac0fe8b3e43d1c47",
+    "model": "풍속강수_RandomForest",
+    "rows": 408,
+    "raw_mae": 37.73582475604678,
+    "raw_rmse": 75.63282998556268,
+    "scale_normalized_mae": 0.08019769997140867
+  },
+  {
+    "scope_id": "komipo:d32c3659ac0fe8b3e43d1c47",
+    "model": "태양주기_Ridge",
+    "rows": 408,
+    "raw_mae": 48.825709263394465,
+    "raw_rmse": 84.39669954704293,
+    "scale_normalized_mae": 0.10376637075540494
+  },
+  {
+    "scope_id": "komipo:d32c3659ac0fe8b3e43d1c47",
+    "model": "온도일사_MLP",
+    "rows": 408,
+    "raw_mae": 43.16791688401978,
+    "raw_rmse": 87.5558989968606,
+    "scale_normalized_mae": 0.09174220171511105
+  },
+  {
+    "scope_id": "komipo:d32c3659ac0fe8b3e43d1c47",
+    "model": "Ver1",
+    "rows": 408,
+    "raw_mae": 35.40315838689111,
+    "raw_rmse": 75.37213122450025,
+    "scale_normalized_mae": 0.07524022312238432
+  },
+  {
+    "scope_id": "komipo:d32c3659ac0fe8b3e43d1c47",
+    "model": "Ver2",
+    "rows": 408,
+    "raw_mae": 35.00067092997089,
+    "raw_rmse": 75.21385505842495,
+    "scale_normalized_mae": 0.07438484051127096
+  },
+  {
+    "scope_id": "komipo:d32c3659ac0fe8b3e43d1c47",
+    "model": "seasonal_baseline",
+    "rows": 408,
+    "raw_mae": 53.62771916813999,
+    "raw_rmse": 101.37838755728573,
+    "scale_normalized_mae": 0.11397179629175298
+  },
+  {
+    "scope_id": "komipo:ecdb3595d721edeaca6864c9",
+    "model": "일사구름_LightGBM",
+    "rows": 384,
+    "raw_mae": 27.37571320667446,
+    "raw_rmse": 48.5395241345555,
+    "scale_normalized_mae": 0.12804356036798156
+  },
+  {
+    "scope_id": "komipo:ecdb3595d721edeaca6864c9",
+    "model": "예보변화_XGBoost",
+    "rows": 384,
+    "raw_mae": 24.794172365364144,
+    "raw_rmse": 46.49167981645583,
+    "scale_normalized_mae": 0.11596900077345249
+  },
+  {
+    "scope_id": "komipo:ecdb3595d721edeaca6864c9",
+    "model": "온습도_CatBoost",
+    "rows": 384,
+    "raw_mae": 20.659753136280727,
+    "raw_rmse": 41.240426003444874,
+    "scale_normalized_mae": 0.09663121204995663
+  },
+  {
+    "scope_id": "komipo:ecdb3595d721edeaca6864c9",
+    "model": "태양물리_HistGBR",
+    "rows": 384,
+    "raw_mae": 26.237311160592416,
+    "raw_rmse": 47.123701313367874,
+    "scale_normalized_mae": 0.12271894836572692
+  },
+  {
+    "scope_id": "komipo:ecdb3595d721edeaca6864c9",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 384,
+    "raw_mae": 32.648421408999525,
+    "raw_rmse": 55.52550508197575,
+    "scale_normalized_mae": 0.1527054322217003
+  },
+  {
+    "scope_id": "komipo:ecdb3595d721edeaca6864c9",
+    "model": "풍속강수_RandomForest",
+    "rows": 384,
+    "raw_mae": 34.69461457027608,
+    "raw_rmse": 59.11748398984366,
+    "scale_normalized_mae": 0.1622760269891304
+  },
+  {
+    "scope_id": "komipo:ecdb3595d721edeaca6864c9",
+    "model": "태양주기_Ridge",
+    "rows": 384,
+    "raw_mae": 39.49857738924182,
+    "raw_rmse": 67.2687230160031,
+    "scale_normalized_mae": 0.18474545083836208
+  },
+  {
+    "scope_id": "komipo:ecdb3595d721edeaca6864c9",
+    "model": "온도일사_MLP",
+    "rows": 384,
+    "raw_mae": 22.614675387767765,
+    "raw_rmse": 43.24488403025374,
+    "scale_normalized_mae": 0.10577490826832443
+  },
+  {
+    "scope_id": "komipo:ecdb3595d721edeaca6864c9",
+    "model": "Ver1",
+    "rows": 384,
+    "raw_mae": 21.725062809532858,
+    "raw_rmse": 43.077933142947245,
+    "scale_normalized_mae": 0.10161395140099559
+  },
+  {
+    "scope_id": "komipo:ecdb3595d721edeaca6864c9",
+    "model": "Ver2",
+    "rows": 384,
+    "raw_mae": 23.91963685177771,
+    "raw_rmse": 46.607986026620104,
+    "scale_normalized_mae": 0.11187856338530267
+  },
+  {
+    "scope_id": "komipo:ecdb3595d721edeaca6864c9",
+    "model": "seasonal_baseline",
+    "rows": 384,
+    "raw_mae": 30.346369756208627,
+    "raw_rmse": 50.04099388795153,
+    "scale_normalized_mae": 0.14193811859779526
+  },
+  {
+    "scope_id": "komipo:ef47e7b6d5fbb67921490f8b",
+    "model": "일사구름_LightGBM",
+    "rows": 144,
+    "raw_mae": 63.91757353321722,
+    "raw_rmse": 114.4055119922259,
+    "scale_normalized_mae": 0.04189045038244133
+  },
+  {
+    "scope_id": "komipo:ef47e7b6d5fbb67921490f8b",
+    "model": "예보변화_XGBoost",
+    "rows": 144,
+    "raw_mae": 63.9000306587944,
+    "raw_rmse": 111.93828904377979,
+    "scale_normalized_mae": 0.04187895309194747
+  },
+  {
+    "scope_id": "komipo:ef47e7b6d5fbb67921490f8b",
+    "model": "온습도_CatBoost",
+    "rows": 144,
+    "raw_mae": 61.545042946994805,
+    "raw_rmse": 108.25203709702679,
+    "scale_normalized_mae": 0.040335535680441195
+  },
+  {
+    "scope_id": "komipo:ef47e7b6d5fbb67921490f8b",
+    "model": "태양물리_HistGBR",
+    "rows": 144,
+    "raw_mae": 54.44269050656827,
+    "raw_rmse": 100.92330349484433,
+    "scale_normalized_mae": 0.035680779154840594
+  },
+  {
+    "scope_id": "komipo:ef47e7b6d5fbb67921490f8b",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 144,
+    "raw_mae": 63.24592907225909,
+    "raw_rmse": 111.13632419027468,
+    "scale_normalized_mae": 0.04145026644849105
+  },
+  {
+    "scope_id": "komipo:ef47e7b6d5fbb67921490f8b",
+    "model": "풍속강수_RandomForest",
+    "rows": 144,
+    "raw_mae": 62.700328327168364,
+    "raw_rmse": 113.29759994051545,
+    "scale_normalized_mae": 0.041092689342893195
+  },
+  {
+    "scope_id": "komipo:ef47e7b6d5fbb67921490f8b",
+    "model": "태양주기_Ridge",
+    "rows": 144,
+    "raw_mae": 91.50093382097221,
+    "raw_rmse": 146.24597690855225,
+    "scale_normalized_mae": 0.059968098228611745
+  },
+  {
+    "scope_id": "komipo:ef47e7b6d5fbb67921490f8b",
+    "model": "온도일사_MLP",
+    "rows": 144,
+    "raw_mae": 53.73733424608003,
+    "raw_rmse": 94.5717224790308,
+    "scale_normalized_mae": 0.0352185011020517
+  },
+  {
+    "scope_id": "komipo:ef47e7b6d5fbb67921490f8b",
+    "model": "Ver1",
+    "rows": 144,
+    "raw_mae": 56.952855991806715,
+    "raw_rmse": 102.22744359873545,
+    "scale_normalized_mae": 0.03732589734219562
+  },
+  {
+    "scope_id": "komipo:ef47e7b6d5fbb67921490f8b",
+    "model": "Ver2",
+    "rows": 144,
+    "raw_mae": 57.072709022595824,
+    "raw_rmse": 102.438549946602,
+    "scale_normalized_mae": 0.037404446904732554
+  },
+  {
+    "scope_id": "komipo:ef47e7b6d5fbb67921490f8b",
+    "model": "seasonal_baseline",
+    "rows": 144,
+    "raw_mae": 79.10258589383245,
+    "raw_rmse": 147.74132809335234,
+    "scale_normalized_mae": 0.05184243966624187
+  },
+  {
+    "scope_id": "komipo:f5a8ca1546bfb763f8a8aee2",
+    "model": "일사구름_LightGBM",
+    "rows": 408,
+    "raw_mae": 86.66870539993475,
+    "raw_rmse": 152.65152239747852,
+    "scale_normalized_mae": 0.057070248355055565
+  },
+  {
+    "scope_id": "komipo:f5a8ca1546bfb763f8a8aee2",
+    "model": "예보변화_XGBoost",
+    "rows": 408,
+    "raw_mae": 74.13738734368279,
+    "raw_rmse": 129.7866586930009,
+    "scale_normalized_mae": 0.048818533616888614
+  },
+  {
+    "scope_id": "komipo:f5a8ca1546bfb763f8a8aee2",
+    "model": "온습도_CatBoost",
+    "rows": 408,
+    "raw_mae": 66.85607733576694,
+    "raw_rmse": 132.09100740042365,
+    "scale_normalized_mae": 0.04402388289971958
+  },
+  {
+    "scope_id": "komipo:f5a8ca1546bfb763f8a8aee2",
+    "model": "태양물리_HistGBR",
+    "rows": 408,
+    "raw_mae": 85.77021449774917,
+    "raw_rmse": 156.34954959593605,
+    "scale_normalized_mae": 0.05647860343898269
+  },
+  {
+    "scope_id": "komipo:f5a8ca1546bfb763f8a8aee2",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 408,
+    "raw_mae": 91.38092558284083,
+    "raw_rmse": 156.94574144400255,
+    "scale_normalized_mae": 0.060173185855981456
+  },
+  {
+    "scope_id": "komipo:f5a8ca1546bfb763f8a8aee2",
+    "model": "풍속강수_RandomForest",
+    "rows": 408,
+    "raw_mae": 87.9880906951385,
+    "raw_rmse": 152.80331146014294,
+    "scale_normalized_mae": 0.057939046915341234
+  },
+  {
+    "scope_id": "komipo:f5a8ca1546bfb763f8a8aee2",
+    "model": "태양주기_Ridge",
+    "rows": 408,
+    "raw_mae": 130.7567067602347,
+    "raw_rmse": 214.8533328064649,
+    "scale_normalized_mae": 0.0861016406609598
+  },
+  {
+    "scope_id": "komipo:f5a8ca1546bfb763f8a8aee2",
+    "model": "온도일사_MLP",
+    "rows": 408,
+    "raw_mae": 97.83491397536677,
+    "raw_rmse": 181.29612381691044,
+    "scale_normalized_mae": 0.06442305573395449
+  },
+  {
+    "scope_id": "komipo:f5a8ca1546bfb763f8a8aee2",
+    "model": "Ver1",
+    "rows": 408,
+    "raw_mae": 72.04514478246554,
+    "raw_rmse": 131.03821023096336,
+    "scale_normalized_mae": 0.04744081830388504
+  },
+  {
+    "scope_id": "komipo:f5a8ca1546bfb763f8a8aee2",
+    "model": "Ver2",
+    "rows": 408,
+    "raw_mae": 70.16007158645264,
+    "raw_rmse": 127.34555524310818,
+    "scale_normalized_mae": 0.04619952140245474
+  },
+  {
+    "scope_id": "komipo:f5a8ca1546bfb763f8a8aee2",
+    "model": "seasonal_baseline",
+    "rows": 408,
+    "raw_mae": 132.43418849031417,
+    "raw_rmse": 258.7254287532863,
+    "scale_normalized_mae": 0.08720624120281553
+  },
+  {
+    "scope_id": "komipo:f64b670d7cffa38cb224b2d3",
+    "model": "일사구름_LightGBM",
+    "rows": 264,
+    "raw_mae": 104.43263118820083,
+    "raw_rmse": 207.1110231086443,
+    "scale_normalized_mae": 0.13752716917957336
+  },
+  {
+    "scope_id": "komipo:f64b670d7cffa38cb224b2d3",
+    "model": "예보변화_XGBoost",
+    "rows": 264,
+    "raw_mae": 99.85551907550703,
+    "raw_rmse": 202.89269821959525,
+    "scale_normalized_mae": 0.1314995773750356
+  },
+  {
+    "scope_id": "komipo:f64b670d7cffa38cb224b2d3",
+    "model": "온습도_CatBoost",
+    "rows": 264,
+    "raw_mae": 97.38060135259113,
+    "raw_rmse": 198.37203862514838,
+    "scale_normalized_mae": 0.12824036208463854
+  },
+  {
+    "scope_id": "komipo:f64b670d7cffa38cb224b2d3",
+    "model": "태양물리_HistGBR",
+    "rows": 264,
+    "raw_mae": 103.05083421566428,
+    "raw_rmse": 205.44804748678237,
+    "scale_normalized_mae": 0.13570748290094853
+  },
+  {
+    "scope_id": "komipo:f64b670d7cffa38cb224b2d3",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 264,
+    "raw_mae": 152.6745257938214,
+    "raw_rmse": 248.52969302415485,
+    "scale_normalized_mae": 0.20105684496657897
+  },
+  {
+    "scope_id": "komipo:f64b670d7cffa38cb224b2d3",
+    "model": "풍속강수_RandomForest",
+    "rows": 264,
+    "raw_mae": 148.45054524226907,
+    "raw_rmse": 242.34994069706664,
+    "scale_normalized_mae": 0.19549429156430292
+  },
+  {
+    "scope_id": "komipo:f64b670d7cffa38cb224b2d3",
+    "model": "태양주기_Ridge",
+    "rows": 264,
+    "raw_mae": 118.46783636485807,
+    "raw_rmse": 221.88009135178746,
+    "scale_normalized_mae": 0.15601010899291254
+  },
+  {
+    "scope_id": "komipo:f64b670d7cffa38cb224b2d3",
+    "model": "온도일사_MLP",
+    "rows": 264,
+    "raw_mae": 107.84602148811744,
+    "raw_rmse": 206.76385510677406,
+    "scale_normalized_mae": 0.14202225754334893
+  },
+  {
+    "scope_id": "komipo:f64b670d7cffa38cb224b2d3",
+    "model": "Ver1",
+    "rows": 264,
+    "raw_mae": 104.71326536429952,
+    "raw_rmse": 211.33669813257495,
+    "scale_normalized_mae": 0.13789673588851073
+  },
+  {
+    "scope_id": "komipo:f64b670d7cffa38cb224b2d3",
+    "model": "Ver2",
+    "rows": 264,
+    "raw_mae": 104.10014747676873,
+    "raw_rmse": 211.4495723078469,
+    "scale_normalized_mae": 0.1370893218983996
+  },
+  {
+    "scope_id": "komipo:f64b670d7cffa38cb224b2d3",
+    "model": "seasonal_baseline",
+    "rows": 264,
+    "raw_mae": 71.32336806789664,
+    "raw_rmse": 128.6465855436004,
+    "scale_normalized_mae": 0.09392563220066455
+  },
+  {
+    "scope_id": "kospo:02c0c7088b463720e8865795",
+    "model": "일사구름_LightGBM",
+    "rows": 2880,
+    "raw_mae": 4.883792694623702,
+    "raw_rmse": 10.332277759870822,
+    "scale_normalized_mae": 0.03732505769139533
+  },
+  {
+    "scope_id": "kospo:02c0c7088b463720e8865795",
+    "model": "예보변화_XGBoost",
+    "rows": 2880,
+    "raw_mae": 4.729454912553422,
+    "raw_rmse": 9.917389021584937,
+    "scale_normalized_mae": 0.036145509954638035
+  },
+  {
+    "scope_id": "kospo:02c0c7088b463720e8865795",
+    "model": "온습도_CatBoost",
+    "rows": 2880,
+    "raw_mae": 5.454081153324786,
+    "raw_rmse": 10.753054286907771,
+    "scale_normalized_mae": 0.04168356571021184
+  },
+  {
+    "scope_id": "kospo:02c0c7088b463720e8865795",
+    "model": "태양물리_HistGBR",
+    "rows": 2880,
+    "raw_mae": 4.671751363945329,
+    "raw_rmse": 10.504996174483912,
+    "scale_normalized_mae": 0.035704502644240466
+  },
+  {
+    "scope_id": "kospo:02c0c7088b463720e8865795",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2880,
+    "raw_mae": 7.940631690980428,
+    "raw_rmse": 13.556631339610702,
+    "scale_normalized_mae": 0.0606873703501461
+  },
+  {
+    "scope_id": "kospo:02c0c7088b463720e8865795",
+    "model": "풍속강수_RandomForest",
+    "rows": 2880,
+    "raw_mae": 8.64395560107669,
+    "raw_rmse": 14.660336970238545,
+    "scale_normalized_mae": 0.06606262011227865
+  },
+  {
+    "scope_id": "kospo:02c0c7088b463720e8865795",
+    "model": "태양주기_Ridge",
+    "rows": 2880,
+    "raw_mae": 8.68303105531519,
+    "raw_rmse": 15.030677486742947,
+    "scale_normalized_mae": 0.06636125964818176
+  },
+  {
+    "scope_id": "kospo:02c0c7088b463720e8865795",
+    "model": "온도일사_MLP",
+    "rows": 2880,
+    "raw_mae": 5.893965807435838,
+    "raw_rmse": 10.916219044165787,
+    "scale_normalized_mae": 0.045045444708542166
+  },
+  {
+    "scope_id": "kospo:02c0c7088b463720e8865795",
+    "model": "Ver1",
+    "rows": 2880,
+    "raw_mae": 4.874787834376741,
+    "raw_rmse": 9.93411439468938,
+    "scale_normalized_mae": 0.037256236807865446
+  },
+  {
+    "scope_id": "kospo:02c0c7088b463720e8865795",
+    "model": "Ver2",
+    "rows": 2880,
+    "raw_mae": 4.748188891037592,
+    "raw_rmse": 9.83172344849563,
+    "scale_normalized_mae": 0.03628868696304807
+  },
+  {
+    "scope_id": "kospo:02c0c7088b463720e8865795",
+    "model": "seasonal_baseline",
+    "rows": 2880,
+    "raw_mae": 6.469310908383443,
+    "raw_rmse": 13.84217339288654,
+    "scale_normalized_mae": 0.049442598811534996
+  },
+  {
+    "scope_id": "kospo:070b176744d1488ed19b9acf",
+    "model": "일사구름_LightGBM",
+    "rows": 2856,
+    "raw_mae": 8.087674122175605,
+    "raw_rmse": 14.971060134090845,
+    "scale_normalized_mae": 0.0625546572625852
+  },
+  {
+    "scope_id": "kospo:070b176744d1488ed19b9acf",
+    "model": "예보변화_XGBoost",
+    "rows": 2856,
+    "raw_mae": 7.4266286420741565,
+    "raw_rmse": 14.003188012667097,
+    "scale_normalized_mae": 0.057441756715647295
+  },
+  {
+    "scope_id": "kospo:070b176744d1488ed19b9acf",
+    "model": "온습도_CatBoost",
+    "rows": 2856,
+    "raw_mae": 7.685739971091975,
+    "raw_rmse": 14.564152657975725,
+    "scale_normalized_mae": 0.059445870646884974
+  },
+  {
+    "scope_id": "kospo:070b176744d1488ed19b9acf",
+    "model": "태양물리_HistGBR",
+    "rows": 2856,
+    "raw_mae": 8.502075113190227,
+    "raw_rmse": 15.471565566566522,
+    "scale_normalized_mae": 0.0657598694868411
+  },
+  {
+    "scope_id": "kospo:070b176744d1488ed19b9acf",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2856,
+    "raw_mae": 8.76833634948628,
+    "raw_rmse": 15.658987720533046,
+    "scale_normalized_mae": 0.06781928485486922
+  },
+  {
+    "scope_id": "kospo:070b176744d1488ed19b9acf",
+    "model": "풍속강수_RandomForest",
+    "rows": 2856,
+    "raw_mae": 8.698753763331396,
+    "raw_rmse": 15.558556809796853,
+    "scale_normalized_mae": 0.0672810936811635
+  },
+  {
+    "scope_id": "kospo:070b176744d1488ed19b9acf",
+    "model": "태양주기_Ridge",
+    "rows": 2856,
+    "raw_mae": 10.508612731940115,
+    "raw_rmse": 17.931306051563407,
+    "scale_normalized_mae": 0.08127956910990385
+  },
+  {
+    "scope_id": "kospo:070b176744d1488ed19b9acf",
+    "model": "온도일사_MLP",
+    "rows": 2856,
+    "raw_mae": 8.829839224288458,
+    "raw_rmse": 15.59209655143238,
+    "scale_normalized_mae": 0.06829498295988622
+  },
+  {
+    "scope_id": "kospo:070b176744d1488ed19b9acf",
+    "model": "Ver1",
+    "rows": 2856,
+    "raw_mae": 7.769969043443497,
+    "raw_rmse": 14.552277064550983,
+    "scale_normalized_mae": 0.06009734604919478
+  },
+  {
+    "scope_id": "kospo:070b176744d1488ed19b9acf",
+    "model": "Ver2",
+    "rows": 2856,
+    "raw_mae": 7.70919301852671,
+    "raw_rmse": 14.540630414427573,
+    "scale_normalized_mae": 0.05962726981330544
+  },
+  {
+    "scope_id": "kospo:070b176744d1488ed19b9acf",
+    "model": "seasonal_baseline",
+    "rows": 2856,
+    "raw_mae": 10.372865893805013,
+    "raw_rmse": 18.976961430541362,
+    "scale_normalized_mae": 0.08022962609714845
+  },
+  {
+    "scope_id": "kospo:30d0708fa7c0fce184d103cc",
+    "model": "일사구름_LightGBM",
+    "rows": 72,
+    "raw_mae": 10.05932390615344,
+    "raw_rmse": 17.3796578633893,
+    "scale_normalized_mae": 0.15353058464825153
+  },
+  {
+    "scope_id": "kospo:30d0708fa7c0fce184d103cc",
+    "model": "예보변화_XGBoost",
+    "rows": 72,
+    "raw_mae": 9.739596134677994,
+    "raw_rmse": 17.22320226446183,
+    "scale_normalized_mae": 0.14865073465625755
+  },
+  {
+    "scope_id": "kospo:30d0708fa7c0fce184d103cc",
+    "model": "온습도_CatBoost",
+    "rows": 72,
+    "raw_mae": 9.612635990381241,
+    "raw_rmse": 17.33244505518764,
+    "scale_normalized_mae": 0.1467130035161972
+  },
+  {
+    "scope_id": "kospo:30d0708fa7c0fce184d103cc",
+    "model": "태양물리_HistGBR",
+    "rows": 72,
+    "raw_mae": 9.583924328070133,
+    "raw_rmse": 16.6646939405891,
+    "scale_normalized_mae": 0.14627479133196175
+  },
+  {
+    "scope_id": "kospo:30d0708fa7c0fce184d103cc",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 72,
+    "raw_mae": 10.329324044411768,
+    "raw_rmse": 18.22350574224883,
+    "scale_normalized_mae": 0.1576514658793005
+  },
+  {
+    "scope_id": "kospo:30d0708fa7c0fce184d103cc",
+    "model": "풍속강수_RandomForest",
+    "rows": 72,
+    "raw_mae": 10.60513024791784,
+    "raw_rmse": 18.547148811803353,
+    "scale_normalized_mae": 0.1618609622698083
+  },
+  {
+    "scope_id": "kospo:30d0708fa7c0fce184d103cc",
+    "model": "태양주기_Ridge",
+    "rows": 72,
+    "raw_mae": 9.09810397863388,
+    "raw_rmse": 15.005663906173286,
+    "scale_normalized_mae": 0.13885995083385044
+  },
+  {
+    "scope_id": "kospo:30d0708fa7c0fce184d103cc",
+    "model": "온도일사_MLP",
+    "rows": 72,
+    "raw_mae": 10.609134344458578,
+    "raw_rmse": 17.389372310586293,
+    "scale_normalized_mae": 0.1619220748543739
+  },
+  {
+    "scope_id": "kospo:30d0708fa7c0fce184d103cc",
+    "model": "Ver1",
+    "rows": 72,
+    "raw_mae": 9.777926350515337,
+    "raw_rmse": 17.23239662449301,
+    "scale_normalized_mae": 0.14923575016049048
+  },
+  {
+    "scope_id": "kospo:30d0708fa7c0fce184d103cc",
+    "model": "Ver2",
+    "rows": 72,
+    "raw_mae": 9.7796632950427,
+    "raw_rmse": 17.280356632713364,
+    "scale_normalized_mae": 0.14926226030284953
+  },
+  {
+    "scope_id": "kospo:30d0708fa7c0fce184d103cc",
+    "model": "seasonal_baseline",
+    "rows": 72,
+    "raw_mae": 9.881451834763283,
+    "raw_rmse": 16.9934818393068,
+    "scale_normalized_mae": 0.15081580944388406
+  },
+  {
+    "scope_id": "kospo:333d8aafedf8ee742e19d2c6",
+    "model": "일사구름_LightGBM",
+    "rows": 2856,
+    "raw_mae": 28.99020915384308,
+    "raw_rmse": 54.44100185788312,
+    "scale_normalized_mae": 0.07981006814734908
+  },
+  {
+    "scope_id": "kospo:333d8aafedf8ee742e19d2c6",
+    "model": "예보변화_XGBoost",
+    "rows": 2856,
+    "raw_mae": 27.700498336687065,
+    "raw_rmse": 53.595849556471606,
+    "scale_normalized_mae": 0.0762594932735576
+  },
+  {
+    "scope_id": "kospo:333d8aafedf8ee742e19d2c6",
+    "model": "온습도_CatBoost",
+    "rows": 2856,
+    "raw_mae": 27.539501626000703,
+    "raw_rmse": 52.136621807376585,
+    "scale_normalized_mae": 0.07581626920493531
+  },
+  {
+    "scope_id": "kospo:333d8aafedf8ee742e19d2c6",
+    "model": "태양물리_HistGBR",
+    "rows": 2856,
+    "raw_mae": 29.31391885226671,
+    "raw_rmse": 54.75797627389747,
+    "scale_normalized_mae": 0.08070124119663778
+  },
+  {
+    "scope_id": "kospo:333d8aafedf8ee742e19d2c6",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2856,
+    "raw_mae": 30.123709166467748,
+    "raw_rmse": 54.28548368856854,
+    "scale_normalized_mae": 0.08293059455585218
+  },
+  {
+    "scope_id": "kospo:333d8aafedf8ee742e19d2c6",
+    "model": "풍속강수_RandomForest",
+    "rows": 2856,
+    "raw_mae": 29.960728587567825,
+    "raw_rmse": 53.66990257462274,
+    "scale_normalized_mae": 0.08248190889650871
+  },
+  {
+    "scope_id": "kospo:333d8aafedf8ee742e19d2c6",
+    "model": "태양주기_Ridge",
+    "rows": 2856,
+    "raw_mae": 37.054313182450564,
+    "raw_rmse": 61.476721639510444,
+    "scale_normalized_mae": 0.10201055275424117
+  },
+  {
+    "scope_id": "kospo:333d8aafedf8ee742e19d2c6",
+    "model": "온도일사_MLP",
+    "rows": 2856,
+    "raw_mae": 27.87677522165852,
+    "raw_rmse": 52.14885912139835,
+    "scale_normalized_mae": 0.07674478367376533
+  },
+  {
+    "scope_id": "kospo:333d8aafedf8ee742e19d2c6",
+    "model": "Ver1",
+    "rows": 2856,
+    "raw_mae": 26.656772273835102,
+    "raw_rmse": 51.339990322081796,
+    "scale_normalized_mae": 0.07338611461798013
+  },
+  {
+    "scope_id": "kospo:333d8aafedf8ee742e19d2c6",
+    "model": "Ver2",
+    "rows": 2856,
+    "raw_mae": 26.396568962801656,
+    "raw_rmse": 50.94870046197257,
+    "scale_normalized_mae": 0.07266977470212987
+  },
+  {
+    "scope_id": "kospo:333d8aafedf8ee742e19d2c6",
+    "model": "seasonal_baseline",
+    "rows": 2856,
+    "raw_mae": 39.11405192790453,
+    "raw_rmse": 69.4414197869782,
+    "scale_normalized_mae": 0.1076810151082054
+  },
+  {
+    "scope_id": "kospo:3ab5953d75e2096f8a892747",
+    "model": "일사구름_LightGBM",
+    "rows": 2880,
+    "raw_mae": 50.74234137540687,
+    "raw_rmse": 97.69014062591289,
+    "scale_normalized_mae": 0.0661486884227758
+  },
+  {
+    "scope_id": "kospo:3ab5953d75e2096f8a892747",
+    "model": "예보변화_XGBoost",
+    "rows": 2880,
+    "raw_mae": 46.77201313676383,
+    "raw_rmse": 92.14106251596714,
+    "scale_normalized_mae": 0.060972892460758245
+  },
+  {
+    "scope_id": "kospo:3ab5953d75e2096f8a892747",
+    "model": "온습도_CatBoost",
+    "rows": 2880,
+    "raw_mae": 48.585823266077156,
+    "raw_rmse": 96.21223910350564,
+    "scale_normalized_mae": 0.06333741009730887
+  },
+  {
+    "scope_id": "kospo:3ab5953d75e2096f8a892747",
+    "model": "태양물리_HistGBR",
+    "rows": 2880,
+    "raw_mae": 49.950487821410164,
+    "raw_rmse": 98.39467849182991,
+    "scale_normalized_mae": 0.06511641295814415
+  },
+  {
+    "scope_id": "kospo:3ab5953d75e2096f8a892747",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2880,
+    "raw_mae": 57.91488153888428,
+    "raw_rmse": 102.92191727634093,
+    "scale_normalized_mae": 0.0754989492032857
+  },
+  {
+    "scope_id": "kospo:3ab5953d75e2096f8a892747",
+    "model": "풍속강수_RandomForest",
+    "rows": 2880,
+    "raw_mae": 56.454189949406505,
+    "raw_rmse": 99.49143194892247,
+    "scale_normalized_mae": 0.07359476366089439
+  },
+  {
+    "scope_id": "kospo:3ab5953d75e2096f8a892747",
+    "model": "태양주기_Ridge",
+    "rows": 2880,
+    "raw_mae": 77.8429955364286,
+    "raw_rmse": 122.61041272696136,
+    "scale_normalized_mae": 0.10147762042628948
+  },
+  {
+    "scope_id": "kospo:3ab5953d75e2096f8a892747",
+    "model": "온도일사_MLP",
+    "rows": 2880,
+    "raw_mae": 59.14545672080898,
+    "raw_rmse": 104.21635353111688,
+    "scale_normalized_mae": 0.07710315058783968
+  },
+  {
+    "scope_id": "kospo:3ab5953d75e2096f8a892747",
+    "model": "Ver1",
+    "rows": 2880,
+    "raw_mae": 47.22104418183327,
+    "raw_rmse": 92.34024430613007,
+    "scale_normalized_mae": 0.061558257934391035
+  },
+  {
+    "scope_id": "kospo:3ab5953d75e2096f8a892747",
+    "model": "Ver2",
+    "rows": 2880,
+    "raw_mae": 46.614043788713694,
+    "raw_rmse": 91.39985036521425,
+    "scale_normalized_mae": 0.060766960592001755
+  },
+  {
+    "scope_id": "kospo:3ab5953d75e2096f8a892747",
+    "model": "seasonal_baseline",
+    "rows": 2880,
+    "raw_mae": 71.12900349811135,
+    "raw_rmse": 134.33969896202765,
+    "scale_normalized_mae": 0.09272513176736259
+  },
+  {
+    "scope_id": "kospo:5ea8487005414904ab5ebd06",
+    "model": "일사구름_LightGBM",
+    "rows": 2856,
+    "raw_mae": 12.375776806350764,
+    "raw_rmse": 22.82431246414765,
+    "scale_normalized_mae": 0.06639365239458564
+  },
+  {
+    "scope_id": "kospo:5ea8487005414904ab5ebd06",
+    "model": "예보변화_XGBoost",
+    "rows": 2856,
+    "raw_mae": 10.808281408099468,
+    "raw_rmse": 20.49074740845907,
+    "scale_normalized_mae": 0.05798434231813019
+  },
+  {
+    "scope_id": "kospo:5ea8487005414904ab5ebd06",
+    "model": "온습도_CatBoost",
+    "rows": 2856,
+    "raw_mae": 10.626657885087974,
+    "raw_rmse": 21.38841190226024,
+    "scale_normalized_mae": 0.05700996719467797
+  },
+  {
+    "scope_id": "kospo:5ea8487005414904ab5ebd06",
+    "model": "태양물리_HistGBR",
+    "rows": 2856,
+    "raw_mae": 11.539854859625713,
+    "raw_rmse": 22.31767793748519,
+    "scale_normalized_mae": 0.06190909259455855
+  },
+  {
+    "scope_id": "kospo:5ea8487005414904ab5ebd06",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2856,
+    "raw_mae": 12.01868394261649,
+    "raw_rmse": 21.833857143762522,
+    "scale_normalized_mae": 0.06447791814708417
+  },
+  {
+    "scope_id": "kospo:5ea8487005414904ab5ebd06",
+    "model": "풍속강수_RandomForest",
+    "rows": 2856,
+    "raw_mae": 11.98362499828292,
+    "raw_rmse": 21.53906897289462,
+    "scale_normalized_mae": 0.06428983368177532
+  },
+  {
+    "scope_id": "kospo:5ea8487005414904ab5ebd06",
+    "model": "태양주기_Ridge",
+    "rows": 2856,
+    "raw_mae": 14.838296836983423,
+    "raw_rmse": 25.17487745503864,
+    "scale_normalized_mae": 0.07960459676493252
+  },
+  {
+    "scope_id": "kospo:5ea8487005414904ab5ebd06",
+    "model": "온도일사_MLP",
+    "rows": 2856,
+    "raw_mae": 11.339695909800316,
+    "raw_rmse": 21.0123682523835,
+    "scale_normalized_mae": 0.0608352784860532
+  },
+  {
+    "scope_id": "kospo:5ea8487005414904ab5ebd06",
+    "model": "Ver1",
+    "rows": 2856,
+    "raw_mae": 10.701647109139701,
+    "raw_rmse": 20.756906290002505,
+    "scale_normalized_mae": 0.05741226989881814
+  },
+  {
+    "scope_id": "kospo:5ea8487005414904ab5ebd06",
+    "model": "Ver2",
+    "rows": 2856,
+    "raw_mae": 10.615735334695907,
+    "raw_rmse": 20.568084192127515,
+    "scale_normalized_mae": 0.05695136982132997
+  },
+  {
+    "scope_id": "kospo:5ea8487005414904ab5ebd06",
+    "model": "seasonal_baseline",
+    "rows": 2856,
+    "raw_mae": 14.068322641573692,
+    "raw_rmse": 26.115525251911787,
+    "scale_normalized_mae": 0.07547383391402195
+  },
+  {
+    "scope_id": "kospo:6c84adb42035f9f69491a9b5",
+    "model": "일사구름_LightGBM",
+    "rows": 72,
+    "raw_mae": 31.989935978054998,
+    "raw_rmse": 60.55357410872431,
+    "scale_normalized_mae": 0.04914874627896847
+  },
+  {
+    "scope_id": "kospo:6c84adb42035f9f69491a9b5",
+    "model": "예보변화_XGBoost",
+    "rows": 72,
+    "raw_mae": 32.962829788178205,
+    "raw_rmse": 60.642822690263166,
+    "scale_normalized_mae": 0.050643482344177426
+  },
+  {
+    "scope_id": "kospo:6c84adb42035f9f69491a9b5",
+    "model": "온습도_CatBoost",
+    "rows": 72,
+    "raw_mae": 27.779991028606887,
+    "raw_rmse": 58.058588159765264,
+    "scale_normalized_mae": 0.04268066468259416
+  },
+  {
+    "scope_id": "kospo:6c84adb42035f9f69491a9b5",
+    "model": "태양물리_HistGBR",
+    "rows": 72,
+    "raw_mae": 33.26771970450878,
+    "raw_rmse": 60.255948284920855,
+    "scale_normalized_mae": 0.051111909575511275
+  },
+  {
+    "scope_id": "kospo:6c84adb42035f9f69491a9b5",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 72,
+    "raw_mae": 29.783739661239085,
+    "raw_rmse": 58.02599635525744,
+    "scale_normalized_mae": 0.04575918704098925
+  },
+  {
+    "scope_id": "kospo:6c84adb42035f9f69491a9b5",
+    "model": "풍속강수_RandomForest",
+    "rows": 72,
+    "raw_mae": 35.2696553602512,
+    "raw_rmse": 64.40199816247964,
+    "scale_normalized_mae": 0.05418764650972714
+  },
+  {
+    "scope_id": "kospo:6c84adb42035f9f69491a9b5",
+    "model": "태양주기_Ridge",
+    "rows": 72,
+    "raw_mae": 48.691200864315036,
+    "raw_rmse": 82.97866984697328,
+    "scale_normalized_mae": 0.0748082609149383
+  },
+  {
+    "scope_id": "kospo:6c84adb42035f9f69491a9b5",
+    "model": "온도일사_MLP",
+    "rows": 72,
+    "raw_mae": 31.69663246631622,
+    "raw_rmse": 62.901445474811815,
+    "scale_normalized_mae": 0.04869812018546617
+  },
+  {
+    "scope_id": "kospo:6c84adb42035f9f69491a9b5",
+    "model": "Ver1",
+    "rows": 72,
+    "raw_mae": 28.96302869722247,
+    "raw_rmse": 57.97818320843029,
+    "scale_normalized_mae": 0.04449826188732557
+  },
+  {
+    "scope_id": "kospo:6c84adb42035f9f69491a9b5",
+    "model": "Ver2",
+    "rows": 72,
+    "raw_mae": 28.919253109991548,
+    "raw_rmse": 57.57036264961502,
+    "scale_normalized_mae": 0.04443100588432822
+  },
+  {
+    "scope_id": "kospo:6c84adb42035f9f69491a9b5",
+    "model": "seasonal_baseline",
+    "rows": 72,
+    "raw_mae": 36.85750038325321,
+    "raw_rmse": 80.85400304007119,
+    "scale_normalized_mae": 0.056627182250573393
+  },
+  {
+    "scope_id": "kospo:8b3f71f1cd86edbccebb7bfb",
+    "model": "일사구름_LightGBM",
+    "rows": 2856,
+    "raw_mae": 50.26246792616223,
+    "raw_rmse": 95.25271579159637,
+    "scale_normalized_mae": 0.06946167485649839
+  },
+  {
+    "scope_id": "kospo:8b3f71f1cd86edbccebb7bfb",
+    "model": "예보변화_XGBoost",
+    "rows": 2856,
+    "raw_mae": 45.93766670806884,
+    "raw_rmse": 89.2197069313078,
+    "scale_normalized_mae": 0.06348489042021675
+  },
+  {
+    "scope_id": "kospo:8b3f71f1cd86edbccebb7bfb",
+    "model": "온습도_CatBoost",
+    "rows": 2856,
+    "raw_mae": 48.2330729379447,
+    "raw_rmse": 93.2374460159081,
+    "scale_normalized_mae": 0.06665709361241666
+  },
+  {
+    "scope_id": "kospo:8b3f71f1cd86edbccebb7bfb",
+    "model": "태양물리_HistGBR",
+    "rows": 2856,
+    "raw_mae": 49.06016404400371,
+    "raw_rmse": 95.41966580332866,
+    "scale_normalized_mae": 0.0678001161470477
+  },
+  {
+    "scope_id": "kospo:8b3f71f1cd86edbccebb7bfb",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2856,
+    "raw_mae": 52.11531498214083,
+    "raw_rmse": 93.62254502994405,
+    "scale_normalized_mae": 0.072022270566806
+  },
+  {
+    "scope_id": "kospo:8b3f71f1cd86edbccebb7bfb",
+    "model": "풍속강수_RandomForest",
+    "rows": 2856,
+    "raw_mae": 51.6240557178771,
+    "raw_rmse": 91.99842887947179,
+    "scale_normalized_mae": 0.07134336058302529
+  },
+  {
+    "scope_id": "kospo:8b3f71f1cd86edbccebb7bfb",
+    "model": "태양주기_Ridge",
+    "rows": 2856,
+    "raw_mae": 72.48000871257747,
+    "raw_rmse": 114.8366493627966,
+    "scale_normalized_mae": 0.10016584951986936
+  },
+  {
+    "scope_id": "kospo:8b3f71f1cd86edbccebb7bfb",
+    "model": "온도일사_MLP",
+    "rows": 2856,
+    "raw_mae": 51.28810888819647,
+    "raw_rmse": 99.93063543486971,
+    "scale_normalized_mae": 0.07087908912133287
+  },
+  {
+    "scope_id": "kospo:8b3f71f1cd86edbccebb7bfb",
+    "model": "Ver1",
+    "rows": 2856,
+    "raw_mae": 46.13215403137835,
+    "raw_rmse": 89.69916193185507,
+    "scale_normalized_mae": 0.06375366781561408
+  },
+  {
+    "scope_id": "kospo:8b3f71f1cd86edbccebb7bfb",
+    "model": "Ver2",
+    "rows": 2856,
+    "raw_mae": 45.75260616768635,
+    "raw_rmse": 88.96086533347918,
+    "scale_normalized_mae": 0.0632291406408048
+  },
+  {
+    "scope_id": "kospo:8b3f71f1cd86edbccebb7bfb",
+    "model": "seasonal_baseline",
+    "rows": 2856,
+    "raw_mae": 68.75937702919116,
+    "raw_rmse": 126.98282690457813,
+    "scale_normalized_mae": 0.0950240146893189
+  },
+  {
+    "scope_id": "kospo:90df5dadaa9e638bcf6e227a",
+    "model": "일사구름_LightGBM",
+    "rows": 2880,
+    "raw_mae": 57.78651627211131,
+    "raw_rmse": 112.20747048223134,
+    "scale_normalized_mae": 0.05150313393236302
+  },
+  {
+    "scope_id": "kospo:90df5dadaa9e638bcf6e227a",
+    "model": "예보변화_XGBoost",
+    "rows": 2880,
+    "raw_mae": 51.252456542184255,
+    "raw_rmse": 103.3201200789329,
+    "scale_normalized_mae": 0.04567955128536921
+  },
+  {
+    "scope_id": "kospo:90df5dadaa9e638bcf6e227a",
+    "model": "온습도_CatBoost",
+    "rows": 2880,
+    "raw_mae": 55.71207001192209,
+    "raw_rmse": 109.85687565072854,
+    "scale_normalized_mae": 0.049654251347524145
+  },
+  {
+    "scope_id": "kospo:90df5dadaa9e638bcf6e227a",
+    "model": "태양물리_HistGBR",
+    "rows": 2880,
+    "raw_mae": 58.125161533781686,
+    "raw_rmse": 116.10469034450666,
+    "scale_normalized_mae": 0.051804956803726994
+  },
+  {
+    "scope_id": "kospo:90df5dadaa9e638bcf6e227a",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2880,
+    "raw_mae": 62.88572270034549,
+    "raw_rmse": 115.73336203390626,
+    "scale_normalized_mae": 0.05604788119460382
+  },
+  {
+    "scope_id": "kospo:90df5dadaa9e638bcf6e227a",
+    "model": "풍속강수_RandomForest",
+    "rows": 2880,
+    "raw_mae": 62.33470160047576,
+    "raw_rmse": 115.02812020888157,
+    "scale_normalized_mae": 0.05555677504498731
+  },
+  {
+    "scope_id": "kospo:90df5dadaa9e638bcf6e227a",
+    "model": "태양주기_Ridge",
+    "rows": 2880,
+    "raw_mae": 88.20053038358688,
+    "raw_rmse": 144.03364241166912,
+    "scale_normalized_mae": 0.07861009838109348
+  },
+  {
+    "scope_id": "kospo:90df5dadaa9e638bcf6e227a",
+    "model": "온도일사_MLP",
+    "rows": 2880,
+    "raw_mae": 60.872035801758365,
+    "raw_rmse": 113.88870536929818,
+    "scale_normalized_mae": 0.05425315133846557
+  },
+  {
+    "scope_id": "kospo:90df5dadaa9e638bcf6e227a",
+    "model": "Ver1",
+    "rows": 2880,
+    "raw_mae": 53.25866024490514,
+    "raw_rmse": 105.89434352936365,
+    "scale_normalized_mae": 0.04746761162647516
+  },
+  {
+    "scope_id": "kospo:90df5dadaa9e638bcf6e227a",
+    "model": "Ver2",
+    "rows": 2880,
+    "raw_mae": 52.447349738818055,
+    "raw_rmse": 104.68646333903877,
+    "scale_normalized_mae": 0.04674451848379506
+  },
+  {
+    "scope_id": "kospo:90df5dadaa9e638bcf6e227a",
+    "model": "seasonal_baseline",
+    "rows": 2880,
+    "raw_mae": 87.7379130187257,
+    "raw_rmse": 158.61946225014543,
+    "scale_normalized_mae": 0.07819778343914947
+  },
+  {
+    "scope_id": "kospo:916b948605a3e0c8c1ebfe7b",
+    "model": "일사구름_LightGBM",
+    "rows": 2856,
+    "raw_mae": 39.44741448684487,
+    "raw_rmse": 72.51080269230378,
+    "scale_normalized_mae": 0.0654100066572431
+  },
+  {
+    "scope_id": "kospo:916b948605a3e0c8c1ebfe7b",
+    "model": "예보변화_XGBoost",
+    "rows": 2856,
+    "raw_mae": 35.57747632279258,
+    "raw_rmse": 66.59096501519848,
+    "scale_normalized_mae": 0.05899304158192249
+  },
+  {
+    "scope_id": "kospo:916b948605a3e0c8c1ebfe7b",
+    "model": "온습도_CatBoost",
+    "rows": 2856,
+    "raw_mae": 35.848751118973716,
+    "raw_rmse": 70.60358840745752,
+    "scale_normalized_mae": 0.05944285778546779
+  },
+  {
+    "scope_id": "kospo:916b948605a3e0c8c1ebfe7b",
+    "model": "태양물리_HistGBR",
+    "rows": 2856,
+    "raw_mae": 37.97992571526168,
+    "raw_rmse": 71.90778528568734,
+    "scale_normalized_mae": 0.06297667987100475
+  },
+  {
+    "scope_id": "kospo:916b948605a3e0c8c1ebfe7b",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2856,
+    "raw_mae": 36.702660498116956,
+    "raw_rmse": 67.62404334246675,
+    "scale_normalized_mae": 0.06085877360405885
+  },
+  {
+    "scope_id": "kospo:916b948605a3e0c8c1ebfe7b",
+    "model": "풍속강수_RandomForest",
+    "rows": 2856,
+    "raw_mae": 36.87468015218072,
+    "raw_rmse": 67.38941324093736,
+    "scale_normalized_mae": 0.061144009198428155
+  },
+  {
+    "scope_id": "kospo:916b948605a3e0c8c1ebfe7b",
+    "model": "태양주기_Ridge",
+    "rows": 2856,
+    "raw_mae": 45.094695936224774,
+    "raw_rmse": 76.70200548559912,
+    "scale_normalized_mae": 0.07477408595127263
+  },
+  {
+    "scope_id": "kospo:916b948605a3e0c8c1ebfe7b",
+    "model": "온도일사_MLP",
+    "rows": 2856,
+    "raw_mae": 35.850684312113955,
+    "raw_rmse": 70.04275657165628,
+    "scale_normalized_mae": 0.059446063323215136
+  },
+  {
+    "scope_id": "kospo:916b948605a3e0c8c1ebfe7b",
+    "model": "Ver1",
+    "rows": 2856,
+    "raw_mae": 34.440655877077724,
+    "raw_rmse": 66.75707939797329,
+    "scale_normalized_mae": 0.05710801479652705
+  },
+  {
+    "scope_id": "kospo:916b948605a3e0c8c1ebfe7b",
+    "model": "Ver2",
+    "rows": 2856,
+    "raw_mae": 34.14156932793527,
+    "raw_rmse": 66.11329729923776,
+    "scale_normalized_mae": 0.05661208233998991
+  },
+  {
+    "scope_id": "kospo:916b948605a3e0c8c1ebfe7b",
+    "model": "seasonal_baseline",
+    "rows": 2856,
+    "raw_mae": 45.15711681870252,
+    "raw_rmse": 84.1706229514242,
+    "scale_normalized_mae": 0.07487758957480624
+  },
+  {
+    "scope_id": "kospo:9c448d1d39d37f94ac2807c5",
+    "model": "일사구름_LightGBM",
+    "rows": 2856,
+    "raw_mae": 17.341758830070447,
+    "raw_rmse": 32.68597086495304,
+    "scale_normalized_mae": 0.06296934941928267
+  },
+  {
+    "scope_id": "kospo:9c448d1d39d37f94ac2807c5",
+    "model": "예보변화_XGBoost",
+    "rows": 2856,
+    "raw_mae": 15.363210884093697,
+    "raw_rmse": 30.255730595759918,
+    "scale_normalized_mae": 0.055785079462940076
+  },
+  {
+    "scope_id": "kospo:9c448d1d39d37f94ac2807c5",
+    "model": "온습도_CatBoost",
+    "rows": 2856,
+    "raw_mae": 16.06670464830454,
+    "raw_rmse": 31.749500367416108,
+    "scale_normalized_mae": 0.058339523051214745
+  },
+  {
+    "scope_id": "kospo:9c448d1d39d37f94ac2807c5",
+    "model": "태양물리_HistGBR",
+    "rows": 2856,
+    "raw_mae": 17.020937639913612,
+    "raw_rmse": 32.70966786208478,
+    "scale_normalized_mae": 0.06180442135044885
+  },
+  {
+    "scope_id": "kospo:9c448d1d39d37f94ac2807c5",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2856,
+    "raw_mae": 18.025929805058997,
+    "raw_rmse": 32.50916516220219,
+    "scale_normalized_mae": 0.06545363037421568
+  },
+  {
+    "scope_id": "kospo:9c448d1d39d37f94ac2807c5",
+    "model": "풍속강수_RandomForest",
+    "rows": 2856,
+    "raw_mae": 17.94303889959692,
+    "raw_rmse": 32.19778789283093,
+    "scale_normalized_mae": 0.06515264669425172
+  },
+  {
+    "scope_id": "kospo:9c448d1d39d37f94ac2807c5",
+    "model": "태양주기_Ridge",
+    "rows": 2856,
+    "raw_mae": 22.83575653170838,
+    "raw_rmse": 37.691758182480555,
+    "scale_normalized_mae": 0.08291850592486703
+  },
+  {
+    "scope_id": "kospo:9c448d1d39d37f94ac2807c5",
+    "model": "온도일사_MLP",
+    "rows": 2856,
+    "raw_mae": 17.06447518862137,
+    "raw_rmse": 32.32373153543737,
+    "scale_normalized_mae": 0.06196250976260483
+  },
+  {
+    "scope_id": "kospo:9c448d1d39d37f94ac2807c5",
+    "model": "Ver1",
+    "rows": 2856,
+    "raw_mae": 15.456757863857648,
+    "raw_rmse": 30.427214794565373,
+    "scale_normalized_mae": 0.05612475622315777
+  },
+  {
+    "scope_id": "kospo:9c448d1d39d37f94ac2807c5",
+    "model": "Ver2",
+    "rows": 2856,
+    "raw_mae": 15.350914835411968,
+    "raw_rmse": 30.18563204037497,
+    "scale_normalized_mae": 0.05574043150113279
+  },
+  {
+    "scope_id": "kospo:9c448d1d39d37f94ac2807c5",
+    "model": "seasonal_baseline",
+    "rows": 2856,
+    "raw_mae": 22.121618870681417,
+    "raw_rmse": 40.01391034698974,
+    "scale_normalized_mae": 0.08032541347378874
+  },
+  {
+    "scope_id": "kospo:b50e35261208de47a21dbca2",
+    "model": "일사구름_LightGBM",
+    "rows": 72,
+    "raw_mae": 53.7812491944205,
+    "raw_rmse": 96.41404436558173,
+    "scale_normalized_mae": 0.0666752529964214
+  },
+  {
+    "scope_id": "kospo:b50e35261208de47a21dbca2",
+    "model": "예보변화_XGBoost",
+    "rows": 72,
+    "raw_mae": 49.82612626718109,
+    "raw_rmse": 90.03108725784966,
+    "scale_normalized_mae": 0.0617718930753396
+  },
+  {
+    "scope_id": "kospo:b50e35261208de47a21dbca2",
+    "model": "온습도_CatBoost",
+    "rows": 72,
+    "raw_mae": 57.92394436737633,
+    "raw_rmse": 108.99134149040772,
+    "scale_normalized_mae": 0.07181115543233096
+  },
+  {
+    "scope_id": "kospo:b50e35261208de47a21dbca2",
+    "model": "태양물리_HistGBR",
+    "rows": 72,
+    "raw_mae": 55.427931701357785,
+    "raw_rmse": 99.19386177225095,
+    "scale_normalized_mae": 0.06871672608229043
+  },
+  {
+    "scope_id": "kospo:b50e35261208de47a21dbca2",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 72,
+    "raw_mae": 52.06281329003693,
+    "raw_rmse": 92.11916342580125,
+    "scale_normalized_mae": 0.06454482370370063
+  },
+  {
+    "scope_id": "kospo:b50e35261208de47a21dbca2",
+    "model": "풍속강수_RandomForest",
+    "rows": 72,
+    "raw_mae": 53.52245744175107,
+    "raw_rmse": 95.66363522802031,
+    "scale_normalized_mae": 0.06635441616497771
+  },
+  {
+    "scope_id": "kospo:b50e35261208de47a21dbca2",
+    "model": "태양주기_Ridge",
+    "rows": 72,
+    "raw_mae": 67.33153403045799,
+    "raw_rmse": 112.13326701650595,
+    "scale_normalized_mae": 0.08347420584986501
+  },
+  {
+    "scope_id": "kospo:b50e35261208de47a21dbca2",
+    "model": "온도일사_MLP",
+    "rows": 72,
+    "raw_mae": 53.11921374399021,
+    "raw_rmse": 114.09835349265776,
+    "scale_normalized_mae": 0.06585449517076236
+  },
+  {
+    "scope_id": "kospo:b50e35261208de47a21dbca2",
+    "model": "Ver1",
+    "rows": 72,
+    "raw_mae": 49.40705413031953,
+    "raw_rmse": 90.49770993046903,
+    "scale_normalized_mae": 0.061252348788668504
+  },
+  {
+    "scope_id": "kospo:b50e35261208de47a21dbca2",
+    "model": "Ver2",
+    "rows": 72,
+    "raw_mae": 49.63893875984044,
+    "raw_rmse": 90.62289839816613,
+    "scale_normalized_mae": 0.061539827539550555
+  },
+  {
+    "scope_id": "kospo:b50e35261208de47a21dbca2",
+    "model": "seasonal_baseline",
+    "rows": 72,
+    "raw_mae": 70.33866074219935,
+    "raw_rmse": 134.47580843131175,
+    "scale_normalized_mae": 0.08720228835633183
+  },
+  {
+    "scope_id": "kospo:b7bdf25d8db97b54e2228419",
+    "model": "일사구름_LightGBM",
+    "rows": 2856,
+    "raw_mae": 27.651223538116955,
+    "raw_rmse": 52.96192225231267,
+    "scale_normalized_mae": 0.06347337167272947
+  },
+  {
+    "scope_id": "kospo:b7bdf25d8db97b54e2228419",
+    "model": "예보변화_XGBoost",
+    "rows": 2856,
+    "raw_mae": 24.412375561269975,
+    "raw_rmse": 48.83193677696804,
+    "scale_normalized_mae": 0.05603859754266303
+  },
+  {
+    "scope_id": "kospo:b7bdf25d8db97b54e2228419",
+    "model": "온습도_CatBoost",
+    "rows": 2856,
+    "raw_mae": 26.331603080338052,
+    "raw_rmse": 52.30504869680625,
+    "scale_normalized_mae": 0.060444183482627346
+  },
+  {
+    "scope_id": "kospo:b7bdf25d8db97b54e2228419",
+    "model": "태양물리_HistGBR",
+    "rows": 2856,
+    "raw_mae": 28.079617138489546,
+    "raw_rmse": 53.645821021114834,
+    "scale_normalized_mae": 0.06445674899710663
+  },
+  {
+    "scope_id": "kospo:b7bdf25d8db97b54e2228419",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2856,
+    "raw_mae": 28.731552979350404,
+    "raw_rmse": 52.681072604826504,
+    "scale_normalized_mae": 0.06595326743784369
+  },
+  {
+    "scope_id": "kospo:b7bdf25d8db97b54e2228419",
+    "model": "풍속강수_RandomForest",
+    "rows": 2856,
+    "raw_mae": 28.583676451227507,
+    "raw_rmse": 52.019807499699446,
+    "scale_normalized_mae": 0.06561381693149346
+  },
+  {
+    "scope_id": "kospo:b7bdf25d8db97b54e2228419",
+    "model": "태양주기_Ridge",
+    "rows": 2856,
+    "raw_mae": 36.69353454062094,
+    "raw_rmse": 61.22331290735189,
+    "scale_normalized_mae": 0.08422999266822238
+  },
+  {
+    "scope_id": "kospo:b7bdf25d8db97b54e2228419",
+    "model": "온도일사_MLP",
+    "rows": 2856,
+    "raw_mae": 27.5424874344701,
+    "raw_rmse": 52.31504130297536,
+    "scale_normalized_mae": 0.06322376799383594
+  },
+  {
+    "scope_id": "kospo:b7bdf25d8db97b54e2228419",
+    "model": "Ver1",
+    "rows": 2856,
+    "raw_mae": 25.363307524706777,
+    "raw_rmse": 49.86927359203881,
+    "scale_normalized_mae": 0.058221461453458814
+  },
+  {
+    "scope_id": "kospo:b7bdf25d8db97b54e2228419",
+    "model": "Ver2",
+    "rows": 2856,
+    "raw_mae": 25.1870625969259,
+    "raw_rmse": 49.512261944160535,
+    "scale_normalized_mae": 0.05781689129796288
+  },
+  {
+    "scope_id": "kospo:b7bdf25d8db97b54e2228419",
+    "model": "seasonal_baseline",
+    "rows": 2856,
+    "raw_mae": 35.187129921249586,
+    "raw_rmse": 64.66332442005431,
+    "scale_normalized_mae": 0.08077204151596803
+  },
+  {
+    "scope_id": "kospo:d0de2550a57ad82127d50acc",
+    "model": "일사구름_LightGBM",
+    "rows": 2856,
+    "raw_mae": 140.2515378243251,
+    "raw_rmse": 269.6940852508291,
+    "scale_normalized_mae": 0.12161943966729545
+  },
+  {
+    "scope_id": "kospo:d0de2550a57ad82127d50acc",
+    "model": "예보변화_XGBoost",
+    "rows": 2856,
+    "raw_mae": 124.76055143165343,
+    "raw_rmse": 257.51395603962436,
+    "scale_normalized_mae": 0.10818639562231479
+  },
+  {
+    "scope_id": "kospo:d0de2550a57ad82127d50acc",
+    "model": "온습도_CatBoost",
+    "rows": 2856,
+    "raw_mae": 119.87537141726617,
+    "raw_rmse": 254.46226265124858,
+    "scale_normalized_mae": 0.10395020067400812
+  },
+  {
+    "scope_id": "kospo:d0de2550a57ad82127d50acc",
+    "model": "태양물리_HistGBR",
+    "rows": 2856,
+    "raw_mae": 124.01074801473705,
+    "raw_rmse": 257.6807758443251,
+    "scale_normalized_mae": 0.10753620188582817
+  },
+  {
+    "scope_id": "kospo:d0de2550a57ad82127d50acc",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2856,
+    "raw_mae": 154.69765703543666,
+    "raw_rmse": 281.4664228064933,
+    "scale_normalized_mae": 0.13414642476191177
+  },
+  {
+    "scope_id": "kospo:d0de2550a57ad82127d50acc",
+    "model": "풍속강수_RandomForest",
+    "rows": 2856,
+    "raw_mae": 173.49623264822532,
+    "raw_rmse": 308.5092508753448,
+    "scale_normalized_mae": 0.15044765231375765
+  },
+  {
+    "scope_id": "kospo:d0de2550a57ad82127d50acc",
+    "model": "태양주기_Ridge",
+    "rows": 2856,
+    "raw_mae": 192.80866923817152,
+    "raw_rmse": 335.8231657193295,
+    "scale_normalized_mae": 0.16719447557940645
+  },
+  {
+    "scope_id": "kospo:d0de2550a57ad82127d50acc",
+    "model": "온도일사_MLP",
+    "rows": 2856,
+    "raw_mae": 123.47040203272566,
+    "raw_rmse": 253.62476520367164,
+    "scale_normalized_mae": 0.10706763963989391
+  },
+  {
+    "scope_id": "kospo:d0de2550a57ad82127d50acc",
+    "model": "Ver1",
+    "rows": 2856,
+    "raw_mae": 122.69656447288068,
+    "raw_rmse": 263.92801232965917,
+    "scale_normalized_mae": 0.10639660464176263
+  },
+  {
+    "scope_id": "kospo:d0de2550a57ad82127d50acc",
+    "model": "Ver2",
+    "rows": 2856,
+    "raw_mae": 121.40173662981093,
+    "raw_rmse": 265.09491526817175,
+    "scale_normalized_mae": 0.1052737917358749
+  },
+  {
+    "scope_id": "kospo:d0de2550a57ad82127d50acc",
+    "model": "seasonal_baseline",
+    "rows": 2856,
+    "raw_mae": 107.34715403083841,
+    "raw_rmse": 199.93666719995554,
+    "scale_normalized_mae": 0.09308632850402221
+  },
+  {
+    "scope_id": "kospo:d413ce39ce5748686dead7a7",
+    "model": "일사구름_LightGBM",
+    "rows": 2856,
+    "raw_mae": 115.94946006235014,
+    "raw_rmse": 226.50578707728863,
+    "scale_normalized_mae": 0.07817520230740975
+  },
+  {
+    "scope_id": "kospo:d413ce39ce5748686dead7a7",
+    "model": "예보변화_XGBoost",
+    "rows": 2856,
+    "raw_mae": 108.28604331767588,
+    "raw_rmse": 219.8955443159829,
+    "scale_normalized_mae": 0.0730083895076024
+  },
+  {
+    "scope_id": "kospo:d413ce39ce5748686dead7a7",
+    "model": "온습도_CatBoost",
+    "rows": 2856,
+    "raw_mae": 112.88170232500758,
+    "raw_rmse": 225.2120972253191,
+    "scale_normalized_mae": 0.07610686510585732
+  },
+  {
+    "scope_id": "kospo:d413ce39ce5748686dead7a7",
+    "model": "태양물리_HistGBR",
+    "rows": 2856,
+    "raw_mae": 114.84933792885951,
+    "raw_rmse": 227.68192697649076,
+    "scale_normalized_mae": 0.07743348026487291
+  },
+  {
+    "scope_id": "kospo:d413ce39ce5748686dead7a7",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2856,
+    "raw_mae": 124.32204125427036,
+    "raw_rmse": 228.58086960314463,
+    "scale_normalized_mae": 0.0838201464767195
+  },
+  {
+    "scope_id": "kospo:d413ce39ce5748686dead7a7",
+    "model": "풍속강수_RandomForest",
+    "rows": 2856,
+    "raw_mae": 122.11790434268063,
+    "raw_rmse": 222.62016822457815,
+    "scale_normalized_mae": 0.08233407790094432
+  },
+  {
+    "scope_id": "kospo:d413ce39ce5748686dead7a7",
+    "model": "태양주기_Ridge",
+    "rows": 2856,
+    "raw_mae": 158.11658798508586,
+    "raw_rmse": 252.89838019320996,
+    "scale_normalized_mae": 0.10660503504927579
+  },
+  {
+    "scope_id": "kospo:d413ce39ce5748686dead7a7",
+    "model": "온도일사_MLP",
+    "rows": 2856,
+    "raw_mae": 125.28050842875993,
+    "raw_rmse": 233.51486076389506,
+    "scale_normalized_mae": 0.08446636220925022
+  },
+  {
+    "scope_id": "kospo:d413ce39ce5748686dead7a7",
+    "model": "Ver1",
+    "rows": 2856,
+    "raw_mae": 108.9194215263349,
+    "raw_rmse": 218.45688719457468,
+    "scale_normalized_mae": 0.07343542443792805
+  },
+  {
+    "scope_id": "kospo:d413ce39ce5748686dead7a7",
+    "model": "Ver2",
+    "rows": 2856,
+    "raw_mae": 107.81197529345796,
+    "raw_rmse": 217.31936510149995,
+    "scale_normalized_mae": 0.07268876435643067
+  },
+  {
+    "scope_id": "kospo:d413ce39ce5748686dead7a7",
+    "model": "seasonal_baseline",
+    "rows": 2856,
+    "raw_mae": 146.51992201801056,
+    "raw_rmse": 273.91780207344107,
+    "scale_normalized_mae": 0.09878635519013657
+  },
+  {
+    "scope_id": "kospo:db953f46bedfe20cae2e6630",
+    "model": "일사구름_LightGBM",
+    "rows": 2856,
+    "raw_mae": 7.461653023630762,
+    "raw_rmse": 13.78538897975247,
+    "scale_normalized_mae": 0.05551825166391936
+  },
+  {
+    "scope_id": "kospo:db953f46bedfe20cae2e6630",
+    "model": "예보변화_XGBoost",
+    "rows": 2856,
+    "raw_mae": 6.73581029143232,
+    "raw_rmse": 12.775343123238905,
+    "scale_normalized_mae": 0.050117636096966664
+  },
+  {
+    "scope_id": "kospo:db953f46bedfe20cae2e6630",
+    "model": "온습도_CatBoost",
+    "rows": 2856,
+    "raw_mae": 8.425115467160028,
+    "raw_rmse": 15.369417327362136,
+    "scale_normalized_mae": 0.06268687103541687
+  },
+  {
+    "scope_id": "kospo:db953f46bedfe20cae2e6630",
+    "model": "태양물리_HistGBR",
+    "rows": 2856,
+    "raw_mae": 6.949838102709424,
+    "raw_rmse": 13.39141166940586,
+    "scale_normalized_mae": 0.051710104930873683
+  },
+  {
+    "scope_id": "kospo:db953f46bedfe20cae2e6630",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2856,
+    "raw_mae": 11.231211514151397,
+    "raw_rmse": 18.358658525752396,
+    "scale_normalized_mae": 0.08356556186124552
+  },
+  {
+    "scope_id": "kospo:db953f46bedfe20cae2e6630",
+    "model": "풍속강수_RandomForest",
+    "rows": 2856,
+    "raw_mae": 12.363091960799107,
+    "raw_rmse": 20.013097500363067,
+    "scale_normalized_mae": 0.09198729137499335
+  },
+  {
+    "scope_id": "kospo:db953f46bedfe20cae2e6630",
+    "model": "태양주기_Ridge",
+    "rows": 2856,
+    "raw_mae": 10.607273351729418,
+    "raw_rmse": 17.567093197873444,
+    "scale_normalized_mae": 0.07892316481941532
+  },
+  {
+    "scope_id": "kospo:db953f46bedfe20cae2e6630",
+    "model": "온도일사_MLP",
+    "rows": 2856,
+    "raw_mae": 7.593972553449519,
+    "raw_rmse": 13.811649127078464,
+    "scale_normalized_mae": 0.05650277197507082
+  },
+  {
+    "scope_id": "kospo:db953f46bedfe20cae2e6630",
+    "model": "Ver1",
+    "rows": 2856,
+    "raw_mae": 7.906271643168974,
+    "raw_rmse": 14.276703841560604,
+    "scale_normalized_mae": 0.05882642591643582
+  },
+  {
+    "scope_id": "kospo:db953f46bedfe20cae2e6630",
+    "model": "Ver2",
+    "rows": 2856,
+    "raw_mae": 7.812045237540886,
+    "raw_rmse": 14.26120591542624,
+    "scale_normalized_mae": 0.058125336588845875
+  },
+  {
+    "scope_id": "kospo:db953f46bedfe20cae2e6630",
+    "model": "seasonal_baseline",
+    "rows": 2856,
+    "raw_mae": 7.27665625900603,
+    "raw_rmse": 14.779206932790355,
+    "scale_normalized_mae": 0.05414178764141391
+  },
+  {
+    "scope_id": "kospo:e81035ae2ac56894b8f9934b",
+    "model": "일사구름_LightGBM",
+    "rows": 2880,
+    "raw_mae": 5.146951450197302,
+    "raw_rmse": 9.811984673137975,
+    "scale_normalized_mae": 0.05946108422131818
+  },
+  {
+    "scope_id": "kospo:e81035ae2ac56894b8f9934b",
+    "model": "예보변화_XGBoost",
+    "rows": 2880,
+    "raw_mae": 4.485947749063217,
+    "raw_rmse": 8.822426039795243,
+    "scale_normalized_mae": 0.05182471983668227
+  },
+  {
+    "scope_id": "kospo:e81035ae2ac56894b8f9934b",
+    "model": "온습도_CatBoost",
+    "rows": 2880,
+    "raw_mae": 5.720376669752576,
+    "raw_rmse": 10.94887662575747,
+    "scale_normalized_mae": 0.06608568241396229
+  },
+  {
+    "scope_id": "kospo:e81035ae2ac56894b8f9934b",
+    "model": "태양물리_HistGBR",
+    "rows": 2880,
+    "raw_mae": 5.211085522063144,
+    "raw_rmse": 9.992824934066322,
+    "scale_normalized_mae": 0.06020200464490692
+  },
+  {
+    "scope_id": "kospo:e81035ae2ac56894b8f9934b",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2880,
+    "raw_mae": 5.226233624050688,
+    "raw_rmse": 9.703110357765622,
+    "scale_normalized_mae": 0.06037700582313641
+  },
+  {
+    "scope_id": "kospo:e81035ae2ac56894b8f9934b",
+    "model": "풍속강수_RandomForest",
+    "rows": 2880,
+    "raw_mae": 5.215730524945759,
+    "raw_rmse": 9.58272323797083,
+    "scale_normalized_mae": 0.06025566687783917
+  },
+  {
+    "scope_id": "kospo:e81035ae2ac56894b8f9934b",
+    "model": "태양주기_Ridge",
+    "rows": 2880,
+    "raw_mae": 6.907110760527021,
+    "raw_rmse": 11.942763031273685,
+    "scale_normalized_mae": 0.07979564187300163
+  },
+  {
+    "scope_id": "kospo:e81035ae2ac56894b8f9934b",
+    "model": "온도일사_MLP",
+    "rows": 2880,
+    "raw_mae": 4.854223449433513,
+    "raw_rmse": 9.394062540709966,
+    "scale_normalized_mae": 0.05607929123652394
+  },
+  {
+    "scope_id": "kospo:e81035ae2ac56894b8f9934b",
+    "model": "Ver1",
+    "rows": 2880,
+    "raw_mae": 4.671520803161003,
+    "raw_rmse": 9.17797973088725,
+    "scale_normalized_mae": 0.053968585988458904
+  },
+  {
+    "scope_id": "kospo:e81035ae2ac56894b8f9934b",
+    "model": "Ver2",
+    "rows": 2880,
+    "raw_mae": 4.585145048690938,
+    "raw_rmse": 9.035527752094145,
+    "scale_normalized_mae": 0.05297071451814855
+  },
+  {
+    "scope_id": "kospo:e81035ae2ac56894b8f9934b",
+    "model": "seasonal_baseline",
+    "rows": 2880,
+    "raw_mae": 7.19640939336529,
+    "raw_rmse": 13.289817038168499,
+    "scale_normalized_mae": 0.08313781646678939
+  },
+  {
+    "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+    "model": "일사구름_LightGBM",
+    "rows": 2856,
+    "raw_mae": 8.97897542243479,
+    "raw_rmse": 17.122463324913415,
+    "scale_normalized_mae": 0.06038366037776503
+  },
+  {
+    "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+    "model": "예보변화_XGBoost",
+    "rows": 2856,
+    "raw_mae": 8.256677969867745,
+    "raw_rmse": 15.842534736703096,
+    "scale_normalized_mae": 0.055526205933847377
+  },
+  {
+    "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+    "model": "온습도_CatBoost",
+    "rows": 2856,
+    "raw_mae": 9.334235463266364,
+    "raw_rmse": 17.39326885838359,
+    "scale_normalized_mae": 0.06277278615683389
+  },
+  {
+    "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+    "model": "태양물리_HistGBR",
+    "rows": 2856,
+    "raw_mae": 9.21700871582864,
+    "raw_rmse": 17.44875664390722,
+    "scale_normalized_mae": 0.06198443561888911
+  },
+  {
+    "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+    "model": "구름레짐_ExtraTrees",
+    "rows": 2856,
+    "raw_mae": 8.727795296317927,
+    "raw_rmse": 16.115800564331057,
+    "scale_normalized_mae": 0.05869447261240059
+  },
+  {
+    "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+    "model": "풍속강수_RandomForest",
+    "rows": 2856,
+    "raw_mae": 8.653918449823937,
+    "raw_rmse": 16.047000418213397,
+    "scale_normalized_mae": 0.05819765040289468
+  },
+  {
+    "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+    "model": "태양주기_Ridge",
+    "rows": 2856,
+    "raw_mae": 10.359360953937838,
+    "raw_rmse": 17.95130956893853,
+    "scale_normalized_mae": 0.06966676086564434
+  },
+  {
+    "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+    "model": "온도일사_MLP",
+    "rows": 2856,
+    "raw_mae": 10.105270464806086,
+    "raw_rmse": 17.35440066455523,
+    "scale_normalized_mae": 0.06795800089258369
+  },
+  {
+    "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+    "model": "Ver1",
+    "rows": 2856,
+    "raw_mae": 8.52903191396886,
+    "raw_rmse": 16.191535370275165,
+    "scale_normalized_mae": 0.05735778774462451
+  },
+  {
+    "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+    "model": "Ver2",
+    "rows": 2856,
+    "raw_mae": 8.477264798545276,
+    "raw_rmse": 16.08283871634112,
+    "scale_normalized_mae": 0.057009653601316365
+  },
+  {
+    "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+    "model": "seasonal_baseline",
+    "rows": 2856,
+    "raw_mae": 11.620792084608775,
+    "raw_rmse": 20.53706313864462,
+    "scale_normalized_mae": 0.0781498923367537
+  }
+]

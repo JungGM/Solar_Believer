@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "threads": 6,
+  "completed_checkpoints": [
+    "expert3_test",
+    "expert4_test",
+    "expert5_test",
+    "expert6_test",
+    "expert7_test",
+    "expert3_full_20261031",
+    "expert4_full_20261031",
+    "expert5_full_20261031",
+    "expert6_full_20261031",
+    "expert7_full_20261031"
+  ],
+  "test_fit_after_selection": true,
+  "full_fit_after_test_evaluation": true,
+  "command": "python -m scripts.pretrain_solar_final"
+}

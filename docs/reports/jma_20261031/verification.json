@@ -1,0 +1,9 @@
+{
+  "unit_tests": "5 passed",
+  "unique_expert_fit_checkpoints": 48,
+  "chronological_embargo_verified": true,
+  "final_model_hashes_verified": true,
+  "forecast_only_output_rows_per_version": 2256,
+  "prediction_and_weight_checks": "finite, non-negative predictions; weights sum to one",
+  "presentation_figures_visually_reviewed": 3
+}

@@ -1,0 +1,407 @@
+[
+  {
+    "model": "태양물리_HistGBR",
+    "checkpoint": "expert3_oof0",
+    "rows": 1028885,
+    "available_rows": 1028885,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-03-29 09:00:00+00:00",
+    "executor": "parallel CPU helper"
+  },
+  {
+    "model": "태양물리_HistGBR",
+    "checkpoint": "expert3_oof1",
+    "rows": 1105694,
+    "available_rows": 1105694,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-06-28 10:00:00+00:00",
+    "executor": "parallel CPU helper"
+  },
+  {
+    "model": "태양물리_HistGBR",
+    "checkpoint": "expert3_oof2",
+    "rows": 1180953,
+    "available_rows": 1180953,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-09-28 08:00:00+00:00",
+    "executor": "parallel CPU helper"
+  },
+  {
+    "model": "태양물리_HistGBR",
+    "checkpoint": "expert3_selection",
+    "rows": 1234276,
+    "available_rows": 1234276,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-12-29 08:00:00+00:00",
+    "executor": "parallel CPU helper"
+  },
+  {
+    "model": "구름레짐_ExtraTrees",
+    "checkpoint": "expert4_oof0",
+    "rows": 220000,
+    "available_rows": 1028885,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-03-29 09:00:00+00:00",
+    "executor": "parallel CPU helper"
+  },
+  {
+    "model": "구름레짐_ExtraTrees",
+    "checkpoint": "expert4_oof1",
+    "rows": 220000,
+    "available_rows": 1105694,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-06-28 10:00:00+00:00",
+    "executor": "parallel CPU helper"
+  },
+  {
+    "model": "구름레짐_ExtraTrees",
+    "checkpoint": "expert4_oof2",
+    "rows": 220000,
+    "available_rows": 1180953,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-09-28 08:00:00+00:00",
+    "executor": "parallel CPU helper"
+  },
+  {
+    "model": "구름레짐_ExtraTrees",
+    "checkpoint": "expert4_selection",
+    "rows": 220000,
+    "available_rows": 1234276,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-12-29 07:00:00+00:00"
+  },
+  {
+    "model": "풍속강수_RandomForest",
+    "checkpoint": "expert5_oof0",
+    "rows": 220000,
+    "available_rows": 1028885,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-03-29 09:00:00+00:00"
+  },
+  {
+    "model": "풍속강수_RandomForest",
+    "checkpoint": "expert5_oof1",
+    "rows": 220000,
+    "available_rows": 1105694,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-06-28 10:00:00+00:00"
+  },
+  {
+    "model": "풍속강수_RandomForest",
+    "checkpoint": "expert5_oof2",
+    "rows": 220000,
+    "available_rows": 1180953,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-09-28 08:00:00+00:00"
+  },
+  {
+    "model": "풍속강수_RandomForest",
+    "checkpoint": "expert5_selection",
+    "rows": 220000,
+    "available_rows": 1234276,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-12-29 07:00:00+00:00",
+    "executor": "parallel CPU helper"
+  },
+  {
+    "model": "태양주기_Ridge",
+    "checkpoint": "expert6_oof0",
+    "rows": 1028885,
+    "available_rows": 1028885,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-03-29 09:00:00+00:00",
+    "executor": "parallel CPU helper"
+  },
+  {
+    "model": "태양물리_HistGBR",
+    "checkpoint": "expert3_test",
+    "rows": 1343594,
+    "available_rows": 1343594,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2026-06-28 10:00:00+00:00",
+    "executor": "parallel final CPU helper",
+    "prerequisite": "stack_selection.json"
+  },
+  {
+    "model": "구름레짐_ExtraTrees",
+    "checkpoint": "expert4_test",
+    "rows": 220000,
+    "available_rows": 1343594,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2026-06-28 10:00:00+00:00"
+  },
+  {
+    "model": "풍속강수_RandomForest",
+    "checkpoint": "expert5_test",
+    "rows": 220000,
+    "available_rows": 1343594,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2026-06-28 10:00:00+00:00"
+  },
+  {
+    "model": "태양주기_Ridge",
+    "checkpoint": "expert6_test",
+    "rows": 1343594,
+    "available_rows": 1343594,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2026-06-28 10:00:00+00:00",
+    "executor": "parallel final CPU helper",
+    "prerequisite": "stack_selection.json"
+  },
+  {
+    "model": "온도일사_MLP",
+    "checkpoint": "expert7_test",
+    "rows": 220000,
+    "available_rows": 1343594,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2026-06-28 10:00:00+00:00",
+    "executor": "parallel final CPU helper",
+    "prerequisite": "stack_selection.json"
+  },
+  {
+    "model": "태양물리_HistGBR",
+    "checkpoint": "expert3_full_20261031",
+    "rows": 1403190,
+    "available_rows": 1403190,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2026-10-31 08:00:00+00:00",
+    "executor": "parallel final CPU helper",
+    "prerequisite": "evaluation.json"
+  },
+  {
+    "model": "구름레짐_ExtraTrees",
+    "checkpoint": "expert4_full_20261031",
+    "rows": 220000,
+    "available_rows": 1403190,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2026-10-31 08:00:00+00:00"
+  },
+  {
+    "model": "풍속강수_RandomForest",
+    "checkpoint": "expert5_full_20261031",
+    "rows": 220000,
+    "available_rows": 1403190,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2026-10-31 08:00:00+00:00"
+  },
+  {
+    "model": "태양주기_Ridge",
+    "checkpoint": "expert6_full_20261031",
+    "rows": 1403190,
+    "available_rows": 1403190,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2026-10-31 08:00:00+00:00",
+    "executor": "parallel final CPU helper",
+    "prerequisite": "evaluation.json"
+  },
+  {
+    "model": "온도일사_MLP",
+    "checkpoint": "expert7_full_20261031",
+    "rows": 220000,
+    "available_rows": 1403190,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2026-10-31 08:00:00+00:00",
+    "executor": "parallel final CPU helper",
+    "prerequisite": "evaluation.json"
+  },
+  {
+    "model": "일사구름_LightGBM",
+    "checkpoint": "expert0_oof0",
+    "rows": 1028885,
+    "available_rows": 1028885,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-03-29 09:00:00+00:00"
+  },
+  {
+    "model": "일사구름_LightGBM",
+    "checkpoint": "expert0_oof1",
+    "rows": 1105694,
+    "available_rows": 1105694,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-06-28 10:00:00+00:00"
+  },
+  {
+    "model": "일사구름_LightGBM",
+    "checkpoint": "expert0_oof2",
+    "rows": 1180953,
+    "available_rows": 1180953,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-09-28 08:00:00+00:00"
+  },
+  {
+    "model": "일사구름_LightGBM",
+    "checkpoint": "expert0_selection",
+    "rows": 1234276,
+    "available_rows": 1234276,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-12-29 08:00:00+00:00"
+  },
+  {
+    "model": "예보변화_XGBoost",
+    "checkpoint": "expert1_oof0",
+    "rows": 1028885,
+    "available_rows": 1028885,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-03-29 09:00:00+00:00"
+  },
+  {
+    "model": "예보변화_XGBoost",
+    "checkpoint": "expert1_oof1",
+    "rows": 1105694,
+    "available_rows": 1105694,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-06-28 10:00:00+00:00"
+  },
+  {
+    "model": "예보변화_XGBoost",
+    "checkpoint": "expert1_oof2",
+    "rows": 1180953,
+    "available_rows": 1180953,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-09-28 08:00:00+00:00"
+  },
+  {
+    "model": "예보변화_XGBoost",
+    "checkpoint": "expert1_selection",
+    "rows": 1234276,
+    "available_rows": 1234276,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-12-29 08:00:00+00:00"
+  },
+  {
+    "model": "온습도_CatBoost",
+    "checkpoint": "expert2_oof0",
+    "rows": 1028885,
+    "available_rows": 1028885,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-03-29 09:00:00+00:00"
+  },
+  {
+    "model": "온습도_CatBoost",
+    "checkpoint": "expert2_oof1",
+    "rows": 1105694,
+    "available_rows": 1105694,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-06-28 10:00:00+00:00"
+  },
+  {
+    "model": "온습도_CatBoost",
+    "checkpoint": "expert2_oof2",
+    "rows": 1180953,
+    "available_rows": 1180953,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-09-28 08:00:00+00:00"
+  },
+  {
+    "model": "온습도_CatBoost",
+    "checkpoint": "expert2_selection",
+    "rows": 1234276,
+    "available_rows": 1234276,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-12-29 08:00:00+00:00"
+  },
+  {
+    "model": "태양주기_Ridge",
+    "checkpoint": "expert6_oof1",
+    "rows": 1105694,
+    "available_rows": 1105694,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-06-28 10:00:00+00:00"
+  },
+  {
+    "model": "태양주기_Ridge",
+    "checkpoint": "expert6_oof2",
+    "rows": 1180953,
+    "available_rows": 1180953,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-09-28 08:00:00+00:00"
+  },
+  {
+    "model": "태양주기_Ridge",
+    "checkpoint": "expert6_selection",
+    "rows": 1234276,
+    "available_rows": 1234276,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-12-29 08:00:00+00:00"
+  },
+  {
+    "model": "온도일사_MLP",
+    "checkpoint": "expert7_oof0",
+    "rows": 220000,
+    "available_rows": 1028885,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-03-29 09:00:00+00:00"
+  },
+  {
+    "model": "온도일사_MLP",
+    "checkpoint": "expert7_oof1",
+    "rows": 220000,
+    "available_rows": 1105694,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-06-28 10:00:00+00:00"
+  },
+  {
+    "model": "온도일사_MLP",
+    "checkpoint": "expert7_oof2",
+    "rows": 220000,
+    "available_rows": 1180953,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-09-28 08:00:00+00:00"
+  },
+  {
+    "model": "온도일사_MLP",
+    "checkpoint": "expert7_selection",
+    "rows": 220000,
+    "available_rows": 1234276,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2025-12-29 07:00:00+00:00"
+  },
+  {
+    "model": "일사구름_LightGBM",
+    "checkpoint": "expert0_test",
+    "rows": 1343594,
+    "available_rows": 1343594,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2026-06-28 10:00:00+00:00"
+  },
+  {
+    "model": "예보변화_XGBoost",
+    "checkpoint": "expert1_test",
+    "rows": 1343594,
+    "available_rows": 1343594,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2026-06-28 10:00:00+00:00"
+  },
+  {
+    "model": "온습도_CatBoost",
+    "checkpoint": "expert2_test",
+    "rows": 1343594,
+    "available_rows": 1343594,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2026-06-28 10:00:00+00:00"
+  },
+  {
+    "model": "일사구름_LightGBM",
+    "checkpoint": "expert0_full_20261031",
+    "rows": 1403190,
+    "available_rows": 1403190,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2026-10-31 08:00:00+00:00"
+  },
+  {
+    "model": "예보변화_XGBoost",
+    "checkpoint": "expert1_full_20261031",
+    "rows": 1403190,
+    "available_rows": 1403190,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2026-10-31 08:00:00+00:00"
+  },
+  {
+    "model": "온습도_CatBoost",
+    "checkpoint": "expert2_full_20261031",
+    "rows": 1403190,
+    "available_rows": 1403190,
+    "train_start": "2021-12-31 23:00:00+00:00",
+    "train_end": "2026-10-31 08:00:00+00:00"
+  }
+]

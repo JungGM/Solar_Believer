@@ -138,7 +138,7 @@ def features(frame):
     """Target-free engineering, suitable for historical fixed-lead inference."""
     import pvlib
 
-    out = frame[["latitude", "longitude"] + [f"jma{d}_{v}" for d in (1, 2) for v in WEATHER]].copy()
+    out = frame[["latitude", "longitude"] + [f"jma{d}_{v}" for d in (1, 2) for v in WEATHER]].copy().astype("float32")
     midpoint = frame.target_start + pd.Timedelta(minutes=30)
     local = midpoint.dt.tz_convert("Asia/Seoul")
     hour = local.dt.hour + .5

@@ -1,0 +1,19 @@
+{
+  "period": "untouched 2026-07-01/2026-10-31 test",
+  "models": [
+    "일사구름_LightGBM",
+    "예보변화_XGBoost",
+    "온습도_CatBoost",
+    "태양물리_HistGBR",
+    "구름레짐_ExtraTrees",
+    "풍속강수_RandomForest",
+    "태양주기_Ridge",
+    "온도일사_MLP"
+  ],
+  "equal_weight_daylight_scale_normalized_mae": 0.12963913895210583,
+  "dynamic_versions": {
+    "Ver1": 0.12086227536201477,
+    "Ver2": 0.115964375436306
+  },
+  "note": "same eight expert predictions, same evaluation rows; equal mean requires no fitting"
+}

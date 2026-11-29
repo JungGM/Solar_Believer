@@ -1,0 +1,27 @@
+{
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10",
+    "lightgbm": "4.7.0",
+    "optuna": "5.1.0",
+    "pvlib": "0.16.1",
+    "joblib": "1.6.0",
+    "pyarrow": "26.0.1"
+  },
+  "command": "python -m scripts.train_solar_jma --output artifacts/jma_20261031 --trials 4",
+  "threads": 6,
+  "tuning_rows": 140000,
+  "forest_mlp_rows": 220000,
+  "git_head_before_run": "5f59eda6193346ade53175d52858922ca7ae0d2e",
+  "training_code_sha256": {
+    "scripts/solar_dataset.py": "1bcc59c04ecf39482f91a076a3e9c3f79f780f693d0a86507f3de58a479b78a7",
+    "scripts/solar_experts.py": "5667c4b6e6cdde824a874ced22f085af6a09546de34df2f4fe3dc7d6e221697d",
+    "scripts/train_solar_jma.py": "ab20618a92ee4c5167a79c55f0c6a7fe0e1e0b8ee3b8e1874fdb88020f655aeb",
+    "scripts/pretrain_solar_experts.py": "bb2b2cbba4276b8fc6cea7c03625a90fb7cbb7b34399aacfd0629ee827688c68",
+    "scripts/pretrain_solar_final.py": "d31d3a493fd2f51152cef7e6ac4f0bc92f07954ba125b4376f28de9a3621685f",
+    "scripts/predict_solar_jma.py": "3f91c1ecb4775aa09e60e289dd493c427953a9f48093259b4284ea3474f1547c"
+  }
+}

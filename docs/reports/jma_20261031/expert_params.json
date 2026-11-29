@@ -1,0 +1,323 @@
+{
+  "일사구름_LightGBM": {
+    "params": {
+      "iterations": 350,
+      "depth": 8,
+      "learning_rate": 0.07881419922251147,
+      "l2": 3.8305503538856813,
+      "leaves": 28
+    },
+    "validation_mae": 0.14469240605831146,
+    "trials": [
+      {
+        "number": 0,
+        "params": {
+          "iterations": 350,
+          "depth": 8,
+          "learning_rate": 0.07881419922251147,
+          "l2": 3.8305503538856813,
+          "leaves": 28
+        },
+        "score": 0.14469240605831146
+      },
+      {
+        "number": 1,
+        "params": {
+          "iterations": 250,
+          "depth": 4,
+          "learning_rate": 0.09727806381945134,
+          "l2": 3.862689194653676,
+          "leaves": 57
+        },
+        "score": 0.15957611799240112
+      },
+      {
+        "number": 2,
+        "params": {
+          "iterations": 180,
+          "depth": 8,
+          "learning_rate": 0.09226442156019289,
+          "l2": 1.0294864098843957,
+          "leaves": 29
+        },
+        "score": 0.15211771428585052
+      },
+      {
+        "number": 3,
+        "params": {
+          "iterations": 260,
+          "depth": 5,
+          "learning_rate": 0.056941083846378505,
+          "l2": 2.1727270548647377,
+          "leaves": 35
+        },
+        "score": 0.1611941009759903
+      }
+    ]
+  },
+  "예보변화_XGBoost": {
+    "params": {
+      "iterations": 330,
+      "depth": 8,
+      "learning_rate": 0.07107356986906174,
+      "l2": 3.1501570820537754
+    },
+    "validation_mae": 0.13564975559711456,
+    "trials": [
+      {
+        "number": 0,
+        "params": {
+          "iterations": 230,
+          "depth": 7,
+          "learning_rate": 0.030818495549305328,
+          "l2": 1.1333134570705532
+        },
+        "score": 0.1586916744709015
+      },
+      {
+        "number": 1,
+        "params": {
+          "iterations": 330,
+          "depth": 8,
+          "learning_rate": 0.07107356986906174,
+          "l2": 3.1501570820537754
+        },
+        "score": 0.13564975559711456
+      },
+      {
+        "number": 2,
+        "params": {
+          "iterations": 190,
+          "depth": 7,
+          "learning_rate": 0.046451126207818785,
+          "l2": 7.65051816314874
+        },
+        "score": 0.1545964479446411
+      },
+      {
+        "number": 3,
+        "params": {
+          "iterations": 300,
+          "depth": 4,
+          "learning_rate": 0.09735018948250455,
+          "l2": 1.0603680464733771
+        },
+        "score": 0.15442538261413574
+      }
+    ]
+  },
+  "온습도_CatBoost": {
+    "params": {
+      "iterations": 420,
+      "depth": 7,
+      "learning_rate": 0.11279506084830815,
+      "l2": 2.362951184161705
+    },
+    "validation_mae": 0.1334591656923294,
+    "trials": [
+      {
+        "number": 0,
+        "params": {
+          "iterations": 580,
+          "depth": 4,
+          "learning_rate": 0.08039329181391673,
+          "l2": 1.7040151510041421
+        },
+        "score": 0.14107507467269897
+      },
+      {
+        "number": 1,
+        "params": {
+          "iterations": 350,
+          "depth": 7,
+          "learning_rate": 0.04636591954771071,
+          "l2": 2.010110124761375
+        },
+        "score": 0.1387961208820343
+      },
+      {
+        "number": 2,
+        "params": {
+          "iterations": 420,
+          "depth": 7,
+          "learning_rate": 0.11279506084830815,
+          "l2": 2.362951184161705
+        },
+        "score": 0.1334591656923294
+      },
+      {
+        "number": 3,
+        "params": {
+          "iterations": 380,
+          "depth": 4,
+          "learning_rate": 0.035186956495281405,
+          "l2": 12.979929940542473
+        },
+        "score": 0.1521139144897461
+      }
+    ]
+  },
+  "태양물리_HistGBR": {
+    "params": {
+      "iterations": 650,
+      "depth": 6,
+      "learning_rate": 0.06593981247394207,
+      "l2": 1.3076868096173997
+    },
+    "validation_mae": 0.14264610409736633,
+    "trials": [
+      {
+        "number": 0,
+        "params": {
+          "iterations": 650,
+          "depth": 6,
+          "learning_rate": 0.03887527882297354,
+          "l2": 0.650333408931646
+        },
+        "score": 0.1482589691877365
+      },
+      {
+        "number": 1,
+        "params": {
+          "iterations": 390,
+          "depth": 6,
+          "learning_rate": 0.026977095950307152,
+          "l2": 0.8714049411537079
+        },
+        "score": 0.16263431310653687
+      },
+      {
+        "number": 2,
+        "params": {
+          "iterations": 230,
+          "depth": 7,
+          "learning_rate": 0.09576493690742996,
+          "l2": 4.562996212300906
+        },
+        "score": 0.1480497121810913
+      },
+      {
+        "number": 3,
+        "params": {
+          "iterations": 650,
+          "depth": 6,
+          "learning_rate": 0.06593981247394207,
+          "l2": 1.3076868096173997
+        },
+        "score": 0.14264610409736633
+      }
+    ]
+  },
+  "구름레짐_ExtraTrees": {
+    "params": {
+      "trees": 140,
+      "min_leaf": 31,
+      "max_features": 0.5869737003336619,
+      "depth": 21
+    },
+    "validation_mae": 0.16507159173488617,
+    "trials": [
+      {
+        "number": 0,
+        "params": {
+          "trees": 140,
+          "min_leaf": 31,
+          "max_features": 0.5869737003336619,
+          "depth": 21
+        },
+        "score": 0.16507159173488617
+      },
+      {
+        "number": 1,
+        "params": {
+          "trees": 100,
+          "min_leaf": 43,
+          "max_features": 0.47357599659374516,
+          "depth": 17
+        },
+        "score": 0.17453187704086304
+      }
+    ]
+  },
+  "풍속강수_RandomForest": {
+    "params": {
+      "trees": 140,
+      "min_leaf": 37,
+      "max_features": 0.8050590199795609,
+      "depth": 17
+    },
+    "validation_mae": 0.1688123494386673,
+    "trials": [
+      {
+        "number": 0,
+        "params": {
+          "trees": 80,
+          "min_leaf": 44,
+          "max_features": 0.8508040484256085,
+          "depth": 16
+        },
+        "score": 0.1711583435535431
+      },
+      {
+        "number": 1,
+        "params": {
+          "trees": 140,
+          "min_leaf": 37,
+          "max_features": 0.8050590199795609,
+          "depth": 17
+        },
+        "score": 0.1688123494386673
+      }
+    ]
+  },
+  "태양주기_Ridge": {
+    "params": {
+      "alpha": 0.1174792279394454
+    },
+    "validation_mae": 0.2026260793209076,
+    "trials": [
+      {
+        "number": 0,
+        "params": {
+          "alpha": 0.1174792279394454
+        },
+        "score": 0.2026260793209076
+      },
+      {
+        "number": 1,
+        "params": {
+          "alpha": 368.3774766793328
+        },
+        "score": 0.20422111451625824
+      }
+    ]
+  },
+  "온도일사_MLP": {
+    "params": {
+      "alpha": 0.0007435381646572106,
+      "learning_rate": 0.0010570295657709912,
+      "width": 96
+    },
+    "validation_mae": 0.1401146501302719,
+    "trials": [
+      {
+        "number": 0,
+        "params": {
+          "alpha": 9.851280756283389e-05,
+          "learning_rate": 0.0005298867825938933,
+          "width": 32
+        },
+        "score": 0.15272371470928192
+      },
+      {
+        "number": 1,
+        "params": {
+          "alpha": 0.0007435381646572106,
+          "learning_rate": 0.0010570295657709912,
+          "width": 96
+        },
+        "score": 0.1401146501302719
+      }
+    ]
+  }
+}

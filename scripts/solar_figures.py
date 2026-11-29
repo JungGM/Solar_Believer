@@ -132,13 +132,30 @@ def main():
 
     predictions = pd.read_parquet(root / "test_predictions.parquet")
     split = json.loads((root / "split.json").read_text(encoding="utf-8"))
-    frame = pd.read_parquet(root / "snapshot/dataset.parquet", columns=["scope_id", "target_start"])
+    frame = pd.read_parquet(root / "snapshot/dataset.parquet", columns=["scope_id", "target_start", "generation_raw"])
     frame = frame[frame.scope_id.isin(split["scales"])].reset_index(drop=True)
     select = (frame.target_start >= pd.Timestamp("2026-07-01", tz="Asia/Seoul"))
-    elevation = pd.read_parquet(root / "features.parquet", columns=["solar_elevation"]).solar_elevation.to_numpy()[select]
+    all_elevation = pd.read_parquet(root / "features.parquet", columns=["solar_elevation"]).solar_elevation.to_numpy()
+    elevation = all_elevation[select]
+    validation = np.load(root / "oof_selection.npz")
+    validation_indices, validation_pred = validation["selection_indices"], validation["selection"]
+    validation_y = (frame.generation_raw / frame.scope_id.map(split["scales"])).to_numpy()[validation_indices]
+    validation_day = all_elevation[validation_indices] > 0
+    comparison = {name: float(np.abs(validation_pred[validation_day, i] - validation_y[validation_day]).mean())
+                  for i, name in enumerate(names)}
+    save_json(dest / "selection_expert_comparison.json", dict(period="2026-01-01/2026-06-30",
+        purpose="selection, not untouched final test", expert_daylight_scale_normalized_mae=comparison,
+        final_models=json.loads((root / "stack_selection.json").read_text(encoding="utf-8"))))
     if len(elevation) != len(predictions):
         raise ValueError("Prediction/features axis mismatch")
     predictions["daylight"] = elevation > 0
+    equal_error = (predictions[names].mean(axis=1) - predictions.generation_raw) / predictions.scale
+    equal_mae = float(np.abs(equal_error[predictions.daylight]).mean())
+    save_json(dest / "stacking_comparison.json", dict(
+        period="untouched 2026-07-01/2026-10-31 test", models=names,
+        equal_weight_daylight_scale_normalized_mae=equal_mae,
+        dynamic_versions={v: report["final_models"][v]["daylight_scale_normalized_mae"] for v in ("Ver1", "Ver2")},
+        note="same eight expert predictions, same evaluation rows; equal mean requires no fitting"))
     selected = report["selected_before_test"]
     raw_error = predictions[[selected, "seasonal_baseline"]].sub(predictions.generation_raw, axis=0).abs()
     normalized_error = raw_error.div(predictions.scale, axis=0)
@@ -170,6 +187,22 @@ def main():
               "![운량별 비중](figures/cloud_regime_weights.png)\n\n"
               "일별 block bootstrap의 오차 구간은 uncertainty.json에 있다. 시험에 포함된 날짜·발전소에 대한 "
               "불확실성 추정이며 미래 운영 정확도를 보장하지 않는다.\n")
+    notes += f"\n동일한 8개 전문가를 단순 평균한 경우의 시험 주간 정규화 MAE는 {equal_mae:.6f}이다. "
+    notes += "동적 스태킹과의 비교는 stacking_comparison.json에 기록했다.\n"
+    profiles = {}
+    for version in ("Ver1", "Ver2"):
+        profile = root / "predictions" / f"2026-11-03_{version}.json"
+        if profile.exists():
+            profiles[version] = json.loads(profile.read_text(encoding="utf-8"))
+    if profiles:
+        save_json(dest / "final_artifact_weight_profiles.json", profiles)
+        notes += ("\n## 최종 재학습 산출물의 비중 예시\n\n"
+                  "최종 joblib에 2026-11-03 DB 예보만 입력하여 얻은 비중이다. 발전량 실측을 조회하지 않았으며, "
+                  "독립 시험 오차와 구분하는 실제 최종 산출물의 입력별 동작 예시다.\n\n"
+                  "| 전문가 | 최종 Ver1 주간 평균 | 최종 Ver2 주간 평균 |\n|---|---:|---:|\n")
+        for name in names:
+            values = [profiles.get(v, {}).get("mean_daylight_weights", {}).get(name, float("nan")) for v in ("Ver1", "Ver2")]
+            notes += f"| {name} | {values[0]:.2%} | {values[1]:.2%} |\n"
     notes_path.write_text(notes, encoding="utf-8")
     print(json.dumps(uncertainty, ensure_ascii=False, indent=2))
 

@@ -1,0 +1,8 @@
+{
+  "status": "helper stopped after 13 committed checkpoints; primary trainer completes remaining work",
+  "threads": 6,
+  "primary_threads": 6,
+  "checkpoint_count": 13,
+  "test_labels_used": false,
+  "command": "python -m scripts.pretrain_solar_experts --output artifacts/jma_20261031"
+}

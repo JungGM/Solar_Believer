@@ -1,0 +1,8 @@
+{
+  "version": "Ver1",
+  "sha256": "ebe7b12d1655124223c646f4c4d24f028b072c3a09d6c6af454cba7cc3ce29d8",
+  "bytes": 42620128,
+  "selected_before_test": false,
+  "training_end": "2026-10-31",
+  "prediction_smoke_rows": 48
+}

@@ -1,0 +1,19 @@
+{
+  "selected_before_test": "Ver2",
+  "independent_calendar_days": 123,
+  "replicates": 2000,
+  "method": "paired KST calendar-day block bootstrap, sampled with replacement; all plants share each block",
+  "selected_daylight_mae_95_interval": [
+    0.11195272617944334,
+    0.11961281681116101
+  ],
+  "baseline_daylight_mae_95_interval": [
+    0.15263920845626003,
+    0.16330970153316332
+  ],
+  "daylight_mae_reduction_fraction_95_interval": [
+    0.22642777623154123,
+    0.3046548887100483
+  ],
+  "note": "error reduction is NOT prediction accuracy or capacity NMAE; historical test only"
+}

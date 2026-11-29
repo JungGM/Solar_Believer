@@ -1,0 +1,137 @@
+{
+  "period": "2026-01-01/2026-06-30",
+  "purpose": "selection, not untouched final test",
+  "expert_daylight_scale_normalized_mae": {
+    "일사구름_LightGBM": 0.14773230531210313,
+    "예보변화_XGBoost": 0.1378896950829052,
+    "온습도_CatBoost": 0.14005755485416888,
+    "태양물리_HistGBR": 0.14685867944310127,
+    "구름레짐_ExtraTrees": 0.1557480262585767,
+    "풍속강수_RandomForest": 0.15760578176527418,
+    "태양주기_Ridge": 0.19569584706341128,
+    "온도일사_MLP": 0.14122970140058633
+  },
+  "final_models": {
+    "selected_before_test": "Ver2",
+    "versions": {
+      "Ver1": {
+        "temperature": 0.025,
+        "selection": {
+          "temperature": 0.025,
+          "rows": 217912,
+          "scale_normalized_mae": 0.07449471950531006,
+          "scale_normalized_rmse": 0.15953946113586426,
+          "scale_normalized_bias": -0.0041469489224255085,
+          "daylight_rows": 109694,
+          "daylight_scale_normalized_mae": 0.13101713359355927
+        },
+        "selection_candidates": [
+          {
+            "temperature": 0.025,
+            "rows": 217912,
+            "scale_normalized_mae": 0.07449471950531006,
+            "scale_normalized_rmse": 0.15953946113586426,
+            "scale_normalized_bias": -0.0041469489224255085,
+            "daylight_rows": 109694,
+            "daylight_scale_normalized_mae": 0.13101713359355927
+          },
+          {
+            "temperature": 0.05,
+            "rows": 217912,
+            "scale_normalized_mae": 0.07631926983594894,
+            "scale_normalized_rmse": 0.15918369591236115,
+            "scale_normalized_bias": -0.0034803682938218117,
+            "daylight_rows": 109694,
+            "daylight_scale_normalized_mae": 0.1341162919998169
+          },
+          {
+            "temperature": 0.1,
+            "rows": 217912,
+            "scale_normalized_mae": 0.07857833802700043,
+            "scale_normalized_rmse": 0.15986347198486328,
+            "scale_normalized_bias": -0.002812003716826439,
+            "daylight_rows": 109694,
+            "daylight_scale_normalized_mae": 0.13798289000988007
+          },
+          {
+            "temperature": 0.2,
+            "rows": 217912,
+            "scale_normalized_mae": 0.08047991991043091,
+            "scale_normalized_rmse": 0.16085697710514069,
+            "scale_normalized_bias": -0.002271742559969425,
+            "daylight_rows": 109694,
+            "daylight_scale_normalized_mae": 0.1411992907524109
+          },
+          {
+            "temperature": 0.4,
+            "rows": 217912,
+            "scale_normalized_mae": 0.0817449763417244,
+            "scale_normalized_rmse": 0.16168329119682312,
+            "scale_normalized_bias": -0.0019232146441936493,
+            "daylight_rows": 109694,
+            "daylight_scale_normalized_mae": 0.143306165933609
+          }
+        ]
+      },
+      "Ver2": {
+        "temperature": 0.025,
+        "selection": {
+          "temperature": 0.025,
+          "rows": 217912,
+          "scale_normalized_mae": 0.07353708148002625,
+          "scale_normalized_rmse": 0.158506840467453,
+          "scale_normalized_bias": -0.0031906061340123415,
+          "daylight_rows": 109694,
+          "daylight_scale_normalized_mae": 0.1292286366224289
+        },
+        "selection_candidates": [
+          {
+            "temperature": 0.025,
+            "rows": 217912,
+            "scale_normalized_mae": 0.07353708148002625,
+            "scale_normalized_rmse": 0.158506840467453,
+            "scale_normalized_bias": -0.0031906061340123415,
+            "daylight_rows": 109694,
+            "daylight_scale_normalized_mae": 0.1292286366224289
+          },
+          {
+            "temperature": 0.05,
+            "rows": 217912,
+            "scale_normalized_mae": 0.07537614554166794,
+            "scale_normalized_rmse": 0.15821689367294312,
+            "scale_normalized_bias": -0.0028621007222682238,
+            "daylight_rows": 109694,
+            "daylight_scale_normalized_mae": 0.13234391808509827
+          },
+          {
+            "temperature": 0.1,
+            "rows": 217912,
+            "scale_normalized_mae": 0.07782179117202759,
+            "scale_normalized_rmse": 0.15903842449188232,
+            "scale_normalized_bias": -0.0025177074130624533,
+            "daylight_rows": 109694,
+            "daylight_scale_normalized_mae": 0.1365816295146942
+          },
+          {
+            "temperature": 0.2,
+            "rows": 217912,
+            "scale_normalized_mae": 0.07996811717748642,
+            "scale_normalized_rmse": 0.16026979684829712,
+            "scale_normalized_bias": -0.0021467828191816807,
+            "daylight_rows": 109694,
+            "daylight_scale_normalized_mae": 0.14026305079460144
+          },
+          {
+            "temperature": 0.4,
+            "rows": 217912,
+            "scale_normalized_mae": 0.0814378410577774,
+            "scale_normalized_rmse": 0.16131407022476196,
+            "scale_normalized_bias": -0.0018647811375558376,
+            "daylight_rows": 109694,
+            "daylight_scale_normalized_mae": 0.14275114238262177
+          }
+        ]
+      }
+    }
+  }
+}

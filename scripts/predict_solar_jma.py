@@ -11,7 +11,7 @@ import joblib
 import pandas as pd
 
 from scripts.postgres_store import connect_postgres
-from scripts.solar_dataset import WEATHER, save_json
+from scripts.solar_dataset import WEATHER, features, save_json
 
 
 def forecast_frame(start, end_exclusive, model_directory):
@@ -67,9 +67,12 @@ def main():
     output = directory / "predictions" / f"{args.date}_{version}.csv"
     output.parent.mkdir(parents=True, exist_ok=True)
     predictions.to_csv(output, index=False, encoding="utf-8-sig")
+    daylight = features(frame).solar_elevation.to_numpy() > 0
     metadata = dict(file=str(output.resolve()), rows=len(predictions), plants=predictions.scope_id.nunique(),
                     model_version=version, training_end=model.training_end, target_date_kst=args.date,
                     output_unit="provider raw per plant; not certified kWh", generation_labels_used=False,
+                    mean_weights=weights.mean().to_dict(),
+                    mean_daylight_weights=weights.loc[daylight].mean().to_dict(),
                     earliest_48h_reference_after_training=bool(
                         start + pd.Timedelta(hours=1) - pd.Timedelta(days=2) >=
                         pd.Timestamp(model.training_end, tz="Asia/Seoul") + pd.Timedelta(days=1)),

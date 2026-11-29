@@ -9,6 +9,12 @@ from scripts.solar_dataset import WEATHER, features
 from scripts.solar_experts import DynamicStack, Expert, FinalSolarModel, feature_columns
 
 
+@pytest.fixture(autouse=True)
+def isolated_collector_database():
+    """These pure model tests create no stores; the DB inference test uses a fake connection."""
+    yield
+
+
 def weather_frame():
     frame = pd.DataFrame({"scope_id": ["solar:a"] * 48,
                           "location_id": ["loc"] * 48,

@@ -1,0 +1,66 @@
+{
+  "Ver1": {
+    "file": "C:\\Users\\jgm20\\Solar_Believer\\artifacts\\jma_20261031\\predictions\\2026-11-03_Ver1.csv",
+    "rows": 2256,
+    "plants": 94,
+    "model_version": "Ver1",
+    "training_end": "2026-10-31",
+    "target_date_kst": "2026-11-03",
+    "output_unit": "provider raw per plant; not certified kWh",
+    "generation_labels_used": false,
+    "mean_weights": {
+      "일사구름_LightGBM": 0.10475108053935835,
+      "예보변화_XGBoost": 0.1318142969620484,
+      "온습도_CatBoost": 0.2597549635462577,
+      "태양물리_HistGBR": 0.1542368231616167,
+      "구름레짐_ExtraTrees": 0.08767251506168093,
+      "풍속강수_RandomForest": 0.07063071255361669,
+      "태양주기_Ridge": 0.02688222999313161,
+      "온도일사_MLP": 0.16425737818229025
+    },
+    "mean_daylight_weights": {
+      "일사구름_LightGBM": 0.11613738826459431,
+      "예보변화_XGBoost": 0.16930081914025438,
+      "온습도_CatBoost": 0.1783469995288589,
+      "태양물리_HistGBR": 0.12979046044496645,
+      "구름레짐_ExtraTrees": 0.09050906187638975,
+      "풍속강수_RandomForest": 0.0842073453012287,
+      "태양주기_Ridge": 0.05758421477929689,
+      "온도일사_MLP": 0.17412371066441104
+    },
+    "earliest_48h_reference_after_training": true,
+    "forecast_contract": "archived fixed 24h/48h lead; not verified historical operational availability"
+  },
+  "Ver2": {
+    "file": "C:\\Users\\jgm20\\Solar_Believer\\artifacts\\jma_20261031\\predictions\\2026-11-03_Ver2.csv",
+    "rows": 2256,
+    "plants": 94,
+    "model_version": "Ver2",
+    "training_end": "2026-10-31",
+    "target_date_kst": "2026-11-03",
+    "output_unit": "provider raw per plant; not certified kWh",
+    "generation_labels_used": false,
+    "mean_weights": {
+      "일사구름_LightGBM": 0.09103849842743965,
+      "예보변화_XGBoost": 0.12282137302943234,
+      "온습도_CatBoost": 0.2074200948680209,
+      "태양물리_HistGBR": 0.13580808910442008,
+      "구름레짐_ExtraTrees": 0.16982869893825886,
+      "풍속강수_RandomForest": 0.09373980839504882,
+      "태양주기_Ridge": 0.03227544309568361,
+      "온도일사_MLP": 0.14706799414169616
+    },
+    "mean_daylight_weights": {
+      "일사구름_LightGBM": 0.11567730340331035,
+      "예보변화_XGBoost": 0.15224184904069496,
+      "온습도_CatBoost": 0.1685191161341487,
+      "태양물리_HistGBR": 0.1249686491403725,
+      "구름레짐_ExtraTrees": 0.09974467442969308,
+      "풍속강수_RandomForest": 0.10143541437366975,
+      "태양주기_Ridge": 0.06828880536967875,
+      "온도일사_MLP": 0.1691241881084317
+    },
+    "earliest_48h_reference_after_training": true,
+    "forecast_contract": "archived fixed 24h/48h lead; not verified historical operational availability"
+  }
+}
