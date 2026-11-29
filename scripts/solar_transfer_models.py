@@ -112,3 +112,30 @@ class PolynomialExpert(SharedExpert):
             for b,sb in zip(inputs[i:],factors[i:]):
                 out[f"state_poly_{a}_{b}"] = (out[a]/sa)*(out[b]/sb)
         return super()._input(out, fitting)
+
+
+def regional_trend_audit(frame, solar_elevation, expert):
+    """Describe fitted regions using common daylight history, without zero fill.
+
+    This post-fit description never selects regions or feeds an evaluation target
+    back into fitting. A shared coordinate alone is not proof of similar output.
+    """
+    rows = frame[["scope_id","target_start","generation_raw"]].copy()
+    rows = rows.loc[np.asarray(solar_elevation) > 0]
+    rows["normalized"] = rows.generation_raw/rows.scope_id.map(expert.scales)
+    result = {}
+    for region,members in expert.region_members.items():
+        table = rows.loc[rows.scope_id.isin(members)].pivot(index="target_start",columns="scope_id",values="normalized")
+        corr = table.corr(min_periods=120)
+        valid = table.notna().to_numpy(dtype=np.int64)
+        overlap = valid.T @ valid
+        pairs = []
+        for a in range(len(table.columns)):
+            for b in range(a+1,len(table.columns)):
+                value = corr.iloc[a,b]
+                pairs.append(dict(first=table.columns[a],second=table.columns[b],
+                    common_daylight_hours=int(overlap[a,b]),
+                    normalized_daylight_correlation=float(value) if np.isfinite(value) else None))
+        result[region] = dict(members=members,minimum_common_daylight_hours_for_correlation=120,pairs=pairs,
+            used_for_model_selection=False,missing_generation_filled_with_zero=False)
+    return result
