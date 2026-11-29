@@ -1,0 +1,2810 @@
+{
+  "range_start": "2022-01-01T00:00:00+09:00",
+  "range_end_exclusive": "2026-11-01T00:00:00+09:00",
+  "timezone": "Asia/Seoul",
+  "frozen_snapshot_created_at": "2026-11-29 06:15:33.410861+00:00",
+  "time_contract": "hour-start generation joins forecast at hour-end",
+  "note": "Coverage audit only; does not change labels, model selection or database.",
+  "plants": [
+    {
+      "scope_id": "kospo:a75a29390ed665d5398d119b",
+      "source": "kospo",
+      "resource": "H997:1",
+      "name": "한국남부발전(주)_하동본부 태양광발전실적",
+      "location_id": "01b249cc46bc8eaf2bd3a12f",
+      "latitude": 34.9509661,
+      "longitude": 127.8203152,
+      "coordinate_status": "site_representative",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=하동화력발전소&format=jsonv2",
+      "frozen_generation": {
+        "rows": 312,
+        "unique_hours": 312,
+        "first": "2022-02-28 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 13,
+        "missing_hours_between_first_last": 40656,
+        "continuous_block_count": 11,
+        "continuous_blocks": [
+          {
+            "first": "2022-02-28 00:00:00+09:00",
+            "last": "2022-02-28 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-03-20 00:00:00+09:00",
+            "last": "2022-03-20 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-03-27 00:00:00+09:00",
+            "last": "2022-03-27 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-05-29 00:00:00+09:00",
+            "last": "2022-05-29 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-03 00:00:00+09:00",
+            "last": "2022-07-03 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-17 00:00:00+09:00",
+            "last": "2022-07-17 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-24 00:00:00+09:00",
+            "last": "2022-07-24 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-09-12 00:00:00+09:00",
+            "last": "2022-09-12 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-10-02 00:00:00+09:00",
+            "last": "2022-10-02 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-05-31 00:00:00+09:00",
+            "last": "2026-05-31 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2022-02": 24,
+          "2022-03": 48,
+          "2022-05": 24,
+          "2022-07": 72,
+          "2022-09": 24,
+          "2022-10": 24,
+          "2026-05": 24,
+          "2026-10": 72
+        }
+      },
+      "frozen_2026_generation": {
+        "rows": 96,
+        "unique_hours": 96,
+        "first": "2026-05-31 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 4,
+        "missing_hours_between_first_last": 3600,
+        "continuous_block_count": 2,
+        "continuous_blocks": [
+          {
+            "first": "2026-05-31 00:00:00+09:00",
+            "last": "2026-05-31 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2026-05": 24,
+          "2026-10": 72
+        }
+      },
+      "frozen_weather": {
+        "1": {
+          "generation_rows": 312,
+          "matched_rows": 312,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 312,
+            "relative_humidity_2m": 312,
+            "dew_point_2m": 312,
+            "cloud_cover": 312,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 312,
+            "wind_direction_10m": 312,
+            "pressure_msl": 312,
+            "precipitation": 312,
+            "snowfall": 312,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 312,
+            "sunshine_duration": 0,
+            "is_day": 312
+          },
+          "calendar_hours_between_first_last_generation": 40968,
+          "forecast_hours_in_calendar_span": 40968
+        },
+        "2": {
+          "generation_rows": 312,
+          "matched_rows": 312,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 312,
+            "relative_humidity_2m": 312,
+            "dew_point_2m": 312,
+            "cloud_cover": 312,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 312,
+            "wind_direction_10m": 312,
+            "pressure_msl": 312,
+            "precipitation": 312,
+            "snowfall": 312,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 312,
+            "sunshine_duration": 0,
+            "is_day": 312
+          },
+          "calendar_hours_between_first_last_generation": 40968,
+          "forecast_hours_in_calendar_span": 40968
+        }
+      },
+      "current_db_generation": {
+        "rows": 312,
+        "unique_hours": 312,
+        "first": "2022-02-28 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 13,
+        "missing_hours_between_first_last": 40656,
+        "continuous_block_count": 11,
+        "continuous_blocks": [
+          {
+            "first": "2022-02-28 00:00:00+09:00",
+            "last": "2022-02-28 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-03-20 00:00:00+09:00",
+            "last": "2022-03-20 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-03-27 00:00:00+09:00",
+            "last": "2022-03-27 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-05-29 00:00:00+09:00",
+            "last": "2022-05-29 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-03 00:00:00+09:00",
+            "last": "2022-07-03 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-17 00:00:00+09:00",
+            "last": "2022-07-17 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-24 00:00:00+09:00",
+            "last": "2022-07-24 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-09-12 00:00:00+09:00",
+            "last": "2022-09-12 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-10-02 00:00:00+09:00",
+            "last": "2022-10-02 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-05-31 00:00:00+09:00",
+            "last": "2026-05-31 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2022-02": 24,
+          "2022-03": 48,
+          "2022-05": 24,
+          "2022-07": 72,
+          "2022-09": 24,
+          "2022-10": 24,
+          "2026-05": 24,
+          "2026-10": 72
+        }
+      },
+      "snapshot_vs_current": {
+        "added_hours": 0,
+        "removed_hours": 0,
+        "changed_values": 0
+      }
+    },
+    {
+      "scope_id": "kospo:3f2d93f3b670b5af9dce6fd6",
+      "source": "kospo",
+      "resource": "H997:2",
+      "name": "한국남부발전(주)_하동본부 태양광발전실적",
+      "location_id": "01b249cc46bc8eaf2bd3a12f",
+      "latitude": 34.9509661,
+      "longitude": 127.8203152,
+      "coordinate_status": "site_representative",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=하동화력발전소&format=jsonv2",
+      "frozen_generation": {
+        "rows": 288,
+        "unique_hours": 288,
+        "first": "2022-02-28 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 12,
+        "missing_hours_between_first_last": 40680,
+        "continuous_block_count": 10,
+        "continuous_blocks": [
+          {
+            "first": "2022-02-28 00:00:00+09:00",
+            "last": "2022-02-28 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-03-20 00:00:00+09:00",
+            "last": "2022-03-20 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-03-27 00:00:00+09:00",
+            "last": "2022-03-27 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-05-29 00:00:00+09:00",
+            "last": "2022-05-29 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-17 00:00:00+09:00",
+            "last": "2022-07-17 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-24 00:00:00+09:00",
+            "last": "2022-07-24 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-09-12 00:00:00+09:00",
+            "last": "2022-09-12 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-10-02 00:00:00+09:00",
+            "last": "2022-10-02 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-05-31 00:00:00+09:00",
+            "last": "2026-05-31 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2022-02": 24,
+          "2022-03": 48,
+          "2022-05": 24,
+          "2022-07": 48,
+          "2022-09": 24,
+          "2022-10": 24,
+          "2026-05": 24,
+          "2026-10": 72
+        }
+      },
+      "frozen_2026_generation": {
+        "rows": 96,
+        "unique_hours": 96,
+        "first": "2026-05-31 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 4,
+        "missing_hours_between_first_last": 3600,
+        "continuous_block_count": 2,
+        "continuous_blocks": [
+          {
+            "first": "2026-05-31 00:00:00+09:00",
+            "last": "2026-05-31 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2026-05": 24,
+          "2026-10": 72
+        }
+      },
+      "frozen_weather": {
+        "1": {
+          "generation_rows": 288,
+          "matched_rows": 288,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 288,
+            "relative_humidity_2m": 288,
+            "dew_point_2m": 288,
+            "cloud_cover": 288,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 288,
+            "wind_direction_10m": 288,
+            "pressure_msl": 288,
+            "precipitation": 288,
+            "snowfall": 288,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 288,
+            "sunshine_duration": 0,
+            "is_day": 288
+          },
+          "calendar_hours_between_first_last_generation": 40968,
+          "forecast_hours_in_calendar_span": 40968
+        },
+        "2": {
+          "generation_rows": 288,
+          "matched_rows": 288,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 288,
+            "relative_humidity_2m": 288,
+            "dew_point_2m": 288,
+            "cloud_cover": 288,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 288,
+            "wind_direction_10m": 288,
+            "pressure_msl": 288,
+            "precipitation": 288,
+            "snowfall": 288,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 288,
+            "sunshine_duration": 0,
+            "is_day": 288
+          },
+          "calendar_hours_between_first_last_generation": 40968,
+          "forecast_hours_in_calendar_span": 40968
+        }
+      },
+      "current_db_generation": {
+        "rows": 288,
+        "unique_hours": 288,
+        "first": "2022-02-28 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 12,
+        "missing_hours_between_first_last": 40680,
+        "continuous_block_count": 10,
+        "continuous_blocks": [
+          {
+            "first": "2022-02-28 00:00:00+09:00",
+            "last": "2022-02-28 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-03-20 00:00:00+09:00",
+            "last": "2022-03-20 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-03-27 00:00:00+09:00",
+            "last": "2022-03-27 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-05-29 00:00:00+09:00",
+            "last": "2022-05-29 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-17 00:00:00+09:00",
+            "last": "2022-07-17 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-24 00:00:00+09:00",
+            "last": "2022-07-24 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-09-12 00:00:00+09:00",
+            "last": "2022-09-12 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-10-02 00:00:00+09:00",
+            "last": "2022-10-02 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-05-31 00:00:00+09:00",
+            "last": "2026-05-31 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2022-02": 24,
+          "2022-03": 48,
+          "2022-05": 24,
+          "2022-07": 48,
+          "2022-09": 24,
+          "2022-10": 24,
+          "2026-05": 24,
+          "2026-10": 72
+        }
+      },
+      "snapshot_vs_current": {
+        "added_hours": 0,
+        "removed_hours": 0,
+        "changed_values": 0
+      }
+    },
+    {
+      "scope_id": "kospo:2fb7919cf451886015df771c",
+      "source": "kospo",
+      "resource": "H997:3",
+      "name": "한국남부발전(주)_하동본부 태양광발전실적",
+      "location_id": "01b249cc46bc8eaf2bd3a12f",
+      "latitude": 34.9509661,
+      "longitude": 127.8203152,
+      "coordinate_status": "site_representative",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=하동화력발전소&format=jsonv2",
+      "frozen_generation": {
+        "rows": 288,
+        "unique_hours": 288,
+        "first": "2022-02-28 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 12,
+        "missing_hours_between_first_last": 40680,
+        "continuous_block_count": 10,
+        "continuous_blocks": [
+          {
+            "first": "2022-02-28 00:00:00+09:00",
+            "last": "2022-02-28 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-03-20 00:00:00+09:00",
+            "last": "2022-03-20 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-03-27 00:00:00+09:00",
+            "last": "2022-03-27 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-05-29 00:00:00+09:00",
+            "last": "2022-05-29 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-17 00:00:00+09:00",
+            "last": "2022-07-17 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-24 00:00:00+09:00",
+            "last": "2022-07-24 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-09-12 00:00:00+09:00",
+            "last": "2022-09-12 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-10-02 00:00:00+09:00",
+            "last": "2022-10-02 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-05-31 00:00:00+09:00",
+            "last": "2026-05-31 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2022-02": 24,
+          "2022-03": 48,
+          "2022-05": 24,
+          "2022-07": 48,
+          "2022-09": 24,
+          "2022-10": 24,
+          "2026-05": 24,
+          "2026-10": 72
+        }
+      },
+      "frozen_2026_generation": {
+        "rows": 96,
+        "unique_hours": 96,
+        "first": "2026-05-31 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 4,
+        "missing_hours_between_first_last": 3600,
+        "continuous_block_count": 2,
+        "continuous_blocks": [
+          {
+            "first": "2026-05-31 00:00:00+09:00",
+            "last": "2026-05-31 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2026-05": 24,
+          "2026-10": 72
+        }
+      },
+      "frozen_weather": {
+        "1": {
+          "generation_rows": 288,
+          "matched_rows": 288,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 288,
+            "relative_humidity_2m": 288,
+            "dew_point_2m": 288,
+            "cloud_cover": 288,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 288,
+            "wind_direction_10m": 288,
+            "pressure_msl": 288,
+            "precipitation": 288,
+            "snowfall": 288,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 288,
+            "sunshine_duration": 0,
+            "is_day": 288
+          },
+          "calendar_hours_between_first_last_generation": 40968,
+          "forecast_hours_in_calendar_span": 40968
+        },
+        "2": {
+          "generation_rows": 288,
+          "matched_rows": 288,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 288,
+            "relative_humidity_2m": 288,
+            "dew_point_2m": 288,
+            "cloud_cover": 288,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 288,
+            "wind_direction_10m": 288,
+            "pressure_msl": 288,
+            "precipitation": 288,
+            "snowfall": 288,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 288,
+            "sunshine_duration": 0,
+            "is_day": 288
+          },
+          "calendar_hours_between_first_last_generation": 40968,
+          "forecast_hours_in_calendar_span": 40968
+        }
+      },
+      "current_db_generation": {
+        "rows": 288,
+        "unique_hours": 288,
+        "first": "2022-02-28 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 12,
+        "missing_hours_between_first_last": 40680,
+        "continuous_block_count": 10,
+        "continuous_blocks": [
+          {
+            "first": "2022-02-28 00:00:00+09:00",
+            "last": "2022-02-28 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-03-20 00:00:00+09:00",
+            "last": "2022-03-20 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-03-27 00:00:00+09:00",
+            "last": "2022-03-27 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-05-29 00:00:00+09:00",
+            "last": "2022-05-29 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-17 00:00:00+09:00",
+            "last": "2022-07-17 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-24 00:00:00+09:00",
+            "last": "2022-07-24 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-09-12 00:00:00+09:00",
+            "last": "2022-09-12 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-10-02 00:00:00+09:00",
+            "last": "2022-10-02 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-05-31 00:00:00+09:00",
+            "last": "2026-05-31 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2022-02": 24,
+          "2022-03": 48,
+          "2022-05": 24,
+          "2022-07": 48,
+          "2022-09": 24,
+          "2022-10": 24,
+          "2026-05": 24,
+          "2026-10": 72
+        }
+      },
+      "snapshot_vs_current": {
+        "added_hours": 0,
+        "removed_hours": 0,
+        "changed_values": 0
+      }
+    },
+    {
+      "scope_id": "kospo:584e53272c5eda4909cd0268",
+      "source": "kospo",
+      "resource": "9984:1",
+      "name": "한국남부발전(주)_송당리 태양광발전실적",
+      "location_id": "79d2355c77edcb2b2507c8c2",
+      "latitude": 33.44024,
+      "longitude": 126.7792,
+      "coordinate_status": "provider_coordinates",
+      "coordinate_source": "https://www.data.go.kr/data/15147894/fileData.do",
+      "frozen_generation": {
+        "rows": 72,
+        "unique_hours": 72,
+        "first": "2026-10-29 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 3,
+        "missing_hours_between_first_last": 0,
+        "continuous_block_count": 1,
+        "continuous_blocks": [
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2026-10": 72
+        }
+      },
+      "frozen_2026_generation": {
+        "rows": 72,
+        "unique_hours": 72,
+        "first": "2026-10-29 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 3,
+        "missing_hours_between_first_last": 0,
+        "continuous_block_count": 1,
+        "continuous_blocks": [
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2026-10": 72
+        }
+      },
+      "frozen_weather": {
+        "1": {
+          "generation_rows": 72,
+          "matched_rows": 72,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 72,
+            "relative_humidity_2m": 72,
+            "dew_point_2m": 72,
+            "cloud_cover": 72,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 72,
+            "wind_direction_10m": 72,
+            "pressure_msl": 72,
+            "precipitation": 72,
+            "snowfall": 72,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 72,
+            "sunshine_duration": 0,
+            "is_day": 72
+          },
+          "calendar_hours_between_first_last_generation": 72,
+          "forecast_hours_in_calendar_span": 72
+        },
+        "2": {
+          "generation_rows": 72,
+          "matched_rows": 72,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 72,
+            "relative_humidity_2m": 72,
+            "dew_point_2m": 72,
+            "cloud_cover": 72,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 72,
+            "wind_direction_10m": 72,
+            "pressure_msl": 72,
+            "precipitation": 72,
+            "snowfall": 72,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 72,
+            "sunshine_duration": 0,
+            "is_day": 72
+          },
+          "calendar_hours_between_first_last_generation": 72,
+          "forecast_hours_in_calendar_span": 72
+        }
+      },
+      "current_db_generation": {
+        "rows": 72,
+        "unique_hours": 72,
+        "first": "2026-10-29 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 3,
+        "missing_hours_between_first_last": 0,
+        "continuous_block_count": 1,
+        "continuous_blocks": [
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2026-10": 72
+        }
+      },
+      "snapshot_vs_current": {
+        "added_hours": 0,
+        "removed_hours": 0,
+        "changed_values": 0
+      }
+    },
+    {
+      "scope_id": "kospo:c4bb81fc034344ead79af4e3",
+      "source": "kospo",
+      "resource": "AC39:1",
+      "name": "한국남부발전(주)_용수리 태양광발전실적",
+      "location_id": "0340ff61e039934bd2ff0dd4",
+      "latitude": 33.32039,
+      "longitude": 126.192,
+      "coordinate_status": "provider_coordinates",
+      "coordinate_source": "https://www.data.go.kr/data/15147894/fileData.do",
+      "frozen_generation": {
+        "rows": 72,
+        "unique_hours": 72,
+        "first": "2026-10-29 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 3,
+        "missing_hours_between_first_last": 0,
+        "continuous_block_count": 1,
+        "continuous_blocks": [
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2026-10": 72
+        }
+      },
+      "frozen_2026_generation": {
+        "rows": 72,
+        "unique_hours": 72,
+        "first": "2026-10-29 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 3,
+        "missing_hours_between_first_last": 0,
+        "continuous_block_count": 1,
+        "continuous_blocks": [
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2026-10": 72
+        }
+      },
+      "frozen_weather": {
+        "1": {
+          "generation_rows": 72,
+          "matched_rows": 72,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 72,
+            "relative_humidity_2m": 72,
+            "dew_point_2m": 72,
+            "cloud_cover": 72,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 72,
+            "wind_direction_10m": 72,
+            "pressure_msl": 72,
+            "precipitation": 72,
+            "snowfall": 72,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 72,
+            "sunshine_duration": 0,
+            "is_day": 72
+          },
+          "calendar_hours_between_first_last_generation": 72,
+          "forecast_hours_in_calendar_span": 72
+        },
+        "2": {
+          "generation_rows": 72,
+          "matched_rows": 72,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 72,
+            "relative_humidity_2m": 72,
+            "dew_point_2m": 72,
+            "cloud_cover": 72,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 72,
+            "wind_direction_10m": 72,
+            "pressure_msl": 72,
+            "precipitation": 72,
+            "snowfall": 72,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 72,
+            "sunshine_duration": 0,
+            "is_day": 72
+          },
+          "calendar_hours_between_first_last_generation": 72,
+          "forecast_hours_in_calendar_span": 72
+        }
+      },
+      "current_db_generation": {
+        "rows": 72,
+        "unique_hours": 72,
+        "first": "2026-10-29 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 3,
+        "missing_hours_between_first_last": 0,
+        "continuous_block_count": 1,
+        "continuous_blocks": [
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2026-10": 72
+        }
+      },
+      "snapshot_vs_current": {
+        "added_hours": 0,
+        "removed_hours": 0,
+        "changed_values": 0
+      }
+    },
+    {
+      "scope_id": "kospo:871b4136be597b0654d3b578",
+      "source": "kospo",
+      "resource": "9977:1",
+      "name": "한국남부발전(주)_영월본부 태양광발전실적",
+      "location_id": "4b95881a62c742457c1d4edb",
+      "latitude": 37.1631351,
+      "longitude": 128.4906403,
+      "coordinate_status": "site_representative",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=영월복합화력발전소&format=jsonv2",
+      "frozen_generation": {
+        "rows": 168,
+        "unique_hours": 168,
+        "first": "2026-02-20 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 7,
+        "missing_hours_between_first_last": 5928,
+        "continuous_block_count": 5,
+        "continuous_blocks": [
+          {
+            "first": "2026-02-20 00:00:00+09:00",
+            "last": "2026-02-20 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-05-31 00:00:00+09:00",
+            "last": "2026-05-31 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-09-30 00:00:00+09:00",
+            "last": "2026-09-30 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-03 00:00:00+09:00",
+            "last": "2026-10-03 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2026-02": 24,
+          "2026-05": 24,
+          "2026-09": 24,
+          "2026-10": 96
+        }
+      },
+      "frozen_2026_generation": {
+        "rows": 168,
+        "unique_hours": 168,
+        "first": "2026-02-20 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 7,
+        "missing_hours_between_first_last": 5928,
+        "continuous_block_count": 5,
+        "continuous_blocks": [
+          {
+            "first": "2026-02-20 00:00:00+09:00",
+            "last": "2026-02-20 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-05-31 00:00:00+09:00",
+            "last": "2026-05-31 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-09-30 00:00:00+09:00",
+            "last": "2026-09-30 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-03 00:00:00+09:00",
+            "last": "2026-10-03 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2026-02": 24,
+          "2026-05": 24,
+          "2026-09": 24,
+          "2026-10": 96
+        }
+      },
+      "frozen_weather": {
+        "1": {
+          "generation_rows": 168,
+          "matched_rows": 168,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 168,
+            "relative_humidity_2m": 168,
+            "dew_point_2m": 168,
+            "cloud_cover": 168,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 168,
+            "wind_direction_10m": 168,
+            "pressure_msl": 168,
+            "precipitation": 168,
+            "snowfall": 168,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 168,
+            "sunshine_duration": 0,
+            "is_day": 168
+          },
+          "calendar_hours_between_first_last_generation": 6096,
+          "forecast_hours_in_calendar_span": 6096
+        },
+        "2": {
+          "generation_rows": 168,
+          "matched_rows": 168,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 168,
+            "relative_humidity_2m": 168,
+            "dew_point_2m": 168,
+            "cloud_cover": 168,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 168,
+            "wind_direction_10m": 168,
+            "pressure_msl": 168,
+            "precipitation": 168,
+            "snowfall": 168,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 168,
+            "sunshine_duration": 0,
+            "is_day": 168
+          },
+          "calendar_hours_between_first_last_generation": 6096,
+          "forecast_hours_in_calendar_span": 6096
+        }
+      },
+      "current_db_generation": {
+        "rows": 168,
+        "unique_hours": 168,
+        "first": "2026-02-20 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 7,
+        "missing_hours_between_first_last": 5928,
+        "continuous_block_count": 5,
+        "continuous_blocks": [
+          {
+            "first": "2026-02-20 00:00:00+09:00",
+            "last": "2026-02-20 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-05-31 00:00:00+09:00",
+            "last": "2026-05-31 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-09-30 00:00:00+09:00",
+            "last": "2026-09-30 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-03 00:00:00+09:00",
+            "last": "2026-10-03 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2026-02": 24,
+          "2026-05": 24,
+          "2026-09": 24,
+          "2026-10": 96
+        }
+      },
+      "snapshot_vs_current": {
+        "added_hours": 0,
+        "removed_hours": 0,
+        "changed_values": 0
+      }
+    },
+    {
+      "scope_id": "kospo:7ef5e4bc8eed1fac604b9e37",
+      "source": "kospo",
+      "resource": "997J:1",
+      "name": "한국남부발전(주)_하동보건소 태양광발전실적",
+      "location_id": "91ffe0042bd4bf61e68ba336",
+      "latitude": 35.066893941288,
+      "longitude": 127.753206401948,
+      "coordinate_status": "site_representative",
+      "coordinate_source": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "frozen_generation": {
+        "rows": 264,
+        "unique_hours": 264,
+        "first": "2022-02-28 00:00:00+09:00",
+        "last": "2026-01-28 23:00:00+09:00",
+        "observed_days": 11,
+        "missing_hours_between_first_last": 34080,
+        "continuous_block_count": 11,
+        "continuous_blocks": [
+          {
+            "first": "2022-02-28 00:00:00+09:00",
+            "last": "2022-02-28 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-03-20 00:00:00+09:00",
+            "last": "2022-03-20 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-03-27 00:00:00+09:00",
+            "last": "2022-03-27 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-05-29 00:00:00+09:00",
+            "last": "2022-05-29 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-03 00:00:00+09:00",
+            "last": "2022-07-03 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-17 00:00:00+09:00",
+            "last": "2022-07-17 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-24 00:00:00+09:00",
+            "last": "2022-07-24 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-09-12 00:00:00+09:00",
+            "last": "2022-09-12 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-10-02 00:00:00+09:00",
+            "last": "2022-10-02 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-12-16 00:00:00+09:00",
+            "last": "2022-12-16 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-01-28 00:00:00+09:00",
+            "last": "2026-01-28 23:00:00+09:00",
+            "hours": 24
+          }
+        ],
+        "monthly_rows": {
+          "2022-02": 24,
+          "2022-03": 48,
+          "2022-05": 24,
+          "2022-07": 72,
+          "2022-09": 24,
+          "2022-10": 24,
+          "2022-12": 24,
+          "2026-01": 24
+        }
+      },
+      "frozen_2026_generation": {
+        "rows": 24,
+        "unique_hours": 24,
+        "first": "2026-01-28 00:00:00+09:00",
+        "last": "2026-01-28 23:00:00+09:00",
+        "observed_days": 1,
+        "missing_hours_between_first_last": 0,
+        "continuous_block_count": 1,
+        "continuous_blocks": [
+          {
+            "first": "2026-01-28 00:00:00+09:00",
+            "last": "2026-01-28 23:00:00+09:00",
+            "hours": 24
+          }
+        ],
+        "monthly_rows": {
+          "2026-01": 24
+        }
+      },
+      "frozen_weather": {
+        "1": {
+          "generation_rows": 264,
+          "matched_rows": 264,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 264,
+            "relative_humidity_2m": 264,
+            "dew_point_2m": 264,
+            "cloud_cover": 264,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 264,
+            "wind_direction_10m": 264,
+            "pressure_msl": 264,
+            "precipitation": 264,
+            "snowfall": 264,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 264,
+            "sunshine_duration": 0,
+            "is_day": 264
+          },
+          "calendar_hours_between_first_last_generation": 34344,
+          "forecast_hours_in_calendar_span": 34344
+        },
+        "2": {
+          "generation_rows": 264,
+          "matched_rows": 264,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 264,
+            "relative_humidity_2m": 264,
+            "dew_point_2m": 264,
+            "cloud_cover": 264,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 264,
+            "wind_direction_10m": 264,
+            "pressure_msl": 264,
+            "precipitation": 264,
+            "snowfall": 264,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 264,
+            "sunshine_duration": 0,
+            "is_day": 264
+          },
+          "calendar_hours_between_first_last_generation": 34344,
+          "forecast_hours_in_calendar_span": 34344
+        }
+      },
+      "current_db_generation": {
+        "rows": 264,
+        "unique_hours": 264,
+        "first": "2022-02-28 00:00:00+09:00",
+        "last": "2026-01-28 23:00:00+09:00",
+        "observed_days": 11,
+        "missing_hours_between_first_last": 34080,
+        "continuous_block_count": 11,
+        "continuous_blocks": [
+          {
+            "first": "2022-02-28 00:00:00+09:00",
+            "last": "2022-02-28 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-03-20 00:00:00+09:00",
+            "last": "2022-03-20 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-03-27 00:00:00+09:00",
+            "last": "2022-03-27 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-05-29 00:00:00+09:00",
+            "last": "2022-05-29 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-03 00:00:00+09:00",
+            "last": "2022-07-03 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-17 00:00:00+09:00",
+            "last": "2022-07-17 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-24 00:00:00+09:00",
+            "last": "2022-07-24 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-09-12 00:00:00+09:00",
+            "last": "2022-09-12 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-10-02 00:00:00+09:00",
+            "last": "2022-10-02 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-12-16 00:00:00+09:00",
+            "last": "2022-12-16 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-01-28 00:00:00+09:00",
+            "last": "2026-01-28 23:00:00+09:00",
+            "hours": 24
+          }
+        ],
+        "monthly_rows": {
+          "2022-02": 24,
+          "2022-03": 48,
+          "2022-05": 24,
+          "2022-07": 72,
+          "2022-09": 24,
+          "2022-10": 24,
+          "2022-12": 24,
+          "2026-01": 24
+        }
+      },
+      "snapshot_vs_current": {
+        "added_hours": 0,
+        "removed_hours": 0,
+        "changed_values": 0
+      }
+    },
+    {
+      "scope_id": "komipo:91a9eb0ef03500e07c8e3ab1",
+      "source": "komipo",
+      "resource": "85E3:001",
+      "name": "보령수상태양광",
+      "location_id": "e26d3dee83a92f564d5da1cb",
+      "latitude": 36.4018933,
+      "longitude": 126.492652,
+      "coordinate_status": "site_representative",
+      "coordinate_source": "https://www.openstreetmap.org/way/113679449",
+      "frozen_generation": {
+        "rows": 19968,
+        "unique_hours": 19968,
+        "first": "2023-12-26 00:00:00+09:00",
+        "last": "2026-10-25 23:00:00+09:00",
+        "observed_days": 832,
+        "missing_hours_between_first_last": 4872,
+        "continuous_block_count": 7,
+        "continuous_blocks": [
+          {
+            "first": "2023-12-26 00:00:00+09:00",
+            "last": "2026-03-30 23:00:00+09:00",
+            "hours": 19824
+          },
+          {
+            "first": "2026-05-26 00:00:00+09:00",
+            "last": "2026-05-26 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-06-28 00:00:00+09:00",
+            "last": "2026-06-28 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-07-26 00:00:00+09:00",
+            "last": "2026-07-26 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-08-26 00:00:00+09:00",
+            "last": "2026-08-26 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-09-29 00:00:00+09:00",
+            "last": "2026-09-29 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-25 00:00:00+09:00",
+            "last": "2026-10-25 23:00:00+09:00",
+            "hours": 24
+          }
+        ],
+        "monthly_rows": {
+          "2023-12": 144,
+          "2024-01": 744,
+          "2024-02": 696,
+          "2024-03": 744,
+          "2024-04": 720,
+          "2024-05": 744,
+          "2024-06": 720,
+          "2024-07": 744,
+          "2024-08": 744,
+          "2024-09": 720,
+          "2024-10": 744,
+          "2024-11": 720,
+          "2024-12": 744,
+          "2025-01": 744,
+          "2025-02": 672,
+          "2025-03": 744,
+          "2025-04": 720,
+          "2025-05": 744,
+          "2025-06": 720,
+          "2025-07": 744,
+          "2025-08": 744,
+          "2025-09": 720,
+          "2025-10": 744,
+          "2025-11": 720,
+          "2025-12": 744,
+          "2026-01": 744,
+          "2026-02": 672,
+          "2026-03": 720,
+          "2026-05": 24,
+          "2026-06": 24,
+          "2026-07": 24,
+          "2026-08": 24,
+          "2026-09": 24,
+          "2026-10": 24
+        }
+      },
+      "frozen_2026_generation": {
+        "rows": 2280,
+        "unique_hours": 2280,
+        "first": "2026-01-01 00:00:00+09:00",
+        "last": "2026-10-25 23:00:00+09:00",
+        "observed_days": 95,
+        "missing_hours_between_first_last": 4872,
+        "continuous_block_count": 7,
+        "continuous_blocks": [
+          {
+            "first": "2026-01-01 00:00:00+09:00",
+            "last": "2026-03-30 23:00:00+09:00",
+            "hours": 2136
+          },
+          {
+            "first": "2026-05-26 00:00:00+09:00",
+            "last": "2026-05-26 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-06-28 00:00:00+09:00",
+            "last": "2026-06-28 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-07-26 00:00:00+09:00",
+            "last": "2026-07-26 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-08-26 00:00:00+09:00",
+            "last": "2026-08-26 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-09-29 00:00:00+09:00",
+            "last": "2026-09-29 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-25 00:00:00+09:00",
+            "last": "2026-10-25 23:00:00+09:00",
+            "hours": 24
+          }
+        ],
+        "monthly_rows": {
+          "2026-01": 744,
+          "2026-02": 672,
+          "2026-03": 720,
+          "2026-05": 24,
+          "2026-06": 24,
+          "2026-07": 24,
+          "2026-08": 24,
+          "2026-09": 24,
+          "2026-10": 24
+        }
+      },
+      "frozen_weather": {
+        "1": {
+          "generation_rows": 19968,
+          "matched_rows": 19968,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 19968,
+            "relative_humidity_2m": 19968,
+            "dew_point_2m": 19968,
+            "cloud_cover": 19968,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 19968,
+            "wind_direction_10m": 19968,
+            "pressure_msl": 19968,
+            "precipitation": 19968,
+            "snowfall": 19968,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 19968,
+            "sunshine_duration": 0,
+            "is_day": 19968
+          },
+          "calendar_hours_between_first_last_generation": 24840,
+          "forecast_hours_in_calendar_span": 24840
+        },
+        "2": {
+          "generation_rows": 19968,
+          "matched_rows": 19968,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 19968,
+            "relative_humidity_2m": 19968,
+            "dew_point_2m": 19968,
+            "cloud_cover": 19968,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 19968,
+            "wind_direction_10m": 19968,
+            "pressure_msl": 19968,
+            "precipitation": 19968,
+            "snowfall": 19968,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 19968,
+            "sunshine_duration": 0,
+            "is_day": 19968
+          },
+          "calendar_hours_between_first_last_generation": 24840,
+          "forecast_hours_in_calendar_span": 24840
+        }
+      },
+      "current_db_generation": {
+        "rows": 19968,
+        "unique_hours": 19968,
+        "first": "2023-12-26 00:00:00+09:00",
+        "last": "2026-10-25 23:00:00+09:00",
+        "observed_days": 832,
+        "missing_hours_between_first_last": 4872,
+        "continuous_block_count": 7,
+        "continuous_blocks": [
+          {
+            "first": "2023-12-26 00:00:00+09:00",
+            "last": "2026-03-30 23:00:00+09:00",
+            "hours": 19824
+          },
+          {
+            "first": "2026-05-26 00:00:00+09:00",
+            "last": "2026-05-26 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-06-28 00:00:00+09:00",
+            "last": "2026-06-28 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-07-26 00:00:00+09:00",
+            "last": "2026-07-26 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-08-26 00:00:00+09:00",
+            "last": "2026-08-26 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-09-29 00:00:00+09:00",
+            "last": "2026-09-29 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-25 00:00:00+09:00",
+            "last": "2026-10-25 23:00:00+09:00",
+            "hours": 24
+          }
+        ],
+        "monthly_rows": {
+          "2023-12": 144,
+          "2024-01": 744,
+          "2024-02": 696,
+          "2024-03": 744,
+          "2024-04": 720,
+          "2024-05": 744,
+          "2024-06": 720,
+          "2024-07": 744,
+          "2024-08": 744,
+          "2024-09": 720,
+          "2024-10": 744,
+          "2024-11": 720,
+          "2024-12": 744,
+          "2025-01": 744,
+          "2025-02": 672,
+          "2025-03": 744,
+          "2025-04": 720,
+          "2025-05": 744,
+          "2025-06": 720,
+          "2025-07": 744,
+          "2025-08": 744,
+          "2025-09": 720,
+          "2025-10": 744,
+          "2025-11": 720,
+          "2025-12": 744,
+          "2026-01": 744,
+          "2026-02": 672,
+          "2026-03": 720,
+          "2026-05": 24,
+          "2026-06": 24,
+          "2026-07": 24,
+          "2026-08": 24,
+          "2026-09": 24,
+          "2026-10": 24
+        }
+      },
+      "snapshot_vs_current": {
+        "added_hours": 0,
+        "removed_hours": 0,
+        "changed_values": 0
+      }
+    },
+    {
+      "scope_id": "komipo:59aaf30eec3d6679cc95df3e",
+      "source": "komipo",
+      "resource": "A801:001",
+      "name": "신보령태양광",
+      "location_id": "9ea3d4942be0a50afe3d1549",
+      "latitude": 36.3853987,
+      "longitude": 126.4892349,
+      "coordinate_status": "site_representative",
+      "coordinate_source": "https://www.openstreetmap.org/way/814246611",
+      "frozen_generation": {
+        "rows": 20472,
+        "unique_hours": 20472,
+        "first": "2023-12-26 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 853,
+        "missing_hours_between_first_last": 4512,
+        "continuous_block_count": 9,
+        "continuous_blocks": [
+          {
+            "first": "2023-12-26 00:00:00+09:00",
+            "last": "2026-03-31 23:00:00+09:00",
+            "hours": 19848
+          },
+          {
+            "first": "2026-04-27 00:00:00+09:00",
+            "last": "2026-04-30 23:00:00+09:00",
+            "hours": 96
+          },
+          {
+            "first": "2026-05-27 00:00:00+09:00",
+            "last": "2026-05-28 23:00:00+09:00",
+            "hours": 48
+          },
+          {
+            "first": "2026-05-31 00:00:00+09:00",
+            "last": "2026-05-31 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-06-29 00:00:00+09:00",
+            "last": "2026-06-30 23:00:00+09:00",
+            "hours": 48
+          },
+          {
+            "first": "2026-07-27 00:00:00+09:00",
+            "last": "2026-07-31 23:00:00+09:00",
+            "hours": 120
+          },
+          {
+            "first": "2026-08-27 00:00:00+09:00",
+            "last": "2026-08-31 23:00:00+09:00",
+            "hours": 120
+          },
+          {
+            "first": "2026-09-30 00:00:00+09:00",
+            "last": "2026-09-30 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-26 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 144
+          }
+        ],
+        "monthly_rows": {
+          "2023-12": 144,
+          "2024-01": 744,
+          "2024-02": 696,
+          "2024-03": 744,
+          "2024-04": 720,
+          "2024-05": 744,
+          "2024-06": 720,
+          "2024-07": 744,
+          "2024-08": 744,
+          "2024-09": 720,
+          "2024-10": 744,
+          "2024-11": 720,
+          "2024-12": 744,
+          "2025-01": 744,
+          "2025-02": 672,
+          "2025-03": 744,
+          "2025-04": 720,
+          "2025-05": 744,
+          "2025-06": 720,
+          "2025-07": 744,
+          "2025-08": 744,
+          "2025-09": 720,
+          "2025-10": 744,
+          "2025-11": 720,
+          "2025-12": 744,
+          "2026-01": 744,
+          "2026-02": 672,
+          "2026-03": 744,
+          "2026-04": 96,
+          "2026-05": 72,
+          "2026-06": 48,
+          "2026-07": 120,
+          "2026-08": 120,
+          "2026-09": 24,
+          "2026-10": 144
+        }
+      },
+      "frozen_2026_generation": {
+        "rows": 2784,
+        "unique_hours": 2784,
+        "first": "2026-01-01 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 116,
+        "missing_hours_between_first_last": 4512,
+        "continuous_block_count": 9,
+        "continuous_blocks": [
+          {
+            "first": "2026-01-01 00:00:00+09:00",
+            "last": "2026-03-31 23:00:00+09:00",
+            "hours": 2160
+          },
+          {
+            "first": "2026-04-27 00:00:00+09:00",
+            "last": "2026-04-30 23:00:00+09:00",
+            "hours": 96
+          },
+          {
+            "first": "2026-05-27 00:00:00+09:00",
+            "last": "2026-05-28 23:00:00+09:00",
+            "hours": 48
+          },
+          {
+            "first": "2026-05-31 00:00:00+09:00",
+            "last": "2026-05-31 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-06-29 00:00:00+09:00",
+            "last": "2026-06-30 23:00:00+09:00",
+            "hours": 48
+          },
+          {
+            "first": "2026-07-27 00:00:00+09:00",
+            "last": "2026-07-31 23:00:00+09:00",
+            "hours": 120
+          },
+          {
+            "first": "2026-08-27 00:00:00+09:00",
+            "last": "2026-08-31 23:00:00+09:00",
+            "hours": 120
+          },
+          {
+            "first": "2026-09-30 00:00:00+09:00",
+            "last": "2026-09-30 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-26 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 144
+          }
+        ],
+        "monthly_rows": {
+          "2026-01": 744,
+          "2026-02": 672,
+          "2026-03": 744,
+          "2026-04": 96,
+          "2026-05": 72,
+          "2026-06": 48,
+          "2026-07": 120,
+          "2026-08": 120,
+          "2026-09": 24,
+          "2026-10": 144
+        }
+      },
+      "frozen_weather": {
+        "1": {
+          "generation_rows": 20472,
+          "matched_rows": 20472,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 20472,
+            "relative_humidity_2m": 20464,
+            "dew_point_2m": 20464,
+            "cloud_cover": 20464,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 20472,
+            "wind_direction_10m": 20472,
+            "pressure_msl": 20472,
+            "precipitation": 20472,
+            "snowfall": 20472,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 20472,
+            "sunshine_duration": 0,
+            "is_day": 20472
+          },
+          "calendar_hours_between_first_last_generation": 24984,
+          "forecast_hours_in_calendar_span": 24984
+        },
+        "2": {
+          "generation_rows": 20472,
+          "matched_rows": 20472,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 20472,
+            "relative_humidity_2m": 20472,
+            "dew_point_2m": 20472,
+            "cloud_cover": 20472,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 20472,
+            "wind_direction_10m": 20472,
+            "pressure_msl": 20464,
+            "precipitation": 20469,
+            "snowfall": 20469,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 20472,
+            "sunshine_duration": 0,
+            "is_day": 20472
+          },
+          "calendar_hours_between_first_last_generation": 24984,
+          "forecast_hours_in_calendar_span": 24984
+        }
+      },
+      "current_db_generation": {
+        "rows": 20472,
+        "unique_hours": 20472,
+        "first": "2023-12-26 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 853,
+        "missing_hours_between_first_last": 4512,
+        "continuous_block_count": 9,
+        "continuous_blocks": [
+          {
+            "first": "2023-12-26 00:00:00+09:00",
+            "last": "2026-03-31 23:00:00+09:00",
+            "hours": 19848
+          },
+          {
+            "first": "2026-04-27 00:00:00+09:00",
+            "last": "2026-04-30 23:00:00+09:00",
+            "hours": 96
+          },
+          {
+            "first": "2026-05-27 00:00:00+09:00",
+            "last": "2026-05-28 23:00:00+09:00",
+            "hours": 48
+          },
+          {
+            "first": "2026-05-31 00:00:00+09:00",
+            "last": "2026-05-31 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-06-29 00:00:00+09:00",
+            "last": "2026-06-30 23:00:00+09:00",
+            "hours": 48
+          },
+          {
+            "first": "2026-07-27 00:00:00+09:00",
+            "last": "2026-07-31 23:00:00+09:00",
+            "hours": 120
+          },
+          {
+            "first": "2026-08-27 00:00:00+09:00",
+            "last": "2026-08-31 23:00:00+09:00",
+            "hours": 120
+          },
+          {
+            "first": "2026-09-30 00:00:00+09:00",
+            "last": "2026-09-30 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-26 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 144
+          }
+        ],
+        "monthly_rows": {
+          "2023-12": 144,
+          "2024-01": 744,
+          "2024-02": 696,
+          "2024-03": 744,
+          "2024-04": 720,
+          "2024-05": 744,
+          "2024-06": 720,
+          "2024-07": 744,
+          "2024-08": 744,
+          "2024-09": 720,
+          "2024-10": 744,
+          "2024-11": 720,
+          "2024-12": 744,
+          "2025-01": 744,
+          "2025-02": 672,
+          "2025-03": 744,
+          "2025-04": 720,
+          "2025-05": 744,
+          "2025-06": 720,
+          "2025-07": 744,
+          "2025-08": 744,
+          "2025-09": 720,
+          "2025-10": 744,
+          "2025-11": 720,
+          "2025-12": 744,
+          "2026-01": 744,
+          "2026-02": 672,
+          "2026-03": 744,
+          "2026-04": 96,
+          "2026-05": 72,
+          "2026-06": 48,
+          "2026-07": 120,
+          "2026-08": 120,
+          "2026-09": 24,
+          "2026-10": 144
+        }
+      },
+      "snapshot_vs_current": {
+        "added_hours": 0,
+        "removed_hours": 0,
+        "changed_values": 0
+      }
+    },
+    {
+      "scope_id": "kospo:723402e1743290264857414b",
+      "source": "kospo",
+      "resource": "997K:1",
+      "name": "한국남부발전(주)_하동정수장 태양광발전실적",
+      "location_id": "0611e2ec6bc81fbc919ac321",
+      "latitude": 35.07919,
+      "longitude": 127.7429,
+      "coordinate_status": "provider_coordinates",
+      "coordinate_source": "https://www.data.go.kr/data/15147894/fileData.do",
+      "frozen_generation": {
+        "rows": 360,
+        "unique_hours": 360,
+        "first": "2022-02-28 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 15,
+        "missing_hours_between_first_last": 40608,
+        "continuous_block_count": 13,
+        "continuous_blocks": [
+          {
+            "first": "2022-02-28 00:00:00+09:00",
+            "last": "2022-02-28 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-03-20 00:00:00+09:00",
+            "last": "2022-03-20 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-03-27 00:00:00+09:00",
+            "last": "2022-03-27 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-05-29 00:00:00+09:00",
+            "last": "2022-05-29 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-03 00:00:00+09:00",
+            "last": "2022-07-03 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-17 00:00:00+09:00",
+            "last": "2022-07-17 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-24 00:00:00+09:00",
+            "last": "2022-07-24 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-09-12 00:00:00+09:00",
+            "last": "2022-09-12 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-10-02 00:00:00+09:00",
+            "last": "2022-10-02 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-12-16 00:00:00+09:00",
+            "last": "2022-12-16 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2024-12-02 00:00:00+09:00",
+            "last": "2024-12-02 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2025-11-26 00:00:00+09:00",
+            "last": "2025-11-26 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2022-02": 24,
+          "2022-03": 48,
+          "2022-05": 24,
+          "2022-07": 72,
+          "2022-09": 24,
+          "2022-10": 24,
+          "2022-12": 24,
+          "2024-12": 24,
+          "2025-11": 24,
+          "2026-10": 72
+        }
+      },
+      "frozen_2026_generation": {
+        "rows": 72,
+        "unique_hours": 72,
+        "first": "2026-10-29 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 3,
+        "missing_hours_between_first_last": 0,
+        "continuous_block_count": 1,
+        "continuous_blocks": [
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2026-10": 72
+        }
+      },
+      "frozen_weather": {
+        "1": {
+          "generation_rows": 360,
+          "matched_rows": 360,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 360,
+            "relative_humidity_2m": 360,
+            "dew_point_2m": 360,
+            "cloud_cover": 360,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 360,
+            "wind_direction_10m": 360,
+            "pressure_msl": 360,
+            "precipitation": 360,
+            "snowfall": 360,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 360,
+            "sunshine_duration": 0,
+            "is_day": 360
+          },
+          "calendar_hours_between_first_last_generation": 40968,
+          "forecast_hours_in_calendar_span": 40968
+        },
+        "2": {
+          "generation_rows": 360,
+          "matched_rows": 360,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 360,
+            "relative_humidity_2m": 360,
+            "dew_point_2m": 360,
+            "cloud_cover": 360,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 360,
+            "wind_direction_10m": 360,
+            "pressure_msl": 360,
+            "precipitation": 360,
+            "snowfall": 360,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 360,
+            "sunshine_duration": 0,
+            "is_day": 360
+          },
+          "calendar_hours_between_first_last_generation": 40968,
+          "forecast_hours_in_calendar_span": 40968
+        }
+      },
+      "current_db_generation": {
+        "rows": 360,
+        "unique_hours": 360,
+        "first": "2022-02-28 00:00:00+09:00",
+        "last": "2026-10-31 23:00:00+09:00",
+        "observed_days": 15,
+        "missing_hours_between_first_last": 40608,
+        "continuous_block_count": 13,
+        "continuous_blocks": [
+          {
+            "first": "2022-02-28 00:00:00+09:00",
+            "last": "2022-02-28 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-03-20 00:00:00+09:00",
+            "last": "2022-03-20 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-03-27 00:00:00+09:00",
+            "last": "2022-03-27 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-05-29 00:00:00+09:00",
+            "last": "2022-05-29 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-03 00:00:00+09:00",
+            "last": "2022-07-03 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-17 00:00:00+09:00",
+            "last": "2022-07-17 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-07-24 00:00:00+09:00",
+            "last": "2022-07-24 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-09-12 00:00:00+09:00",
+            "last": "2022-09-12 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-10-02 00:00:00+09:00",
+            "last": "2022-10-02 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2022-12-16 00:00:00+09:00",
+            "last": "2022-12-16 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2024-12-02 00:00:00+09:00",
+            "last": "2024-12-02 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2025-11-26 00:00:00+09:00",
+            "last": "2025-11-26 23:00:00+09:00",
+            "hours": 24
+          },
+          {
+            "first": "2026-10-29 00:00:00+09:00",
+            "last": "2026-10-31 23:00:00+09:00",
+            "hours": 72
+          }
+        ],
+        "monthly_rows": {
+          "2022-02": 24,
+          "2022-03": 48,
+          "2022-05": 24,
+          "2022-07": 72,
+          "2022-09": 24,
+          "2022-10": 24,
+          "2022-12": 24,
+          "2024-12": 24,
+          "2025-11": 24,
+          "2026-10": 72
+        }
+      },
+      "snapshot_vs_current": {
+        "added_hours": 0,
+        "removed_hours": 0,
+        "changed_values": 0
+      }
+    },
+    {
+      "scope_id": "komipo:7fc927c6818983469a96126f",
+      "source": "komipo",
+      "resource": "8573:001",
+      "name": "서천태양광",
+      "location_id": "941fda680416f730b88e3ac9",
+      "latitude": 36.1362266,
+      "longitude": 126.4961046,
+      "coordinate_status": "site_representative",
+      "coordinate_source": "https://www.openstreetmap.org/way/814635248",
+      "frozen_generation": {
+        "rows": 20376,
+        "unique_hours": 20376,
+        "first": "2023-12-26 00:00:00+09:00",
+        "last": "2026-09-30 23:00:00+09:00",
+        "observed_days": 849,
+        "missing_hours_between_first_last": 3864,
+        "continuous_block_count": 7,
+        "continuous_blocks": [
+          {
+            "first": "2023-12-26 00:00:00+09:00",
+            "last": "2026-03-31 23:00:00+09:00",
+            "hours": 19848
+          },
+          {
+            "first": "2026-04-27 00:00:00+09:00",
+            "last": "2026-04-30 23:00:00+09:00",
+            "hours": 96
+          },
+          {
+            "first": "2026-05-27 00:00:00+09:00",
+            "last": "2026-05-31 23:00:00+09:00",
+            "hours": 120
+          },
+          {
+            "first": "2026-06-29 00:00:00+09:00",
+            "last": "2026-06-30 23:00:00+09:00",
+            "hours": 48
+          },
+          {
+            "first": "2026-07-27 00:00:00+09:00",
+            "last": "2026-07-31 23:00:00+09:00",
+            "hours": 120
+          },
+          {
+            "first": "2026-08-27 00:00:00+09:00",
+            "last": "2026-08-31 23:00:00+09:00",
+            "hours": 120
+          },
+          {
+            "first": "2026-09-30 00:00:00+09:00",
+            "last": "2026-09-30 23:00:00+09:00",
+            "hours": 24
+          }
+        ],
+        "monthly_rows": {
+          "2023-12": 144,
+          "2024-01": 744,
+          "2024-02": 696,
+          "2024-03": 744,
+          "2024-04": 720,
+          "2024-05": 744,
+          "2024-06": 720,
+          "2024-07": 744,
+          "2024-08": 744,
+          "2024-09": 720,
+          "2024-10": 744,
+          "2024-11": 720,
+          "2024-12": 744,
+          "2025-01": 744,
+          "2025-02": 672,
+          "2025-03": 744,
+          "2025-04": 720,
+          "2025-05": 744,
+          "2025-06": 720,
+          "2025-07": 744,
+          "2025-08": 744,
+          "2025-09": 720,
+          "2025-10": 744,
+          "2025-11": 720,
+          "2025-12": 744,
+          "2026-01": 744,
+          "2026-02": 672,
+          "2026-03": 744,
+          "2026-04": 96,
+          "2026-05": 120,
+          "2026-06": 48,
+          "2026-07": 120,
+          "2026-08": 120,
+          "2026-09": 24
+        }
+      },
+      "frozen_2026_generation": {
+        "rows": 2688,
+        "unique_hours": 2688,
+        "first": "2026-01-01 00:00:00+09:00",
+        "last": "2026-09-30 23:00:00+09:00",
+        "observed_days": 112,
+        "missing_hours_between_first_last": 3864,
+        "continuous_block_count": 7,
+        "continuous_blocks": [
+          {
+            "first": "2026-01-01 00:00:00+09:00",
+            "last": "2026-03-31 23:00:00+09:00",
+            "hours": 2160
+          },
+          {
+            "first": "2026-04-27 00:00:00+09:00",
+            "last": "2026-04-30 23:00:00+09:00",
+            "hours": 96
+          },
+          {
+            "first": "2026-05-27 00:00:00+09:00",
+            "last": "2026-05-31 23:00:00+09:00",
+            "hours": 120
+          },
+          {
+            "first": "2026-06-29 00:00:00+09:00",
+            "last": "2026-06-30 23:00:00+09:00",
+            "hours": 48
+          },
+          {
+            "first": "2026-07-27 00:00:00+09:00",
+            "last": "2026-07-31 23:00:00+09:00",
+            "hours": 120
+          },
+          {
+            "first": "2026-08-27 00:00:00+09:00",
+            "last": "2026-08-31 23:00:00+09:00",
+            "hours": 120
+          },
+          {
+            "first": "2026-09-30 00:00:00+09:00",
+            "last": "2026-09-30 23:00:00+09:00",
+            "hours": 24
+          }
+        ],
+        "monthly_rows": {
+          "2026-01": 744,
+          "2026-02": 672,
+          "2026-03": 744,
+          "2026-04": 96,
+          "2026-05": 120,
+          "2026-06": 48,
+          "2026-07": 120,
+          "2026-08": 120,
+          "2026-09": 24
+        }
+      },
+      "frozen_weather": {
+        "1": {
+          "generation_rows": 20376,
+          "matched_rows": 20376,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 20376,
+            "relative_humidity_2m": 20368,
+            "dew_point_2m": 20368,
+            "cloud_cover": 20368,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 20376,
+            "wind_direction_10m": 20376,
+            "pressure_msl": 20376,
+            "precipitation": 20376,
+            "snowfall": 20376,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 20376,
+            "sunshine_duration": 0,
+            "is_day": 20376
+          },
+          "calendar_hours_between_first_last_generation": 24240,
+          "forecast_hours_in_calendar_span": 24240
+        },
+        "2": {
+          "generation_rows": 20376,
+          "matched_rows": 20376,
+          "missing_forecast_rows": 0,
+          "invalid_fixed_lead_rows": 0,
+          "non_null_by_field": {
+            "temperature_2m": 20376,
+            "relative_humidity_2m": 20376,
+            "dew_point_2m": 20376,
+            "cloud_cover": 20376,
+            "cloud_cover_low": 0,
+            "cloud_cover_mid": 0,
+            "cloud_cover_high": 0,
+            "wind_speed_10m": 20376,
+            "wind_direction_10m": 20376,
+            "pressure_msl": 20368,
+            "precipitation": 20373,
+            "snowfall": 20373,
+            "snow_depth": 0,
+            "shortwave_radiation": 0,
+            "direct_radiation": 0,
+            "diffuse_radiation": 0,
+            "direct_normal_irradiance": 0,
+            "terrestrial_radiation": 20376,
+            "sunshine_duration": 0,
+            "is_day": 20376
+          },
+          "calendar_hours_between_first_last_generation": 24240,
+          "forecast_hours_in_calendar_span": 24240
+        }
+      },
+      "current_db_generation": {
+        "rows": 20376,
+        "unique_hours": 20376,
+        "first": "2023-12-26 00:00:00+09:00",
+        "last": "2026-09-30 23:00:00+09:00",
+        "observed_days": 849,
+        "missing_hours_between_first_last": 3864,
+        "continuous_block_count": 7,
+        "continuous_blocks": [
+          {
+            "first": "2023-12-26 00:00:00+09:00",
+            "last": "2026-03-31 23:00:00+09:00",
+            "hours": 19848
+          },
+          {
+            "first": "2026-04-27 00:00:00+09:00",
+            "last": "2026-04-30 23:00:00+09:00",
+            "hours": 96
+          },
+          {
+            "first": "2026-05-27 00:00:00+09:00",
+            "last": "2026-05-31 23:00:00+09:00",
+            "hours": 120
+          },
+          {
+            "first": "2026-06-29 00:00:00+09:00",
+            "last": "2026-06-30 23:00:00+09:00",
+            "hours": 48
+          },
+          {
+            "first": "2026-07-27 00:00:00+09:00",
+            "last": "2026-07-31 23:00:00+09:00",
+            "hours": 120
+          },
+          {
+            "first": "2026-08-27 00:00:00+09:00",
+            "last": "2026-08-31 23:00:00+09:00",
+            "hours": 120
+          },
+          {
+            "first": "2026-09-30 00:00:00+09:00",
+            "last": "2026-09-30 23:00:00+09:00",
+            "hours": 24
+          }
+        ],
+        "monthly_rows": {
+          "2023-12": 144,
+          "2024-01": 744,
+          "2024-02": 696,
+          "2024-03": 744,
+          "2024-04": 720,
+          "2024-05": 744,
+          "2024-06": 720,
+          "2024-07": 744,
+          "2024-08": 744,
+          "2024-09": 720,
+          "2024-10": 744,
+          "2024-11": 720,
+          "2024-12": 744,
+          "2025-01": 744,
+          "2025-02": 672,
+          "2025-03": 744,
+          "2025-04": 720,
+          "2025-05": 744,
+          "2025-06": 720,
+          "2025-07": 744,
+          "2025-08": 744,
+          "2025-09": 720,
+          "2025-10": 744,
+          "2025-11": 720,
+          "2025-12": 744,
+          "2026-01": 744,
+          "2026-02": 672,
+          "2026-03": 744,
+          "2026-04": 96,
+          "2026-05": 120,
+          "2026-06": 48,
+          "2026-07": 120,
+          "2026-08": 120,
+          "2026-09": 24
+        }
+      },
+      "snapshot_vs_current": {
+        "added_hours": 0,
+        "removed_hours": 0,
+        "changed_values": 0
+      }
+    }
+  ],
+  "current_db_checked_at": "2026-11-29 16:59:42.185480+00:00",
+  "current_db_jma_calendar_coverage": [
+    {
+      "location_id": "01b249cc46bc8eaf2bd3a12f",
+      "lead_days": 1,
+      "distinct_forecast_hours": 42360,
+      "first": "2021-12-31 16:00:00+00:00",
+      "last": "2026-10-31 15:00:00+00:00"
+    },
+    {
+      "location_id": "01b249cc46bc8eaf2bd3a12f",
+      "lead_days": 2,
+      "distinct_forecast_hours": 42360,
+      "first": "2021-12-31 16:00:00+00:00",
+      "last": "2026-10-31 15:00:00+00:00"
+    },
+    {
+      "location_id": "0340ff61e039934bd2ff0dd4",
+      "lead_days": 1,
+      "distinct_forecast_hours": 42360,
+      "first": "2021-12-31 16:00:00+00:00",
+      "last": "2026-10-31 15:00:00+00:00"
+    },
+    {
+      "location_id": "0340ff61e039934bd2ff0dd4",
+      "lead_days": 2,
+      "distinct_forecast_hours": 42360,
+      "first": "2021-12-31 16:00:00+00:00",
+      "last": "2026-10-31 15:00:00+00:00"
+    },
+    {
+      "location_id": "0611e2ec6bc81fbc919ac321",
+      "lead_days": 1,
+      "distinct_forecast_hours": 42360,
+      "first": "2021-12-31 16:00:00+00:00",
+      "last": "2026-10-31 15:00:00+00:00"
+    },
+    {
+      "location_id": "0611e2ec6bc81fbc919ac321",
+      "lead_days": 2,
+      "distinct_forecast_hours": 42360,
+      "first": "2021-12-31 16:00:00+00:00",
+      "last": "2026-10-31 15:00:00+00:00"
+    },
+    {
+      "location_id": "4b95881a62c742457c1d4edb",
+      "lead_days": 1,
+      "distinct_forecast_hours": 42360,
+      "first": "2021-12-31 16:00:00+00:00",
+      "last": "2026-10-31 15:00:00+00:00"
+    },
+    {
+      "location_id": "4b95881a62c742457c1d4edb",
+      "lead_days": 2,
+      "distinct_forecast_hours": 42360,
+      "first": "2021-12-31 16:00:00+00:00",
+      "last": "2026-10-31 15:00:00+00:00"
+    },
+    {
+      "location_id": "79d2355c77edcb2b2507c8c2",
+      "lead_days": 1,
+      "distinct_forecast_hours": 42360,
+      "first": "2021-12-31 16:00:00+00:00",
+      "last": "2026-10-31 15:00:00+00:00"
+    },
+    {
+      "location_id": "79d2355c77edcb2b2507c8c2",
+      "lead_days": 2,
+      "distinct_forecast_hours": 42360,
+      "first": "2021-12-31 16:00:00+00:00",
+      "last": "2026-10-31 15:00:00+00:00"
+    },
+    {
+      "location_id": "91ffe0042bd4bf61e68ba336",
+      "lead_days": 1,
+      "distinct_forecast_hours": 42360,
+      "first": "2021-12-31 16:00:00+00:00",
+      "last": "2026-10-31 15:00:00+00:00"
+    },
+    {
+      "location_id": "91ffe0042bd4bf61e68ba336",
+      "lead_days": 2,
+      "distinct_forecast_hours": 42360,
+      "first": "2021-12-31 16:00:00+00:00",
+      "last": "2026-10-31 15:00:00+00:00"
+    },
+    {
+      "location_id": "941fda680416f730b88e3ac9",
+      "lead_days": 1,
+      "distinct_forecast_hours": 42360,
+      "first": "2021-12-31 16:00:00+00:00",
+      "last": "2026-10-31 15:00:00+00:00"
+    },
+    {
+      "location_id": "941fda680416f730b88e3ac9",
+      "lead_days": 2,
+      "distinct_forecast_hours": 42360,
+      "first": "2021-12-31 16:00:00+00:00",
+      "last": "2026-10-31 15:00:00+00:00"
+    },
+    {
+      "location_id": "9ea3d4942be0a50afe3d1549",
+      "lead_days": 1,
+      "distinct_forecast_hours": 42360,
+      "first": "2021-12-31 16:00:00+00:00",
+      "last": "2026-10-31 15:00:00+00:00"
+    },
+    {
+      "location_id": "9ea3d4942be0a50afe3d1549",
+      "lead_days": 2,
+      "distinct_forecast_hours": 42360,
+      "first": "2021-12-31 16:00:00+00:00",
+      "last": "2026-10-31 15:00:00+00:00"
+    },
+    {
+      "location_id": "e26d3dee83a92f564d5da1cb",
+      "lead_days": 1,
+      "distinct_forecast_hours": 42360,
+      "first": "2021-12-31 16:00:00+00:00",
+      "last": "2026-10-31 15:00:00+00:00"
+    },
+    {
+      "location_id": "e26d3dee83a92f564d5da1cb",
+      "lead_days": 2,
+      "distinct_forecast_hours": 42360,
+      "first": "2021-12-31 16:00:00+00:00",
+      "last": "2026-10-31 15:00:00+00:00"
+    }
+  ]
+}
