@@ -97,6 +97,19 @@ def test_checkpoint_ownership_prevents_duplicate_workers(tmp_path):
         pass
 
 
+def test_cv_dispatch_skips_an_expert_already_owned_by_another_worker(tmp_path):
+    from types import SimpleNamespace
+    from scripts.train_solar_full_history import FullRun, checkpoint_lock
+    run = FullRun(SimpleNamespace(output=str(tmp_path)))
+    calls = []
+    run._cv_expert = lambda *args: calls.append(args) or np.array([42.])
+    with checkpoint_lock(tmp_path / "cv/expert2.owner.lock"):
+        with pytest.raises(BlockingIOError):
+            run.cv_expert(2, {}, {}, wait=False)
+    assert not calls
+    assert run.cv_expert(2, {}, {}, wait=False)[0] == 42.
+
+
 def test_local_expert_preserves_independent_plant_scales():
     from scripts.solar_macro_models import LocalMacroExpert
     n = 80

@@ -36,7 +36,19 @@ def main():
     X = pd.read_parquet(out / "features.parquet")
     coverage = f.assign(year=f.target_start.dt.tz_convert("Asia/Seoul").dt.year).groupby("year").agg(
         rows=("scope_id", "size"), plants=("scope_id", "nunique"))
+    plant_coverage = f.groupby("scope_id").agg(name=("name", "first"), rows=("scope_id", "size"),
+        first_observation=("target_start", "min"), last_observation=("target_start", "max"))
+    cold_start = []
+    for a, b in quarter_windows("2024-01-01"):
+        known = set(f.scope_id[f.target_start < a-pd.Timedelta(days=2)])
+        future = f.loc[(f.target_start >= a) & (f.target_start < b)]
+        novel = sorted(set(future.scope_id)-known)
+        cold_start.append(dict(start=a, end_exclusive=b, unseen_plants=novel,
+            unseen_plant_count=len(novel), unseen_rows=int(future.scope_id.isin(novel).sum())))
     save_json(dest / "source_coverage.json", dict(years=coverage.reset_index().to_dict(orient="records"),
+        plants=plant_coverage.reset_index().to_dict(orient="records"),
+        causal_cv_cold_start_coverage=cold_start,
+        cold_start_note="Primary WAPE retains these plants; this is diagnostic coverage, not an accuracy-based exclusion.",
         weather_model="jma_gsm", forecast_mode="historical_fixed_lead", lead_days=[1, 2],
         coordinate_status_by_plant=f[["scope_id", "coordinate_status"]].drop_duplicates().coordinate_status.value_counts().to_dict(),
         unavailable_radiation_fields=[c for c in X if ("radiation" in c or "irradiance" in c) and X[c].isna().all()]))

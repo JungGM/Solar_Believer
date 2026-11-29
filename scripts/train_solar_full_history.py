@@ -212,7 +212,11 @@ class FullRun:
         save_json(destination, result)
         return result
 
-    def cv_expert(self, i, spec, config):
+    def cv_expert(self, i, spec, config, wait=True):
+        with checkpoint_lock(self.out / "cv" / f"expert{i}.owner.lock", wait=wait):
+            return self._cv_expert(i, spec, config)
+
+    def _cv_expert(self, i, spec, config):
         pieces = []
         for k, (a, b) in enumerate(quarter_windows("2024-01-01")):
             train, target = self.indices(a, b)
@@ -267,8 +271,22 @@ class FullRun:
         windows = quarter_windows("2024-01-01")
         all_indices = np.concatenate([self.indices(a, b)[1] for a, b in windows])
         P = np.empty((len(all_indices), len(SPECS)), dtype=np.float64)
-        for i, (spec, config) in enumerate(zip(SPECS, tuned)):
-            P[:, i] = self.cv_expert(i, spec, config)
+        pending_cv = set(range(len(SPECS)))
+        waiting = False
+        while pending_cv:
+            progressed = False
+            for i in sorted(pending_cv):
+                try:
+                    P[:, i] = self.cv_expert(i, SPECS[i], tuned[i], wait=False)
+                except BlockingIOError:
+                    continue
+                pending_cv.remove(i)
+                progressed = True
+            if not progressed:
+                if not waiting:
+                    self.progress("waiting_for_cv_worker", expert_indices=sorted(pending_cv))
+                time.sleep(5)
+            waiting = not progressed
         cv_times = self.times.iloc[all_indices]
         fit_meta = (cv_times < pd.Timestamp("2025-01-01", tz="Asia/Seoul")-pd.Timedelta(days=2)).to_numpy()
         select = ((cv_times >= pd.Timestamp("2025-01-01", tz="Asia/Seoul")) &

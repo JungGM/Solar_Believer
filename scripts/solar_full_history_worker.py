@@ -30,9 +30,23 @@ def main():
     order = [11, 5, 6, 8, 10, 7, 9, 4, 3, 2, 1, 0]
     for i in order:
         worker.tune(i, SPECS[i], wait=False)
-    for i in order:
-        result = worker.tune(i, SPECS[i])
-        worker.cv_expert(i, SPECS[i], result)
+    pending = set(order)
+    while pending:
+        progressed = False
+        for i in order:
+            if i not in pending:
+                continue
+            result = worker.tune(i, SPECS[i], wait=False)
+            if result is None:
+                continue
+            try:
+                worker.cv_expert(i, SPECS[i], result, wait=False)
+            except BlockingIOError:
+                continue
+            pending.remove(i)
+            progressed = True
+        if not progressed:
+            time.sleep(5)
     worker.progress("worker_complete")
 
 
