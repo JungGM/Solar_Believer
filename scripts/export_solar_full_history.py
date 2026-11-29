@@ -126,6 +126,7 @@ def main():
     predictions["seasonal_median"] = np.concatenate(baseline_parts)
     predictions["equal_mean"] = test_P.mean(axis=1)
     scored = predictions[predictions.evaluation_eligible]
+    report["same_scored_cv_outputs"] = bool(np.allclose(scored[first_version],scored[second_version]))
     report["baselines"] = {name: macro_wape(scored.scope_id, scored.generation_raw,
         scored[name], scored.target_start) for name in ["seasonal_median", "equal_mean"]}
     save_json(out / "evaluation.json", report)
@@ -250,6 +251,7 @@ def main():
         frozen_forecast_base=baseline_forward/"forecasts.parquet" if args.family == "Ver3" else None)
     forward_rows = pd.read_parquet(out / "forward_validation/matched_predictions.parquet")
     forward_rows = forward_rows[forward_rows.evaluation_eligible]
+    report["same_scored_november_outputs"] = bool(np.allclose(forward_rows[first_version],forward_rows[second_version]))
     capacity_forward = {version: macro_capacity_nmae(forward_rows.scope_id, forward_rows.generation_raw,
                         forward_rows[version], contracts) for version in versions}
     save_json(dest / "capacity_nmae_evaluation.json", dict(cv_2026=capacity_scores,
@@ -330,6 +332,8 @@ def main():
         presentation.append(f'| {record["version"]} | {metric["macro_plant_wape_pct"]:.3f}% | '
             f'{"충족" if metric["passes_macro_6pct"] else "미달"} | {record["cancellation_strength"]} | '
             f'{record["correction_strength"] if record["correction"] else 0} | {record["anchor_strength"]} |')
+    if report["same_scored_cv_outputs"]:
+        presentation += ["", "두 최종 변형은 이번 CV 평가 대상에서 같은 출력을 냈다. 파일 수를 서로 다른 성능 개선의 수로 해석하지 않는다."]
     presentation += ["", "## 최종 파일의 11월 추가 비교", "",
         f"2026-11-03~11-28, {forward['matched_rows']:,}행 / {forward['matched_plants']}개 발전소. "
         f"주 평가 대상은 {forward['scored_rows']:,}행 / {forward['scored_plants']}개 발전소다. "
