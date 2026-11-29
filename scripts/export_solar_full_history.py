@@ -15,7 +15,7 @@ import pandas as pd
 from scripts.predict_solar_jma import forecast_frame
 from scripts.solar_dataset import features, save_json
 from scripts.solar_macro_models import SPECS
-from scripts.solar_validation import macro_wape, quarter_windows
+from scripts.solar_validation import macro_wape, quarter_windows, SEASONS
 from scripts.solar_error_diversity import error_diversity
 from scripts.solar_forward_validation import evaluate_forward
 
@@ -37,7 +37,11 @@ def main():
     X = pd.read_parquet(out / "features.parquet")
     coverage = f.assign(year=f.target_start.dt.tz_convert("Asia/Seoul").dt.year).groupby("year").agg(
         rows=("scope_id", "size"), plants=("scope_id", "nunique"))
-    plant_coverage = f.groupby("scope_id").agg(name=("name", "first"), rows=("scope_id", "size"),
+    observed = f.assign(observed_day=f.target_start.dt.tz_convert("Asia/Seoul").dt.date,
+                        observed_season=f.target_start.dt.tz_convert("Asia/Seoul").dt.month.map(SEASONS))
+    plant_coverage = observed.groupby("scope_id").agg(name=("name", "first"), rows=("scope_id", "size"),
+        distinct_observed_days=("observed_day", "nunique"),
+        observed_seasons=("observed_season", lambda s: sorted(set(s))),
         first_observation=("target_start", "min"), last_observation=("target_start", "max"))
     cold_start = []
     for a, b in quarter_windows("2024-01-01"):
