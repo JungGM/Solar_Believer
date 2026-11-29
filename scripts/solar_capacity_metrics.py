@@ -61,12 +61,16 @@ def capacity_contract_audit(scopes, contract_path=None):
     with connect_postgres() as conn:
         conn.execute("SET TRANSACTION READ ONLY")
         stamp = str(conn.execute("SELECT now()").fetchone()[0])
-        registry = conn.execute("SELECT source,scope_id,name,metadata FROM collector_resource_registry "
-                                "WHERE scope_id=ANY(%s)", (scopes,)).fetchall()
+        registry = conn.execute("SELECT r.source,r.scope_id,r.name,r.metadata,p.capacity_kw "
+            "FROM collector_resource_registry r LEFT JOIN public.plants p ON p.id=r.scope_id AND NOT p.is_demo "
+            "WHERE r.scope_id=ANY(%s)", (scopes,)).fetchall()
     records = [dict(source=s, scope_id=p, name=n, capacity_raw=m.get("capacity_raw"),
-                    unit_status=m.get("unit_status")) for s,p,n,m in registry]
+                    registered_capacity_kw=float(cap) if cap is not None else None,
+                    unit_status=m.get("unit_status")) for s,p,n,m,cap in registry]
     return contracts, dict(checked_at=stamp, retained_plants=len(scopes),
         registry_capacity_raw_present=sum(r["capacity_raw"] is not None for r in records),
         registry_capacity_raw_missing=sum(r["capacity_raw"] is None for r in records),
+        any_capacity_value_present=sum(r["capacity_raw"] is not None or r["registered_capacity_kw"] is not None for r in records),
+        any_capacity_value_missing=sum(r["capacity_raw"] is None and r["registered_capacity_kw"] is None for r in records),
         verified_contract_count=sum(c.get("verified") is True for p,c in contracts.items() if p in scopes),
         note="Raw capacity availability alone does not verify its units or the generation units.", plants=records)
