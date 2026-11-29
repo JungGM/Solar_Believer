@@ -173,3 +173,43 @@ def test_diversity_uses_plant_equal_errors_and_measures_real_cancellation():
     assert result["pairs"][0]["equal_blend_macro_wape_pct"] == pytest.approx(0)
     assert result["pairs"][0]["cancellation_gain_percentage_points"] == pytest.approx(20)
     assert result["zero_energy_plants_excluded"] == 1
+
+
+def test_saved_final_model_predicts_without_labels_and_preserves_subset_order(tmp_path):
+    import joblib
+    from scripts.solar_dataset import WEATHER, features
+    from scripts.solar_macro_models import FullHistoryModel, MacroStack
+    dates = pd.date_range("2024-06-01", periods=240, freq="h", tz="Asia/Seoul")
+    frame = pd.DataFrame({"target_start": dates.repeat(2), "scope_id": ["a", "b"]*240,
+        "location_id": ["site_a", "site_b"]*240, "latitude": [35., 36.]*240,
+        "longitude": [127., 128.]*240})
+    for lead in (1, 2):
+        for variable in WEATHER:
+            value = {"temperature_2m": 25., "relative_humidity_2m": 60., "cloud_cover": 40.}.get(variable, 0.)
+            if "radiation" in variable or "irradiance" in variable:
+                value = np.nan
+            frame[f"jma{lead}_{variable}"] = value
+    X = features(frame)
+    plants = frame.scope_id.to_numpy()
+    y = X.clear_ghi.to_numpy()/1000*np.where(plants == "a", 100., 1000.)
+    experts = {topic: MacroExpert({"family": "ridge", "topic": topic}, {"alpha": 1., "half_life": 365})
+        .fit(X, y, plants, frame.target_start) for topic in ["physics", "thermal"]}
+    P = np.column_stack([e.predict(X, plants) for e in experts.values()])
+    stack = MacroStack(list(experts), correction=True, threads=2).fit(P, X, y, plants)
+    stack.cancellation_strength, stack.correction_strength = 1., .5
+    model = FullHistoryModel("integration_test_only", experts, stack, list(X.columns), [])
+    path = tmp_path / "integration_test_only.joblib"
+    joblib.dump(model, path)
+    restored = joblib.load(path)
+    expected, _ = restored.predict(frame)
+    indices = np.arange(1, 100, 3)
+    subset = frame.iloc[indices].copy()
+    subset["generation_raw"] = 1e12  # Never an inference input, even if supplied by a caller.
+    result, weights = restored.predict(subset)
+    assert result.index.equals(weights.index)
+    assert np.allclose(result.prediction_raw, expected.prediction_raw.iloc[indices])
+    assert np.allclose(weights.sum(axis=1), 1)
+    assert result.scope_id.tolist() == subset.scope_id.tolist()
+    subset.loc[subset.index[0], "scope_id"] = "never_fitted"
+    with pytest.raises(ValueError, match="not fitted"):
+        restored.predict(subset)
