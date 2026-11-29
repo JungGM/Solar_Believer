@@ -27,7 +27,7 @@ def main():
     while not (worker.out / "plan.json").exists():
         time.sleep(2)
     worker.load()
-    order = [5, 6, 8, 10, 7, 9, 4, 3, 2, 1, 0]
+    order = [11, 5, 6, 8, 10, 7, 9, 4, 3, 2, 1, 0]
     for i in order:
         worker.tune(i, SPECS[i], wait=False)
     for i in order:

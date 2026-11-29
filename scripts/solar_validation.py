@@ -10,7 +10,7 @@ PASS_WAPE = 6.0
 
 
 def quality_inventory(frame):
-    """User-authorized exclusion: >=90% of positive energy is recorded at KST 23h.
+    """Source-time eligibility: concentrated 23h readings or excessive solar-night energy.
 
     Uses source readings, never a model's errors. Original DB is never modified.
     """
@@ -18,12 +18,27 @@ def quality_inventory(frame):
     source = frame[["scope_id", "source", "name", "generation_raw"]].copy()
     source["at23"] = np.where(local.dt.hour == 23, np.maximum(frame.generation_raw, 0), 0)
     source["positive"] = (frame.generation_raw > 0).astype(int)
+    source["night_energy"] = 0.0
+    if {"latitude", "longitude", "location_id"}.issubset(frame.columns):
+        import pvlib
+        midpoint = pd.to_datetime(frame.target_start, utc=True) + pd.Timedelta(minutes=30)
+        for _, indices in frame.groupby("location_id", sort=False).groups.items():
+            first = frame.loc[indices[0]]
+            position = pvlib.solarposition.get_solarposition(pd.DatetimeIndex(midpoint.loc[indices]),
+                                                            first.latitude, first.longitude)
+            source.loc[indices, "night_energy"] = np.where(position.elevation.to_numpy() < -6,
+                                                           frame.generation_raw.loc[indices], 0)
     result = source.groupby(["scope_id", "source", "name"], dropna=False).agg(
         rows=("generation_raw", "size"), total_energy=("generation_raw", "sum"),
-        energy_at_23=("at23", "sum"), positive_hours=("positive", "sum")).reset_index()
+        energy_at_23=("at23", "sum"), night_energy=("night_energy", "sum"),
+        positive_hours=("positive", "sum")).reset_index()
     result["energy_fraction_at_23"] = result.energy_at_23.div(result.total_energy.where(result.total_energy > 0)).fillna(0)
     result["excluded"] = (result.energy_fraction_at_23 >= .90) & (result.positive_hours >= 3)
     result["reason"] = np.where(result.excluded, "23h_energy_concentration_90pct", "included")
+    result["night_energy_fraction"] = result.night_energy.div(result.total_energy.where(result.total_energy > 0)).fillna(0)
+    excessive_night = (result.night_energy_fraction > .10) & (result.positive_hours >= 30)
+    result.loc[excessive_night & ~result.excluded, "reason"] = "solar_night_energy_over_10pct_time_contract_unresolved"
+    result["excluded"] |= excessive_night
     return result
 
 

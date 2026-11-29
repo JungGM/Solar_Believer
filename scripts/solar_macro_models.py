@@ -1,6 +1,7 @@
 """Macro-WAPE-oriented experts; kept separate from the original Ver1 artifacts."""
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import pandas as pd
 from sklearn.impute import SimpleImputer
@@ -20,11 +21,20 @@ SPECS = [
     {"name": "구름레짐_ExtraTrees", "family": "extra", "topic": "cloud"},
     {"name": "태양주기_Ridge", "family": "ridge", "topic": "physics"},
     {"name": "온도일사_MLP", "family": "mlp", "topic": "thermal"},
+    {"name": "발전소개별_LightGBM", "family": "local_lightgbm", "topic": "revision", "loss": "regression_l1"},
 ]
 
 
 def suggest(spec, trial):
     family = spec["family"]
+    if family == "local_lightgbm":
+        return dict(iterations=trial.suggest_int("iterations", 200, 800, step=50),
+            depth=trial.suggest_int("depth", 3, 7), leaves=trial.suggest_int("leaves", 8, 40),
+            min_leaf=trial.suggest_int("min_leaf", 5, 40),
+            learning_rate=trial.suggest_float("learning_rate", .02, .12, log=True),
+            l2=trial.suggest_float("l2", .1, 20, log=True),
+            feature_fraction=trial.suggest_float("feature_fraction", .7, 1.),
+            half_life=trial.suggest_categorical("half_life", [90, 180, 365, 10000]))
     if family in {"lightgbm", "xgboost", "catboost", "hist"}:
         p = {"iterations": trial.suggest_int("iterations", 250, 1200, step=50),
              "depth": trial.suggest_int("depth", 3, 8),
@@ -68,6 +78,10 @@ class MacroExpert:
             self.columns = list(dict.fromkeys(feature_columns(X, self.spec["topic"]) +
                 [c for c in X if c == "year" or c.startswith("state_")]))
             self.columns = [c for c in self.columns if X[c].notna().any()]
+            if self.spec.get("drop_constants"):
+                self.columns = [c for c in self.columns if X[c].nunique(dropna=False) > 1]
+                if not self.columns:
+                    self.columns = ["clear_ghi"]
             if family == "catboost":
                 self.columns = [c for c in self.columns if not c.startswith("plant_")]
         v = X[self.columns].to_numpy(dtype=np.float32)
@@ -181,6 +195,39 @@ class MacroExpert:
         return np.where(X.solar_elevation.to_numpy() < -6, 0, pred).astype("float32")
 
 
+class LocalMacroExpert:
+    """A separate fitted weather-response model for each calibrated plant."""
+    def __init__(self, spec, params, threads=6):
+        self.spec, self.params, self.threads = spec, params, threads
+
+    def fit(self, X, raw_y, plant_ids, times):
+        plants, y = np.asarray(plant_ids), np.asarray(raw_y)
+        dates = pd.Series(pd.to_datetime(times, utc=True)).reset_index(drop=True)
+        child_spec = {**self.spec, "family": "lightgbm", "drop_constants": True}
+
+        def one(plant):
+            rows = np.flatnonzero(plants == plant)
+            model = MacroExpert(child_spec, self.params, threads=1)
+            model.fit(X.iloc[rows], y[rows], plants[rows], dates.iloc[rows])
+            return plant, model
+
+        with ThreadPoolExecutor(max_workers=self.threads) as pool:
+            self.models = dict(pool.map(one, sorted(set(plants))))
+        self.training_rows = len(y)
+        self.training_start, self.training_end = dates.min(), dates.max()
+        self.scales = {plant: model.scales[plant] for plant, model in self.models.items()}
+        return self
+
+    def predict(self, X, plants):
+        plants = np.asarray(plants)
+        result = np.zeros(len(plants), dtype=np.float32)
+        for plant in set(plants):
+            rows = np.flatnonzero(plants == plant)
+            if plant in self.models:
+                result[rows] = self.models[plant].predict(X.iloc[rows], plants[rows])
+        return result
+
+
 class MacroStack:
     def __init__(self, names, depth=4, correction=False, threads=6):
         self.names, self.depth, self.correction, self.threads = names, depth, correction, threads
@@ -254,6 +301,10 @@ class FullHistoryModel:
         forbidden = set(frame.scope_id) & set(self.excluded)
         if forbidden:
             raise ValueError(f"Excluded source-quality resources: {sorted(forbidden)}")
+        known = set().union(*(set(expert.scales) for expert in self.experts.values()))
+        unknown = set(frame.scope_id) - known
+        if unknown:
+            raise ValueError(f"Resources not fitted in this final model: {sorted(unknown)}")
         X = features(frame).reindex(columns=self.feature_names, fill_value=0)
         plants = frame.scope_id.to_numpy()
         P = np.column_stack([expert.predict(X, plants) for expert in self.experts.values()])

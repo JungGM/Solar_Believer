@@ -20,7 +20,7 @@ import pandas as pd
 from threadpoolctl import threadpool_limits
 
 from scripts.solar_dataset import features, save_json, snapshot
-from scripts.solar_macro_models import FullHistoryModel, MacroExpert, MacroStack, SPECS, plant_balanced_indices, suggest
+from scripts.solar_macro_models import FullHistoryModel, LocalMacroExpert, MacroExpert, MacroStack, SPECS, plant_balanced_indices, suggest
 from scripts.solar_validation import macro_wape, quality_inventory, quarter_windows
 
 
@@ -67,13 +67,21 @@ class FullRun:
         print(json.dumps(event, ensure_ascii=False, default=str), flush=True)
 
     def load(self):
+        with checkpoint_lock(self.out / "input.lock"):
+            self._load()
+
+    def _load(self):
         path = self.out / "snapshot/dataset.parquet"
         if path.exists():
             frame = pd.read_parquet(path)
         else:
             frame, _ = snapshot(self.out / "snapshot")
-        inventory = quality_inventory(frame)
-        save_json(self.out / "quality_inventory.json", inventory.to_dict(orient="records"))
+        quality_path = self.out / "quality_inventory.json"
+        if quality_path.exists():
+            inventory = pd.DataFrame(json.loads(quality_path.read_text(encoding="utf-8")))
+        else:
+            inventory = quality_inventory(frame)
+            save_json(quality_path, inventory.to_dict(orient="records"))
         self.excluded = inventory.loc[inventory.excluded, "scope_id"].tolist()
         self.f = frame.loc[~frame.scope_id.isin(self.excluded)].reset_index(drop=True)
         self.plants = self.f.scope_id.to_numpy()
@@ -111,7 +119,8 @@ class FullRun:
 
     def fit(self, spec, params, train, maximum):
         selected = plant_balanced_indices(train, self.plants, maximum)
-        model = MacroExpert(spec, params, self.args.threads)
+        cls = LocalMacroExpert if spec["family"] == "local_lightgbm" else MacroExpert
+        model = cls(spec, params, self.args.threads)
         with threadpool_limits(limits=self.args.threads):
             model.fit(self.X.iloc[selected], self.y[selected], self.plants[selected], self.times.iloc[selected])
         return model
@@ -134,13 +143,17 @@ class FullRun:
         study = optuna.create_study(direction="minimize", sampler=optuna.samplers.TPESampler(seed=2026+number,
             n_startup_trials=5), pruner=optuna.pruners.MedianPruner(n_startup_trials=6, n_warmup_steps=2))
         partial = destination.with_suffix(".partial.json")
-        if partial.exists():
+        study_path = destination.with_suffix(".study.joblib")
+        if study_path.exists():
+            study = joblib.load(study_path)
+        elif partial.exists():
             previous = json.loads(partial.read_text(encoding="utf-8"))
             for t in previous:
                 study.add_trial(optuna.trial.create_trial(params=t["params"],
                     distributions={k: optuna.distributions.json_to_distribution(v) for k, v in t["distributions"].items()},
                     state=optuna.trial.TrialState[t["state"]], value=t["value"],
                     intermediate_values={int(k): v for k, v in t["intermediate_values"].items()}))
+            study.sampler.reseed_rng()
 
         def persist_trial(study, trial):
             values = [dict(state=t.state.name, value=t.value, params=t.params,
@@ -149,6 +162,9 @@ class FullRun:
             temporary = partial.with_suffix(".tmp")
             save_json(temporary, values)
             os.replace(temporary, partial)
+            temporary_study = study_path.with_suffix(".tmp")
+            joblib.dump(study, temporary_study)
+            os.replace(temporary_study, study_path)
 
         def objective(trial):
             params = suggest(spec, trial)

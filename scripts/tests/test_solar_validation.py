@@ -73,3 +73,42 @@ def test_zero_only_plants_do_not_dominate_macro_wape_training_loss():
     pred = model.predict(X, plants)
     assert np.allclose(pred[:40], 100, atol=.1)
     assert np.all(pred[40:] == 0)
+
+
+def test_non_23h_night_energy_is_flagged_by_physical_time_not_prediction_error():
+    frame = pd.DataFrame({"scope_id": "a", "source": "provider", "name": "solar", "location_id": "site",
+        "latitude": 35., "longitude": 127., "generation_raw": 100.,
+        "target_start": pd.date_range("2024-01-01T02:00:00+09:00", periods=31, freq="D")})
+    row = quality_inventory(frame).iloc[0]
+    assert row.excluded
+    assert row.energy_fraction_at_23 == 0
+    assert row.night_energy_fraction == pytest.approx(1)
+    assert row.reason == "solar_night_energy_over_10pct_time_contract_unresolved"
+
+
+def test_checkpoint_ownership_prevents_duplicate_workers(tmp_path):
+    from scripts.train_solar_full_history import checkpoint_lock
+    path = tmp_path / "expert.lock"
+    with checkpoint_lock(path):
+        with pytest.raises(BlockingIOError):
+            with checkpoint_lock(path, wait=False):
+                pass
+    with checkpoint_lock(path, wait=False):
+        pass
+
+
+def test_local_expert_preserves_independent_plant_scales():
+    from scripts.solar_macro_models import LocalMacroExpert
+    n = 80
+    X = pd.DataFrame({"clear_ghi": np.tile(np.linspace(0, 1000, n), 2), "solar_elevation": 45.,
+                      "year": 2024., "plant_a": [1.]*n+[0.]*n, "plant_b": [0.]*n+[1.]*n})
+    plants = np.array(["a"]*n+["b"]*n)
+    y = np.r_[np.full(n, 10.), np.full(n, 1000.)]
+    params = dict(iterations=20, depth=3, leaves=8, min_leaf=5, learning_rate=.1,
+                  l2=1, feature_fraction=1., half_life=365)
+    model = LocalMacroExpert({"family": "local_lightgbm", "topic": "revision", "loss": "regression_l1"}, params, 2)
+    model.fit(X, y, plants, pd.date_range("2022-01-01", periods=2*n, freq="h", tz="UTC"))
+    pred = model.predict(X, plants)
+    assert np.allclose(pred[:n], 10, atol=.01)
+    assert np.allclose(pred[n:], 1000, atol=.01)
+    assert model.training_rows == 2*n
