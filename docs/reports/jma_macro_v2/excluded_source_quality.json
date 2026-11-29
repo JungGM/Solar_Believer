@@ -1,0 +1,50 @@
+[
+  {
+    "scope_id": "KOEN_997I",
+    "source": "koen",
+    "name": "여수태양광",
+    "rows": 38784,
+    "total_energy": 908414.07,
+    "energy_at_23": 906532.93,
+    "positive_hours": 1591,
+    "energy_fraction_at_23": 0.9979292042449321,
+    "excluded": true,
+    "reason": "23h_energy_concentration_90pct"
+  },
+  {
+    "scope_id": "iwest:82736b561181197dc21ddc47",
+    "source": "iwest",
+    "name": "태안제2태양광",
+    "rows": 792,
+    "total_energy": 1544019000.0,
+    "energy_at_23": 1544019000.0,
+    "positive_hours": 33,
+    "energy_fraction_at_23": 1.0,
+    "excluded": true,
+    "reason": "23h_energy_concentration_90pct"
+  },
+  {
+    "scope_id": "iwest:9bc0cb1045ae03eb09abc3a1",
+    "source": "iwest",
+    "name": "경기도선부태양광",
+    "rows": 1944,
+    "total_energy": 259424000.0,
+    "energy_at_23": 259424000.0,
+    "positive_hours": 35,
+    "energy_fraction_at_23": 1.0,
+    "excluded": true,
+    "reason": "23h_energy_concentration_90pct"
+  },
+  {
+    "scope_id": "iwest:cbe0363c3b6d55977b8cd404",
+    "source": "iwest",
+    "name": "군산태양광",
+    "rows": 864,
+    "total_energy": 793016000.0,
+    "energy_at_23": 793016000.0,
+    "positive_hours": 35,
+    "energy_fraction_at_23": 1.0,
+    "excluded": true,
+    "reason": "23h_energy_concentration_90pct"
+  }
+]

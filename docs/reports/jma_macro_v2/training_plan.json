@@ -1,0 +1,154 @@
+{
+  "final_training_start": "2022-01-01",
+  "final_training_end": "2026-10-31",
+  "final_training_rows": 2822068,
+  "final_training_reserves_no_holdout_rows": true,
+  "primary_metric": "equal arithmetic mean of per-plant WAPE percentages",
+  "strict_target_less_than_pct": 6,
+  "hpo_temporary_folds": [
+    [
+      "2023-01-01 00:00:00+09:00",
+      "2023-04-01 00:00:00+09:00"
+    ],
+    [
+      "2023-04-01 00:00:00+09:00",
+      "2023-07-01 00:00:00+09:00"
+    ],
+    [
+      "2023-07-01 00:00:00+09:00",
+      "2023-10-01 00:00:00+09:00"
+    ],
+    [
+      "2023-10-01 00:00:00+09:00",
+      "2024-01-01 00:00:00+09:00"
+    ]
+  ],
+  "model_comparison_temporary_folds": [
+    [
+      "2024-01-01 00:00:00+09:00",
+      "2024-04-01 00:00:00+09:00"
+    ],
+    [
+      "2024-04-01 00:00:00+09:00",
+      "2024-07-01 00:00:00+09:00"
+    ],
+    [
+      "2024-07-01 00:00:00+09:00",
+      "2024-10-01 00:00:00+09:00"
+    ],
+    [
+      "2024-10-01 00:00:00+09:00",
+      "2025-01-01 00:00:00+09:00"
+    ],
+    [
+      "2025-01-01 00:00:00+09:00",
+      "2025-04-01 00:00:00+09:00"
+    ],
+    [
+      "2025-04-01 00:00:00+09:00",
+      "2025-07-01 00:00:00+09:00"
+    ],
+    [
+      "2025-07-01 00:00:00+09:00",
+      "2025-10-01 00:00:00+09:00"
+    ],
+    [
+      "2025-10-01 00:00:00+09:00",
+      "2026-01-01 00:00:00+09:00"
+    ],
+    [
+      "2026-01-01 00:00:00+09:00",
+      "2026-04-01 00:00:00+09:00"
+    ],
+    [
+      "2026-04-01 00:00:00+09:00",
+      "2026-07-01 00:00:00+09:00"
+    ],
+    [
+      "2026-07-01 00:00:00+09:00",
+      "2026-10-01 00:00:00+09:00"
+    ],
+    [
+      "2026-10-01 00:00:00+09:00",
+      "2026-11-01 00:00:00+09:00"
+    ]
+  ],
+  "note": "past-only chronological cross-validation; final models then refit using the entire historical range",
+  "source_quality_exclusions": [
+    "KOEN_997I",
+    "iwest:82736b561181197dc21ddc47",
+    "iwest:9bc0cb1045ae03eb09abc3a1",
+    "iwest:cbe0363c3b6d55977b8cd404"
+  ],
+  "hpo_trials": 20,
+  "tuning_sample_rows": 80000,
+  "cv_sample_rows": 300000,
+  "final_fit_sample_limit": null,
+  "specs": [
+    {
+      "name": "운량태양_LightGBM",
+      "family": "lightgbm",
+      "topic": "radiation",
+      "loss": "regression_l1"
+    },
+    {
+      "name": "예보변화_LightGBM",
+      "family": "lightgbm",
+      "topic": "revision",
+      "loss": "huber"
+    },
+    {
+      "name": "태양물리잔차_LightGBM",
+      "family": "lightgbm",
+      "topic": "physics",
+      "loss": "regression_l1",
+      "residual": true
+    },
+    {
+      "name": "전체기상_XGBoost",
+      "family": "xgboost",
+      "topic": "revision",
+      "loss": "reg:absoluteerror"
+    },
+    {
+      "name": "운량변화_XGBoost",
+      "family": "xgboost",
+      "topic": "cloud",
+      "loss": "reg:pseudohubererror"
+    },
+    {
+      "name": "온습도_CatBoost",
+      "family": "catboost",
+      "topic": "thermal",
+      "loss": "MAE"
+    },
+    {
+      "name": "발전소기상_CatBoost",
+      "family": "catboost",
+      "topic": "revision",
+      "loss": "MAE"
+    },
+    {
+      "name": "태양물리_HistGBR",
+      "family": "hist",
+      "topic": "physics",
+      "loss": "absolute_error",
+      "residual": true
+    },
+    {
+      "name": "구름레짐_ExtraTrees",
+      "family": "extra",
+      "topic": "cloud"
+    },
+    {
+      "name": "태양주기_Ridge",
+      "family": "ridge",
+      "topic": "physics"
+    },
+    {
+      "name": "온도일사_MLP",
+      "family": "mlp",
+      "topic": "thermal"
+    }
+  ]
+}

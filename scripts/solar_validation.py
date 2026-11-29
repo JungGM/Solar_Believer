@@ -1,0 +1,74 @@
+"""Plant-equal error metrics and source-quality rules for full-history retraining."""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+SEASONS = {12: "winter", 1: "winter", 2: "winter", 3: "spring", 4: "spring", 5: "spring",
+           6: "summer", 7: "summer", 8: "summer", 9: "autumn", 10: "autumn", 11: "autumn"}
+PASS_WAPE = 6.0
+
+
+def quality_inventory(frame):
+    """User-authorized exclusion: >=90% of positive energy is recorded at KST 23h.
+
+    Uses source readings, never a model's errors. Original DB is never modified.
+    """
+    local = pd.to_datetime(frame.target_start, utc=True).dt.tz_convert("Asia/Seoul")
+    source = frame[["scope_id", "source", "name", "generation_raw"]].copy()
+    source["at23"] = np.where(local.dt.hour == 23, np.maximum(frame.generation_raw, 0), 0)
+    source["positive"] = (frame.generation_raw > 0).astype(int)
+    result = source.groupby(["scope_id", "source", "name"], dropna=False).agg(
+        rows=("generation_raw", "size"), total_energy=("generation_raw", "sum"),
+        energy_at_23=("at23", "sum"), positive_hours=("positive", "sum")).reset_index()
+    result["energy_fraction_at_23"] = result.energy_at_23.div(result.total_energy.where(result.total_energy > 0)).fillna(0)
+    result["excluded"] = (result.energy_fraction_at_23 >= .90) & (result.positive_hours >= 3)
+    result["reason"] = np.where(result.excluded, "23h_energy_concentration_90pct", "included")
+    return result
+
+
+def macro_wape(plant_ids, actual, predicted, timestamps=None):
+    """Mean of per-plant WAPEs, NOT ratio of pooled energy or per-hour MAPE."""
+    rows = pd.DataFrame({"scope_id": np.asarray(plant_ids), "actual": np.asarray(actual, dtype=float),
+                         "predicted": np.asarray(predicted, dtype=float)})
+    if not np.isfinite(rows[["actual", "predicted"]].to_numpy()).all():
+        raise ValueError("Non-finite actual or prediction")
+    rows["abs_error"] = (rows.predicted - rows.actual).abs()
+    rows["abs_actual"] = rows.actual.abs()
+    rows["signed_error"] = rows.predicted - rows.actual
+    grouped = rows.groupby("scope_id").agg(rows=("actual", "size"), denominator=("abs_actual", "sum"),
+        absolute_error=("abs_error", "sum"), signed_error=("signed_error", "sum"))
+    grouped["wape_pct"] = 100 * grouped.absolute_error / grouped.denominator.where(grouped.denominator > 0)
+    grouped["bias_pct"] = 100 * grouped.signed_error / grouped.denominator.where(grouped.denominator > 0)
+    finite = grouped.wape_pct.dropna()
+    result = {"macro_plant_wape_pct": float(finite.mean()) if len(finite) else None,
+        "plant_count": len(grouped), "defined_wape_plants": len(finite),
+        "zero_total_plants": int((grouped.denominator == 0).sum()),
+        "zero_total_absolute_prediction": float(grouped.loc[grouped.denominator == 0, "absolute_error"].sum()),
+        "median_plant_wape_pct": float(finite.median()) if len(finite) else None,
+        "p90_plant_wape_pct": float(finite.quantile(.9)) if len(finite) else None,
+        "plants_under_6pct": int((finite < PASS_WAPE).sum()),
+        "fraction_defined_plants_under_6pct": float((finite < PASS_WAPE).mean()) if len(finite) else None,
+        "per_plant": grouped.reset_index().replace({np.nan: None}).to_dict(orient="records")}
+    result["passes_macro_6pct"] = bool(len(finite) and finite.mean() < PASS_WAPE)
+    if timestamps is not None:
+        months = pd.to_datetime(pd.Series(timestamps), utc=True).dt.tz_convert("Asia/Seoul").dt.month
+        seasons = months.map(SEASONS).to_numpy()
+        result["seasons"] = {}
+        for name in ["spring", "summer", "autumn", "winter"]:
+            mask = seasons == name
+            if mask.any():
+                s = macro_wape(rows.scope_id[mask], rows.actual[mask], rows.predicted[mask])
+                result["seasons"][name] = {k: v for k, v in s.items() if k != "per_plant"}
+    return result
+
+
+def quarter_windows(start="2023-01-01", end="2026-11-01"):
+    """Every available quarter; final partial quarter ends at the user's exact cutoff."""
+    first, last = pd.Timestamp(start, tz="Asia/Seoul"), pd.Timestamp(end, tz="Asia/Seoul")
+    windows = []
+    while first < last:
+        following = min(first + pd.DateOffset(months=3), last)
+        windows.append((first, following))
+        first = following
+    return windows
