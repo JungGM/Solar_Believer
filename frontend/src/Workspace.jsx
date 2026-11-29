@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import EnergyChart from "./components/EnergyCharts";
 import KoreaMap from "./components/KoreaMap";
+import ModelAnalysis from "./components/ModelAnalysis";
 import RecordsPanel, { recordViews } from "./components/RecordsPanel";
-import { Assets, Weather, PortfolioHistory } from "./components/AssetWeather";
+import { Assets, Weather } from "./components/AssetWeather";
 import {
   useResource,
   Panel,
@@ -28,7 +29,7 @@ export const pages = [
     id: "forecast",
     label: "내일 발전량 예측",
     icon: "☀",
-    description: "발전기와 VPP별로 다음 날 시간대별 발전량을 확인하세요.",
+    description: "발전기별로 다음 날 시간대별 발전량을 확인하세요.",
   },
   {
     id: "results",
@@ -49,10 +50,10 @@ export const pages = [
     description: "예보 발표분과 실제 기상 관측을 지점별로 살펴보세요.",
   },
   {
-    id: "portfolios",
-    label: "VPP 구성 · 분석",
+    id: "models",
+    label: "모델 구조 · 평가",
     icon: "▦",
-    description: "그룹의 구성과 적용 기간, 합산 예측오차를 확인하세요.",
+    description: "",
   },
   {
     id: "manage",
@@ -71,14 +72,13 @@ export default function Workspace({
   onRefresh,
 }) {
   const info = pages.find((p) => p.id === page);
-  const supportsDemo = ["home", "forecast", "results", "portfolios"].includes(
+  const supportsDemo = ["home", "forecast", "results"].includes(
     page,
   );
   const effectiveDemo = demo && supportsDemo;
   const [date, setDate] = useState(day);
   const [forecastDate, setForecastDate] = useState(() => day(1));
   const [period, setPeriod] = useState("day");
-  const [portfolio, setPortfolio] = useState("");
   const [model, setModel] = useState("");
   const [rule, setRule] = useState("");
   const options = useResource(
@@ -90,10 +90,9 @@ export default function Workspace({
   const q = new URLSearchParams({
     demo: String(effectiveDemo),
     date: selectedDate,
-    period: ["results", "portfolios"].includes(page) ? period : "day",
+    period: page === "results" ? period : "day",
     prediction_policy: "day_ahead",
   });
-  if (portfolio) q.set("portfolio_id", portfolio);
   if (model) q.set("model_version_id", model);
   if (rule && page === "results") q.set("settlement_rule_version", rule);
   const data = useResource(supportsDemo ? `dashboard?${q}` : null, revision);
@@ -104,13 +103,12 @@ export default function Workspace({
     revision,
   );
   const assets = useResource(
-    ["plants", "portfolios"].includes(page) && !effectiveDemo
+    page === "plants" && !effectiveDemo
       ? "workspace/plants"
       : null,
     revision,
   );
   function toggleDemo() {
-    setPortfolio("");
     setModel("");
     setRule("");
     navigate(page, !demo);
@@ -121,7 +119,7 @@ export default function Workspace({
         <div>
           <span className="eyebrow">SOLAR OPERATIONS</span>
           <h1>{info.label}</h1>
-          <p>{info.description}</p>
+          {info.description && <p>{info.description}</p>}
         </div>
         <div className="page-actions">
           {supportsDemo && (
@@ -153,21 +151,6 @@ export default function Workspace({
       {supportsDemo && (
         <>
           <div className="workspace-filters">
-            <label className="filter-field">
-              <span>VPP 그룹</span>
-              <select
-                aria-label="VPP 그룹"
-                value={portfolio}
-                onChange={(e) => setPortfolio(e.target.value)}
-              >
-                <option value="">전체 VPP</option>
-                {options.data?.portfolios.map((g) => (
-                  <option value={g.id} key={g.id}>
-                    {g.name} · {g.version}
-                  </option>
-                ))}
-              </select>
-            </label>
             <label className="filter-field">
               <span>예측 모델</span>
               <select
@@ -208,7 +191,7 @@ export default function Workspace({
                 />
               </label>
             )}
-            {["results", "portfolios"].includes(page) && (
+            {page === "results" && (
               <div className="filter-field">
                 <span>조회 단위</span>
                 <div className="segmented">
@@ -237,9 +220,6 @@ export default function Workspace({
           today={data}
           tomorrow={tomorrow}
           navigate={navigate}
-          groups={options.data?.portfolios || []}
-          setPortfolio={setPortfolio}
-          portfolio={portfolio}
           demo={effectiveDemo}
         />
       )}
@@ -272,7 +252,6 @@ export default function Workspace({
           <Panel title="발전기별 예측">
             <PlantTable
               plants={data.data?.plants}
-              groups={options.data?.portfolios}
               forecastOnly
             />
           </Panel>
@@ -296,19 +275,7 @@ export default function Workspace({
         </ResourceState>
       )}
       {page === "weather" && <Weather revision={revision} />}
-      {page === "portfolios" && (
-        <ResourceState resource={data}>
-          <Portfolios
-            data={data.data}
-            groups={options.data?.portfolios || []}
-            assets={assets}
-            period={period}
-            setPortfolio={setPortfolio}
-            portfolio={portfolio}
-            demo={effectiveDemo}
-          />
-        </ResourceState>
-      )}
+      {page === "models" && <ModelAnalysis revision={revision} />}
       {page === "manage" && <Management revision={revision} />}
     </div>
   );
@@ -401,9 +368,6 @@ function Home({
   today,
   tomorrow,
   navigate,
-  groups,
-  portfolio,
-  setPortfolio,
   demo,
 }) {
   const s = today.data?.summary || {};
@@ -514,9 +478,6 @@ function Home({
         <ResourceState resource={today}>
           <KoreaMap
             plants={today.data?.plants || []}
-            groups={groups}
-            selectedGroup={portfolio}
-            onGroupChange={(id) => setPortfolio(String(id || ""))}
             isDemo={demo}
           />
         </ResourceState>
@@ -586,14 +547,7 @@ function Results({ data, period, date, rules, rule, setRule }) {
         </p>
         <Warnings data={data} />
       </Panel>
-      <div className="workspace-two-col">
-        <Panel title="VPP 합산 예측오차">
-          <EnergyChart
-            series={data?.series || []}
-            kind="error"
-            period={period}
-          />
-        </Panel>
+      <div>
         <Panel title="시간별 SMP">
           <EnergyChart
             series={data?.series || []}
@@ -655,91 +609,6 @@ function Results({ data, period, date, rules, rule, setRule }) {
           실제 지급액 확정을 뜻하지 않습니다.
         </p>
       </Panel>
-    </>
-  );
-}
-function Portfolios({
-  data,
-  groups,
-  assets,
-  period,
-  portfolio,
-  setPortfolio,
-  demo,
-}) {
-  const individual = data?.summary.individual_mae_kwh;
-  const grouped = data?.summary.mae_kwh;
-  const reduction =
-    individual > 0 && grouped != null
-      ? (100 * (individual - grouped)) / individual
-      : null;
-  return (
-    <>
-      <EnergyStats data={data} />
-      <section className="settlement-breakdown" aria-label="VPP 오차 감소 비교">
-        <div>
-          <span>개별 절대오차 합 · 시간 평균</span>
-          <strong>
-            {fmt(individual == null ? null : individual / 1000)} MWh
-          </strong>
-        </div>
-        <div>
-          <span>VPP 합산 절대오차 · 시간 평균</span>
-          <strong>{fmt(grouped == null ? null : grouped / 1000)} MWh</strong>
-        </div>
-        <div>
-          <span>같은 구간의 오차 감소율</span>
-          <strong>{fmt(reduction)} %</strong>
-        </div>
-      </section>
-      <div className="portfolio-cards">
-        {groups.map((g) => (
-          <button
-            className={`portfolio-card ${String(g.id) === portfolio ? "active" : ""}`}
-            key={g.id}
-            onClick={() =>
-              setPortfolio(String(g.id) === portfolio ? "" : String(g.id))
-            }
-          >
-            <span className="eyebrow">VPP PORTFOLIO</span>
-            <h2>{g.name}</h2>
-            <p>구성 버전 {g.version}</p>
-            <span>등록 목표 용량 {fmt(g.target_capacity_kw / 1000)} MW</span>
-          </button>
-        ))}
-      </div>
-      <Panel title="선택한 VPP의 구성 발전기">
-        <PlantTable plants={data?.plants} groups={groups} />
-        <Warnings data={data} />
-      </Panel>
-      <div className="workspace-two-col">
-        <Panel title="VPP 합산 후 예측오차">
-          <EnergyChart
-            series={data?.series || []}
-            kind="error"
-            period={period}
-          />
-          <p className="workspace-note">
-            그룹 안에서 예측·실측을 각각 더한 뒤 절대오차를 구합니다. 위 비교는
-            모든 구성원의 예측·실측이 확보된 동일 시간만 사용합니다. 오차 감소가
-            정산금 증가를 보장하지는 않습니다.
-          </p>
-        </Panel>
-        <Panel title="VPP 구성 적용 이력">
-          {demo ? (
-            <Empty title="실제 구성 이력은 실제 데이터에서 확인하세요">
-              데모 그룹은 화면 확인용이며 운영 구성 이력이 아닙니다.
-            </Empty>
-          ) : (
-            <ResourceState resource={assets}>
-              <PortfolioHistory
-                plants={assets.data?.plants || []}
-                portfolio={portfolio}
-              />
-            </ResourceState>
-          )}
-        </Panel>
-      </div>
     </>
   );
 }

@@ -17,63 +17,21 @@ const stateLabels = {
   stale: "장기 미수집",
   recent: "최근 실측 있음",
 };
-export function PortfolioHistory({ plants, portfolio = "" }) {
-  const entries = plants.flatMap((p) =>
-    p.memberships
-      .filter((m) => !portfolio || String(m.portfolio_id) === portfolio)
-      .map((m, i) => (
-        <li key={`${p.id}-${i}`}>
-          <strong>
-            {p.name} · {m.portfolio_name}
-          </strong>
-          <span>
-            {dateLabel(m.valid_from)} ~{" "}
-            {m.valid_to ? dateLabel(m.valid_to) : "종료 미등록"}
-          </span>
-        </li>
-      )),
-  );
-  return entries.length ? (
-    <ul className="history-list">{entries}</ul>
-  ) : (
-    <Empty title="등록된 구성 적용 이력이 없습니다" />
-  );
-}
 export function Assets({ data }) {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
   const [selected, setSelected] = useState("");
-  const [group, setGroup] = useState("");
   const plants = data?.plants || [];
   const now = Date.now();
-  const activeMemberships = (p) =>
-    p.memberships.filter(
-      (m) =>
-        new Date(m.valid_from).getTime() <= now &&
-        (!m.valid_to || new Date(m.valid_to).getTime() > now),
-    );
   const filtered = plants.filter(
     (p) =>
       `${p.name} ${p.id}`.toLowerCase().includes(search.toLowerCase()) &&
-      (!status || p.status === status) &&
-      (!group ||
-        activeMemberships(p).some((m) => String(m.portfolio_id) === group)),
+      (!status || p.status === status),
   );
   const focused = plants.find((p) => p.id === selected);
   const mappedPlants = filtered.map((p) => ({
     ...p,
-    portfolio_ids: activeMemberships(p).map((m) => m.portfolio_id),
   }));
-  const groups = [
-    ...new Map(
-      plants
-        .flatMap((p) => p.memberships)
-        .map((m) => [
-          m.portfolio_id,
-          { id: m.portfolio_id, name: m.portfolio_name },
-        ]),
-    ).values(),
-  ];
   return (
     <>
       <section className="kpis">
@@ -141,12 +99,9 @@ export function Assets({ data }) {
       <div className="workspace-two-col">
         <KoreaMap
           plants={mappedPlants}
-          groups={groups}
-          selectedGroup={group}
-          onGroupChange={(id) => setGroup(String(id || ""))}
           isDemo={false}
         />
-        <Panel title={focused ? focused.name : "발전기 상세 · 구성 이력"}>
+        <Panel title={focused ? focused.name : "발전기 상세"}>
           {focused ? (
             <>
               <dl className="asset-details">
@@ -166,12 +121,10 @@ export function Assets({ data }) {
                 <dt>최근 수집 시각</dt>
                 <dd>{time(focused.last_collected)}</dd>
               </dl>
-              <h3>VPP 소속 이력</h3>
-              <PortfolioHistory plants={[focused]} />
             </>
           ) : (
             <Empty title="목록에서 발전기를 선택하세요">
-              설비 정보와 VPP 소속 기간을 확인할 수 있습니다.
+              설비 정보와 수집 상태를 확인할 수 있습니다.
             </Empty>
           )}
         </Panel>

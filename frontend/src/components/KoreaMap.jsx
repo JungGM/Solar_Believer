@@ -14,9 +14,6 @@ export function groupColor(id, groups) {
 
 export default function KoreaMap({
   plants,
-  groups,
-  selectedGroup,
-  onGroupChange,
   isDemo,
 }) {
   const [focused, setFocused] = useState(null);
@@ -47,7 +44,7 @@ export default function KoreaMap({
     <section className="panel map-panel">
       <div className="panel-heading">
         <div>
-          <span className="eyebrow">PORTFOLIO MAP</span>
+          <span className="eyebrow">GENERATOR MAP</span>
           <h2>발전소 위치</h2>
         </div>
         <span className="quiet-badge">{mapped.length}개 지점</span>
@@ -56,7 +53,7 @@ export default function KoreaMap({
         <svg
           viewBox="0 0 470 392"
           role="group"
-          aria-label="대한민국 지도와 선택한 VPP의 발전소 위치"
+          aria-label="대한민국 지도와 발전소 위치"
         >
           <defs>
             <pattern
@@ -83,7 +80,7 @@ export default function KoreaMap({
           })}
           {mapped.map((plant) => {
             const [x, y] = projection([plant.longitude, plant.latitude]);
-            const color = groupColor(plant.portfolio_ids[0], groups);
+            const color = colors[0];
             return (
               <g
                 key={plant.id}
@@ -145,22 +142,6 @@ export default function KoreaMap({
         ) : (
           <span>지점을 선택하면 발전소 정보를 확인할 수 있습니다.</span>
         )}
-      </div>
-      <div className="map-legend">
-        {groups.map((g) => (
-          <button
-            key={g.id}
-            className={
-              String(g.id) === selectedGroup
-                ? "legend-group active"
-                : "legend-group"
-            }
-            onClick={() => onGroupChange(String(g.id))}
-          >
-            <i style={{ background: groupColor(g.id, groups) }} />
-            {g.name}
-          </button>
-        ))}
       </div>
       <div className="map-credit">
         Natural Earth · 개략도 · 일부 작은 섬 생략

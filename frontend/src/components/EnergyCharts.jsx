@@ -53,7 +53,7 @@ export default function EnergyChart({
     predicted_mwh: r.predicted_kwh === null ? null : r.predicted_kwh / 1000,
     actual_mwh: r.actual_kwh === null ? null : r.actual_kwh / 1000,
     error_mwh:
-      r.absolute_error_kwh === null ? null : r.absolute_error_kwh / 1000,
+      r.individual_absolute_error_kwh === null ? null : r.individual_absolute_error_kwh / 1000,
   }));
   const axis = (
     <>
@@ -121,7 +121,7 @@ export default function EnergyChart({
     return (
       <Frame
         hasData={data.some((r) => r.error_mwh !== null)}
-        caption="VPP 내 합산 후 절대오차 · 여러 VPP의 절대오차를 합계 · MWh"
+        caption="발전기별 절대오차 합 · MWh"
       >
         <ResponsiveContainer width="100%" height="100%">
           <BarChart

@@ -104,7 +104,7 @@ export function Stat({ label, value, unit, note, accent = "neutral" }) {
 export function Warnings({ data }) {
   return (
     <>
-      {data?.warnings?.map((w) => (
+      {data?.warnings?.filter((w) => !/VPP|포트폴리오/i.test(w)).map((w) => (
         <p className="quality-warning" key={w}>
           {w}
         </p>
@@ -112,11 +112,11 @@ export function Warnings({ data }) {
     </>
   );
 }
-export function PlantTable({ plants = [], groups = [], forecastOnly = false }) {
+export function PlantTable({ plants = [], forecastOnly = false }) {
   if (!plants.length)
     return (
       <Empty title="조회할 발전기가 없습니다">
-        발전기와 VPP 구성원을 등록하면 표시됩니다.
+        발전기와 예측 자료를 연결하면 표시됩니다.
       </Empty>
     );
   return (
@@ -124,7 +124,7 @@ export function PlantTable({ plants = [], groups = [], forecastOnly = false }) {
       <table>
         <thead>
           <tr>
-            <th>발전기 / VPP</th>
+            <th>발전기</th>
             <th>설비용량</th>
             <th>예측 발전량</th>
             {!forecastOnly && <th>실제 발전량</th>}
@@ -136,11 +136,6 @@ export function PlantTable({ plants = [], groups = [], forecastOnly = false }) {
             <tr key={p.id}>
               <td>
                 <strong>{p.name}</strong>
-                <span className="cell-subtitle">
-                  {p.portfolio_ids
-                    .map((id) => groups.find((g) => g.id === id)?.name || id)
-                    .join(" · ")}
-                </span>
               </td>
               <td>{fmt(p.capacity_kw / 1000)} MW</td>
               <td>

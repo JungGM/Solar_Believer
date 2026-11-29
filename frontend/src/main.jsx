@@ -6,6 +6,7 @@ import "./workspace.css";
 
 function currentPage() {
   const value = new URLSearchParams(window.location.search).get("page");
+  if (value === "portfolios") return "models";
   return pages.some((p) => p.id === value) ? value : "home";
 }
 
@@ -73,7 +74,7 @@ function App() {
           <p>
             발전소별 예측
             <br />
-            기록에 근거한 VPP 운영
+            모델 기반 발전량 예측
           </p>
         </div>
       </aside>
@@ -95,7 +96,7 @@ function App() {
           onRefresh={() => setRevision((r) => r + 1)}
         />
         <footer>
-          <span>SOLAR BELIEVER · VPP WORKSPACE</span>
+          <span>SOLAR BELIEVER · ENERGY WORKSPACE</span>
           <span>한국 표준시 KST · 발전량 kWh / MWh · 가격 원/kWh</span>
         </footer>
       </main>
