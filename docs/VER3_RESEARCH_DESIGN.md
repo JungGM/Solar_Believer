@@ -51,6 +51,16 @@ Ver3 신규 후보 HPO와 결합 선택에는 새 90일 자격을 적용한다. 
 | [Transfer Learning for Photovoltaic Power Forecasting Across Regions Using Large-Scale Datasets, IEEE Access 2025](https://ieeexplore.ieee.org/document/11086606/) | 출판사 검색 초록 | 지역 간 전이와 대상 이력 길이에 따른 적응 검토. 논문의 Transformer 사전학습을 수행한 것은 아니다. |
 | [Local-global methods for generalised solar irradiance forecasting, 2024](https://link.springer.com/article/10.1007/s10489-024-05273-9) | 출판사 초록 | 공통 모델과 개별·지역 모델을 나란히 비교하는 근거. 일사량 예측의 성능을 발전량 성능으로 간주하지 않는다. |
 | [Framework of Forecast Verification of Surface Solar Irradiance ... Gaussian Mixture Model, 2020](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2020EA001260) | 출판사 초록 | 기상 조건별 검증의 필요성. 이번 운량 구간은 정해진 임계값이며 GMM을 적합했다고 표시하지 않는다. |
+| [Review of photovoltaic power forecasting, 2016](https://doi.org/10.1016/j.solener.2016.06.069) | 출판사 초록·개요 | 예측 시간 범위·공간 범위·평가 조건의 비교 가능성을 확인한다. 단일 발전소와 지역 합계의 오차를 같은 결과로 취급하지 않는다. |
+| [A benchmark of statistical regression methods ... part I: Deterministic forecast of hourly production, 2014](https://www.sciencedirect.com/science/article/abs/pii/S0038092X13005239) | 출판사 검색 초록·방법 개요 | 다음 날 시간별 발전량의 여러 회귀 방법을 동일 조건에서 비교한 근거. 이번 후보의 ExtraTrees는 RandomForest와 구분하며 해당 논문의 RandomForest 결과를 재현했다고 표시하지 않는다. |
+| [A suite of metrics for assessing the performance of solar power forecasting, 2015](https://doi.org/10.1016/j.solener.2014.10.016) | 출판사 초록, 저자 공개 첫 페이지 | 오차 크기·편향·큰 변화의 성능을 구분하고 지표·시간 범위를 명시한다. 단일 백분율만으로 모든 운영 성능을 설명하지 않는다. |
+| [Ensemble methods for wind and solar power forecasting—A state-of-the-art review, 2015](https://doi.org/10.1016/j.rser.2015.04.081) | 출판사 초록·개요 | 알고리즘·특성·조건의 다양성을 함께 검토한다. 개별 순위뿐 아니라 결합의 추가 기여와 상쇄를 실제 검증한다. |
+| [Day-ahead forecasting of solar power output from photovoltaic plants in the American Southwest, 2016](https://www.sciencedirect.com/science/article/abs/pii/S0960148116300398) | 출판사 검색 초록·개요 | NWP 입력, 연도별 차이, 큰 오차, 근접 발전소의 공간 효과를 구분한다. 지역 합산의 평활화 효과를 개별 발전소 정확도 향상으로 단정하지 않는다. |
+| [Daily prediction of solar power generation based on weather forecast information in Korea, 2017](https://doi.org/10.1049/iet-rpg.2016.0698) | 출판사 검색 초록 | 국내 예보 활용 예측의 참고. 이 논문의 일별 출력과 현재 시간별 출력은 평가 단위가 다르며 일별 성능을 시간별 성능으로 인용하지 않는다. |
+
+위 20편은 확인 범위가 서로 다르다. 추가로 [GEFCom2014의 확률 앙상블 연구](https://doi.org/10.1016/j.ijforecast.2015.11.013)와
+[다지역 Any-Quantile RNN 연구](https://arxiv.org/abs/2602.05660)의 초록도 검토했다.
+두 연구의 확률 예측·분위수 기법은 현재 점 예측 모델에 구현하지 않았으며, 예측구간이나 확률 보정 성능을 달성했다고 표시하지 않는다.
 
 사용자 제공 [Velog 글](https://velog.io/@cksdid5875/태양광-발전량-예측-모델)은 실습 참고로 확인했다.
 시계열의 임의 분할이나 전체 자료의 정규화 결과를 검증에 재사용하는 방식은 채택하지 않는다.
