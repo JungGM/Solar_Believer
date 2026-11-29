@@ -109,4 +109,47 @@ def test_ver3_round_trip_keeps_jma_controls_and_uses_gfs_inputs(tmp_path):
     assert np.allclose(weights.sum(axis=1), 1)
     assert FullRun.variants == (("Ver2_1", False), ("Ver2_2", True))
     assert MultiRun.variants == (("Ver3_1", False), ("Ver3_2", True))
-    assert len(FullRun.specs) == 12 and len(MULTI_SPECS) == 19
+    assert len(FullRun.specs) == 12 and len(MULTI_SPECS) == 24
+
+
+def test_regional_sharing_preserves_own_units_and_serialized_subset_predictions(tmp_path):
+    from scripts.solar_transfer_models import RegionalExpert, bounded_regions
+    frame = sample_forecasts()
+    frame.latitude,frame.longitude = 35.,127.
+    for c in frame:
+        if c.startswith("gfs"):
+            frame[c] = np.repeat(frame[c].to_numpy()[::2],2)
+    X = multi_features(frame)
+    y = X.clear_ghi.to_numpy()*np.where(frame.scope_id == "a",.1,1.)
+    spec = dict(name="region",family="lightgbm",topic="multi_revision",loss="regression_l1",expert_kind="regional")
+    params = dict(iterations=15,depth=3,leaves=7,min_leaf=5,learning_rate=.1,l2=1.,feature_fraction=1.,radius_km=50.)
+    model = RegionalExpert(spec,params,2).fit(X,y,frame.scope_id,frame.target_start)
+    assert len(model.group_models) == 1
+    assert not any(c.startswith("plant_") for c in model.columns)
+    all_values = model.predict(X,frame.scope_id)
+    assert np.allclose(all_values[1::2],10*all_values[::2],rtol=1e-5,atol=1e-5)
+    path = tmp_path/"regional.joblib"
+    joblib.dump(model,path)
+    subset = np.arange(9,len(X),19)
+    assert np.allclose(joblib.load(path).predict(X.iloc[subset],frame.scope_id.iloc[subset]),all_values[subset])
+    assert np.all(model.predict(X.iloc[:2],["unknown","unknown"]) == 0)
+    sites = pd.DataFrame(dict(latitude=[35.,35.,35.],longitude=[127.,127.3,127.6]),index=["a","b","c"])
+    groups = bounded_regions(sites,40)
+    assert groups["a"] != groups["c"]  # No chain merging beyond the diameter cap.
+
+
+def test_gru_uses_forecast_context_and_survives_label_free_round_trip(tmp_path):
+    from scripts.solar_weather_gru import WeatherGRUExpert
+    frame = sample_forecasts()
+    X = multi_features(frame)
+    y = X.clear_ghi.to_numpy()*np.where(frame.scope_id == "a",.1,1.)
+    model = WeatherGRUExpert(dict(name="gru",family="gru"),
+        dict(width=8,epochs=2,alpha=.001,learning_rate=.003),2).fit(X,y,frame.scope_id,frame.target_start)
+    seq, _ = model.arrays(X)
+    assert seq.shape == (len(X),3,13)
+    assert np.allclose(seq[0,:,12],[1,1/3,0])
+    path=tmp_path/"gru.joblib"
+    joblib.dump(model,path)
+    indices=np.arange(17,len(X),23)
+    assert np.allclose(joblib.load(path).predict(X.iloc[indices],frame.scope_id.iloc[indices]),
+                       model.predict(X,frame.scope_id)[indices],rtol=1e-5,atol=1e-5)

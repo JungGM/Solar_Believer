@@ -17,6 +17,7 @@ from scripts.solar_multinwp_data import snapshot_gfs, multi_features, forecast_c
 from scripts.solar_multinwp_models import MULTI_SPECS, MultiExpert, MultiStack, MultiHistoryModel
 from scripts.train_solar_full_history import FullRun, checkpoint_lock
 from scripts.solar_validation import quarter_windows
+from scripts.solar_transfer_models import SharedExpert, RegionalExpert, PolynomialExpert
 
 
 class MultiRun(FullRun):
@@ -42,6 +43,8 @@ class MultiRun(FullRun):
         self.jma_columns = pq.read_schema(self.baseline / "features.parquet").names
         super()._load()
         code = "".join(inspect.getsource(c) for c in [MultiExpert, feature_columns, forecast_context, features])
+        code += Path("scripts/solar_transfer_models.py").read_text(encoding="utf-8")
+        code += Path("scripts/solar_weather_gru.py").read_text(encoding="utf-8")
         self.data_signature = hashlib.sha256((self.data_signature+code).encode()).hexdigest()
         manifest = json.loads((self.out / "snapshot/snapshot.json").read_text(encoding="utf-8"))
         old = json.loads((self.baseline / "snapshot/snapshot.json").read_text(encoding="utf-8"))
@@ -76,7 +79,8 @@ class MultiRun(FullRun):
                     save_json(meta_path, meta)
         plan = json.loads((self.out / "plan.json").read_text(encoding="utf-8"))
         plan.update(family="Ver3", forecast_models=["jma_gsm", "gfs_global"],
-                    jma_baseline=str(self.baseline.resolve()), reused_jma_experts=12, new_multinwp_experts=7,
+                    jma_baseline=str(self.baseline.resolve()), reused_jma_experts=12, new_multinwp_experts=len(self.specs)-12,
+                    literature_extensions=[s["name"] for s in self.specs if s.get("expert_kind")],
                     development_note="New GFS HPO uses 2024 seasons; 2024 OOF is development data, not an independent score. "
                     "2025 selects stacks; 2026 and November evaluation remain outside new HPO.")
         save_json(self.out / "plan.json", plan)
@@ -87,10 +91,32 @@ class MultiRun(FullRun):
     def make_expert(self, spec, params):
         if spec.get("nwp_mode") == "jma":
             return super().make_expert(spec, params)
-        cls = LocalMacroExpert if spec["family"] == "local_lightgbm" else MultiExpert
+        kind = spec.get("expert_kind")
+        if kind == "gru":
+            from scripts.solar_weather_gru import WeatherGRUExpert
+            return WeatherGRUExpert(spec, params, self.args.threads)
+        cls = {"shared":SharedExpert, "regional":RegionalExpert, "regime":RegionalExpert,
+               "polynomial":PolynomialExpert}.get(kind)
+        if cls is None:
+            cls = LocalMacroExpert if spec["family"] == "local_lightgbm" else MultiExpert
         return cls(spec, params, self.args.threads)
 
+    def suggest_params(self, spec, trial):
+        if spec.get("expert_kind") == "gru":
+            return dict(width=trial.suggest_categorical("width",[32,64]),
+                epochs=trial.suggest_categorical("epochs",[12,24,40]),
+                alpha=trial.suggest_float("alpha",1e-6,.01,log=True),
+                learning_rate=trial.suggest_float("learning_rate",.0003,.003,log=True))
+        params = super().suggest_params(spec, trial)
+        if spec.get("expert_kind") == "regional":
+            params["radius_km"] = trial.suggest_categorical("radius_km",[25.,50.,100.])
+        if spec.get("expert_kind") in {"regional","regime"}:
+            params["group_shrink_rows"] = trial.suggest_categorical("group_shrink_rows",[1000,3000,10000])
+        return params
+
     def initial_params(self, number, spec):
+        if spec.get("expert_kind") == "gru":
+            return None
         source = self.baseline / "tuning" / f"expert{spec['warm_jma_index']}.json"
         params = dict(json.loads(source.read_text(encoding="utf-8"))["params"])
         if spec["family"] in {"ridge", "mlp"}:
@@ -135,7 +161,7 @@ def main():
             if review.exists() and not json.loads(review.read_text(encoding="utf-8")).get("resolved"):
                 return False
             data = json.loads(marker.read_text(encoding="utf-8"))
-            return data.get("verified") is True and all(
+            return data.get("verified") is True and data.get("minimum_observed_training_days") == 90 and all(
                 (marker.parent / f"{version}.joblib").exists() for version in ("Ver2_1", "Ver2_2"))
         except (OSError, json.JSONDecodeError):
             return False
@@ -150,7 +176,7 @@ def main():
         run.execute()
         return
     run.load()
-    order = [14, 15, 17, 16, 18, 13, 12]+list(reversed(range(12)))
+    order = [20,23,21,19,22,14,15,17,16,18,13,12]+list(reversed(range(12)))
     for i in order:
         run.tune(i, run.specs[i], wait=False)
     pending = set(order)

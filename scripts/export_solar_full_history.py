@@ -18,6 +18,8 @@ from scripts.solar_macro_models import SPECS
 from scripts.solar_validation import macro_wape, quarter_windows, SEASONS, past_unit_scales
 from scripts.solar_error_diversity import error_diversity
 from scripts.solar_forward_validation import evaluate_forward
+from scripts.solar_capacity_metrics import capacity_contract_audit, macro_capacity_nmae
+from scripts.solar_evaluation_cohort import evaluation_cohort
 
 
 def main():
@@ -52,6 +54,17 @@ def main():
     excluded = report["quality_exclusions"]
     f = pd.read_parquet(out / "snapshot/dataset.parquet")
     f = f[~f.scope_id.isin(excluded)].reset_index(drop=True)
+    score_mask, cohort = evaluation_cohort(f)
+    save_json(dest / "evaluation_cohort.json", cohort)
+    contracts, capacity_audit = capacity_contract_audit(f.scope_id, out / "capacity_contracts.json")
+    save_json(dest / "capacity_unit_audit.json", capacity_audit)
+    metric_note = ("WAPE는 실제 발전량 대비 오차이며 논문의 용량 정규화 NMAE와 다르다. "
+        "6% 목표 비교에는 용량 NMAE(이용률 10% 이상 시간)를 별도 보고한다. "
+        "검증된 설비용량·실측 단위가 없는 발전소를 제외해 목표 달성으로 표시하지 않는다. "
+        "단위 확인 전 모델 탐색은 WAPE를 대리 지표로 수행하며, 제도 기준 목표 달성 판정은 보류한다.")
+    report["metric_interpretation"] = metric_note
+    report["primary_acceptance_metric"] = "equal-plant capacity NMAE at actual utilization >=10%"
+    report["selection_metric"] = "equal-plant WAPE proxy until verified capacity/unit contracts are available"
     assert len(f) == plan["final_training_rows"]
     X = pd.read_parquet(out / "features.parquet")
     coverage = f.assign(year=f.target_start.dt.tz_convert("Asia/Seoul").dt.year).groupby("year").agg(
@@ -92,6 +105,7 @@ def main():
     target = idx[test_mask]
     test_P = P[test_mask][:, columns]
     predictions = f.iloc[target][["scope_id", "target_start", "generation_raw"]].reset_index(drop=True)
+    predictions["evaluation_eligible"] = score_mask[target]
     predictions["solar_elevation"] = X.solar_elevation.iloc[target].to_numpy()
     local_times = f.target_start.dt.tz_convert("Asia/Seoul")
     keys = pd.DataFrame({"scope_id": f.scope_id, "month": local_times.dt.month, "hour": local_times.dt.hour})
@@ -111,8 +125,9 @@ def main():
         baseline_parts.append(np.where(X.solar_elevation.iloc[future].to_numpy() < -6, 0, value))
     predictions["seasonal_median"] = np.concatenate(baseline_parts)
     predictions["equal_mean"] = test_P.mean(axis=1)
-    report["baselines"] = {name: macro_wape(predictions.scope_id, predictions.generation_raw,
-        predictions[name], predictions.target_start) for name in ["seasonal_median", "equal_mean"]}
+    scored = predictions[predictions.evaluation_eligible]
+    report["baselines"] = {name: macro_wape(scored.scope_id, scored.generation_raw,
+        scored[name], scored.target_start) for name in ["seasonal_median", "equal_mean"]}
     save_json(out / "evaluation.json", report)
     prediction_weights = {}
     for version in versions:
@@ -127,9 +142,15 @@ def main():
         table["daylight"] = X.solar_elevation.iloc[target].to_numpy() > 0
         table["cloud"] = pd.cut(X.jma1_cloud_cover.iloc[target].to_numpy(), [-np.inf, 30, 70, np.inf],
                                 labels=["clear", "mixed", "cloudy"], right=False)
+        table = table.loc[score_mask[target]]
         prediction_weights[version] = {key: table.groupby(key, observed=True)[stack.names].mean().reset_index().to_dict(orient="records")
                                       for key in ["hour", "month", "daylight", "cloud"]}
     predictions.to_parquet(out / "cv_final_predictions.parquet", index=False)
+    scored = predictions[predictions.evaluation_eligible]
+    capacity_scores = {version: macro_capacity_nmae(scored.scope_id, scored.generation_raw,
+                       scored[version], contracts) for version in versions}
+    save_json(dest / "capacity_nmae_evaluation.json", dict(cv_2026=capacity_scores, policy=metric_note))
+    save_json(out / "evaluation.json", report)
     save_json(dest / "conditional_cv_weights.json", prediction_weights)
     for name in ["evaluation.json", "selection.json", "plan.json", "quality_inventory.json"]:
         shutil.copy2(out / name, dest / name)
@@ -137,13 +158,13 @@ def main():
     year_scores = {}
     years = f.target_start.iloc[idx].dt.tz_convert("Asia/Seoul").dt.year.to_numpy()
     for year in (2024, 2025, 2026):
-        mask = years == year
+        mask = (years == year) & score_mask[idx]
         year_scores[str(year)] = {s["name"]: macro_wape(f.scope_id.iloc[idx[mask]].to_numpy(),
             f.generation_raw.iloc[idx[mask]].to_numpy(), P[mask, i], f.target_start.iloc[idx[mask]]) for i, s in enumerate(specs)}
     save_json(dest / "individual_models_by_year.json", year_scores)
     diagnostics = {}
     for year in (2024, 2025, 2026):
-        mask = years == year
+        mask = (years == year) & score_mask[idx]
         diagnostics[str(year)] = error_diversity(f.scope_id.iloc[idx[mask]],
             f.generation_raw.iloc[idx[mask]], P[mask], [s["name"] for s in specs])
     save_json(dest / "signed_error_diversity.json", diagnostics)
@@ -166,6 +187,15 @@ def main():
                 record["input_features_by_plant"] = {p: m.columns for p, m in expert.models.items()}
             else:
                 record["input_features"] = expert.columns
+            if hasattr(expert, "region_members"):
+                record.update(region_members=expert.region_members, group_support=expert.group_support,
+                              regional_model_count=len(expert.group_models),
+                              group_blend="group_rows/(group_rows+group_shrink_rows)",
+                              grouping="bounded geographic diameter" if expert.spec.get("expert_kind") == "regional" else "four cloud regimes plus missing",
+                              common_normalization="own-plant positive training p99 shared by group and global models")
+            if expert.spec.get("expert_kind") == "gru":
+                record.update(network=str(expert.model), training_loss=expert.training_loss,
+                              forecast_context_offsets_hours=[-3,-1,0], generation_lags_used=False)
             fit_records.append(record)
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         fitted.append(dict(version=version, sha256=digest, bytes=path.stat().st_size, experts=fit_records,
@@ -214,6 +244,16 @@ def main():
     forward = evaluate_forward(out, dest, versions=versions, forecast_builder=forecast_builder,
         frozen_labels=baseline_forward/"actual.parquet" if args.family == "Ver3" else None,
         frozen_forecast_base=baseline_forward/"forecasts.parquet" if args.family == "Ver3" else None)
+    forward_rows = pd.read_parquet(out / "forward_validation/matched_predictions.parquet")
+    forward_rows = forward_rows[forward_rows.evaluation_eligible]
+    capacity_forward = {version: macro_capacity_nmae(forward_rows.scope_id, forward_rows.generation_raw,
+                        forward_rows[version], contracts) for version in versions}
+    save_json(dest / "capacity_nmae_evaluation.json", dict(cv_2026=capacity_scores,
+        november=capacity_forward, policy=metric_note))
+    report["capacity_nmae_evaluation"] = dict(cv_2026=capacity_scores, november=capacity_forward)
+    report["target_compliance"] = {v:dict(capacity_nmae_available=m["available"],
+        passes_6pct=m["passes_6pct"],status="evaluated" if m["available"] else "not_evaluable_missing_verified_capacity_or_units")
+        for v,m in capacity_scores.items()}
     report["forward_evaluation"] = forward
     save_json(out / "evaluation.json", report)
     save_json(dest / "evaluation.json", report)
@@ -229,20 +269,21 @@ def main():
     bars = ax.barh(ordered, [metrics[n]["macro_plant_wape_pct"] for n in ordered],
                    color=["#d97732" if n.startswith("Ver") else "#2874a6" for n in ordered])
     ax.bar_label(bars, fmt="%.2f%%", padding=3)
-    ax.axvline(6, color="#b42318", linestyle="--", label="통과 기준: 6% 미만")
     ax.set_xlabel("발전소별 WAPE의 동일 비중 평균 (%) — 낮을수록 좋음")
     ax.set_title("사계절을 포함한 2026년 1~10월 과거 전용 교차검증")
-    ax.legend()
     fig.savefig(dest / "model_comparison.png", dpi=180)
     plt.close(fig)
     lines = ["# 전기간 재학습 결과", "", "최종 학습: **2022-01-01~2026-10-31 정상 자료 전 행**.", "",
              f"정상 자료: {len(f):,}행 / {f.scope_id.nunique()}개 발전소. 시간 분포 이상으로 제외한 발전소 {len(excluded)}개.", "",
              "평가: 발전소별 WAPE를 먼저 구하고 단순 평균한다. 발전량 크기로 가중하지 않는다.", "",
-             "| 모델 | 발전소 평균 WAPE | 6% 미만 여부 |", "|---|---:|---|"]
+             "각 검증 시작 48시간 전까지 하루 18시간 이상 관측된 날이 90일 이상인 발전소만 주 평가에 포함한다. 단기 이력도 최종 학습에는 사용한다.", "",
+             metric_note, "",
+             "| 모델 | 발전소 평균 WAPE | WAPE 6% 미만(참고) |", "|---|---:|---|"]
     for name, metric in metrics.items():
         lines.append(f"| {name} | {metric['macro_plant_wape_pct']:.3f}% | {'충족' if metric['passes_macro_6pct'] else '미달'} |")
     lines += ["", "## 최종 파일의 11월 추가 평가", "",
         f"2026-11-03~11-28 실측과 일치한 {forward['matched_rows']:,}행 / {forward['matched_plants']}개 발전소. "
+        f"이 중 과거 이력 자격을 충족한 {forward['scored_rows']:,}행 / {forward['scored_plants']}개 발전소를 평가했다. "
         "모델 파일을 다시 적합하거나 선택에 사용하지 않고 평가했다. 사계절 CV와 별도의 기간이다.", "",
         "| 최종 모델 | 11월 발전소 평균 WAPE | 6% 미만 |", "|---|---:|---|"]
     for name, metric in forward["models"].items():
@@ -259,16 +300,19 @@ def main():
         "실측 합이 0인 발전소 WAPE는 미정의로 표시하고 잘못 예측한 출력은 따로 기록한다. "
         "오차율은 실제 달성한 수치를 그대로 표시하며, 6% 미만 여부를 별도로 판정한다."]
     (dest / "RESULTS.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
+    with (dest / "RESULTS.md").open("a", encoding="utf-8") as stream:
+        stream.write("\n## 평가지표 해석 정정\n\n"+metric_note+"\n\n용량 NMAE 산출 여부와 누락 계약은 capacity_nmae_evaluation.json, 용량·단위 점검은 capacity_unit_audit.json에 있다.\n")
     save_json(dest / "verification.json", dict(all_final_experts_fitted_every_retained_row=True,
         all_cv_predictions_verified_finite=True,
         all_final_plants_have_meta_unit_scales=True,
         retained_rows=len(f), final_artifact_inference_verified=True, final_versions=[r["version"] for r in fitted],
         post_training_november_matched_rows=forward["matched_rows"], november_used_for_model_selection=False,
-        acceptance={v: m["passes_macro_6pct"] for v, m in report["final_models"].items()}))
+        acceptance={v: m["passes_6pct"] for v, m in capacity_scores.items()},
+        wape_6pct_diagnostic={v: m["passes_macro_6pct"] for v, m in report["final_models"].items()}))
     presentation = ["# 발표용 모델 구조와 근거", "", "## 학습·평가", "",
         f"{source_label} 예보, 2022-01-01~2026-10-31 정상 자료 {len(f):,}행, {f.scope_id.nunique()}개 발전소.",
         "최종 전문가 재학습에는 전 행을 사용했다. 비교 지표는 발전소별 WAPE의 동일 비중 평균이다.",
-        period_note, "",
+        period_note, "", metric_note, "",
         "## 결합 원리", "", "```mermaid", "flowchart LR", f'J["{source_label} 예보 + 태양 위치 + 주제별 특성공학"]']
     for i, expert in enumerate(fitted[0]["experts"]):
         presentation += [f'J --> E{i}["{expert["name"]}"]', f'E{i} --> M["정확도·과대과소 예상 오차 → 동적 비중"]']
@@ -284,6 +328,7 @@ def main():
             f'{record["correction_strength"] if record["correction"] else 0} | {record["anchor_strength"]} |')
     presentation += ["", "## 최종 파일의 11월 추가 비교", "",
         f"2026-11-03~11-28, {forward['matched_rows']:,}행 / {forward['matched_plants']}개 발전소. "
+        f"주 평가 대상은 {forward['scored_rows']:,}행 / {forward['scored_plants']}개 발전소다. "
         "학습·선택에는 사용하지 않고 저장된 최종 파일을 평가했다. 이 기간은 가을만 포함한다.", "",
         "| 모델 | 11월 발전소 평균 WAPE | 6% 미만 |", "|---|---:|---|"]
     for name, metric in forward["models"].items():
@@ -297,7 +342,7 @@ def main():
         "fitted_architecture.json: 실제 구조·입력 변수·설정·학습 범위·파일 해시.",
         "evaluation.json: 발전소별·계절별 결과. 목표 미달 결과도 수치 그대로 사용한다."]
     presentation += ["source_coverage.json: 발전소별 자료 기간·행 수와 CV 시점에 처음 등장한 발전소 목록. "
-        "새 발전소를 주 지표에서 빼지 않고, 자료량과 오차의 관계를 별도 확인한다."]
+        "evaluation_cohort.json: 검증 전 90일 관측 기준에 따른 신규·단기 이력의 주 평가 제외. 학습에는 사용한다."]
     (dest / "PRESENTATION_NOTES.md").write_text("\n".join(presentation)+"\n", encoding="utf-8")
     handoff = ["# 웹 연결용 최종 모델", "", f"이번 재학습의 최종 산출물: **{first_version}, {second_version}**.", "",
         "같은 전문가 구성의 두 결합 방식이다. 과거 artifacts/jma_20261031의 Ver1/Ver2는 별도 구버전이다.", "",
@@ -316,7 +361,7 @@ def main():
         "웹 DB 등록·기본 모델 변경은 수행하지 않았다. 바이너리는 로컬 artifacts에, 구조와 근거는 Git에 저장한다."]
     (dest / "WEB_HANDOFF.md").write_text("\n".join(handoff)+"\n", encoding="utf-8")
     save_json(out / "experiment_complete.json", dict(family=args.family, versions=list(versions),
-        verified=True, report_directory=str(dest.resolve()),
+        verified=True, minimum_observed_training_days=90, report_directory=str(dest.resolve()),
         artifact_sha256={r["version"]: r["sha256"] for r in fitted}))
     print(json.dumps({v: m["macro_plant_wape_pct"] for v, m in report["final_models"].items()}, ensure_ascii=False))
 

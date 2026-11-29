@@ -11,6 +11,7 @@ from scripts.postgres_store import connect_postgres
 from scripts.predict_solar_jma import forecast_frame
 from scripts.solar_validation import macro_wape
 from scripts.solar_dataset import save_json
+from scripts.solar_evaluation_cohort import eligible_plants, POLICY
 
 
 def evaluate_forward(directory, destination, start="2026-11-03", end_exclusive="2026-11-29",
@@ -81,9 +82,16 @@ def score_forward(directory, destination, frame, actual, stamp, first, last, ver
         raise ValueError("No matched forecast/generation rows in forward evaluation")
     evidence.update(matched_rows=len(matched), matched_plants=matched.scope_id.nunique(),
                     actual_rows_without_forecast=len(actual)-len(matched))
+    history = pd.read_parquet(directory / "snapshot/dataset.parquet", columns=["scope_id","target_start"])
+    eligible, observed_days = eligible_plants(history, first)
+    matched["evaluation_eligible"] = matched.scope_id.isin(eligible)
+    scored = matched[matched.evaluation_eligible]
+    evidence.update(evaluation_cohort_policy=POLICY, scored_rows=len(scored), scored_plants=scored.scope_id.nunique(),
+        excluded_short_history_plants=[dict(scope_id=p,observed_training_days=int(observed_days.get(p,0)))
+            for p in sorted(set(matched.scope_id)-eligible)])
     for version in versions:
-        evidence["models"][version] = macro_wape(matched.scope_id, matched.generation_raw,
-                                                 matched[version], matched.target_start)
+        evidence["models"][version] = macro_wape(scored.scope_id, scored.generation_raw,
+                                                 scored[version], scored.target_start)
     matched.to_parquet(frozen / "matched_predictions.parquet", index=False)
     evidence["source_sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                                   for p in frozen.glob("*.parquet")}

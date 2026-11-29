@@ -24,6 +24,7 @@ from threadpoolctl import threadpool_limits
 from scripts.solar_dataset import features, save_json, snapshot
 from scripts.solar_macro_models import FullHistoryModel, LocalMacroExpert, MacroExpert, MacroStack, SPECS, plant_balanced_indices, suggest
 from scripts.solar_validation import macro_wape, quality_inventory, quarter_windows, past_unit_scales
+from scripts.solar_evaluation_cohort import evaluation_cohort, POLICY
 
 
 @contextmanager
@@ -95,6 +96,8 @@ class FullRun:
         self.plants = self.f.scope_id.to_numpy()
         self.y = self.f.generation_raw.to_numpy(dtype=np.float64)
         self.times = pd.to_datetime(self.f.target_start, utc=True)
+        self.score_mask, cohort = evaluation_cohort(self.f)
+        save_json(self.out / "evaluation_cohort.json", cohort)
         x_path = self.out / "features.parquet"
         if x_path.exists():
             self.X = pd.read_parquet(x_path)
@@ -150,6 +153,15 @@ class FullRun:
     def initial_params(self, number, spec):
         return None
 
+    def suggest_params(self, spec, trial):
+        return suggest(spec, trial)
+
+    def evaluation_metric(self, indices, predictions, seasonal=False):
+        indices = np.asarray(indices)
+        use = self.score_mask[indices]
+        return macro_wape(self.plants[indices][use],self.y[indices][use],np.asarray(predictions)[use],
+                          self.times.iloc[indices[use]] if seasonal else None)
+
     def hpo_windows(self):
         return quarter_windows("2023-01-01", "2024-01-01")
 
@@ -200,7 +212,7 @@ class FullRun:
             os.replace(temporary_study, study_path)
 
         def objective(trial):
-            params = suggest(spec, trial)
+            params = self.suggest_params(spec, trial)
             identity = json.dumps(dict(params=params, spec=spec, rows=self.args.hpo_rows,
                                        data=self.data_signature), sort_keys=True)
             cache_id = hashlib.sha256(identity.encode()).hexdigest()[:20]
@@ -213,7 +225,7 @@ class FullRun:
                 else:
                     model = self.fit(spec, params, train, self.args.hpo_rows)
                     pred = self.predict_chunks(model, val)
-                    score = macro_wape(self.plants[val], self.y[val], pred)["macro_plant_wape_pct"]
+                    score = self.evaluation_metric(val, pred)["macro_plant_wape_pct"]
                     score = float(score) if score is not None else 10000.
                     save_json(fold_cache, dict(macro_wape_pct=score, start=a, end=b, data_signature=self.data_signature))
                     del model
@@ -267,7 +279,7 @@ class FullRun:
                     save_json(path.with_suffix(".json"), dict(cache_signature=signature,
                         train_start=model.training_start, train_end=model.training_end,
                         training_rows=model.training_rows, validation_start=a, validation_end=b,
-                        metric=macro_wape(self.plants[target], self.y[target], pred, self.times.iloc[target])))
+                        metric=self.evaluation_metric(target,pred,True)))
                     del model
                     gc.collect()
             pieces.append(pred)
@@ -321,21 +333,33 @@ class FullRun:
         select = ((cv_times >= pd.Timestamp("2025-01-01", tz="Asia/Seoul")) &
                   (cv_times < pd.Timestamp("2026-01-01", tz="Asia/Seoul")-pd.Timedelta(days=2))).to_numpy()
         evaluate = (cv_times >= pd.Timestamp("2026-01-01", tz="Asia/Seoul")).to_numpy()
-        scores = [macro_wape(self.plants[all_indices[select]], self.y[all_indices[select]], P[select, i])[
+        scores = [self.evaluation_metric(all_indices[select], P[select, i])[
             "macro_plant_wape_pct"] for i in range(len(self.specs))]
         ranking = np.argsort(scores)
         # Complementarity is measured on 2024 OOF only, then checked on 2025.
-        diversity_columns = [int(np.argmin([macro_wape(self.plants[all_indices[fit_meta]],
-            self.y[all_indices[fit_meta]], P[fit_meta, i])["macro_plant_wape_pct"] for i in range(len(self.specs))]))]
+        diversity_columns = [int(np.argmin([self.evaluation_metric(all_indices[fit_meta],
+            P[fit_meta, i])["macro_plant_wape_pct"] for i in range(len(self.specs))]))]
         while len(diversity_columns) < 5:
             remaining = [i for i in range(len(self.specs)) if i not in diversity_columns]
-            addition = min(remaining, key=lambda i: macro_wape(self.plants[all_indices[fit_meta]],
-                self.y[all_indices[fit_meta]], P[fit_meta][:, diversity_columns+[i]].mean(axis=1))[
+            addition = min(remaining, key=lambda i: self.evaluation_metric(all_indices[fit_meta],
+                P[fit_meta][:, diversity_columns+[i]].mean(axis=1))[
                     "macro_plant_wape_pct"])
             diversity_columns.append(addition)
         pools = [ranking[:count].tolist() for count in sorted({3, 5, 8, len(self.specs)})]
         if diversity_columns not in pools:
             pools.append(diversity_columns)
+        if any(s.get("expert_kind") for s in self.specs):
+            # Explicit ablations and a role-balanced pool prevent specialists from
+            # disappearing solely because their whole-cohort individual rank is low.
+            for excluded_kind in ("regional","gru"):
+                ablation = [int(i) for i in ranking if self.specs[i].get("expert_kind") != excluded_kind][:8]
+                if ablation not in pools:
+                    pools.append(ablation)
+            roles = [int(i) for i,s in enumerate(self.specs) if s.get("expert_kind") in {"shared","regional","regime","gru"}]
+            roles += [int(i) for i in ranking if self.specs[i]["family"] == "local_lightgbm"][:1]
+            roles += [int(i) for i in ranking if i not in roles][:2]
+            if roles not in pools:
+                pools.append(roles)
         selection_results = []
         best_config = None
         for pool in pools:
@@ -344,10 +368,19 @@ class FullRun:
             names = [self.specs[i]["name"] for i in columns]
             for correction in (False, True):
                 self.progress("stack_selection", expert_count=count, nonlinear_correction=correction)
-                stack = self.stack_class(names, depth=3 if not correction else 5, correction=correction,
-                                   threads=self.args.threads)
-                stack.fit(P[fit_meta][:, columns], self.X.iloc[all_indices[fit_meta]], self.y[all_indices[fit_meta]],
-                          self.plants[all_indices[fit_meta]])
+                identity = json.dumps(dict(data=self.data_signature, names=names, correction=correction,
+                    implementation=inspect.getsource(self.stack_class)+inspect.getsource(MacroStack)+
+                    inspect.getsource(past_unit_scales)),sort_keys=True)
+                fit_path = self.out / "selection_fit" / (hashlib.sha256(identity.encode()).hexdigest()+".joblib")
+                if fit_path.exists():
+                    stack = joblib.load(fit_path)
+                else:
+                    stack = self.stack_class(names, depth=3 if not correction else 5, correction=correction,
+                                       threads=self.args.threads)
+                    stack.fit(P[fit_meta][:, columns], self.X.iloc[all_indices[fit_meta]], self.y[all_indices[fit_meta]],
+                              self.plants[all_indices[fit_meta]])
+                    fit_path.parent.mkdir(parents=True,exist_ok=True)
+                    joblib.dump(stack,fit_path,compress=3)
                 selection_P, selection_X = P[select][:, columns], self.X.iloc[all_indices[select]]
                 selection_plants = self.plants[all_indices[select]]
                 selection_scales = past_unit_scales(self.f, all_indices[select], stack.scales)
@@ -364,7 +397,7 @@ class FullRun:
                                 stack.anchor_strength = anchor
                                 pred = stack.predict(selection_P, selection_X, selection_plants, signals=signals,
                                     weights=weights, unit_scales=selection_scales)
-                                score = macro_wape(selection_plants, self.y[all_indices[select]], pred)["macro_plant_wape_pct"]
+                                score = self.evaluation_metric(all_indices[select], pred)["macro_plant_wape_pct"]
                                 record = dict(count=count, columns=columns.tolist(), correction=correction,
                                               temperature=temperature, strength=strength,
                                               cancellation_strength=cancellation, anchor_strength=anchor,
@@ -381,12 +414,12 @@ class FullRun:
         names = [self.specs[i]["name"] for i in columns]
         meta_before = (cv_times < pd.Timestamp("2026-01-01", tz="Asia/Seoul")-pd.Timedelta(days=2)).to_numpy()
         report = dict(primary_metric="macro equal-plant WAPE percent", target_less_than_pct=6.,
-            unit_policy="own past generation before each quarter minus 48h; uncalibrated forecasts counted as zero, never excluded",
+            evaluation_cohort_policy=POLICY,
+            unit_policy="own past generation before quarter minus 48h; unknown-unit prediction zero; independent 90-observed-day score eligibility",
             final_training_range=["2022-01-01", "2026-10-31"], final_training_rows=len(self.f),
             quality_exclusions=self.excluded, individual_models={}, final_models={})
         for i, spec in enumerate(self.specs):
-            report["individual_models"][spec["name"]] = macro_wape(self.plants[all_indices[evaluate]],
-                self.y[all_indices[evaluate]], P[evaluate, i], self.times.iloc[all_indices[evaluate]])
+            report["individual_models"][spec["name"]] = self.evaluation_metric(all_indices[evaluate],P[evaluate,i],True)
         configurations = {}
         for variant, correction in self.variants:
             self.progress("stack_evaluation", variant=variant)
@@ -402,8 +435,7 @@ class FullRun:
             evaluation_scales = past_unit_scales(self.f, all_indices[evaluate], stack.scales)
             pred = stack.predict(P[evaluate][:, columns], self.X.iloc[all_indices[evaluate]],
                 self.plants[all_indices[evaluate]], unit_scales=evaluation_scales)
-            report["final_models"][variant] = macro_wape(self.plants[all_indices[evaluate]],
-                self.y[all_indices[evaluate]], pred, self.times.iloc[all_indices[evaluate]])
+            report["final_models"][variant] = self.evaluation_metric(all_indices[evaluate],pred,True)
             joblib.dump(stack, self.out / f"{variant}_cv_stack.joblib", compress=3)
         report["selected_from_2025_cv"] = self.variants[1 if best_config["correction"] else 0][0]
         save_json(self.out / "evaluation.json", report)

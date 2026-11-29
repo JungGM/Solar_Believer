@@ -10,3 +10,5 @@ pvlib==0.16.1
 pyarrow==26.0.1
 joblib==1.6.0
 threadpoolctl==3.8.0
+# ANN-GRU extension (CPU wheel may be installed from https://download.pytorch.org/whl/cpu).
+torch==2.7.1

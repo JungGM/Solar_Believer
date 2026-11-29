@@ -18,7 +18,7 @@ def main():
     parser.add_argument("--destination", default="docs/reports/jma_gfs_macro_v3")
     args = parser.parse_args()
     jma, combined, dest = Path(args.jma), Path(args.combined), Path(args.destination)
-    keys = ["scope_id", "target_start", "generation_raw"]
+    keys = ["scope_id", "target_start", "generation_raw", "evaluation_eligible"]
     for filename in ["cv_final_predictions.parquet", "forward_validation/matched_predictions.parquet"]:
         a = pd.read_parquet(jma / filename, columns=keys).sort_values(keys[:2]).reset_index(drop=True)
         b = pd.read_parquet(combined / filename, columns=keys).sort_values(keys[:2]).reset_index(drop=True)
@@ -38,7 +38,7 @@ def main():
         note="Different forecast inputs and optimized configurations; this compares full pipelines, not a causal ablation.")
     save_json(dest / "family_comparison.json", result)
     lines = ["# Ver2·Ver3 동일 자료 비교", "", "Ver1은 기존 파일과 구조를 그대로 보존한다.", "",
-        "Ver2와 Ver3의 CV·11월 실측 행과 발전소가 정확히 같은지 검사했다. 오차가 큰 발전소를 비교에서 빼지 않았다.", "",
+        "Ver2와 Ver3의 CV·11월 실측 행과 평가 자격이 정확히 같은지 검사했다. 과거 90일 관측 자격은 오차와 무관하게 정한다.", "",
         "| 모델 | 2026년 1~10월 CV WAPE | 11월 3~28일 WAPE | 2025년 선택 후보 |", "|---|---:|---:|---|"]
     for r in rows:
         lines.append(f"| {r['model']} | {r['cv_macro_wape_pct']:.3f}% | {r['november_macro_wape_pct']:.3f}% | {'예' if r['selected_using_2025_only'] else ''} |")
