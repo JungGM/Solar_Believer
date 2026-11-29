@@ -58,7 +58,7 @@ def main():
     save_json(dest / "evaluation_cohort.json", cohort)
     contracts, capacity_audit = capacity_contract_audit(f.scope_id, out / "capacity_contracts.json")
     save_json(dest / "capacity_unit_audit.json", capacity_audit)
-    metric_note = ("WAPE는 실제 발전량 대비 오차이며 논문의 용량 정규화 NMAE와 다르다. "
+    metric_note = ("WAPE는 실제 발전량 대비 오차이며 논문별 범위/용량 정규화 NMAE와 다르다. "
         "6% 목표 비교에는 용량 NMAE(이용률 10% 이상 시간)를 별도 보고한다. "
         "검증된 설비용량·실측 단위가 없는 발전소를 제외해 목표 달성으로 표시하지 않는다. "
         "단위 확인 전 모델 탐색은 WAPE를 대리 지표로 수행하며, 제도 기준 목표 달성 판정은 보류한다.")
