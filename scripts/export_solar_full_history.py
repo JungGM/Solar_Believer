@@ -34,6 +34,12 @@ def main():
     f = f[~f.scope_id.isin(excluded)].reset_index(drop=True)
     assert len(f) == plan["final_training_rows"]
     X = pd.read_parquet(out / "features.parquet")
+    coverage = f.assign(year=f.target_start.dt.tz_convert("Asia/Seoul").dt.year).groupby("year").agg(
+        rows=("scope_id", "size"), plants=("scope_id", "nunique"))
+    save_json(dest / "source_coverage.json", dict(years=coverage.reset_index().to_dict(orient="records"),
+        weather_model="jma_gsm", forecast_mode="historical_fixed_lead", lead_days=[1, 2],
+        coordinate_status_by_plant=f[["scope_id", "coordinate_status"]].drop_duplicates().coordinate_status.value_counts().to_dict(),
+        unavailable_radiation_fields=[c for c in X if ("radiation" in c or "irradiance" in c) and X[c].isna().all()]))
     windows = quarter_windows("2024-01-01")
     parts = [np.flatnonzero((f.target_start >= a) & (f.target_start < b)) for a, b in windows]
     idx = np.concatenate(parts)
@@ -120,6 +126,12 @@ def main():
                            cancellation_strength=model.stack.cancellation_strength,
                            weight_definition="effective expert coefficients after correction-strength interpolation; sum=1",
                            output_equation="clip_to_nonnegative(sum(effective_weight_i * expert_i) + additive_correction_raw); solar-night/zero-only forced to 0",
+                           stack_depth=model.stack.depth,
+                           stack_input_features=model.stack.design(np.zeros((1, len(model.stack.names))), X.iloc[:1]).attrs["source_features"],
+                           error_gate_template=model.stack.gates[0].get_params(),
+                           signed_error_gate_template=model.stack.signed_gates[0].get_params(),
+                           error_gate_count=len(model.stack.gates), signed_error_gate_count=len(model.stack.signed_gates),
+                           residual_model_params=model.stack.residual.get_params() if model.stack.correction else None,
                            correction_strength=model.stack.correction_strength))
         # Reuse the common raw-forecast join; the split file is only its resource membership contract.
         known = set().union(*(set(e.scales) for e in model.experts.values()))
@@ -128,6 +140,12 @@ def main():
         frame = forecast_frame(start.to_pydatetime(), (start+pd.Timedelta(days=1)).to_pydatetime(), out)
         values, weights = model.predict(frame)
         assert np.isfinite(values.prediction_raw).all() and np.allclose(weights.sum(axis=1), 1)
+        assert (values.prediction_raw >= 0).all() and (weights.to_numpy() >= 0).all()
+        assert (values.prediction_raw > 0).any(), "Final forecast is identically zero"
+        subset = np.arange(1, min(len(frame), 100), 2)
+        subset_values, subset_weights = model.predict(frame.iloc[subset])
+        assert subset_values.index.equals(subset_weights.index)
+        assert np.allclose(subset_values.prediction_raw, values.prediction_raw.iloc[subset])
         profile_dir = out / "predictions"
         profile_dir.mkdir(exist_ok=True)
         pd.concat([values, weights.add_prefix("weight_")], axis=1).to_csv(profile_dir / f"2026-11-03_{version}.csv", index=False, encoding="utf-8-sig")
@@ -206,6 +224,7 @@ def main():
         "```python", "import joblib", f'model = joblib.load(r"{out.resolve()}/Ver2_1.joblib")',
         "values, effective_weights = model.predict(forecast_frame)", "```", "",
         "실행 환경: 이 저장소의 scripts 패키지와 requirements-models.txt가 설치된 Python 환경.",
+        "CLI 예: .venv/Scripts/python.exe -m scripts.predict_solar_jma --models artifacts/jma_macro_v2 --version Ver2_1 --date 2026-11-03",
         "입력 스키마·시간 결합은 scripts/predict_solar_jma.py의 forecast_frame을 따른다.",
         "실제 발전량 입력 없이 JMA 예보와 발전소 메타데이터로 추론한다.",
         "학습하지 않은 발전소와 이상 자료로 제외된 발전소는 예외로 거부한다.",

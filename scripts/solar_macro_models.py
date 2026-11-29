@@ -265,6 +265,7 @@ class MacroStack:
         for i in range(P.shape[1]):
             out[f"prediction_{i}"] = P[:, i]
         out["disagreement"] = P.std(axis=1)
+        out.attrs["source_features"] = list(out.columns)
         out.columns = [f"feature_{i}" for i in range(len(out.columns))]
         return out
 
@@ -366,7 +367,7 @@ class FullHistoryModel:
         plants = frame.scope_id.to_numpy()
         P = np.column_stack([expert.predict(X, plants) for expert in self.experts.values()])
         values = self.stack.predict(P, X, plants)
-        result = frame[["scope_id", "target_start"]].copy()
+        result = frame[["scope_id", "target_start"]].reset_index(drop=True)
         result["prediction_raw"], result["model_version"] = values, self.version
         weights, correction = self.stack.contributions(P, X, plants)
         result["additive_correction_raw"] = correction

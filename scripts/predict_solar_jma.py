@@ -51,10 +51,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--models", default="artifacts/jma_20261031")
     parser.add_argument("--date", required=True, help="KST generation interval date, e.g. 2026-11-03")
-    parser.add_argument("--version", choices=["Ver1", "Ver2"])
+    parser.add_argument("--version", choices=["Ver1", "Ver2", "Ver2_1", "Ver2_2"])
     args = parser.parse_args()
     directory = Path(args.models)
-    version = args.version or json.loads((directory / "stack_selection.json").read_text(encoding="utf-8"))["selected_before_test"]
+    version = args.version
+    if version is None:
+        if (directory / "evaluation.json").exists():
+            version = json.loads((directory / "evaluation.json").read_text(encoding="utf-8")).get("selected_from_2025_cv")
+        if version is None:
+            version = json.loads((directory / "stack_selection.json").read_text(encoding="utf-8"))["selected_before_test"]
     start = pd.Timestamp(args.date, tz="Asia/Seoul")
     end = start + pd.Timedelta(days=1)
     frame = forecast_frame(start.to_pydatetime(), end.to_pydatetime(), directory)
