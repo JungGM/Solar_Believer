@@ -23,7 +23,7 @@ from threadpoolctl import threadpool_limits
 
 from scripts.solar_dataset import features, save_json, snapshot
 from scripts.solar_macro_models import FullHistoryModel, LocalMacroExpert, MacroExpert, MacroStack, SPECS, plant_balanced_indices, suggest
-from scripts.solar_validation import macro_wape, quality_inventory, quarter_windows
+from scripts.solar_validation import macro_wape, quality_inventory, quarter_windows, past_unit_scales
 
 
 @contextmanager
@@ -127,8 +127,10 @@ class FullRun:
         return before, target
 
     def predict_chunks(self, model, indices):
-        return np.concatenate([model.predict(self.X.iloc[c], self.plants[c]) for c in
+        result = np.concatenate([model.predict(self.X.iloc[c], self.plants[c]) for c in
             np.array_split(indices, max(1, int(np.ceil(len(indices)/50000)))) if len(c)])
+        result[~np.isin(self.plants[indices], list(model.scales))] = 0
+        return result
 
     def fit(self, spec, params, train, maximum):
         selected = plant_balanced_indices(train, self.plants, maximum)
@@ -313,6 +315,8 @@ class FullRun:
                 time.sleep(5)
             waiting = not progressed
         cv_times = self.times.iloc[all_indices]
+        operational_scales = past_unit_scales(self.f, all_indices, {})
+        P[~np.isfinite(operational_scales)] = 0
         fit_meta = (cv_times < pd.Timestamp("2025-01-01", tz="Asia/Seoul")-pd.Timedelta(days=2)).to_numpy()
         select = ((cv_times >= pd.Timestamp("2025-01-01", tz="Asia/Seoul")) &
                   (cv_times < pd.Timestamp("2026-01-01", tz="Asia/Seoul")-pd.Timedelta(days=2))).to_numpy()
@@ -346,7 +350,9 @@ class FullRun:
                           self.plants[all_indices[fit_meta]])
                 selection_P, selection_X = P[select][:, columns], self.X.iloc[all_indices[select]]
                 selection_plants = self.plants[all_indices[select]]
-                signals = stack.signals(selection_P, selection_X, selection_plants)
+                selection_scales = past_unit_scales(self.f, all_indices[select], stack.scales)
+                signals = stack.signals(selection_P, selection_X, selection_plants, selection_scales)
+                stack.anchor_index = int(np.argmin(np.asarray(scores)[columns]))
                 for temperature in (.005, .01, .025, .05, .1, .25, .5, 1., 2.):
                     stack.temperature = temperature
                     for cancellation in (0., 1.):
@@ -354,14 +360,18 @@ class FullRun:
                         weights = stack.weights(selection_P, selection_X, selection_plants, signals=signals)
                         for strength in ([.25, .5, .75, 1.] if correction else [0.]):
                             stack.correction_strength = strength
-                            pred = stack.predict(selection_P, selection_X, selection_plants, signals=signals, weights=weights)
-                            score = macro_wape(selection_plants, self.y[all_indices[select]], pred)["macro_plant_wape_pct"]
-                            record = dict(count=count, columns=columns.tolist(), correction=correction,
-                                          temperature=temperature, strength=strength,
-                                          cancellation_strength=cancellation, macro_wape_pct=score)
-                            selection_results.append(record)
-                            if best_config is None or score < best_config["macro_wape_pct"]:
-                                best_config = record
+                            for anchor in (0., .25, .5, .75, 1.):
+                                stack.anchor_strength = anchor
+                                pred = stack.predict(selection_P, selection_X, selection_plants, signals=signals,
+                                    weights=weights, unit_scales=selection_scales)
+                                score = macro_wape(selection_plants, self.y[all_indices[select]], pred)["macro_plant_wape_pct"]
+                                record = dict(count=count, columns=columns.tolist(), correction=correction,
+                                              temperature=temperature, strength=strength,
+                                              cancellation_strength=cancellation, anchor_strength=anchor,
+                                              anchor_index=stack.anchor_index, macro_wape_pct=score)
+                                selection_results.append(record)
+                                if best_config is None or score < best_config["macro_wape_pct"]:
+                                    best_config = record
                 del stack
                 gc.collect()
         save_json(self.out / "selection.json", dict(best=best_config, candidates=selection_results,
@@ -371,6 +381,7 @@ class FullRun:
         names = [self.specs[i]["name"] for i in columns]
         meta_before = (cv_times < pd.Timestamp("2026-01-01", tz="Asia/Seoul")-pd.Timedelta(days=2)).to_numpy()
         report = dict(primary_metric="macro equal-plant WAPE percent", target_less_than_pct=6.,
+            unit_policy="own past generation before each quarter minus 48h; uncalibrated forecasts counted as zero, never excluded",
             final_training_range=["2022-01-01", "2026-10-31"], final_training_rows=len(self.f),
             quality_exclusions=self.excluded, individual_models={}, final_models={})
         for i, spec in enumerate(self.specs):
@@ -387,7 +398,10 @@ class FullRun:
                       self.plants[all_indices[meta_before]])
             stack.temperature, stack.correction_strength = config["temperature"], config["strength"]
             stack.cancellation_strength = config["cancellation_strength"]
-            pred = stack.predict(P[evaluate][:, columns], self.X.iloc[all_indices[evaluate]], self.plants[all_indices[evaluate]])
+            stack.anchor_strength, stack.anchor_index = config["anchor_strength"], config["anchor_index"]
+            evaluation_scales = past_unit_scales(self.f, all_indices[evaluate], stack.scales)
+            pred = stack.predict(P[evaluate][:, columns], self.X.iloc[all_indices[evaluate]],
+                self.plants[all_indices[evaluate]], unit_scales=evaluation_scales)
             report["final_models"][variant] = macro_wape(self.plants[all_indices[evaluate]],
                 self.y[all_indices[evaluate]], pred, self.times.iloc[all_indices[evaluate]])
             joblib.dump(stack, self.out / f"{variant}_cv_stack.joblib", compress=3)
@@ -412,8 +426,12 @@ class FullRun:
             stack.fit(P[:, columns], self.X.iloc[all_indices], self.y[all_indices], self.plants[all_indices])
             stack.temperature, stack.correction_strength = config["temperature"], config["strength"]
             stack.cancellation_strength = config["cancellation_strength"]
+            stack.anchor_strength, stack.anchor_index = config["anchor_strength"], config["anchor_index"]
             final = self.final_model_class(variant, experts, stack, list(self.X.columns), self.excluded)
             joblib.dump(final, self.out / f"{variant}.joblib", compress=3)
+        review = self.out / "calibration_review_required.json"
+        if review.exists():
+            save_json(review, dict(resolved=True, unit_policy=report["unit_policy"], anchor_grid=[0, .25, .5, .75, 1]))
         self.progress("complete", metrics=report["final_models"], final_training_rows=len(self.f))
         return report
 

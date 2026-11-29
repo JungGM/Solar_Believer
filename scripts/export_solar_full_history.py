@@ -15,7 +15,7 @@ import pandas as pd
 from scripts.predict_solar_jma import forecast_frame
 from scripts.solar_dataset import features, save_json
 from scripts.solar_macro_models import SPECS
-from scripts.solar_validation import macro_wape, quarter_windows, SEASONS
+from scripts.solar_validation import macro_wape, quarter_windows, SEASONS, past_unit_scales
 from scripts.solar_error_diversity import error_diversity
 from scripts.solar_forward_validation import evaluate_forward
 
@@ -42,6 +42,9 @@ def main():
         if args.family == "Ver3" else "2023년 네 계절로 최적화, 2024년 OOF로 메타학습, 2025년 구조 선택, 2026년 1~10월 비교다.")
     out = Path(args.output or "artifacts/"+folder)
     dest = Path(args.destination or "docs/reports/"+folder)
+    review = out / "calibration_review_required.json"
+    if review.exists() and not json.loads(review.read_text(encoding="utf-8-sig")).get("resolved"):
+        raise RuntimeError("Finish the calibration review before final inference and November evaluation")
     dest.mkdir(parents=True, exist_ok=True)
     report = json.loads((out / "evaluation.json").read_text(encoding="utf-8"))
     plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))
@@ -81,6 +84,8 @@ def main():
                           for k in range(len(windows))]) for i in range(len(specs))])
     if not np.isfinite(P).all():
         raise ValueError("Non-finite CV predictions must not enter an error average")
+    operational_scales = past_unit_scales(f, idx, {})
+    P[~np.isfinite(operational_scales)] = 0
     selection = json.loads((out / "selection.json").read_text(encoding="utf-8"))
     columns = selection["best"]["columns"]
     test_mask = f.target_start.iloc[idx].dt.tz_convert("Asia/Seoul").dt.year.to_numpy() == 2026
@@ -112,8 +117,9 @@ def main():
     prediction_weights = {}
     for version in versions:
         stack = joblib.load(out / f"{version}_cv_stack.joblib")
-        predictions[version] = stack.predict(test_P, X.iloc[target], f.scope_id.iloc[target].to_numpy())
-        weights, correction = stack.contributions(test_P, X.iloc[target], f.scope_id.iloc[target].to_numpy())
+        unit_scales = past_unit_scales(f, target, stack.scales)
+        predictions[version] = stack.predict(test_P, X.iloc[target], f.scope_id.iloc[target].to_numpy(), unit_scales=unit_scales)
+        weights, correction = stack.contributions(test_P, X.iloc[target], f.scope_id.iloc[target].to_numpy(), unit_scales=unit_scales)
         predictions[f"{version}_additive_correction_raw"] = correction
         local = f.target_start.iloc[target].dt.tz_convert("Asia/Seoul")
         table = pd.DataFrame(weights, columns=stack.names)
@@ -165,8 +171,10 @@ def main():
         fitted.append(dict(version=version, sha256=digest, bytes=path.stat().st_size, experts=fit_records,
                            temperature=model.stack.temperature, correction=model.stack.correction,
                            cancellation_strength=model.stack.cancellation_strength,
+                           anchor_strength=model.stack.anchor_strength,
+                           anchor_expert=model.stack.names[model.stack.anchor_index],
                            weight_definition="effective expert coefficients after correction-strength interpolation; sum=1",
-                           output_equation="clip_to_nonnegative(sum(effective_weight_i * expert_i) + additive_correction_raw); solar-night/zero-only forced to 0",
+                           output_equation="clip_to_nonnegative(sum(effective_weight_i * expert_i) + additive_correction_raw); effective weights include anchor shrinkage; solar-night/zero-only/unavailable plant unit forced to 0",
                            stack_depth=model.stack.depth,
                            stack_input_features=model.stack.design(np.zeros((1, len(model.stack.names))), X.iloc[:1]).attrs["source_features"],
                            error_gate_template=model.stack.gates[0].get_params(),
@@ -268,12 +276,12 @@ def main():
         f'M --> B["{second_version}: 비선형 잔차 스태킹"]', "```", "",
         f"미래 실제 발전량은 가중치 계산에 넣지 않는다. {source_label} 예보와 모델 출력으로 예상 오차를 추정한다.",
         "오차가 반대인 모델이 항상 좋은 조합은 아니므로, 가장 정확한 단일 모델 대비 개선도 함께 확인한다.", "",
-        "## 최종 모델", "", "| 모델 | 2026 비교 WAPE | 6% 미만 | 상쇄 강도 | 보정 강도 |", "|---|---:|---|---:|---:|"]
+        "## 최종 모델", "", "| 모델 | 2026 비교 WAPE | 6% 미만 | 상쇄 강도 | 보정 강도 | 기준 모델 혼합 |", "|---|---:|---|---:|---:|---:|"]
     for record in fitted:
         metric = report["final_models"][record["version"]]
         presentation.append(f'| {record["version"]} | {metric["macro_plant_wape_pct"]:.3f}% | '
             f'{"충족" if metric["passes_macro_6pct"] else "미달"} | {record["cancellation_strength"]} | '
-            f'{record["correction_strength"] if record["correction"] else 0} |')
+            f'{record["correction_strength"] if record["correction"] else 0} | {record["anchor_strength"]} |')
     presentation += ["", "## 최종 파일의 11월 추가 비교", "",
         f"2026-11-03~11-28, {forward['matched_rows']:,}행 / {forward['matched_plants']}개 발전소. "
         "학습·선택에는 사용하지 않고 저장된 최종 파일을 평가했다. 이 기간은 가을만 포함한다.", "",
@@ -282,7 +290,8 @@ def main():
         presentation.append(f"| {name} | {metric['macro_plant_wape_pct']:.3f}% | {'충족' if metric['passes_macro_6pct'] else '미달'} |")
     presentation += ["", "## 비중 해석", "",
         "비중은 고정값이 아니다. conditional_cv_weights.json은 시간·월·구름 조건별 평균 유효 비중이다.",
-        f"{second_version}의 유효 비중은 (1-보정강도)×게이트비중 + 보정강도÷모델수다. 비선형 가산 보정은 별도다.",
+        "유효 비중은 (1-기준모델혼합비중)×[(1-보정강도)×게이트비중 + 보정강도÷모델수]에 "
+        "기준 전문가 비중을 더한다. 가산 보정도 (1-기준모델혼합비중)을 곱한다.",
         "가산 보정·음수 절삭·야간/전기간 0 발전소 규칙까지 포함해야 최종 출력을 재현할 수 있다.",
         "signed_error_diversity.json: 편향, 과대·과소 기여, 오차 상관, 반대 부호 비율, 결합 개선.",
         "fitted_architecture.json: 실제 구조·입력 변수·설정·학습 범위·파일 해시.",

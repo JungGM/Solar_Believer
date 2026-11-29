@@ -257,6 +257,7 @@ class MacroStack:
         self.names, self.depth, self.correction, self.threads = names, depth, correction, threads
         self.temperature, self.correction_strength = .1, 1.0
         self.cancellation_strength = 0.
+        self.anchor_strength, self.anchor_index = 0., 0
 
     def design(self, P, X):
         columns = [c for c in X if c in {"year", "hour_sin", "hour_cos", "year_day_sin", "year_day_cos",
@@ -308,16 +309,17 @@ class MacroStack:
             self.residual.fit(design, y - P.mean(axis=1), sample_weight=weight)
         return self
 
-    def signals(self, Praw, X, plants):
-        scale = self.scale_for(plants)
+    def signals(self, Praw, X, plants, unit_scales=None):
+        scale = self.scale_for(plants) if unit_scales is None else np.where(
+            np.isfinite(unit_scales) & (unit_scales > 0), unit_scales, self.fallback_scale)
         design = self.design(Praw / scale[:, None], X)
         error = np.column_stack([np.maximum(g.predict(design), 0) for g in self.gates])
         signed = np.column_stack([g.predict(design) for g in self.signed_gates])
         corrected = Praw.mean(axis=1) + scale*self.residual.predict(design) if self.correction else None
         return error, signed, corrected
 
-    def weights(self, Praw, X, plants, signals=None):
-        error, signed, _ = self.signals(Praw, X, plants) if signals is None else signals
+    def weights(self, Praw, X, plants, signals=None, unit_scales=None):
+        error, signed, _ = self.signals(Praw, X, plants, unit_scales) if signals is None else signals
         z = -error / self.temperature
         z -= z.max(axis=1, keepdims=True)
         w = np.exp(z)
@@ -326,26 +328,35 @@ class MacroStack:
             w = cancellation_weights(w, signed, self.cancellation_strength)
         return w
 
-    def predict(self, Praw, X, plants, signals=None, weights=None):
-        signals = self.signals(Praw, X, plants) if signals is None else signals
-        weights = self.weights(Praw, X, plants, signals) if weights is None else weights
+    def predict(self, Praw, X, plants, signals=None, weights=None, unit_scales=None):
+        signals = self.signals(Praw, X, plants, unit_scales) if signals is None else signals
+        weights = self.weights(Praw, X, plants, signals, unit_scales) if weights is None else weights
         pred = (weights * Praw).sum(axis=1)
         if self.correction:
             # Residual is centered on the equal expert mean used in its training response.
             corrected = signals[2]
             pred = (1 - self.correction_strength) * pred + self.correction_strength * corrected
+        anchor = getattr(self, "anchor_strength", 0.)
+        pred = (1-anchor)*pred + anchor*Praw[:, getattr(self, "anchor_index", 0)]
         pred[np.isin(np.asarray(plants), list(self.zero_only_plants))] = 0
+        calibrated = np.isin(np.asarray(plants), list(self.scales)) if unit_scales is None else (
+            np.isfinite(unit_scales) & (unit_scales > 0))
+        pred[~calibrated] = 0
         return np.where(X.solar_elevation.to_numpy() < -6, 0, np.maximum(pred, 0))
 
-    def contributions(self, Praw, X, plants, signals=None):
+    def contributions(self, Praw, X, plants, signals=None, unit_scales=None):
         """Exact expert coefficients and additive correction before output clipping."""
-        signals = self.signals(Praw, X, plants) if signals is None else signals
-        weights = self.weights(Praw, X, plants, signals)
+        signals = self.signals(Praw, X, plants, unit_scales) if signals is None else signals
+        weights = self.weights(Praw, X, plants, signals, unit_scales)
         correction = np.zeros(len(Praw))
         if self.correction:
             strength = self.correction_strength
             weights = (1-strength)*weights + strength/Praw.shape[1]
             correction = strength*(signals[2]-Praw.mean(axis=1))
+        anchor = getattr(self, "anchor_strength", 0.)
+        weights *= 1-anchor
+        weights[:, getattr(self, "anchor_index", 0)] += anchor
+        correction *= 1-anchor
         return weights, correction
 
 

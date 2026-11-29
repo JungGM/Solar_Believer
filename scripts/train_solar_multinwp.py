@@ -131,6 +131,9 @@ def main():
     marker = Path(args.jma_baseline) / "experiment_complete.json"
     def baseline_ready():
         try:
+            review = marker.parent / "calibration_review_required.json"
+            if review.exists() and not json.loads(review.read_text(encoding="utf-8")).get("resolved"):
+                return False
             data = json.loads(marker.read_text(encoding="utf-8"))
             return data.get("verified") is True and all(
                 (marker.parent / f"{version}.joblib").exists() for version in ("Ver2_1", "Ver2_2"))

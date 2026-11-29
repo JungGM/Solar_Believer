@@ -226,3 +226,32 @@ def test_final_unit_scales_cover_assets_without_oof_rows_without_changing_fitted
     assert "zero" in stack.zero_only_plants
     assert model.complete_meta_scales([100.], ["old"]) == []
     assert stack.scales["old"] == 20.
+
+
+def test_missing_meta_units_use_only_own_past_before_the_embargo():
+    from scripts.solar_validation import past_unit_scales
+    frame = pd.DataFrame({"scope_id": ["old", "old", "old", "old", "new", "known"],
+        "target_start": pd.to_datetime(["2022-01-01T00:00:00+09:00", "2023-01-01T00:00:00+09:00",
+            "2024-12-30T01:00:00+09:00", "2025-01-01T00:00:00+09:00",
+            "2025-01-01T00:00:00+09:00", "2025-01-01T00:00:00+09:00"], utc=True),
+        "generation_raw": [10., 30., 999999., 1e12, 500., 1e12]})
+    scales = past_unit_scales(frame, [3, 4, 5], {"known": 7.})
+    assert scales[0] == 20.
+    assert np.isnan(scales[1])
+    assert scales[2] == 7.
+
+
+def test_meta_anchor_coefficients_and_unit_equivariance_without_calibration_borrowing():
+    from scripts.solar_macro_models import MacroStack
+    n = 300
+    X = pd.DataFrame({"solar_elevation": np.full(n, 45.), "clear_ghi": np.full(n, 500.)})
+    P = np.tile([1.2, .8], (n, 1))
+    stack = MacroStack(["first", "second"], correction=True, threads=2).fit(P, X, np.ones(n), np.array(["a"]*n))
+    stack.anchor_strength, stack.anchor_index, stack.correction_strength = .5, 0, .5
+    value = stack.predict(P[:1], X.iloc[:1], np.array(["a"]))
+    weights, correction = stack.contributions(P[:1], X.iloc[:1], np.array(["a"]))
+    assert np.allclose(value, (weights*P[:1]).sum(axis=1)+correction)
+    assert np.allclose(weights.sum(axis=1), 1)
+    assert stack.predict(P[:1]*10, X.iloc[:1], np.array(["new"]))[0] == 0
+    calibrated = stack.predict(P[:1]*10, X.iloc[:1], np.array(["new"]), unit_scales=np.array([10.]))
+    assert np.allclose(calibrated, value*10)

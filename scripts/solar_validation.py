@@ -87,3 +87,28 @@ def quarter_windows(start="2023-01-01", end="2026-11-01"):
         windows.append((first, following))
         first = following
     return windows
+
+
+def past_unit_scales(frame, indices, fitted_scales):
+    """Own-plant unit scales as of each quarter's 48h embargo, never future labels.
+
+    Fitted meta scales remain fixed. Missing scales use only preceding generation
+    observations. NaN means no positive calibration history; score its zero
+    forecast as a failure instead of borrowing a different plant's raw units.
+    """
+    indices = np.asarray(indices, dtype=np.int64)
+    plants = frame.scope_id.iloc[indices].to_numpy()
+    out = np.array([fitted_scales.get(p, np.nan) for p in plants], dtype=float)
+    missing = ~np.isfinite(out)
+    if not missing.any():
+        return out
+    times = frame.target_start.iloc[indices]
+    for first, last in quarter_windows("2024-01-01"):
+        use = ((times >= first) & (times < last)).to_numpy() & missing
+        if not use.any():
+            continue
+        history = frame.loc[frame.target_start < first-pd.Timedelta(hours=48)]
+        means = history.groupby("scope_id").generation_raw.mean()
+        out[use] = [means.get(p, np.nan) for p in plants[use]]
+    out[out <= 0] = np.nan
+    return out
