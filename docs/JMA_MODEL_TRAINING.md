@@ -79,6 +79,9 @@ CPU·메모리에 여유가 있으면 별도 터미널에서 동일 설정으로
 실행하여 서로 독립인 일부 OOF/선택 구간 체크포인트를 미리 계산할 수 있다. 기본 실행은 각각 6스레드이며
 함께 실행하면 최대 12스레드다. 이 보조 경로도 시험 기간 정답을 학습하지 않는다. 보조 경로가 끝난 뒤
 `solar_figures`를 실행하면 두 경로의 적합 이력을 병합하여 발표용 기록에 저장한다.
+최종 단계는 `python -m scripts.pretrain_solar_final`로 일부 독립 적합을 병렬 계산할 수 있다.
+시험용 적합은 `stack_selection.json` 생성 이후, 전체 기간 적합은 `evaluation.json` 생성 이후에만 시작한다.
+각 경로의 실제 사용 여부와 선행 조건은 실행 기록 JSON에 남긴다.
 
 학습 완료 후 최종 파일은 `artifacts/jma_20261031/Ver1.joblib`, `Ver2.joblib`이다.
 원본 스냅샷·학습 캐시·바이너리는 Git에서 제외한다. Git에는 코드와 `docs/reports/jma_20261031/`의
@@ -99,7 +102,7 @@ DB 예보만 조회하여 최종 모델의 예측값과 각 전문가 비중을 
 이 경로는 발전량 실측을 조회하지 않는다. 날짜에 해당하는 JMA 고정 lead 예보가 DB에 있어야 한다.
 
 ```powershell
-.venv/Scripts/python.exe -m scripts.predict_solar_jma --date 2026-11-01
+.venv/Scripts/python.exe -m scripts.predict_solar_jma --date 2026-11-03
 ```
 
 전체 기간으로 재학습한 최종 모델과 재학습 전 평가 모델을 구분한다.

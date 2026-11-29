@@ -50,7 +50,7 @@ def forecast_frame(start, end_exclusive, model_directory):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--models", default="artifacts/jma_20261031")
-    parser.add_argument("--date", required=True, help="KST generation interval date, e.g. 2026-11-01")
+    parser.add_argument("--date", required=True, help="KST generation interval date, e.g. 2026-11-03")
     parser.add_argument("--version", choices=["Ver1", "Ver2"])
     args = parser.parse_args()
     directory = Path(args.models)
@@ -70,6 +70,9 @@ def main():
     metadata = dict(file=str(output.resolve()), rows=len(predictions), plants=predictions.scope_id.nunique(),
                     model_version=version, training_end=model.training_end, target_date_kst=args.date,
                     output_unit="provider raw per plant; not certified kWh", generation_labels_used=False,
+                    earliest_48h_reference_after_training=bool(
+                        start + pd.Timedelta(hours=1) - pd.Timedelta(days=2) >=
+                        pd.Timestamp(model.training_end, tz="Asia/Seoul") + pd.Timedelta(days=1)),
                     forecast_contract="archived fixed 24h/48h lead; not verified historical operational availability")
     save_json(output.with_suffix(".json"), metadata)
     print(json.dumps(metadata, ensure_ascii=False, indent=2))

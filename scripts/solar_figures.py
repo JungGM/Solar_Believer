@@ -1,5 +1,6 @@
 """Export presentation-ready figures and paired daily-block uncertainty estimates."""
 from pathlib import Path
+import hashlib
 import json
 
 import joblib
@@ -28,6 +29,9 @@ def main():
         execution = root / "parallel_execution.json"
         if execution.exists():
             (dest / "parallel_execution.json").write_bytes(execution.read_bytes())
+        execution = root / "parallel_final_execution.json"
+        if execution.exists():
+            (dest / "parallel_final_execution.json").write_bytes(execution.read_bytes())
     manifest = json.loads((root / "snapshot/snapshot.json").read_text(encoding="utf-8"))
     summary = {k: v for k, v in manifest.items() if k not in {"mapping", "weather"}}
     summary["weather"] = [{k: v for k, v in w.items() if k != "request_ids"} |
@@ -35,6 +39,12 @@ def main():
     summary["training_plants"] = report["plants"]
     summary["test_plants"] = report["test_plants"]
     save_json(dest / "snapshot_summary.json", summary)
+    environment_path = dest / "environment.json"
+    environment = json.loads(environment_path.read_text(encoding="utf-8"))
+    environment["training_code_sha256"] = {name: hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in [
+        "scripts/solar_dataset.py", "scripts/solar_experts.py", "scripts/train_solar_jma.py",
+        "scripts/pretrain_solar_experts.py", "scripts/pretrain_solar_final.py", "scripts/predict_solar_jma.py"]}
+    save_json(environment_path, environment)
     architecture = json.loads((dest / "architecture.json").read_text(encoding="utf-8"))
     for i, expert in enumerate(architecture["specialists"]):
         fitted = joblib.load(root / "checkpoints" / f"expert{i}_full_20261031.joblib")
@@ -149,6 +159,18 @@ def main():
     save_json(dest / "uncertainty.json", uncertainty)
     save_json(root / "evaluation.json", report)
     save_json(dest / "evaluation.json", report)
+    notes_path = dest / "PRESENTATION_NOTES.md"
+    notes = notes_path.read_text(encoding="utf-8")
+    marker = "## 발표용 그림과 학습 안정화"
+    notes = notes.split(marker)[0].rstrip() + "\n\n" + marker + "\n\n"
+    notes += ("학습 응답만 각 적합 구간의 99.99백분위에서 제한했다. 극단값은 원본·검증·시험 정답에서 제거하지 않았다. "
+              "제한값과 실제 전처리 후 입력 구조는 architecture.json에 있다.\n\n"
+              "![독립 시험 성능 비교](figures/model_comparison.png)\n\n"
+              "![주간 동적 평균 비중](figures/daylight_stacking_weights.png)\n\n"
+              "![운량별 비중](figures/cloud_regime_weights.png)\n\n"
+              "일별 block bootstrap의 오차 구간은 uncertainty.json에 있다. 시험에 포함된 날짜·발전소에 대한 "
+              "불확실성 추정이며 미래 운영 정확도를 보장하지 않는다.\n")
+    notes_path.write_text(notes, encoding="utf-8")
     print(json.dumps(uncertainty, ensure_ascii=False, indent=2))
 
 

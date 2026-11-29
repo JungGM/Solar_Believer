@@ -7,5 +7,56 @@
   "test_labels_changed": false,
   "initial_experiment": "artifacts/jma_20261031_before_response_review; archived, not final",
   "final_experiment": "artifacts/jma_20261031",
-  "forecast_radiation_availability": "JMA shortwave/direct/diffuse all NULL in snapshot; clear-sky/cloud proxies are computed, not observed"
+  "forecast_radiation_availability": "JMA shortwave/direct/diffuse all NULL in snapshot; clear-sky/cloud proxies are computed, not observed",
+  "exploratory_2025_oof_review": [
+    {
+      "model": "일사구름_LightGBM",
+      "period": "2025-04-01/2025-07-01",
+      "before_max": 12.470067977905273,
+      "after_max": 1.090470314025879,
+      "before_daylight_mae": 0.16034412453239952,
+      "after_daylight_mae": 0.14854565935328914
+    },
+    {
+      "model": "일사구름_LightGBM",
+      "period": "2025-07-01/2025-10-01",
+      "before_max": 14.728824615478516,
+      "after_max": 0.9208263158798218,
+      "before_daylight_mae": 0.17387571534939023,
+      "after_daylight_mae": 0.1441721316786552
+    },
+    {
+      "model": "일사구름_LightGBM",
+      "period": "2025-10-01/2026-01-01",
+      "before_max": 2.2121427059173584,
+      "after_max": 0.9988402128219604,
+      "before_daylight_mae": 0.13049054730803317,
+      "after_daylight_mae": 0.13069570174687015
+    },
+    {
+      "model": "예보변화_XGBoost",
+      "period": "2025-04-01/2025-07-01",
+      "before_max": 51.654117584228516,
+      "after_max": 1.1071971654891968,
+      "before_daylight_mae": 0.15447242142361484,
+      "after_daylight_mae": 0.1344519946831687
+    },
+    {
+      "model": "예보변화_XGBoost",
+      "period": "2025-07-01/2025-10-01",
+      "before_max": 94.16754150390625,
+      "after_max": 1.055844783782959,
+      "before_daylight_mae": 0.25397738202480713,
+      "after_daylight_mae": 0.13343057409653672
+    },
+    {
+      "model": "예보변화_XGBoost",
+      "period": "2025-10-01/2026-01-01",
+      "before_max": 1.0238125324249268,
+      "after_max": 1.0302985906600952,
+      "before_daylight_mae": 0.1205965042321751,
+      "after_daylight_mae": 0.12056038881066171
+    }
+  ],
+  "comparison_note": "Both experiments retuned on validation; this is not an isolated causal ablation. No 2026 test labels used."
 }
