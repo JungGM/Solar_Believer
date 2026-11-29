@@ -71,7 +71,8 @@ def main():
     for version in ("Ver2_1", "Ver2_2"):
         stack = joblib.load(out / f"{version}_cv_stack.joblib")
         predictions[version] = stack.predict(test_P, X.iloc[target], f.scope_id.iloc[target].to_numpy())
-        weights = stack.weights(test_P, X.iloc[target], f.scope_id.iloc[target].to_numpy())
+        weights, correction = stack.contributions(test_P, X.iloc[target], f.scope_id.iloc[target].to_numpy())
+        predictions[f"{version}_additive_correction_raw"] = correction
         local = f.target_start.iloc[target].dt.tz_convert("Asia/Seoul")
         table = pd.DataFrame(weights, columns=stack.names)
         table["hour"], table["month"] = local.dt.hour.to_numpy(), local.dt.month.to_numpy()
@@ -117,6 +118,8 @@ def main():
         fitted.append(dict(version=version, sha256=digest, bytes=path.stat().st_size, experts=fit_records,
                            temperature=model.stack.temperature, correction=model.stack.correction,
                            cancellation_strength=model.stack.cancellation_strength,
+                           weight_definition="effective expert coefficients after correction-strength interpolation; sum=1",
+                           output_equation="clip_to_nonnegative(sum(effective_weight_i * expert_i) + additive_correction_raw); solar-night/zero-only forced to 0",
                            correction_strength=model.stack.correction_strength))
         # Reuse the common raw-forecast join; the split file is only its resource membership contract.
         known = set().union(*(set(e.scales) for e in model.experts.values()))
@@ -173,6 +176,46 @@ def main():
     save_json(dest / "verification.json", dict(all_final_experts_fitted_every_retained_row=True,
         retained_rows=len(f), final_artifact_inference_verified=True, final_versions=[r["version"] for r in fitted],
         acceptance={v: m["passes_macro_6pct"] for v, m in report["final_models"].items()}))
+    presentation = ["# 발표용 모델 구조와 근거", "", "## 학습·평가", "",
+        f"JMA 전용, 2022-01-01~2026-10-31 정상 자료 {len(f):,}행, {f.scope_id.nunique()}개 발전소.",
+        "최종 전문가 재학습에는 전 행을 사용했다. 비교 지표는 발전소별 WAPE의 동일 비중 평균이다.",
+        "임시 과거 전용 CV: 2023년 탐색, 2024년 메타학습, 2025년 선택, 2026년 1~10월 비교.", "",
+        "## 결합 원리", "", "```mermaid", "flowchart LR", 'J["JMA 예보 + 태양 위치 + 주제별 특성공학"]']
+    for i, expert in enumerate(fitted[0]["experts"]):
+        presentation += [f'J --> E{i}["{expert["name"]}"]', f'E{i} --> M["정확도·과대과소 예상 오차 → 동적 비중"]']
+    presentation += ['M --> A["Ver2_1: 동적 가중 결합"]',
+        'M --> B["Ver2_2: 동적 결합 + 비선형 잔차 보정"]', "```", "",
+        "미래 실제 발전량은 가중치 계산에 넣지 않는다. JMA 예보와 모델 출력으로 예상 오차를 추정한다.",
+        "오차가 반대인 모델이 항상 좋은 조합은 아니므로, 가장 정확한 단일 모델 대비 개선도 함께 확인한다.", "",
+        "## 최종 모델", "", "| 모델 | 2026 비교 WAPE | 6% 미만 | 상쇄 강도 | 보정 강도 |", "|---|---:|---|---:|---:|"]
+    for record in fitted:
+        metric = report["final_models"][record["version"]]
+        presentation.append(f'| {record["version"]} | {metric["macro_plant_wape_pct"]:.3f}% | '
+            f'{"충족" if metric["passes_macro_6pct"] else "미달"} | {record["cancellation_strength"]} | '
+            f'{record["correction_strength"] if record["correction"] else 0} |')
+    presentation += ["", "## 비중 해석", "",
+        "비중은 고정값이 아니다. conditional_cv_weights.json은 시간·월·구름 조건별 평균 유효 비중이다.",
+        "Ver2_2의 유효 비중은 (1-보정강도)×게이트비중 + 보정강도÷모델수다. 비선형 가산 보정은 별도다.",
+        "가산 보정·음수 절삭·야간/전기간 0 발전소 규칙까지 포함해야 최종 출력을 재현할 수 있다.",
+        "signed_error_diversity.json: 편향, 과대·과소 기여, 오차 상관, 반대 부호 비율, 결합 개선.",
+        "fitted_architecture.json: 실제 구조·입력 변수·설정·학습 범위·파일 해시.",
+        "evaluation.json: 발전소별·계절별 결과. 목표 미달 결과도 수치 그대로 사용한다."]
+    (dest / "PRESENTATION_NOTES.md").write_text("\n".join(presentation)+"\n", encoding="utf-8")
+    handoff = ["# 웹 연결용 최종 모델", "", "이번 재학습의 최종 산출물: **Ver2_1, Ver2_2**.", "",
+        "같은 전문가 구성의 두 결합 방식이다. 과거 artifacts/jma_20261031의 Ver1/Ver2는 별도 구버전이다.", "",
+        "```python", "import joblib", f'model = joblib.load(r"{out.resolve()}/Ver2_1.joblib")',
+        "values, effective_weights = model.predict(forecast_frame)", "```", "",
+        "실행 환경: 이 저장소의 scripts 패키지와 requirements-models.txt가 설치된 Python 환경.",
+        "입력 스키마·시간 결합은 scripts/predict_solar_jma.py의 forecast_frame을 따른다.",
+        "실제 발전량 입력 없이 JMA 예보와 발전소 메타데이터로 추론한다.",
+        "학습하지 않은 발전소와 이상 자료로 제외된 발전소는 예외로 거부한다.",
+        "values.prediction_raw가 최종 출력이며 원시 발전량과 같은 발전소별 단위를 사용한다.",
+        "values.additive_correction_raw는 절삭 전 가산 보정량이다. effective_weights는 합 1의 실제 전문가 계수다.",
+        "비중만 변경하면 기존 모델과 다른 모델이 되므로 기존 검증 수치를 그대로 재사용하지 않는다.", "",
+        "입출력 실행 검증: final_artifact_weight_profiles.json. 학습 전 행 사용 확인: verification.json.",
+        "정확도는 evaluation.json을 사용한다. 6% 미만 충족 여부는 acceptance로 명시한다.",
+        "웹 DB 등록·기본 모델 변경은 수행하지 않았다. 바이너리는 로컬 artifacts에, 구조와 근거는 Git에 저장한다."]
+    (dest / "WEB_HANDOFF.md").write_text("\n".join(handoff)+"\n", encoding="utf-8")
     print(json.dumps({v: m["macro_plant_wape_pct"] for v, m in report["final_models"].items()}, ensure_ascii=False))
 
 

@@ -335,6 +335,17 @@ class MacroStack:
         pred[np.isin(np.asarray(plants), list(self.zero_only_plants))] = 0
         return np.where(X.solar_elevation.to_numpy() < -6, 0, np.maximum(pred, 0))
 
+    def contributions(self, Praw, X, plants):
+        """Exact expert coefficients and additive correction before output clipping."""
+        signals = self.signals(Praw, X, plants)
+        weights = self.weights(Praw, X, plants, signals)
+        correction = np.zeros(len(Praw))
+        if self.correction:
+            strength = self.correction_strength
+            weights = (1-strength)*weights + strength/Praw.shape[1]
+            correction = strength*(signals[2]-Praw.mean(axis=1))
+        return weights, correction
+
 
 class FullHistoryModel:
     def __init__(self, name, experts, stack, columns, excluded):
@@ -357,4 +368,6 @@ class FullHistoryModel:
         values = self.stack.predict(P, X, plants)
         result = frame[["scope_id", "target_start"]].copy()
         result["prediction_raw"], result["model_version"] = values, self.version
-        return result, pd.DataFrame(self.stack.weights(P, X, plants), columns=self.stack.names)
+        weights, correction = self.stack.contributions(P, X, plants)
+        result["additive_correction_raw"] = correction
+        return result, pd.DataFrame(weights, columns=self.stack.names)
