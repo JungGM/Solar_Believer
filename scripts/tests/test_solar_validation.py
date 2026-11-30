@@ -41,6 +41,20 @@ def test_seasonal_rmse_keeps_large_errors_and_empty_denominators_explicit():
     assert r["seasons"]["summer"]["macro_nrmse_mean_actual_pct"]==pytest.approx(100*np.sqrt(2))
 
 
+def test_additional_metrics_preserve_published_wape_and_reject_different_predictions():
+    from scripts.backfill_solar_error_metrics import enrich
+    old = dict(macro_plant_wape_pct=20.,plant_count=1,
+        per_plant=[dict(scope_id="a",wape_pct=20.)])
+    new = dict(macro_plant_wape_pct=20.+4e-8,plant_count=1,macro_nrmse_mean_actual_pct=30.,
+        per_plant=[dict(scope_id="a",wape_pct=20.+4e-8,mae_raw=2.,rmse_raw=3.)])
+    result = enrich(old,new)
+    assert result["macro_plant_wape_pct"]==20.
+    assert result["per_plant"][0]["wape_pct"]==20.
+    assert result["per_plant"][0]["rmse_raw"]==3.
+    with pytest.raises(ValueError,match="recorded WAPE"):
+        enrich(old,{**new,"macro_plant_wape_pct":21.})
+
+
 def test_zero_actual_hours_still_contribute_prediction_error():
     result = macro_wape(["a", "a"], [10, 0], [10, 2])
     assert result["macro_plant_wape_pct"] == pytest.approx(20)

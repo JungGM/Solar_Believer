@@ -30,11 +30,21 @@ def sha(path):
 
 
 def enrich(old,new):
-    if not np.isclose(old["macro_plant_wape_pct"],new["macro_plant_wape_pct"],rtol=0,atol=1e-9):
+    # Saved float32 residual outputs differ from the in-memory CV computation
+    # by < 1e-7 percentage points. Preserve all originally published metrics.
+    if not np.isclose(old["macro_plant_wape_pct"],new["macro_plant_wape_pct"],rtol=0,atol=1e-6):
         raise ValueError("Frozen predictions do not reproduce the recorded WAPE")
     if old["plant_count"]!=new["plant_count"]:
         raise ValueError("Evaluation population changed")
-    return {**old,**new}
+    result = {**new,**old}
+    if "per_plant" in old:
+        index = {p["scope_id"]:p for p in new["per_plant"]}
+        if set(index)!={p["scope_id"] for p in old["per_plant"]}:
+            raise ValueError("Evaluation plants changed")
+        result["per_plant"] = [{**index[p["scope_id"]],**p} for p in old["per_plant"]]
+    if "seasons" in old:
+        result["seasons"] = {s:enrich(v,new["seasons"][s]) for s,v in old["seasons"].items()}
+    return result
 
 
 def recompute(frame,column,old):
