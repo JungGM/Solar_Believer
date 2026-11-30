@@ -16,17 +16,21 @@ def main():
     parser.add_argument("--jma", default="artifacts/jma_macro_v2")
     parser.add_argument("--combined", default="artifacts/jma_gfs_macro_v3")
     parser.add_argument("--destination", default="docs/reports/jma_gfs_macro_v3")
+    parser.add_argument("--research", help="Optional additional Ver4 experiment")
     args = parser.parse_args()
     jma, combined, dest = Path(args.jma), Path(args.combined), Path(args.destination)
+    experiments = [("Ver2",jma),("Ver3",combined)]
+    if args.research:
+        experiments.append(("Ver4",Path(args.research)))
     keys = ["scope_id", "target_start", "generation_raw", "evaluation_eligible"]
     for filename in ["cv_final_predictions.parquet", "forward_validation/matched_predictions.parquet"]:
         a = pd.read_parquet(jma / filename, columns=keys).sort_values(keys[:2]).reset_index(drop=True)
-        b = pd.read_parquet(combined / filename, columns=keys).sort_values(keys[:2]).reset_index(drop=True)
-        pd.testing.assert_frame_equal(a, b)
-    old = json.loads((jma / "evaluation.json").read_text(encoding="utf-8"))
-    new = json.loads((combined / "evaluation.json").read_text(encoding="utf-8"))
+        for _,directory in experiments[1:]:
+            b = pd.read_parquet(directory / filename, columns=keys).sort_values(keys[:2]).reset_index(drop=True)
+            pd.testing.assert_frame_equal(a, b)
     rows = []
-    for family, report in [("Ver2", old), ("Ver3", new)]:
+    for family,directory in experiments:
+        report = json.loads((directory/"evaluation.json").read_text(encoding="utf-8"))
         for name, metric in report["final_models"].items():
             forward = report["forward_evaluation"]["models"][name]
             rows.append(dict(family=family, model=name, cv_macro_wape_pct=metric["macro_plant_wape_pct"],
@@ -34,13 +38,14 @@ def main():
                 selected_using_2025_only=name == report["selected_from_2025_cv"],
                 cv_under_6pct=metric["passes_macro_6pct"], november_under_6pct=forward["passes_macro_6pct"]))
     result = dict(paired_cv_targets_identical=True, paired_november_targets_identical=True,
+        research_reuses_previously_observed_evaluation_periods=bool(args.research),
         metric="equal arithmetic mean of per-plant WAPE percentages", rows=rows,
         best_observed_cv_model=min(rows,key=lambda r:r["cv_macro_wape_pct"])["model"],
         best_observed_november_model=min(rows,key=lambda r:r["november_macro_wape_pct"])["model"],
         primary_target_metric="capacity NMAE; separate from WAPE; requires verified capacity and units",
         note="Different forecast inputs and optimized configurations; this compares full pipelines, not a causal ablation.")
     save_json(dest / "family_comparison.json", result)
-    lines = ["# Ver2·Ver3 동일 자료 비교", "", "Ver1은 기존 파일과 구조를 그대로 보존한다.", "",
+    lines = ["# "+"·".join(f for f,_ in experiments)+" 동일 자료 비교", "", "Ver1은 기존 파일과 구조를 그대로 보존한다.", "",
         "Ver2와 Ver3의 CV·11월 실측 행과 평가 자격이 정확히 같은지 검사했다. 과거 90일 관측 자격은 오차와 무관하게 정한다.", "",
         "| 모델 | 2026년 1~10월 CV WAPE | 11월 3~28일 WAPE | 2025년 선택 후보 |", "|---|---:|---:|---|"]
     for r in rows:
@@ -49,13 +54,15 @@ def main():
         f"관측된 최저 CV 오차는 {result['best_observed_cv_model']}, 최저 11월 오차는 {result['best_observed_november_model']}였다. 이 기록으로 2025년 선택 결과를 다시 맞추지 않았다.",
         "신규 GFS 모델은 일사량 제공 시기에 맞춰 2024년으로 최적화했으며, 2024년 OOF는 독립 평가로 취급하지 않는다.",
         "예보 입력과 최적화 설정이 함께 달라진 전체 파이프라인 비교다. 차이 전부를 GFS 하나의 인과 효과로 해석하지 않는다."]
+    if args.research:
+        lines += ["Ver4는 이전 2026년·11월 결과를 확인한 뒤 설계를 확장했다. 따라서 이 기간의 재평가를 새 블라인드 성능으로 표시하지 않는다."]
     (dest / "FAMILY_COMPARISON.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
     plt.rcParams.update({"font.family": "Malgun Gothic", "axes.unicode_minus": False})
     fig, axes = plt.subplots(1, 2, figsize=(11, 5), layout="constrained")
     for ax, field, title in zip(axes, ["cv_macro_wape_pct", "november_macro_wape_pct"],
                                ["2026년 사계절 CV", "최종 파일의 11월 추가 평가"]):
         bars = ax.bar([r["model"] for r in rows], [r[field] for r in rows],
-                      color=["#2874a6" if r["family"] == "Ver2" else "#d97732" for r in rows])
+                      color=[{"Ver2":"#2874a6","Ver3":"#d97732","Ver4":"#2d8b57"}[r["family"]] for r in rows])
         ax.bar_label(bars, fmt="%.2f%%", padding=3)
         ax.set_title(title)
         ax.set_ylabel("발전소 평균 WAPE (%)")

@@ -345,7 +345,8 @@ class FullRun:
                 P[fit_meta][:, diversity_columns+[i]].mean(axis=1))[
                     "macro_plant_wape_pct"])
             diversity_columns.append(addition)
-        pools = [ranking[:count].tolist() for count in sorted({3, 5, 8, len(self.specs)})]
+        pool_sizes = getattr(self,"stack_pool_sizes",(3,5,8,len(self.specs)))
+        pools = [ranking[:count].tolist() for count in sorted(set(pool_sizes))]
         if diversity_columns not in pools:
             pools.append(diversity_columns)
         if any(s.get("expert_kind") for s in self.specs):

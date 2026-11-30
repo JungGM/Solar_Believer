@@ -16,7 +16,8 @@ from scripts.solar_dataset import WEATHER, save_json
 
 
 FAMILIES = {"Ver2":("jma_macro_v2",["Ver2_1","Ver2_2"]),
-            "Ver3":("jma_gfs_macro_v3",["Ver3_1","Ver3_2"])}
+            "Ver3":("jma_gfs_macro_v3",["Ver3_1","Ver3_2"]),
+            "Ver4":("jma_gfs_research_v4",["Ver4_1","Ver4_2"])}
 
 
 def read_json(path):
@@ -42,9 +43,11 @@ def bundles_for(family):
         "scripts/solar_dataset.py","scripts/solar_experts.py","scripts/solar_multinwp_data.py",
         "scripts/solar_transfer_models.py","scripts/solar_weather_gru.py"]
     source_hashes = {p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in source_paths}
+    if family == "Ver4":
+        source_hashes["scripts/solar_research_models.py"] = hashlib.sha256(Path("scripts/solar_research_models.py").read_bytes()).hexdigest()
     required = ["scope_id","target_start","location_id","latitude","longitude"]
     required += [f"jma{lead}_{v}" for lead in (1,2) for v in WEATHER]
-    if family == "Ver3":
+    if family in {"Ver3","Ver4"}:
         required += [f"gfs{lead}_{v}" for lead in (1,2) for v in WEATHER]
         required += [f"gfs{lead}_past{lag}h_{v}" for lead in (1,2) for lag in (1,3)
                      for v in ("temperature_2m","cloud_cover","shortwave_radiation")]
@@ -52,7 +55,9 @@ def bundles_for(family):
         timestamp_contract="timezone-aware hour start; weather radiation valid at hour end",
         output="prediction_raw in the source plant's raw units; not certified kWh",
         engineered_columns=pq.read_schema(out/"features.parquet").names,
-        model_class="scripts.solar_macro_models.FullHistoryModel" if family=="Ver2" else "scripts.solar_multinwp_models.MultiHistoryModel")
+        model_class={"Ver2":"scripts.solar_macro_models.FullHistoryModel",
+                     "Ver3":"scripts.solar_multinwp_models.MultiHistoryModel",
+                     "Ver4":"scripts.solar_research_models.ResearchHistoryModel"}[family])
     bundles = []
     for version in versions:
         path = out/f"{version}.joblib"

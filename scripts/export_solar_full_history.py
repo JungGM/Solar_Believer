@@ -26,22 +26,30 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output")
     parser.add_argument("--destination")
-    parser.add_argument("--family", choices=["Ver2", "Ver3"], default="Ver2")
+    parser.add_argument("--family", choices=["Ver2", "Ver3", "Ver4"], default="Ver2")
     parser.add_argument("--jma-baseline", default="artifacts/jma_macro_v2")
     args = parser.parse_args()
     specs, versions = SPECS, ("Ver2_1", "Ver2_2")
     feature_builder, forecast_builder = features, forecast_frame
     source_label, folder = "JMA", "jma_macro_v2"
-    if args.family == "Ver3":
+    if args.family in {"Ver3","Ver4"}:
         from scripts.solar_multinwp_models import MULTI_SPECS
         from scripts.solar_multinwp_data import multi_features, forecast_frame as multi_forecast_frame
         specs, versions = MULTI_SPECS, ("Ver3_1", "Ver3_2")
         feature_builder, forecast_builder = multi_features, multi_forecast_frame
         source_label, folder = "JMA + GFS", "jma_gfs_macro_v3"
+        if args.family == "Ver4":
+            from scripts.solar_research_models import RESEARCH_SPECS
+            specs,versions = RESEARCH_SPECS,("Ver4_1","Ver4_2")
+            folder = "jma_gfs_research_v4"
     first_version, second_version = versions
     period_note = ("JMA 후보는 2023년 최적화 결과를 재사용하고 GFS 신규 후보는 2024년 사계절로 최적화했다. "
         "2024년 OOF는 개발·메타학습 자료이며 독립 평가가 아니다. 2025년 구조 선택, 2026년 1~10월 비교다."
-        if args.family == "Ver3" else "2023년 네 계절로 최적화, 2024년 OOF로 메타학습, 2025년 구조 선택, 2026년 1~10월 비교다.")
+        if args.family in {"Ver3","Ver4"} else "2023년 네 계절로 최적화, 2024년 OOF로 메타학습, 2025년 구조 선택, 2026년 1~10월 비교다.")
+    if args.family == "Ver4":
+        period_note = ("기존 24개 모델의 동결 예측·최적화 결과를 비교군으로 재사용하고 신규 16개 후보는 2024년 사계절로 최적화했다. "
+            "2024년 OOF 메타학습, 2025년 조합 선택, 2026년 1~10월 및 11월 재평가다. "
+            "2026년과 11월 결과는 앞선 개발에서 이미 확인했으므로 새로운 블라인드 시험이 아니다.")
     out = Path(args.output or "artifacts/"+folder)
     dest = Path(args.destination or "docs/reports/"+folder)
     review = out / "calibration_review_required.json"
@@ -88,7 +96,7 @@ def main():
         plants=plant_coverage.reset_index().to_dict(orient="records"),
         causal_cv_cold_start_coverage=cold_start,
         cold_start_note="Primary WAPE retains these plants; this is diagnostic coverage, not an accuracy-based exclusion.",
-        weather_models=["jma_gsm", "gfs_global"] if args.family == "Ver3" else ["jma_gsm"], forecast_mode="historical_fixed_lead", lead_days=[1, 2],
+        weather_models=["jma_gsm", "gfs_global"] if args.family in {"Ver3","Ver4"} else ["jma_gsm"], forecast_mode="historical_fixed_lead", lead_days=[1, 2],
         coordinate_status_by_plant=f[["scope_id", "coordinate_status"]].drop_duplicates().coordinate_status.value_counts().to_dict(),
         unavailable_radiation_fields=[c for c in X if ("radiation" in c or "irradiance" in c) and X[c].isna().all()]))
     windows = quarter_windows("2024-01-01")
@@ -248,8 +256,13 @@ def main():
     save_json(dest / "final_artifact_weight_profiles.json", inference_profiles)
     baseline_forward = Path(args.jma_baseline) / "forward_validation"
     forward = evaluate_forward(out, dest, versions=versions, forecast_builder=forecast_builder,
-        frozen_labels=baseline_forward/"actual.parquet" if args.family == "Ver3" else None,
-        frozen_forecast_base=baseline_forward/"forecasts.parquet" if args.family == "Ver3" else None)
+        frozen_labels=baseline_forward/"actual.parquet" if args.family in {"Ver3","Ver4"} else None,
+        frozen_forecast_base=baseline_forward/"forecasts.parquet" if args.family in {"Ver3","Ver4"} else None)
+    if args.family == "Ver4":
+        forward["prior_development_outcomes_already_observed"] = True
+        forward["fresh_blind_test"] = False
+        save_json(dest/"forward_evaluation_202611.json",forward)
+        report["development_disclosure"] = period_note
     forward_rows = pd.read_parquet(out / "forward_validation/matched_predictions.parquet")
     forward_rows = forward_rows[forward_rows.evaluation_eligible]
     report["same_scored_november_outputs"] = bool(np.allclose(forward_rows[first_version],forward_rows[second_version]))
@@ -318,7 +331,7 @@ def main():
         acceptance={v: m["passes_6pct"] for v, m in capacity_scores.items()},
         wape_6pct_diagnostic={v: m["passes_macro_6pct"] for v, m in report["final_models"].items()}))
     presentation = ["# 발표용 모델 구조와 근거", "", "## 학습·평가", "",
-        "논문 출처와 실제 적용/미적용 범위: [연구 설계](../../VER3_RESEARCH_DESIGN.md).", "",
+        "논문 출처와 실제 적용/미적용 범위: [기존 연구](../../VER3_RESEARCH_DESIGN.md), [확장 연구](../../VER4_RESEARCH_DESIGN.md).", "",
         f"{source_label} 예보, 2022-01-01~2026-10-31 정상 자료 {len(f):,}행, {f.scope_id.nunique()}개 발전소.",
         "최종 전문가 재학습에는 전 행을 사용했다. 비교 지표는 발전소별 WAPE의 동일 비중 평균이다.",
         period_note, "", metric_note, "",
