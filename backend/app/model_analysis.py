@@ -142,6 +142,10 @@ def with_fixed_weights(definition, values):
 
 @router.get("/models")
 def list_models(session: DB):
+    from .model_auto_import import sync_verified_models
+
+    sync_verified_models(session)
+    session.commit()
     catalog = session.get(ModelAnalysisCatalog, "main")
     if catalog is None:
         raise HTTPException(503, "모델 목록이 준비되지 않았습니다.")
@@ -154,6 +158,8 @@ def list_models(session: DB):
 def preview(request: PreviewRequest, session: DB):
     row = get_model(session, request.model_id)
     weights, metrics = fixed_metrics(row.definition, request.weights)
+    if request.scope not in metrics:
+        raise HTTPException(422, "지원하지 않는 평가 범위입니다.")
     return {"weights": weights, "metrics": metrics[request.scope], "mode": "fixed"}
 
 

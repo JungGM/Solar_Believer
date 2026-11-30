@@ -17,7 +17,7 @@ def test_legacy_fold_scales_and_dates_are_fitted_only_on_supplied_past():
     assert (m.predict(X,["unknown"]*40)==0).all()
 
 
-def test_cv_preview_uses_same_raw_predictions_and_normalization(tmp_path):
+def test_cv_preview_uses_same_raw_predictions_and_normalization(tmp_path,monkeypatch):
     actual = np.array([0.,10.,0.,100.])
     plants = np.array(["a","a","b","b"])
     P = np.column_stack([actual,actual*.5])
@@ -29,3 +29,9 @@ def test_cv_preview_uses_same_raw_predictions_and_normalization(tmp_path):
     assert result==expected
     assert result["normalized_mae"]==.25 and result["wape"]==25.
     assert result["per_plant"]["a"]["rmse"]>result["per_plant"]["a"]["mae"]
+    from backend.app import model_analysis
+    monkeypatch.setattr(model_analysis,"data_directory",lambda:tmp_path)
+    definition = {**d,"evaluation_protocol":"chronological_cv_v1"}
+    _,routed = model_analysis.fixed_metrics(definition,dict(x=50.,y=50.))
+    assert routed["cv"]==expected
+    assert model_analysis.PreviewRequest(model_id="Ver1_1",weights=dict(x=50.,y=50.),scope="cv").scope=="cv"

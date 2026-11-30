@@ -9,8 +9,9 @@ def metric_summary(record):
         return None if value is None else value/100
     plants = {}
     for p in record.get("per_plant",[]):
-        plants[p["scope_id"]] = dict(rows=p["rows"],mae=p.get("mae_raw",p["absolute_error"]/p["rows"]),
-            rmse=p.get("rmse_raw"),bias=p.get("signed_error",0)/p["rows"],wape=p.get("wape_pct"),
+        count = p["rows"]
+        plants[p["scope_id"]] = dict(rows=count,mae=p.get("mae_raw",p["absolute_error"]/count) if count else None,
+            rmse=p.get("rmse_raw") if count else None,bias=p.get("signed_error",0)/count if count else None,wape=p.get("wape_pct"),
             normalized_mae=fraction(p.get("nmae_mean_actual_pct")),
             normalized_rmse=fraction(p.get("nrmse_mean_actual_pct")))
     return dict(rows=sum(p["rows"] for p in plants.values()),per_plant=plants,
