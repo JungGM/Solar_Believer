@@ -1,0 +1,794 @@
+{
+  "start": "2026-11-03 00:00:00+09:00",
+  "end_exclusive": "2026-11-29 00:00:00+09:00",
+  "db_snapshot_at": "2026-11-29 18:40:42.058864+00:00",
+  "db_transaction_snapshot": "185855:185855:",
+  "training_end": "2026-10-31",
+  "model_refitted": false,
+  "labels_reused_from_jma": true,
+  "used_for_model_selection": false,
+  "forecast_input_has_generation_labels": false,
+  "forecast_rows": 52712,
+  "forecast_plants": 88,
+  "actual_rows": 20976,
+  "actual_plants": 45,
+  "invalid_actual_rows": 0,
+  "models": {
+    "Ver4_1": {
+      "macro_plant_wape_pct": 35.36883819410817,
+      "plant_count": 37,
+      "defined_wape_plants": 36,
+      "zero_total_plants": 1,
+      "zero_total_absolute_prediction": 0.0,
+      "median_plant_wape_pct": 29.960340573966683,
+      "p90_plant_wape_pct": 55.15648900109464,
+      "plants_under_6pct": 0,
+      "fraction_defined_plants_under_6pct": 0.0,
+      "per_plant": [
+        {
+          "scope_id": "iwest:08d2859688b1fc1bc0be612b",
+          "rows": 599,
+          "denominator": 8378400.0,
+          "absolute_error": 2342885.3431848264,
+          "signed_error": 53271.953452225214,
+          "wape_pct": 27.963398061501316,
+          "bias_pct": 0.6358249003655259
+        },
+        {
+          "scope_id": "iwest:2ed46dada9db618064ec246b",
+          "rows": 192,
+          "denominator": 8141040.0,
+          "absolute_error": 2416951.920342662,
+          "signed_error": -293560.17578373046,
+          "wape_pct": 29.688490909547944,
+          "bias_pct": -3.6059296574360333
+        },
+        {
+          "scope_id": "iwest:32ea77744092176b407f7af7",
+          "rows": 48,
+          "denominator": 360080.0,
+          "absolute_error": 102088.58499823808,
+          "signed_error": -82829.83233608332,
+          "wape_pct": 28.35163991286327,
+          "bias_pct": -23.00317494336906
+        },
+        {
+          "scope_id": "iwest:48c448ace6ba05ac940ad259",
+          "rows": 599,
+          "denominator": 86923200.0,
+          "absolute_error": 21308641.544089545,
+          "signed_error": -13857366.8978277,
+          "wape_pct": 24.514331667598,
+          "bias_pct": -15.942080937917265
+        },
+        {
+          "scope_id": "iwest:50b2ac0ae8aa6e1d8c278760",
+          "rows": 144,
+          "denominator": 894900.0,
+          "absolute_error": 355499.26420056954,
+          "signed_error": 246979.98624351987,
+          "wape_pct": 39.72502672930713,
+          "bias_pct": 27.598612833112064
+        },
+        {
+          "scope_id": "iwest:5144c5695c4ce8cb8aab4ecb",
+          "rows": 528,
+          "denominator": 1321426418.0,
+          "absolute_error": 730291457.5118781,
+          "signed_error": 543224122.1363226,
+          "wape_pct": 55.265389549059115,
+          "bias_pct": 41.10891947797601
+        },
+        {
+          "scope_id": "iwest:584d176e22a283b849eab0eb",
+          "rows": 192,
+          "denominator": 16640640.0,
+          "absolute_error": 6234700.56997035,
+          "signed_error": 4944306.36377389,
+          "wape_pct": 37.466711436401184,
+          "bias_pct": 29.712236811648406
+        },
+        {
+          "scope_id": "iwest:70abb5dc091c96217ad8170e",
+          "rows": 599,
+          "denominator": 25857456.0,
+          "absolute_error": 6266227.609318755,
+          "signed_error": 1761463.704705035,
+          "wape_pct": 24.23373594571235,
+          "bias_pct": 6.812208071455425
+        },
+        {
+          "scope_id": "iwest:70fd9e1abae244295a7e75a5",
+          "rows": 599,
+          "denominator": 86105760.0,
+          "absolute_error": 27682407.121253967,
+          "signed_error": 6106927.474632852,
+          "wape_pct": 32.14930931595513,
+          "bias_pct": 7.092356509753647
+        },
+        {
+          "scope_id": "iwest:7a48f8d7c2f166a1f6363c93",
+          "rows": 599,
+          "denominator": 15676992.0,
+          "absolute_error": 4969616.386795859,
+          "signed_error": 3386186.0044030626,
+          "wape_pct": 31.700063295279215,
+          "bias_pct": 21.59971762697246
+        },
+        {
+          "scope_id": "iwest:819f891a96f8e98b31a9285f",
+          "rows": 599,
+          "denominator": 11397120.0,
+          "absolute_error": 3117922.4210368865,
+          "signed_error": -1195157.4924580164,
+          "wape_pct": 27.357107945137777,
+          "bias_pct": -10.486486870876295
+        },
+        {
+          "scope_id": "iwest:977cc9ee7b06c067a75e7947",
+          "rows": 599,
+          "denominator": 14424960.0,
+          "absolute_error": 4216471.554845117,
+          "signed_error": -2804724.7723392346,
+          "wape_pct": 29.230386461003132,
+          "bias_pct": -19.44355320457897
+        },
+        {
+          "scope_id": "iwest:aaef7aece021a44afd2ee07d",
+          "rows": 192,
+          "denominator": 29113200.0,
+          "absolute_error": 18946269.013561368,
+          "signed_error": -7897861.684666314,
+          "wape_pct": 65.07793376736795,
+          "bias_pct": -27.128112624741746
+        },
+        {
+          "scope_id": "iwest:b13603958a98edce4eb1ec8b",
+          "rows": 360,
+          "denominator": 412329600.0,
+          "absolute_error": 129902180.93715076,
+          "signed_error": 63274371.190937705,
+          "wape_pct": 31.504452005665073,
+          "bias_pct": 15.34558062068251
+        },
+        {
+          "scope_id": "iwest:d21213a813837bc43c5a1e5e",
+          "rows": 192,
+          "denominator": 4668000.0,
+          "absolute_error": 1563438.1515119795,
+          "signed_error": -1141769.6770524583,
+          "wape_pct": 33.49267676760881,
+          "bias_pct": -24.45950464979559
+        },
+        {
+          "scope_id": "iwest:da17cdad81c06b4484b0f6a4",
+          "rows": 192,
+          "denominator": 76401633.0,
+          "absolute_error": 15908994.210440466,
+          "signed_error": -1636046.252606038,
+          "wape_pct": 20.82284577666091,
+          "bias_pct": -2.141376026093628
+        },
+        {
+          "scope_id": "iwest:dd53ec6ed49cea8c0be62ad3",
+          "rows": 599,
+          "denominator": 8520960.0,
+          "absolute_error": 3876464.416145153,
+          "signed_error": -3449060.7182748923,
+          "wape_pct": 45.49328263652397,
+          "bias_pct": -40.47737248238335
+        },
+        {
+          "scope_id": "iwest:e775958877ffbc9c609f16c5",
+          "rows": 599,
+          "denominator": 11612160.0,
+          "absolute_error": 6392214.047319001,
+          "signed_error": -5861443.4035009295,
+          "wape_pct": 55.047588453130174,
+          "bias_pct": -50.47677093237545
+        },
+        {
+          "scope_id": "iwest:e9471d6f6c95337596d68bb0",
+          "rows": 599,
+          "denominator": 54616500.0,
+          "absolute_error": 29330622.183243997,
+          "signed_error": -22186663.998220548,
+          "wape_pct": 53.70285936162881,
+          "bias_pct": -40.622639675227354
+        },
+        {
+          "scope_id": "iwest:fda6f6360f59d5fb79ed8e15",
+          "rows": 599,
+          "denominator": 6636384.0,
+          "absolute_error": 5927616.951890897,
+          "signed_error": 5715690.074064157,
+          "wape_pct": 89.31998136170084,
+          "bias_pct": 86.12657245367593
+        },
+        {
+          "scope_id": "kospo:02c0c7088b463720e8865795",
+          "rows": 599,
+          "denominator": 10847.232,
+          "absolute_error": 2756.2197897544934,
+          "signed_error": -1197.6297184071796,
+          "wape_pct": 25.409429702937057,
+          "bias_pct": -11.040878616841418
+        },
+        {
+          "scope_id": "kospo:070b176744d1488ed19b9acf",
+          "rows": 599,
+          "denominator": 8448.834,
+          "absolute_error": 2352.349785951358,
+          "signed_error": 126.40746095056828,
+          "wape_pct": 27.842300913372874,
+          "bias_pct": 1.496152734810132
+        },
+        {
+          "scope_id": "kospo:30d0708fa7c0fce184d103cc",
+          "rows": 312,
+          "denominator": 0.0,
+          "absolute_error": 0.0,
+          "signed_error": 0.0,
+          "wape_pct": null,
+          "bias_pct": null
+        },
+        {
+          "scope_id": "kospo:333d8aafedf8ee742e19d2c6",
+          "rows": 599,
+          "denominator": 36222.12,
+          "absolute_error": 8658.925000787782,
+          "signed_error": -3381.0843279806577,
+          "wape_pct": 23.905075133061732,
+          "bias_pct": -9.334308229282707
+        },
+        {
+          "scope_id": "kospo:3ab5953d75e2096f8a892747",
+          "rows": 599,
+          "denominator": 56762.64,
+          "absolute_error": 36613.62426146181,
+          "signed_error": 15343.35095672513,
+          "wape_pct": 64.50303273678216,
+          "bias_pct": 27.030721186902387
+        },
+        {
+          "scope_id": "kospo:5ea8487005414904ab5ebd06",
+          "rows": 599,
+          "denominator": 12864.2,
+          "absolute_error": 3005.6532261420944,
+          "signed_error": -1021.3718572038302,
+          "wape_pct": 23.3644783674235,
+          "bias_pct": -7.939645350692855
+        },
+        {
+          "scope_id": "kospo:6c84adb42035f9f69491a9b5",
+          "rows": 312,
+          "denominator": 25285.68,
+          "absolute_error": 5662.199536817224,
+          "signed_error": -1937.3690219709213,
+          "wape_pct": 22.392909887403558,
+          "bias_pct": -7.661921775372153
+        },
+        {
+          "scope_id": "kospo:8b3f71f1cd86edbccebb7bfb",
+          "rows": 599,
+          "denominator": 72705.6,
+          "absolute_error": 24270.923994423305,
+          "signed_error": -1608.928586439038,
+          "wape_pct": 33.38246846793549,
+          "bias_pct": -2.2129362613595625
+        },
+        {
+          "scope_id": "kospo:90df5dadaa9e638bcf6e227a",
+          "rows": 599,
+          "denominator": 106449.6,
+          "absolute_error": 21976.896463531422,
+          "signed_error": -3640.2577205942207,
+          "wape_pct": 20.64535372940004,
+          "bias_pct": -3.4197007039897005
+        },
+        {
+          "scope_id": "kospo:916b948605a3e0c8c1ebfe7b",
+          "rows": 599,
+          "denominator": 35207.28,
+          "absolute_error": 10643.931867361023,
+          "signed_error": 3079.7724559906364,
+          "wape_pct": 30.23219023838542,
+          "bias_pct": 8.747544416923535
+        },
+        {
+          "scope_id": "kospo:9c448d1d39d37f94ac2807c5",
+          "rows": 599,
+          "denominator": 24197.8,
+          "absolute_error": 6688.3591241939075,
+          "signed_error": -3458.0271023609553,
+          "wape_pct": 27.64036038067059,
+          "bias_pct": -14.290667343150846
+        },
+        {
+          "scope_id": "kospo:b50e35261208de47a21dbca2",
+          "rows": 312,
+          "denominator": 32862.681,
+          "absolute_error": 14666.923585969427,
+          "signed_error": -5632.867569354051,
+          "wape_pct": 44.630940445697135,
+          "bias_pct": -17.140620904770525
+        },
+        {
+          "scope_id": "kospo:b7bdf25d8db97b54e2228419",
+          "rows": 599,
+          "denominator": 35938.054,
+          "absolute_error": 8999.867800179245,
+          "signed_error": -4063.7838250817526,
+          "wape_pct": 25.042724350570694,
+          "bias_pct": -11.307745892645586
+        },
+        {
+          "scope_id": "kospo:d413ce39ce5748686dead7a7",
+          "rows": 599,
+          "denominator": 146512.8,
+          "absolute_error": 30647.896850240882,
+          "signed_error": -13904.387421252834,
+          "wape_pct": 20.918238440764824,
+          "bias_pct": -9.490220254648628
+        },
+        {
+          "scope_id": "kospo:db953f46bedfe20cae2e6630",
+          "rows": 599,
+          "denominator": 6123.6,
+          "absolute_error": 2880.5472587840086,
+          "signed_error": 2056.2903438046374,
+          "wape_pct": 47.04009502227461,
+          "bias_pct": 33.57976262010316
+        },
+        {
+          "scope_id": "kospo:e81035ae2ac56894b8f9934b",
+          "rows": 599,
+          "denominator": 7830.56,
+          "absolute_error": 1649.7638395361987,
+          "signed_error": -131.85286445127522,
+          "wape_pct": 21.068274038334405,
+          "bias_pct": -1.6838242022444783
+        },
+        {
+          "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+          "rows": 599,
+          "denominator": 12050.218,
+          "absolute_error": 3995.019832414028,
+          "signed_error": -1801.0843820130162,
+          "wape_pct": 33.1530917732279,
+          "bias_pct": -14.946487955761597
+        }
+      ],
+      "passes_macro_6pct": false,
+      "seasons": {
+        "autumn": {
+          "macro_plant_wape_pct": 35.36883819410817,
+          "plant_count": 37,
+          "defined_wape_plants": 36,
+          "zero_total_plants": 1,
+          "zero_total_absolute_prediction": 0.0,
+          "median_plant_wape_pct": 29.960340573966683,
+          "p90_plant_wape_pct": 55.15648900109464,
+          "plants_under_6pct": 0,
+          "fraction_defined_plants_under_6pct": 0.0,
+          "passes_macro_6pct": false
+        }
+      }
+    },
+    "Ver4_2": {
+      "macro_plant_wape_pct": 35.276810630497735,
+      "plant_count": 37,
+      "defined_wape_plants": 36,
+      "zero_total_plants": 1,
+      "zero_total_absolute_prediction": 0.0,
+      "median_plant_wape_pct": 29.934520274962658,
+      "p90_plant_wape_pct": 54.67553806929297,
+      "plants_under_6pct": 0,
+      "fraction_defined_plants_under_6pct": 0.0,
+      "per_plant": [
+        {
+          "scope_id": "iwest:08d2859688b1fc1bc0be612b",
+          "rows": 599,
+          "denominator": 8378400.0,
+          "absolute_error": 2317169.7257756325,
+          "signed_error": 10135.510899296014,
+          "wape_pct": 27.65647051675299,
+          "bias_pct": 0.12097191467697907
+        },
+        {
+          "scope_id": "iwest:2ed46dada9db618064ec246b",
+          "rows": 192,
+          "denominator": 8141040.0,
+          "absolute_error": 2413265.6907211333,
+          "signed_error": -327853.4936318989,
+          "wape_pct": 29.64321131846955,
+          "bias_pct": -4.02716966913194
+        },
+        {
+          "scope_id": "iwest:32ea77744092176b407f7af7",
+          "rows": 48,
+          "denominator": 360080.0,
+          "absolute_error": 97143.07299422372,
+          "signed_error": -78689.78864667207,
+          "wape_pct": 26.978191789109008,
+          "bias_pct": -21.85341830889582
+        },
+        {
+          "scope_id": "iwest:48c448ace6ba05ac940ad259",
+          "rows": 599,
+          "denominator": 86923200.0,
+          "absolute_error": 21665411.33591645,
+          "signed_error": -14501413.017909167,
+          "wape_pct": 24.924774209781102,
+          "bias_pct": -16.683017903055994
+        },
+        {
+          "scope_id": "iwest:50b2ac0ae8aa6e1d8c278760",
+          "rows": 144,
+          "denominator": 894900.0,
+          "absolute_error": 482098.3029312642,
+          "signed_error": 367993.7157027675,
+          "wape_pct": 53.871751361187194,
+          "bias_pct": 41.12121082833473
+        },
+        {
+          "scope_id": "iwest:5144c5695c4ce8cb8aab4ecb",
+          "rows": 528,
+          "denominator": 1321426418.0,
+          "absolute_error": 733118454.1365668,
+          "signed_error": 519696516.44466084,
+          "wape_pct": 55.47932477739875,
+          "bias_pct": 39.328449118735634
+        },
+        {
+          "scope_id": "iwest:584d176e22a283b849eab0eb",
+          "rows": 192,
+          "denominator": 16640640.0,
+          "absolute_error": 6106013.911662815,
+          "signed_error": 4786586.228702458,
+          "wape_pct": 36.69338385820987,
+          "bias_pct": 28.76443591534014
+        },
+        {
+          "scope_id": "iwest:70abb5dc091c96217ad8170e",
+          "rows": 599,
+          "denominator": 25857456.0,
+          "absolute_error": 6274960.418519505,
+          "signed_error": 1676229.8159662369,
+          "wape_pct": 24.267508831957425,
+          "bias_pct": 6.482578239584887
+        },
+        {
+          "scope_id": "iwest:70fd9e1abae244295a7e75a5",
+          "rows": 599,
+          "denominator": 86105760.0,
+          "absolute_error": 27700822.07008612,
+          "signed_error": 5572352.231515972,
+          "wape_pct": 32.170695746818936,
+          "bias_pct": 6.471520873302752
+        },
+        {
+          "scope_id": "iwest:7a48f8d7c2f166a1f6363c93",
+          "rows": 599,
+          "denominator": 15676992.0,
+          "absolute_error": 5055324.569630047,
+          "signed_error": 3418594.753388699,
+          "wape_pct": 32.24677648384363,
+          "bias_pct": 21.80644573518121
+        },
+        {
+          "scope_id": "iwest:819f891a96f8e98b31a9285f",
+          "rows": 599,
+          "denominator": 11397120.0,
+          "absolute_error": 3103861.2068481087,
+          "signed_error": -1221616.3603551188,
+          "wape_pct": 27.233732792566094,
+          "bias_pct": -10.718640852734014
+        },
+        {
+          "scope_id": "iwest:977cc9ee7b06c067a75e7947",
+          "rows": 599,
+          "denominator": 14424960.0,
+          "absolute_error": 4241948.739508436,
+          "signed_error": -2825435.223092978,
+          "wape_pct": 29.407005215324247,
+          "bias_pct": -19.587126918154212
+        },
+        {
+          "scope_id": "iwest:aaef7aece021a44afd2ee07d",
+          "rows": 192,
+          "denominator": 29113200.0,
+          "absolute_error": 19573329.456173606,
+          "signed_error": -8833738.570344787,
+          "wape_pct": 67.23180363606063,
+          "bias_pct": -30.34272622159291
+        },
+        {
+          "scope_id": "iwest:b13603958a98edce4eb1ec8b",
+          "rows": 360,
+          "denominator": 412329600.0,
+          "absolute_error": 129764522.93299842,
+          "signed_error": 62622462.772706516,
+          "wape_pct": 31.471066577077764,
+          "bias_pct": 15.187476905055208
+        },
+        {
+          "scope_id": "iwest:d21213a813837bc43c5a1e5e",
+          "rows": 192,
+          "denominator": 4668000.0,
+          "absolute_error": 1541655.4700126008,
+          "signed_error": -1138304.7960207826,
+          "wape_pct": 33.026038346456744,
+          "bias_pct": -24.38527840661488
+        },
+        {
+          "scope_id": "iwest:da17cdad81c06b4484b0f6a4",
+          "rows": 192,
+          "denominator": 76401633.0,
+          "absolute_error": 15692730.597117405,
+          "signed_error": -2244616.423500539,
+          "wape_pct": 20.53978427020978,
+          "bias_pct": -2.9379168158624815
+        },
+        {
+          "scope_id": "iwest:dd53ec6ed49cea8c0be62ad3",
+          "rows": 599,
+          "denominator": 8520960.0,
+          "absolute_error": 3093254.4062865423,
+          "signed_error": -2621158.208497247,
+          "wape_pct": 36.301712556877895,
+          "bias_pct": -30.76130164320977
+        },
+        {
+          "scope_id": "iwest:e775958877ffbc9c609f16c5",
+          "rows": 599,
+          "denominator": 11612160.0,
+          "absolute_error": 5317645.543316464,
+          "signed_error": -4789701.910649187,
+          "wape_pct": 45.79376742411802,
+          "bias_pct": -41.247295168592125
+        },
+        {
+          "scope_id": "iwest:e9471d6f6c95337596d68bb0",
+          "rows": 599,
+          "denominator": 54616500.0,
+          "absolute_error": 29208252.982501764,
+          "signed_error": -23047041.34101062,
+          "wape_pct": 53.47880765428353,
+          "bias_pct": -42.19794630013021
+        },
+        {
+          "scope_id": "iwest:fda6f6360f59d5fb79ed8e15",
+          "rows": 599,
+          "denominator": 6636384.0,
+          "absolute_error": 5857710.5511350315,
+          "signed_error": 5627287.838545075,
+          "wape_pct": 88.26660047301408,
+          "bias_pct": 84.79448806074323
+        },
+        {
+          "scope_id": "kospo:02c0c7088b463720e8865795",
+          "rows": 599,
+          "denominator": 10847.232,
+          "absolute_error": 2728.2655519056802,
+          "signed_error": -1227.379510253838,
+          "wape_pct": 25.15172121243171,
+          "bias_pct": -11.315140215069041
+        },
+        {
+          "scope_id": "kospo:070b176744d1488ed19b9acf",
+          "rows": 599,
+          "denominator": 8448.834,
+          "absolute_error": 2350.3551653453824,
+          "signed_error": 117.89465414061567,
+          "wape_pct": 27.818692678130287,
+          "bias_pct": 1.395395555654374
+        },
+        {
+          "scope_id": "kospo:30d0708fa7c0fce184d103cc",
+          "rows": 312,
+          "denominator": 0.0,
+          "absolute_error": 0.0,
+          "signed_error": 0.0,
+          "wape_pct": null,
+          "bias_pct": null
+        },
+        {
+          "scope_id": "kospo:333d8aafedf8ee742e19d2c6",
+          "rows": 599,
+          "denominator": 36222.12,
+          "absolute_error": 8689.136264572006,
+          "signed_error": -3558.8197791360894,
+          "wape_pct": 23.98848069790505,
+          "bias_pct": -9.824990307403567
+        },
+        {
+          "scope_id": "kospo:3ab5953d75e2096f8a892747",
+          "rows": 599,
+          "denominator": 56762.64,
+          "absolute_error": 37034.123718489,
+          "signed_error": 14339.720939230303,
+          "wape_pct": 65.24383594295297,
+          "bias_pct": 25.26260395786789
+        },
+        {
+          "scope_id": "kospo:5ea8487005414904ab5ebd06",
+          "rows": 599,
+          "denominator": 12864.2,
+          "absolute_error": 3009.5333098880533,
+          "signed_error": -1064.3751830568758,
+          "wape_pct": 23.394640241041444,
+          "bias_pct": -8.27393217655879
+        },
+        {
+          "scope_id": "kospo:6c84adb42035f9f69491a9b5",
+          "rows": 312,
+          "denominator": 25285.68,
+          "absolute_error": 6237.107356177579,
+          "signed_error": -3330.528465338971,
+          "wape_pct": 24.666559713551617,
+          "bias_pct": -13.171599361136307
+        },
+        {
+          "scope_id": "kospo:8b3f71f1cd86edbccebb7bfb",
+          "rows": 599,
+          "denominator": 72705.6,
+          "absolute_error": 23742.301304977613,
+          "signed_error": -807.5113564039244,
+          "wape_pct": 32.655395602233675,
+          "bias_pct": -1.1106590914646526
+        },
+        {
+          "scope_id": "kospo:90df5dadaa9e638bcf6e227a",
+          "rows": 599,
+          "denominator": 106449.6,
+          "absolute_error": 21594.978665395356,
+          "signed_error": -3777.9296654011887,
+          "wape_pct": 20.28657568031759,
+          "bias_pct": -3.5490313400906985
+        },
+        {
+          "scope_id": "kospo:916b948605a3e0c8c1ebfe7b",
+          "rows": 599,
+          "denominator": 35207.28,
+          "absolute_error": 10641.692329840478,
+          "signed_error": 2993.9712128764054,
+          "wape_pct": 30.225829231455762,
+          "bias_pct": 8.503841287587129
+        },
+        {
+          "scope_id": "kospo:9c448d1d39d37f94ac2807c5",
+          "rows": 599,
+          "denominator": 24197.8,
+          "absolute_error": 6668.475730303056,
+          "signed_error": -3483.6199670046117,
+          "wape_pct": 27.55819012597449,
+          "bias_pct": -14.396432597197313
+        },
+        {
+          "scope_id": "kospo:b50e35261208de47a21dbca2",
+          "rows": 312,
+          "denominator": 32862.681,
+          "absolute_error": 14909.965290168648,
+          "signed_error": -6999.61255443502,
+          "wape_pct": 45.37050793320438,
+          "bias_pct": -21.29957855366402
+        },
+        {
+          "scope_id": "kospo:b7bdf25d8db97b54e2228419",
+          "rows": 599,
+          "denominator": 35938.054,
+          "absolute_error": 9025.848810801603,
+          "signed_error": -4130.2161381119695,
+          "wape_pct": 25.11501822219312,
+          "bias_pct": -11.492598174937267
+        },
+        {
+          "scope_id": "kospo:d413ce39ce5748686dead7a7",
+          "rows": 599,
+          "denominator": 146512.8,
+          "absolute_error": 31076.883504161575,
+          "signed_error": -15539.063964226052,
+          "wape_pct": 21.211036512961037,
+          "bias_pct": -10.60594293756317
+        },
+        {
+          "scope_id": "kospo:db953f46bedfe20cae2e6630",
+          "rows": 599,
+          "denominator": 6123.6,
+          "absolute_error": 2860.014918997712,
+          "signed_error": 2041.2472468443834,
+          "wape_pct": 46.704796508552356,
+          "bias_pct": 33.33410488673955
+        },
+        {
+          "scope_id": "kospo:e81035ae2ac56894b8f9934b",
+          "rows": 599,
+          "denominator": 7830.56,
+          "absolute_error": 1628.3151163654557,
+          "signed_error": -155.9206971442655,
+          "wape_pct": 20.79436357508857,
+          "bias_pct": -1.9911819479611352
+        },
+        {
+          "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+          "rows": 599,
+          "denominator": 12050.218,
+          "absolute_error": 3988.2764348846126,
+          "signed_error": -1844.3641138112957,
+          "wape_pct": 33.097130980407265,
+          "bias_pct": -15.30564935681077
+        }
+      ],
+      "passes_macro_6pct": false,
+      "seasons": {
+        "autumn": {
+          "macro_plant_wape_pct": 35.276810630497735,
+          "plant_count": 37,
+          "defined_wape_plants": 36,
+          "zero_total_plants": 1,
+          "zero_total_absolute_prediction": 0.0,
+          "median_plant_wape_pct": 29.934520274962658,
+          "p90_plant_wape_pct": 54.67553806929297,
+          "plants_under_6pct": 0,
+          "fraction_defined_plants_under_6pct": 0.0,
+          "passes_macro_6pct": false
+        }
+      }
+    }
+  },
+  "primary_metric": "equal arithmetic mean of per-plant WAPE percentages",
+  "matched_rows": 20351,
+  "matched_plants": 45,
+  "actual_rows_without_forecast": 625,
+  "evaluation_cohort_policy": {
+    "minimum_observed_days": 90,
+    "minimum_hours_per_observed_day": 18,
+    "embargo_hours": 48,
+    "short_history_used_for_training": true,
+    "short_history_in_primary_score": false
+  },
+  "scored_rows": 17951,
+  "scored_plants": 37,
+  "excluded_short_history_plants": [
+    {
+      "scope_id": "kospo:584e53272c5eda4909cd0268",
+      "observed_training_days": 3
+    },
+    {
+      "scope_id": "kospo:723402e1743290264857414b",
+      "observed_training_days": 15
+    },
+    {
+      "scope_id": "kospo:871b4136be597b0654d3b578",
+      "observed_training_days": 7
+    },
+    {
+      "scope_id": "kospo:b3fa6d2b9a46ff4692c44edb",
+      "observed_training_days": 12
+    },
+    {
+      "scope_id": "kospo:c4bb81fc034344ead79af4e3",
+      "observed_training_days": 3
+    },
+    {
+      "scope_id": "kospo:d8f10c54ed9cf01a17f41d46",
+      "observed_training_days": 11
+    },
+    {
+      "scope_id": "kospo:dab6a9d054aa183e74530b0a",
+      "observed_training_days": 12
+    },
+    {
+      "scope_id": "kospo:e8d0a6838814df51c53a6448",
+      "observed_training_days": 12
+    }
+  ],
+  "source_sha256": {
+    "actual.parquet": "d4dbe9f5265a73ce0d9db9b2152ce4ead1579c4b4bed6df0f4c3d6a967e7fc7e",
+    "forecasts.parquet": "e67379a39db4e5a65e5f0de74788ff07efb9d3da333ce2a9f8cde48343fca399",
+    "matched_predictions.parquet": "74f50bd5c2e73fd081a8a0fb33a50e3f61b45d8b747a4e39188861491d1a81c3"
+  },
+  "prior_development_outcomes_already_observed": true,
+  "fresh_blind_test": false
+}

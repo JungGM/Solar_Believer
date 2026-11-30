@@ -1,0 +1,97 @@
+{
+  "spec": {
+    "name": "GFS일사선형_Ridge",
+    "family": "ridge",
+    "topic": "multi_physics",
+    "nwp_mode": "jma_gfs",
+    "warm_jma_index": 9
+  },
+  "params": {
+    "alpha": 203.31568245083685,
+    "half_life": 365
+  },
+  "selection_macro_wape": 54.94576668239594,
+  "completed_trials": 10,
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 55.127670172708136,
+      "params": {
+        "alpha": 39.356137920314715
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 55.476300162894375,
+      "params": {
+        "alpha": 3.918932450627848
+      }
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 55.42526034505311,
+      "params": {
+        "alpha": 1.026399853079331
+      }
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "value": 55.211350331795956,
+      "params": {
+        "alpha": 26.63265227641088
+      }
+    },
+    {
+      "number": 4,
+      "state": "COMPLETE",
+      "value": 55.39223924670731,
+      "params": {
+        "alpha": 9.567998966078624
+      }
+    },
+    {
+      "number": 5,
+      "state": "COMPLETE",
+      "value": 55.133612909453305,
+      "params": {
+        "alpha": 992.581046977063
+      }
+    },
+    {
+      "number": 6,
+      "state": "COMPLETE",
+      "value": 55.69054273938401,
+      "params": {
+        "alpha": 0.14276031746933443
+      }
+    },
+    {
+      "number": 7,
+      "state": "COMPLETE",
+      "value": 54.9718204472597,
+      "params": {
+        "alpha": 324.75526525438954
+      }
+    },
+    {
+      "number": 8,
+      "state": "COMPLETE",
+      "value": 55.12511050100944,
+      "params": {
+        "alpha": 956.4903695786775
+      }
+    },
+    {
+      "number": 9,
+      "state": "COMPLETE",
+      "value": 54.94576668239594,
+      "params": {
+        "alpha": 203.31568245083685
+      }
+    }
+  ]
+}

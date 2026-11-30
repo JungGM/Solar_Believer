@@ -1,0 +1,205 @@
+{
+  "spec": {
+    "name": "48시간예보전문_LightGBM",
+    "family": "lightgbm",
+    "topic": "multi_revision",
+    "nwp_mode": "jma_gfs",
+    "expert_kind": "research",
+    "loss": "regression_l1",
+    "weather": "lead2"
+  },
+  "params": {
+    "half_life": 90,
+    "iterations": 550,
+    "depth": 7,
+    "learning_rate": 0.03275405132630376,
+    "l2": 2.6929165539382103,
+    "leaves": 25,
+    "min_leaf": 18,
+    "feature_fraction": 0.9536079512038679
+  },
+  "selection_macro_wape": 45.928696012799236,
+  "completed_trials": 11,
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 47.05666457894817,
+      "params": {
+        "half_life": 90,
+        "iterations": 350,
+        "depth": 6,
+        "learning_rate": 0.08049351502093743,
+        "l2": 2.8040908906156123,
+        "leaves": 14,
+        "min_leaf": 69,
+        "feature_fraction": 0.6747149180903363
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 48.471781844088184,
+      "params": {
+        "half_life": 180,
+        "iterations": 650,
+        "depth": 5,
+        "learning_rate": 0.03176008683637574,
+        "l2": 9.3735239466665,
+        "leaves": 26,
+        "min_leaf": 60,
+        "feature_fraction": 0.9971230690079739
+      }
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 46.553954381365756,
+      "params": {
+        "half_life": 90,
+        "iterations": 300,
+        "depth": 7,
+        "learning_rate": 0.04974991456128699,
+        "l2": 0.502527949331036,
+        "leaves": 36,
+        "min_leaf": 37,
+        "feature_fraction": 0.8724158628416299
+      }
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "value": 50.573381627479336,
+      "params": {
+        "half_life": 365,
+        "iterations": 400,
+        "depth": 4,
+        "learning_rate": 0.09380912048050817,
+        "l2": 15.57272528177327,
+        "leaves": 21,
+        "min_leaf": 80,
+        "feature_fraction": 0.9769999316338593
+      }
+    },
+    {
+      "number": 4,
+      "state": "COMPLETE",
+      "value": 47.960786419657325,
+      "params": {
+        "half_life": 365,
+        "iterations": 400,
+        "depth": 5,
+        "learning_rate": 0.08935943413781891,
+        "l2": 14.77187972410785,
+        "leaves": 22,
+        "min_leaf": 60,
+        "feature_fraction": 0.8069304354201838
+      }
+    },
+    {
+      "number": 5,
+      "state": "COMPLETE",
+      "value": 46.44378540732569,
+      "params": {
+        "half_life": 90,
+        "iterations": 200,
+        "depth": 5,
+        "learning_rate": 0.041621936152838324,
+        "l2": 1.0230252253314962,
+        "leaves": 27,
+        "min_leaf": 36,
+        "feature_fraction": 0.9145704966986055
+      }
+    },
+    {
+      "number": 6,
+      "state": "PRUNED",
+      "value": 43.4637306350254,
+      "params": {
+        "half_life": 90,
+        "iterations": 250,
+        "depth": 3,
+        "learning_rate": 0.03464007233072664,
+        "l2": 1.7413286533296024,
+        "leaves": 35,
+        "min_leaf": 29,
+        "feature_fraction": 0.75087050930595
+      }
+    },
+    {
+      "number": 7,
+      "state": "COMPLETE",
+      "value": 46.875713877570604,
+      "params": {
+        "half_life": 90,
+        "iterations": 500,
+        "depth": 5,
+        "learning_rate": 0.03941599052887378,
+        "l2": 2.2053048303921217,
+        "leaves": 22,
+        "min_leaf": 17,
+        "feature_fraction": 0.6597889575741345
+      }
+    },
+    {
+      "number": 8,
+      "state": "COMPLETE",
+      "value": 45.928696012799236,
+      "params": {
+        "half_life": 90,
+        "iterations": 550,
+        "depth": 7,
+        "learning_rate": 0.03275405132630376,
+        "l2": 2.6929165539382103,
+        "leaves": 25,
+        "min_leaf": 18,
+        "feature_fraction": 0.9536079512038679
+      }
+    },
+    {
+      "number": 9,
+      "state": "COMPLETE",
+      "value": 46.58422021875779,
+      "params": {
+        "half_life": 90,
+        "iterations": 600,
+        "depth": 7,
+        "learning_rate": 0.08976734270169794,
+        "l2": 1.3895060576660196,
+        "leaves": 37,
+        "min_leaf": 33,
+        "feature_fraction": 0.9186396000609831
+      }
+    },
+    {
+      "number": 10,
+      "state": "COMPLETE",
+      "value": 48.04226761284838,
+      "params": {
+        "half_life": 90,
+        "iterations": 250,
+        "depth": 7,
+        "learning_rate": 0.03769111103930429,
+        "l2": 19.021271819733155,
+        "leaves": 14,
+        "min_leaf": 20,
+        "feature_fraction": 0.9521626513957855
+      }
+    },
+    {
+      "number": 11,
+      "state": "COMPLETE",
+      "value": 46.857038380194155,
+      "params": {
+        "half_life": 90,
+        "iterations": 400,
+        "depth": 5,
+        "learning_rate": 0.031509930979980456,
+        "l2": 1.0177049532863867,
+        "leaves": 22,
+        "min_leaf": 13,
+        "feature_fraction": 0.9397288450280977
+      }
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "spec": {
+    "name": "인근지역공유_LightGBM",
+    "family": "lightgbm",
+    "topic": "multi_revision",
+    "loss": "regression_l1",
+    "nwp_mode": "jma_gfs",
+    "warm_jma_index": 0,
+    "expert_kind": "regional"
+  },
+  "params": {
+    "iterations": 1000,
+    "depth": 8,
+    "learning_rate": 0.0331462285173843,
+    "l2": 22.97204760786932,
+    "half_life": 90,
+    "leaves": 65,
+    "min_leaf": 125,
+    "feature_fraction": 0.7458004589434297,
+    "radius_km": 25.0,
+    "group_shrink_rows": 10000
+  },
+  "selection_macro_wape": 39.42880061513469,
+  "completed_trials": 20,
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 39.477918545313536,
+      "params": {
+        "iterations": 1050,
+        "depth": 7,
+        "learning_rate": 0.04686813270972755,
+        "l2": 12.607316495660887,
+        "half_life": 90,
+        "leaves": 73,
+        "min_leaf": 80,
+        "feature_fraction": 0.694016386075023,
+        "radius_km": 25.0,
+        "group_shrink_rows": 10000
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 40.689010654521994,
+      "params": {
+        "iterations": 350,
+        "depth": 5,
+        "learning_rate": 0.016625481646934594,
+        "l2": 2.502607468829329,
+        "half_life": 180,
+        "leaves": 22,
+        "min_leaf": 133,
+        "feature_fraction": 0.8127848427467547,
+        "radius_km": 100.0,
+        "group_shrink_rows": 1000
+      }
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 41.16013870383336,
+      "params": {
+        "iterations": 1050,
+        "depth": 4,
+        "learning_rate": 0.023275874688611614,
+        "l2": 5.353432940995041,
+        "half_life": 10000,
+        "leaves": 48,
+        "min_leaf": 51,
+        "feature_fraction": 0.7558973662518206,
+        "radius_km": 50.0,
+        "group_shrink_rows": 1000
+      }
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "value": 41.327225339667926,
+      "params": {
+        "iterations": 800,
+        "depth": 3,
+        "learning_rate": 0.09039267358544063,
+        "l2": 0.12561189970100523,
+        "half_life": 90,
+        "leaves": 39,
+        "min_leaf": 108,
+        "feature_fraction": 0.8505927912161251,
+        "radius_km": 50.0,
+        "group_shrink_rows": 10000
+      }
+    },
+    {
+      "number": 4,
+      "state": "COMPLETE",
+      "value": 40.1955050535115,
+      "params": {
+        "iterations": 900,
+        "depth": 5,
+        "learning_rate": 0.07794738527142828,
+        "l2": 0.771644942222537,
+        "half_life": 180,
+        "leaves": 55,
+        "min_leaf": 105,
+        "feature_fraction": 0.7866187172489365,
+        "radius_km": 50.0,
+        "group_shrink_rows": 3000
+      }
+    },
+    {
+      "number": 5,
+      "state": "COMPLETE",
+      "value": 41.111993695432886,
+      "params": {
+        "iterations": 550,
+        "depth": 5,
+        "learning_rate": 0.028894285886024898,
+        "l2": 3.2381825651878273,
+        "half_life": 90,
+        "leaves": 68,
+        "min_leaf": 37,
+        "feature_fraction": 0.8395519845605799,
+        "radius_km": 25.0,
+        "group_shrink_rows": 10000
+      }
+    },
+    {
+      "number": 6,
+      "state": "COMPLETE",
+      "value": 40.039044257716206,
+      "params": {
+        "iterations": 850,
+        "depth": 8,
+        "learning_rate": 0.047777843377776213,
+        "l2": 0.871427509305988,
+        "half_life": 90,
+        "leaves": 64,
+        "min_leaf": 69,
+        "feature_fraction": 0.659022620584581,
+        "radius_km": 25.0,
+        "group_shrink_rows": 10000
+      }
+    },
+    {
+      "number": 7,
+      "state": "COMPLETE",
+      "value": 40.65318596003408,
+      "params": {
+        "iterations": 1100,
+        "depth": 7,
+        "learning_rate": 0.021827638059480892,
+        "l2": 8.35819224851909,
+        "half_life": 90,
+        "leaves": 27,
+        "min_leaf": 22,
+        "feature_fraction": 0.8213080061600538,
+        "radius_km": 25.0,
+        "group_shrink_rows": 10000
+      }
+    },
+    {
+      "number": 8,
+      "state": "COMPLETE",
+      "value": 40.19130616789366,
+      "params": {
+        "iterations": 1200,
+        "depth": 5,
+        "learning_rate": 0.05299105568814539,
+        "l2": 7.762624640615125,
+        "half_life": 90,
+        "leaves": 60,
+        "min_leaf": 142,
+        "feature_fraction": 0.6761516775838288,
+        "radius_km": 25.0,
+        "group_shrink_rows": 10000
+      }
+    },
+    {
+      "number": 9,
+      "state": "COMPLETE",
+      "value": 40.54085539751939,
+      "params": {
+        "iterations": 1000,
+        "depth": 5,
+        "learning_rate": 0.05181930990238481,
+        "l2": 20.259697437607805,
+        "half_life": 90,
+        "leaves": 37,
+        "min_leaf": 32,
+        "feature_fraction": 0.675659443999715,
+        "radius_km": 25.0,
+        "group_shrink_rows": 10000
+      }
+    },
+    {
+      "number": 10,
+      "state": "COMPLETE",
+      "value": 39.66877542014743,
+      "params": {
+        "iterations": 950,
+        "depth": 7,
+        "learning_rate": 0.1004735357210842,
+        "l2": 2.2099119596750847,
+        "half_life": 90,
+        "leaves": 71,
+        "min_leaf": 133,
+        "feature_fraction": 0.8240388490469964,
+        "radius_km": 100.0,
+        "group_shrink_rows": 10000
+      }
+    },
+    {
+      "number": 11,
+      "state": "COMPLETE",
+      "value": 39.42880061513469,
+      "params": {
+        "iterations": 1000,
+        "depth": 8,
+        "learning_rate": 0.0331462285173843,
+        "l2": 22.97204760786932,
+        "half_life": 90,
+        "leaves": 65,
+        "min_leaf": 125,
+        "feature_fraction": 0.7458004589434297,
+        "radius_km": 25.0,
+        "group_shrink_rows": 10000
+      }
+    },
+    {
+      "number": 12,
+      "state": "COMPLETE",
+      "value": 39.854634060209406,
+      "params": {
+        "iterations": 1200,
+        "depth": 8,
+        "learning_rate": 0.03702681817232951,
+        "l2": 29.150743240425708,
+        "half_life": 90,
+        "leaves": 39,
+        "min_leaf": 104,
+        "feature_fraction": 0.7746683149189143,
+        "radius_km": 25.0,
+        "group_shrink_rows": 10000
+      }
+    },
+    {
+      "number": 13,
+      "state": "COMPLETE",
+      "value": 39.959860665723596,
+      "params": {
+        "iterations": 1200,
+        "depth": 7,
+        "learning_rate": 0.04192393649376567,
+        "l2": 19.28121091559101,
+        "half_life": 10000,
+        "leaves": 65,
+        "min_leaf": 85,
+        "feature_fraction": 0.673325583617785,
+        "radius_km": 25.0,
+        "group_shrink_rows": 10000
+      }
+    },
+    {
+      "number": 14,
+      "state": "COMPLETE",
+      "value": 39.66968048452191,
+      "params": {
+        "iterations": 1050,
+        "depth": 7,
+        "learning_rate": 0.022397255681414777,
+        "l2": 23.61216568638779,
+        "half_life": 90,
+        "leaves": 59,
+        "min_leaf": 148,
+        "feature_fraction": 0.6877735657696317,
+        "radius_km": 25.0,
+        "group_shrink_rows": 10000
+      }
+    },
+    {
+      "number": 15,
+      "state": "COMPLETE",
+      "value": 39.67501198761629,
+      "params": {
+        "iterations": 1000,
+        "depth": 7,
+        "learning_rate": 0.024129958462396465,
+        "l2": 6.603408590325681,
+        "half_life": 90,
+        "leaves": 48,
+        "min_leaf": 97,
+        "feature_fraction": 0.7726696001511562,
+        "radius_km": 50.0,
+        "group_shrink_rows": 10000
+      }
+    },
+    {
+      "number": 16,
+      "state": "COMPLETE",
+      "value": 39.51364540535262,
+      "params": {
+        "iterations": 900,
+        "depth": 7,
+        "learning_rate": 0.049493202211985964,
+        "l2": 11.827536727845287,
+        "half_life": 90,
+        "leaves": 75,
+        "min_leaf": 83,
+        "feature_fraction": 0.7564941949398176,
+        "radius_km": 25.0,
+        "group_shrink_rows": 10000
+      }
+    },
+    {
+      "number": 17,
+      "state": "COMPLETE",
+      "value": 39.63229743857845,
+      "params": {
+        "iterations": 850,
+        "depth": 8,
+        "learning_rate": 0.02851820993390337,
+        "l2": 9.732381267045502,
+        "half_life": 365,
+        "leaves": 75,
+        "min_leaf": 117,
+        "feature_fraction": 0.7298160853188069,
+        "radius_km": 25.0,
+        "group_shrink_rows": 10000
+      }
+    },
+    {
+      "number": 18,
+      "state": "COMPLETE",
+      "value": 39.816315103477045,
+      "params": {
+        "iterations": 1000,
+        "depth": 8,
+        "learning_rate": 0.08920015128852575,
+        "l2": 8.409110726519655,
+        "half_life": 90,
+        "leaves": 73,
+        "min_leaf": 124,
+        "feature_fraction": 0.7344869829939614,
+        "radius_km": 25.0,
+        "group_shrink_rows": 10000
+      }
+    },
+    {
+      "number": 19,
+      "state": "COMPLETE",
+      "value": 39.78302578368154,
+      "params": {
+        "iterations": 1100,
+        "depth": 8,
+        "learning_rate": 0.01849939998863114,
+        "l2": 5.9823661348886406,
+        "half_life": 90,
+        "leaves": 54,
+        "min_leaf": 123,
+        "feature_fraction": 0.6764072768845933,
+        "radius_km": 25.0,
+        "group_shrink_rows": 10000
+      }
+    }
+  ]
+}

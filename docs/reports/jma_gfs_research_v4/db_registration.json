@@ -1,0 +1,29 @@
+{
+  "family": "Ver4",
+  "models": [
+    {
+      "version": "Ver4_1",
+      "model_version_id": 5,
+      "sha256": "7ec4ac14c27e74e830c7b4fbe0ac787dc675cbe5a9fead77f83da9ee1a46a8fb",
+      "bytes": 151147230,
+      "status": "candidate",
+      "active": false,
+      "inserted": true
+    },
+    {
+      "version": "Ver4_2",
+      "model_version_id": 6,
+      "sha256": "8db735d4715199152dd57c495846fe6bbdc616bb73d063adb8252c4a64271a59",
+      "bytes": 153390513,
+      "status": "candidate",
+      "active": false,
+      "inserted": true
+    }
+  ],
+  "actual_model_bytes_stored": true,
+  "committed_round_trip_sha256_verified": true,
+  "existing_analysis_variants_unchanged": true,
+  "website_activation_changed": false,
+  "artifact_table": "model_artifact_blobs",
+  "registry_table": "model_versions"
+}
