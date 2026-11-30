@@ -65,3 +65,18 @@ def test_hpo_sampling_keeps_embargo_and_leaves_full_cv_untouched(tmp_path):
     run.in_hpo = False
     _,full = run.indices("2024-01-01T00:00:00Z","2024-02-01T00:00:00Z")
     assert len(full)==24*31 and set(sample).issubset(full)
+
+
+@pytest.mark.parametrize("number",[24,29,31,34,35,39])
+def test_production_plant_identifiers_are_safe_for_native_models(number):
+    frame = sample_forecasts()
+    frame["scope_id"] = frame.scope_id.map({"a":"kospo:plant_a","b":"iwest:plant_b"})
+    X = multi_features(frame)
+    plants = frame.scope_id.to_numpy()
+    y = X.clear_ghi.to_numpy()*.1
+    params = dict(half_life=180,iterations=10,depth=3,leaves=8,min_leaf=5,
+                  learning_rate=.08,l2=1,feature_fraction=.9,trees=8)
+    spec = RESEARCH_SPECS[number]
+    cls = LocalResearchExpert if spec.get("local") else ResearchExpert
+    model = cls(spec,params,2).fit(X,y,plants,frame.target_start)
+    assert np.isfinite(model.predict(X,plants)).all()

@@ -95,7 +95,10 @@ class ResearchExpert:
                 self.imputer = SimpleImputer(add_indicator=True,keep_empty_features=True)
                 return self.imputer.fit_transform(out)
             return self.imputer.transform(out)
-        return out
+        # Plant identifiers contain ':' in production. LightGBM rejects these
+        # as feature names; preserve source names in self.columns and transmit
+        # the identical ordered numeric matrix to native tree implementations.
+        return out if self.spec["family"] == "catboost" else out.to_numpy(dtype=np.float32)
 
     def factor(self, X):
         response = self.spec.get("response")
