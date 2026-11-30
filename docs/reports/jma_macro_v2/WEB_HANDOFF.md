@@ -21,4 +21,7 @@ values.additive_correction_raw는 절삭 전 가산 보정량이다. effective_w
 
 입출력 실행 검증: final_artifact_weight_profiles.json. 학습 전 행 사용 확인: verification.json.
 정확도는 evaluation.json을 사용한다. 6% 미만 충족 여부는 acceptance로 명시한다.
-웹 DB 등록·기본 모델 변경은 수행하지 않았다. 바이너리는 로컬 artifacts에, 구조와 근거는 Git에 저장한다.
+최종 바이너리·구조·비중의 공유 DB 등록 결과는 db_registration.json을 확인한다. 기본 모델 활성화는 변경하지 않는다.
+
+다른 PC 복원과 DB 저장 구조: [DB 모델 저장 안내](../../MODEL_DATABASE_STORAGE.md).
+운영에서는 실제 입수된 예보 시각과 시간 구간을 입력 계약에 맞추며, historical_fixed_lead 조회와 구분한다.

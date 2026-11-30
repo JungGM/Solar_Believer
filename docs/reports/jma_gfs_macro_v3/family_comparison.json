@@ -1,0 +1,47 @@
+{
+  "paired_cv_targets_identical": true,
+  "paired_november_targets_identical": true,
+  "metric": "equal arithmetic mean of per-plant WAPE percentages",
+  "rows": [
+    {
+      "family": "Ver2",
+      "model": "Ver2_1",
+      "cv_macro_wape_pct": 31.45910997405221,
+      "november_macro_wape_pct": 36.806159301206804,
+      "selected_using_2025_only": false,
+      "cv_under_6pct": false,
+      "november_under_6pct": false
+    },
+    {
+      "family": "Ver2",
+      "model": "Ver2_2",
+      "cv_macro_wape_pct": 30.976682858536748,
+      "november_macro_wape_pct": 35.92629999921837,
+      "selected_using_2025_only": true,
+      "cv_under_6pct": false,
+      "november_under_6pct": false
+    },
+    {
+      "family": "Ver3",
+      "model": "Ver3_1",
+      "cv_macro_wape_pct": 28.649589734189703,
+      "november_macro_wape_pct": 36.97958674318271,
+      "selected_using_2025_only": false,
+      "cv_under_6pct": false,
+      "november_under_6pct": false
+    },
+    {
+      "family": "Ver3",
+      "model": "Ver3_2",
+      "cv_macro_wape_pct": 28.504750032876334,
+      "november_macro_wape_pct": 37.54679217429949,
+      "selected_using_2025_only": true,
+      "cv_under_6pct": false,
+      "november_under_6pct": false
+    }
+  ],
+  "best_observed_cv_model": "Ver3_2",
+  "best_observed_november_model": "Ver2_2",
+  "primary_target_metric": "capacity NMAE; separate from WAPE; requires verified capacity and units",
+  "note": "Different forecast inputs and optimized configurations; this compares full pipelines, not a causal ablation."
+}

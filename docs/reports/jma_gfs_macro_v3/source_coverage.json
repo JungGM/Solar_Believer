@@ -1,0 +1,1678 @@
+{
+  "years": [
+    {
+      "year": 2022,
+      "rows": 429215,
+      "plants": 59
+    },
+    {
+      "year": 2023,
+      "rows": 421353,
+      "plants": 67
+    },
+    {
+      "year": 2024,
+      "rows": 554605,
+      "plants": 72
+    },
+    {
+      "year": 2025,
+      "rows": 464445,
+      "plants": 70
+    },
+    {
+      "year": 2026,
+      "rows": 240832,
+      "plants": 62
+    }
+  ],
+  "gfs_field_coverage": [
+    {
+      "model": "gfs_global",
+      "lead": 1,
+      "rows": 2626382,
+      "units": {
+        "is_day": "",
+        "snowfall": "cm",
+        "snow_depth": "m",
+        "cloud_cover": "%",
+        "dew_point_2m": "°C",
+        "pressure_msl": "hPa",
+        "precipitation": "mm",
+        "temperature_2m": "°C",
+        "wind_speed_10m": "m/s",
+        "cloud_cover_low": "%",
+        "cloud_cover_mid": "%",
+        "cloud_cover_high": "%",
+        "direct_radiation": "W/m²",
+        "diffuse_radiation": "W/m²",
+        "sunshine_duration": "s",
+        "wind_direction_10m": "°",
+        "shortwave_radiation": "W/m²",
+        "relative_humidity_2m": "%",
+        "terrestrial_radiation": "W/m²",
+        "direct_normal_irradiance": "W/m²"
+      },
+      "non_null_by_year": [
+        {
+          "target_end": 2022,
+          "gfs1_temperature_2m": 543120,
+          "gfs1_relative_humidity_2m": 0,
+          "gfs1_dew_point_2m": 0,
+          "gfs1_cloud_cover": 0,
+          "gfs1_cloud_cover_low": 0,
+          "gfs1_cloud_cover_mid": 0,
+          "gfs1_cloud_cover_high": 0,
+          "gfs1_wind_speed_10m": 0,
+          "gfs1_wind_direction_10m": 0,
+          "gfs1_pressure_msl": 0,
+          "gfs1_precipitation": 0,
+          "gfs1_snowfall": 0,
+          "gfs1_snow_depth": 0,
+          "gfs1_shortwave_radiation": 0,
+          "gfs1_direct_radiation": 0,
+          "gfs1_diffuse_radiation": 0,
+          "gfs1_direct_normal_irradiance": 0,
+          "gfs1_terrestrial_radiation": 543120,
+          "gfs1_sunshine_duration": 0,
+          "gfs1_is_day": 543120
+        },
+        {
+          "target_end": 2023,
+          "gfs1_temperature_2m": 540702,
+          "gfs1_relative_humidity_2m": 0,
+          "gfs1_dew_point_2m": 0,
+          "gfs1_cloud_cover": 0,
+          "gfs1_cloud_cover_low": 0,
+          "gfs1_cloud_cover_mid": 0,
+          "gfs1_cloud_cover_high": 0,
+          "gfs1_wind_speed_10m": 0,
+          "gfs1_wind_direction_10m": 0,
+          "gfs1_pressure_msl": 0,
+          "gfs1_precipitation": 0,
+          "gfs1_snowfall": 0,
+          "gfs1_snow_depth": 0,
+          "gfs1_shortwave_radiation": 0,
+          "gfs1_direct_radiation": 0,
+          "gfs1_diffuse_radiation": 0,
+          "gfs1_direct_normal_irradiance": 0,
+          "gfs1_terrestrial_radiation": 543120,
+          "gfs1_sunshine_duration": 0,
+          "gfs1_is_day": 543120
+        },
+        {
+          "target_end": 2024,
+          "gfs1_temperature_2m": 516522,
+          "gfs1_relative_humidity_2m": 516522,
+          "gfs1_dew_point_2m": 516522,
+          "gfs1_cloud_cover": 516522,
+          "gfs1_cloud_cover_low": 0,
+          "gfs1_cloud_cover_mid": 0,
+          "gfs1_cloud_cover_high": 0,
+          "gfs1_wind_speed_10m": 516522,
+          "gfs1_wind_direction_10m": 516522,
+          "gfs1_pressure_msl": 516522,
+          "gfs1_precipitation": 516522,
+          "gfs1_snowfall": 37014,
+          "gfs1_snow_depth": 0,
+          "gfs1_shortwave_radiation": 516522,
+          "gfs1_direct_radiation": 516522,
+          "gfs1_diffuse_radiation": 516522,
+          "gfs1_direct_normal_irradiance": 516522,
+          "gfs1_terrestrial_radiation": 544608,
+          "gfs1_sunshine_duration": 516522,
+          "gfs1_is_day": 544608
+        },
+        {
+          "target_end": 2025,
+          "gfs1_temperature_2m": 543120,
+          "gfs1_relative_humidity_2m": 543120,
+          "gfs1_dew_point_2m": 543120,
+          "gfs1_cloud_cover": 543120,
+          "gfs1_cloud_cover_low": 0,
+          "gfs1_cloud_cover_mid": 0,
+          "gfs1_cloud_cover_high": 0,
+          "gfs1_wind_speed_10m": 543120,
+          "gfs1_wind_direction_10m": 543120,
+          "gfs1_pressure_msl": 543120,
+          "gfs1_precipitation": 543120,
+          "gfs1_snowfall": 543120,
+          "gfs1_snow_depth": 0,
+          "gfs1_shortwave_radiation": 543120,
+          "gfs1_direct_radiation": 543120,
+          "gfs1_diffuse_radiation": 543120,
+          "gfs1_direct_normal_irradiance": 543120,
+          "gfs1_terrestrial_radiation": 543120,
+          "gfs1_sunshine_duration": 543120,
+          "gfs1_is_day": 543120
+        },
+        {
+          "target_end": 2026,
+          "gfs1_temperature_2m": 452414,
+          "gfs1_relative_humidity_2m": 452414,
+          "gfs1_dew_point_2m": 452414,
+          "gfs1_cloud_cover": 452414,
+          "gfs1_cloud_cover_low": 0,
+          "gfs1_cloud_cover_mid": 0,
+          "gfs1_cloud_cover_high": 0,
+          "gfs1_wind_speed_10m": 452414,
+          "gfs1_wind_direction_10m": 452414,
+          "gfs1_pressure_msl": 452414,
+          "gfs1_precipitation": 452414,
+          "gfs1_snowfall": 452414,
+          "gfs1_snow_depth": 0,
+          "gfs1_shortwave_radiation": 452414,
+          "gfs1_direct_radiation": 450616,
+          "gfs1_diffuse_radiation": 450616,
+          "gfs1_direct_normal_irradiance": 450616,
+          "gfs1_terrestrial_radiation": 452414,
+          "gfs1_sunshine_duration": 450616,
+          "gfs1_is_day": 452414
+        }
+      ]
+    },
+    {
+      "model": "gfs_global",
+      "lead": 2,
+      "rows": 2626382,
+      "units": {
+        "is_day": "",
+        "snowfall": "cm",
+        "snow_depth": "m",
+        "cloud_cover": "%",
+        "dew_point_2m": "°C",
+        "pressure_msl": "hPa",
+        "precipitation": "mm",
+        "temperature_2m": "°C",
+        "wind_speed_10m": "m/s",
+        "cloud_cover_low": "%",
+        "cloud_cover_mid": "%",
+        "cloud_cover_high": "%",
+        "direct_radiation": "W/m²",
+        "diffuse_radiation": "W/m²",
+        "sunshine_duration": "s",
+        "wind_direction_10m": "°",
+        "shortwave_radiation": "W/m²",
+        "relative_humidity_2m": "%",
+        "terrestrial_radiation": "W/m²",
+        "direct_normal_irradiance": "W/m²"
+      },
+      "non_null_by_year": [
+        {
+          "target_end": 2022,
+          "gfs2_temperature_2m": 543120,
+          "gfs2_relative_humidity_2m": 0,
+          "gfs2_dew_point_2m": 0,
+          "gfs2_cloud_cover": 0,
+          "gfs2_cloud_cover_low": 0,
+          "gfs2_cloud_cover_mid": 0,
+          "gfs2_cloud_cover_high": 0,
+          "gfs2_wind_speed_10m": 0,
+          "gfs2_wind_direction_10m": 0,
+          "gfs2_pressure_msl": 0,
+          "gfs2_precipitation": 0,
+          "gfs2_snowfall": 0,
+          "gfs2_snow_depth": 0,
+          "gfs2_shortwave_radiation": 0,
+          "gfs2_direct_radiation": 0,
+          "gfs2_diffuse_radiation": 0,
+          "gfs2_direct_normal_irradiance": 0,
+          "gfs2_terrestrial_radiation": 543120,
+          "gfs2_sunshine_duration": 0,
+          "gfs2_is_day": 543120
+        },
+        {
+          "target_end": 2023,
+          "gfs2_temperature_2m": 540702,
+          "gfs2_relative_humidity_2m": 0,
+          "gfs2_dew_point_2m": 0,
+          "gfs2_cloud_cover": 0,
+          "gfs2_cloud_cover_low": 0,
+          "gfs2_cloud_cover_mid": 0,
+          "gfs2_cloud_cover_high": 0,
+          "gfs2_wind_speed_10m": 0,
+          "gfs2_wind_direction_10m": 0,
+          "gfs2_pressure_msl": 0,
+          "gfs2_precipitation": 0,
+          "gfs2_snowfall": 0,
+          "gfs2_snow_depth": 0,
+          "gfs2_shortwave_radiation": 0,
+          "gfs2_direct_radiation": 0,
+          "gfs2_diffuse_radiation": 0,
+          "gfs2_direct_normal_irradiance": 0,
+          "gfs2_terrestrial_radiation": 543120,
+          "gfs2_sunshine_duration": 0,
+          "gfs2_is_day": 543120
+        },
+        {
+          "target_end": 2024,
+          "gfs2_temperature_2m": 515034,
+          "gfs2_relative_humidity_2m": 515034,
+          "gfs2_dew_point_2m": 515034,
+          "gfs2_cloud_cover": 515034,
+          "gfs2_cloud_cover_low": 0,
+          "gfs2_cloud_cover_mid": 0,
+          "gfs2_cloud_cover_high": 0,
+          "gfs2_wind_speed_10m": 515034,
+          "gfs2_wind_direction_10m": 515034,
+          "gfs2_pressure_msl": 515034,
+          "gfs2_precipitation": 515034,
+          "gfs2_snowfall": 35526,
+          "gfs2_snow_depth": 0,
+          "gfs2_shortwave_radiation": 515034,
+          "gfs2_direct_radiation": 515034,
+          "gfs2_diffuse_radiation": 515034,
+          "gfs2_direct_normal_irradiance": 515034,
+          "gfs2_terrestrial_radiation": 544608,
+          "gfs2_sunshine_duration": 515034,
+          "gfs2_is_day": 544608
+        },
+        {
+          "target_end": 2025,
+          "gfs2_temperature_2m": 543120,
+          "gfs2_relative_humidity_2m": 543120,
+          "gfs2_dew_point_2m": 543120,
+          "gfs2_cloud_cover": 543120,
+          "gfs2_cloud_cover_low": 0,
+          "gfs2_cloud_cover_mid": 0,
+          "gfs2_cloud_cover_high": 0,
+          "gfs2_wind_speed_10m": 543120,
+          "gfs2_wind_direction_10m": 543120,
+          "gfs2_pressure_msl": 543120,
+          "gfs2_precipitation": 543120,
+          "gfs2_snowfall": 543120,
+          "gfs2_snow_depth": 0,
+          "gfs2_shortwave_radiation": 543120,
+          "gfs2_direct_radiation": 543120,
+          "gfs2_diffuse_radiation": 543120,
+          "gfs2_direct_normal_irradiance": 543120,
+          "gfs2_terrestrial_radiation": 543120,
+          "gfs2_sunshine_duration": 543120,
+          "gfs2_is_day": 543120
+        },
+        {
+          "target_end": 2026,
+          "gfs2_temperature_2m": 452414,
+          "gfs2_relative_humidity_2m": 452414,
+          "gfs2_dew_point_2m": 452414,
+          "gfs2_cloud_cover": 452414,
+          "gfs2_cloud_cover_low": 0,
+          "gfs2_cloud_cover_mid": 0,
+          "gfs2_cloud_cover_high": 0,
+          "gfs2_wind_speed_10m": 452414,
+          "gfs2_wind_direction_10m": 452414,
+          "gfs2_pressure_msl": 452414,
+          "gfs2_precipitation": 452414,
+          "gfs2_snowfall": 452414,
+          "gfs2_snow_depth": 0,
+          "gfs2_shortwave_radiation": 452414,
+          "gfs2_direct_radiation": 452414,
+          "gfs2_diffuse_radiation": 452414,
+          "gfs2_direct_normal_irradiance": 452414,
+          "gfs2_terrestrial_radiation": 452414,
+          "gfs2_sunshine_duration": 452414,
+          "gfs2_is_day": 452414
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "scope_id": "KOEN_85G1",
+      "name": "광양항세방태양광",
+      "rows": 42360,
+      "distinct_observed_days": 1765,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "KOEN_85M1",
+      "name": "두산엔진MG태양광",
+      "rows": 42360,
+      "distinct_observed_days": 1765,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "KOEN_85S1",
+      "name": "삼천포태양광",
+      "rows": 42360,
+      "distinct_observed_days": 1765,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "KOEN_85S2",
+      "name": "삼천포태양광",
+      "rows": 42360,
+      "distinct_observed_days": 1765,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "KOEN_85S3",
+      "name": "삼천포태양광",
+      "rows": 42360,
+      "distinct_observed_days": 1765,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "KOEN_85S5",
+      "name": "구미태양광",
+      "rows": 42360,
+      "distinct_observed_days": 1765,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "KOEN_9875",
+      "name": "영흥태양광#5",
+      "rows": 42360,
+      "distinct_observed_days": 1765,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "KOEN_9973",
+      "name": "영흥태양광",
+      "rows": 42360,
+      "distinct_observed_days": 1765,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "KOEN_9978",
+      "name": "예천태양광",
+      "rows": 42336,
+      "distinct_observed_days": 1764,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "KOEN_997J",
+      "name": "영흥태양광",
+      "rows": 42360,
+      "distinct_observed_days": 1765,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "KOEN_C005",
+      "name": "경상대태양광",
+      "rows": 42360,
+      "distinct_observed_days": 1765,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "KOEN_K001",
+      "name": "고흥만 수상태양광",
+      "rows": 27768,
+      "distinct_observed_days": 1157,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2023-08-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "ewp:28fd28705871ceb8df40996c",
+      "name": "당진태양광",
+      "rows": 37029,
+      "distinct_observed_days": 1547,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2022-03-31 15:00:00+00:00",
+      "last_observation": "2026-06-30 14:00:00+00:00"
+    },
+    {
+      "scope_id": "ewp:909a497e3f3a39e6df3c0b6c",
+      "name": "당진화력수상태양광",
+      "rows": 37169,
+      "distinct_observed_days": 1552,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2022-03-31 15:00:00+00:00",
+      "last_observation": "2026-06-30 14:00:00+00:00"
+    },
+    {
+      "scope_id": "ewp:c91d15a6c9f52b62901c2856",
+      "name": "당진자재창고태양광",
+      "rows": 37201,
+      "distinct_observed_days": 1552,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2022-03-31 15:00:00+00:00",
+      "last_observation": "2026-06-30 14:00:00+00:00"
+    },
+    {
+      "scope_id": "ewp:e94a736139259759f54a0441",
+      "name": "울산태양광#1",
+      "rows": 36571,
+      "distinct_observed_days": 1528,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2022-03-31 15:00:00+00:00",
+      "last_observation": "2026-06-09 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:08d2859688b1fc1bc0be612b",
+      "name": "경기도안산목내태양광",
+      "rows": 30648,
+      "distinct_observed_days": 1277,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2025-06-30 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:2ed46dada9db618064ec246b",
+      "name": "평택2복합태양광",
+      "rows": 29928,
+      "distinct_observed_days": 1247,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2025-05-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:32ea77744092176b407f7af7",
+      "name": "[서인천]발전부지내 태양광 2단계",
+      "rows": 30648,
+      "distinct_observed_days": 1277,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2025-06-30 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:3e7b3a9f0369267fee69b14d",
+      "name": "태안태양광",
+      "rows": 16176,
+      "distinct_observed_days": 674,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2023-11-08 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:48c448ace6ba05ac940ad259",
+      "name": "경기도안산연성정수장태양광",
+      "rows": 30648,
+      "distinct_observed_days": 1277,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2025-06-30 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:50b2ac0ae8aa6e1d8c278760",
+      "name": "새빛태양광",
+      "rows": 29928,
+      "distinct_observed_days": 1247,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2025-05-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:5144c5695c4ce8cb8aab4ecb",
+      "name": "이원호수상태양광",
+      "rows": 12384,
+      "distinct_observed_days": 516,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2023-12-31 15:00:00+00:00",
+      "last_observation": "2025-05-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:584d176e22a283b849eab0eb",
+      "name": "삼랑진태양광",
+      "rows": 29928,
+      "distinct_observed_days": 1247,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2025-05-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:6a7cbc1f6448be74ae894b34",
+      "name": "삼랑진태양광",
+      "rows": 25560,
+      "distinct_observed_days": 1065,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2024-11-30 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:70abb5dc091c96217ad8170e",
+      "name": "세종시자전거도로태양광",
+      "rows": 29928,
+      "distinct_observed_days": 1247,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2025-05-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:70fd9e1abae244295a7e75a5",
+      "name": "세종시폐기물매립장태양광",
+      "rows": 29928,
+      "distinct_observed_days": 1247,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2025-05-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:789c1e9a390f7df1bc1594cf",
+      "name": "태안저탄장태양광1호기",
+      "rows": 23616,
+      "distinct_observed_days": 984,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2024-09-10 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:7a48f8d7c2f166a1f6363c93",
+      "name": "세종시자전거도로태양광",
+      "rows": 29928,
+      "distinct_observed_days": 1247,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2025-05-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:819f891a96f8e98b31a9285f",
+      "name": "경기도안산공단태양광",
+      "rows": 30648,
+      "distinct_observed_days": 1277,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2025-06-30 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:977cc9ee7b06c067a75e7947",
+      "name": "경기도안산와동태양광",
+      "rows": 30624,
+      "distinct_observed_days": 1276,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2025-06-30 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:aaef7aece021a44afd2ee07d",
+      "name": "평택발전본부태양광",
+      "rows": 29928,
+      "distinct_observed_days": 1247,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2025-05-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:b13603958a98edce4eb1ec8b",
+      "name": "영암F1태양광",
+      "rows": 29928,
+      "distinct_observed_days": 1247,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2025-05-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:d21213a813837bc43c5a1e5e",
+      "name": "석정태양광발전소",
+      "rows": 29928,
+      "distinct_observed_days": 1247,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2025-05-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:da17cdad81c06b4484b0f6a4",
+      "name": "만도평택공장태양광",
+      "rows": 6552,
+      "distinct_observed_days": 273,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "winter"
+      ],
+      "first_observation": "2024-08-31 15:00:00+00:00",
+      "last_observation": "2025-05-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:dd53ec6ed49cea8c0be62ad3",
+      "name": "경기도안산초지태양광",
+      "rows": 30384,
+      "distinct_observed_days": 1266,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2025-06-30 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:e775958877ffbc9c609f16c5",
+      "name": "경기도안산성곡태양광",
+      "rows": 30648,
+      "distinct_observed_days": 1277,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2025-06-30 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:e9471d6f6c95337596d68bb0",
+      "name": "태안발전부지태양광1호기",
+      "rows": 29904,
+      "distinct_observed_days": 1246,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2025-05-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "iwest:fda6f6360f59d5fb79ed8e15",
+      "name": "세종시자전거도로태양광",
+      "rows": 29928,
+      "distinct_observed_days": 1247,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2025-05-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "komipo:0304284afafcd30a506afb88",
+      "name": "제주태양광",
+      "rows": 48,
+      "distinct_observed_days": 2,
+      "observed_seasons": [
+        "spring",
+        "winter"
+      ],
+      "first_observation": "2025-02-07 15:00:00+00:00",
+      "last_observation": "2026-04-27 14:00:00+00:00"
+    },
+    {
+      "scope_id": "komipo:3a04bf8d72c3844e4cedb740",
+      "name": "보령태양광",
+      "rows": 19824,
+      "distinct_observed_days": 826,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2023-12-25 15:00:00+00:00",
+      "last_observation": "2026-03-30 14:00:00+00:00"
+    },
+    {
+      "scope_id": "komipo:49bbe2bdd156d4086d89b31d",
+      "name": "보령태양광",
+      "rows": 576,
+      "distinct_observed_days": 24,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2023-12-30 15:00:00+00:00",
+      "last_observation": "2025-06-30 14:00:00+00:00"
+    },
+    {
+      "scope_id": "komipo:4f55de4941618fcfbaf87a83",
+      "name": "보령태양광",
+      "rows": 19848,
+      "distinct_observed_days": 827,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2023-12-25 15:00:00+00:00",
+      "last_observation": "2026-06-29 14:00:00+00:00"
+    },
+    {
+      "scope_id": "komipo:59aaf30eec3d6679cc95df3e",
+      "name": "신보령태양광",
+      "rows": 20472,
+      "distinct_observed_days": 853,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2023-12-25 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "komipo:7298ac5263b586f1e695d724",
+      "name": "신보령태양광",
+      "rows": 20472,
+      "distinct_observed_days": 853,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2023-12-25 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "komipo:7de3df476aa2270c958fd5a3",
+      "name": "인천아시아드태양광",
+      "rows": 11808,
+      "distinct_observed_days": 492,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2024-06-30 15:00:00+00:00",
+      "last_observation": "2026-10-28 14:00:00+00:00"
+    },
+    {
+      "scope_id": "komipo:7fc927c6818983469a96126f",
+      "name": "서천태양광",
+      "rows": 20376,
+      "distinct_observed_days": 849,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2023-12-25 15:00:00+00:00",
+      "last_observation": "2026-09-30 14:00:00+00:00"
+    },
+    {
+      "scope_id": "komipo:82d40ae7828e406d86e4a601",
+      "name": "제주성읍리태양광",
+      "rows": 20064,
+      "distinct_observed_days": 836,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2023-12-25 15:00:00+00:00",
+      "last_observation": "2026-08-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "komipo:85fd3de1301321d261b20f4e",
+      "name": "제주성읍리태양광",
+      "rows": 20136,
+      "distinct_observed_days": 839,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2023-12-25 15:00:00+00:00",
+      "last_observation": "2026-08-30 14:00:00+00:00"
+    },
+    {
+      "scope_id": "komipo:91a9eb0ef03500e07c8e3ab1",
+      "name": "보령수상태양광",
+      "rows": 19968,
+      "distinct_observed_days": 832,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2023-12-25 15:00:00+00:00",
+      "last_observation": "2026-10-25 14:00:00+00:00"
+    },
+    {
+      "scope_id": "komipo:985ec1b328dc457bbedd21fc",
+      "name": "서천태양광",
+      "rows": 600,
+      "distinct_observed_days": 25,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2024-07-06 15:00:00+00:00",
+      "last_observation": "2026-03-19 14:00:00+00:00"
+    },
+    {
+      "scope_id": "komipo:a518a79f3d68d714af25de76",
+      "name": "보령태양광",
+      "rows": 19800,
+      "distinct_observed_days": 825,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2023-12-25 15:00:00+00:00",
+      "last_observation": "2026-03-30 14:00:00+00:00"
+    },
+    {
+      "scope_id": "komipo:c2146058fc2699f87f1c8946",
+      "name": "서울태양광",
+      "rows": 19896,
+      "distinct_observed_days": 829,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2023-12-25 15:00:00+00:00",
+      "last_observation": "2026-07-29 14:00:00+00:00"
+    },
+    {
+      "scope_id": "komipo:d32c3659ac0fe8b3e43d1c47",
+      "name": "신서천태양광",
+      "rows": 20472,
+      "distinct_observed_days": 853,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2023-12-25 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "komipo:d35c23c6063a3a500cf297d6",
+      "name": "인천태양광",
+      "rows": 672,
+      "distinct_observed_days": 28,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2023-12-30 15:00:00+00:00",
+      "last_observation": "2026-02-28 14:00:00+00:00"
+    },
+    {
+      "scope_id": "komipo:e81c7799a501e4110db1c01e",
+      "name": "인천태양광",
+      "rows": 15600,
+      "distinct_observed_days": 650,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2023-12-25 15:00:00+00:00",
+      "last_observation": "2025-12-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "komipo:ef47e7b6d5fbb67921490f8b",
+      "name": "인천아시아드태양광",
+      "rows": 15648,
+      "distinct_observed_days": 652,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2024-03-31 15:00:00+00:00",
+      "last_observation": "2026-10-28 14:00:00+00:00"
+    },
+    {
+      "scope_id": "komipo:f5a8ca1546bfb763f8a8aee2",
+      "name": "신서천태양광",
+      "rows": 20520,
+      "distinct_observed_days": 855,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2023-12-25 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:02c0c7088b463720e8865795",
+      "name": "한국남부발전(주)_부산본부 태양광발전실적",
+      "rows": 41808,
+      "distinct_observed_days": 1742,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2022-01-03 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:070b176744d1488ed19b9acf",
+      "name": "한국남부발전(주)_남제주소내 태양광발전실적",
+      "rows": 41352,
+      "distinct_observed_days": 1723,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:2fb7919cf451886015df771c",
+      "name": "한국남부발전(주)_하동본부 태양광발전실적",
+      "rows": 288,
+      "distinct_observed_days": 12,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2022-02-27 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:30d0708fa7c0fce184d103cc",
+      "name": "한국남부발전(주)_부산신항 태양광발전실적",
+      "rows": 10968,
+      "distinct_observed_days": 457,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:333d8aafedf8ee742e19d2c6",
+      "name": "한국남부발전(주)_부산본부 태양광발전실적",
+      "rows": 41952,
+      "distinct_observed_days": 1748,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:3ab5953d75e2096f8a892747",
+      "name": "한국남부발전(주)_삼척소내 태양광발전실적",
+      "rows": 19248,
+      "distinct_observed_days": 802,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2024-08-06 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:3f2d93f3b670b5af9dce6fd6",
+      "name": "한국남부발전(주)_하동본부 태양광발전실적",
+      "rows": 288,
+      "distinct_observed_days": 12,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2022-02-27 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:584e53272c5eda4909cd0268",
+      "name": "한국남부발전(주)_송당리 태양광발전실적",
+      "rows": 72,
+      "distinct_observed_days": 3,
+      "observed_seasons": [
+        "autumn"
+      ],
+      "first_observation": "2026-10-28 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:5ea8487005414904ab5ebd06",
+      "name": "한국남부발전(주)_신인천 1, 2단계 주차장 태양광발전실적",
+      "rows": 41952,
+      "distinct_observed_days": 1748,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:6c84adb42035f9f69491a9b5",
+      "name": "한국남부발전(주)_부산역선상주차장 태양광발전실적",
+      "rows": 10992,
+      "distinct_observed_days": 458,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:723402e1743290264857414b",
+      "name": "한국남부발전(주)_하동정수장 태양광발전실적",
+      "rows": 360,
+      "distinct_observed_days": 15,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2022-02-27 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:7ef5e4bc8eed1fac604b9e37",
+      "name": "한국남부발전(주)_하동보건소 태양광발전실적",
+      "rows": 264,
+      "distinct_observed_days": 11,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2022-02-27 15:00:00+00:00",
+      "last_observation": "2026-01-28 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:871b4136be597b0654d3b578",
+      "name": "한국남부발전(주)_영월본부 태양광발전실적",
+      "rows": 168,
+      "distinct_observed_days": 7,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "winter"
+      ],
+      "first_observation": "2026-02-19 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:8b3f71f1cd86edbccebb7bfb",
+      "name": "한국남부발전(주)_삼척소내 태양광발전실적",
+      "rows": 19272,
+      "distinct_observed_days": 803,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2024-02-12 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:90df5dadaa9e638bcf6e227a",
+      "name": "한국남부발전(주)_부산운동장 태양광발전실적",
+      "rows": 41928,
+      "distinct_observed_days": 1747,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:916b948605a3e0c8c1ebfe7b",
+      "name": "한국남부발전(주)_신인천해수구취수구 태양광발전실적",
+      "rows": 41952,
+      "distinct_observed_days": 1748,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:9c448d1d39d37f94ac2807c5",
+      "name": "한국남부발전(주)_신인천 북측부지 태양광발전실적",
+      "rows": 41952,
+      "distinct_observed_days": 1748,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:a75a29390ed665d5398d119b",
+      "name": "한국남부발전(주)_하동본부 태양광발전실적",
+      "rows": 312,
+      "distinct_observed_days": 13,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2022-02-27 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:b3fa6d2b9a46ff4692c44edb",
+      "name": "한국남부발전(주)_화촌주민참여형 태양광발전실적",
+      "rows": 288,
+      "distinct_observed_days": 12,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2022-02-27 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:b50e35261208de47a21dbca2",
+      "name": "한국남부발전(주)_이천D(백사면B) 태양광발전실적",
+      "rows": 10920,
+      "distinct_observed_days": 455,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:b7bdf25d8db97b54e2228419",
+      "name": "한국남부발전(주)_신인천 주차장 태양광발전실적",
+      "rows": 41952,
+      "distinct_observed_days": 1748,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:c4bb81fc034344ead79af4e3",
+      "name": "한국남부발전(주)_용수리 태양광발전실적",
+      "rows": 72,
+      "distinct_observed_days": 3,
+      "observed_seasons": [
+        "autumn"
+      ],
+      "first_observation": "2026-10-28 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:c757eeca27540a6b93a6343c",
+      "name": "한국남부발전(주)_부산역선상주차장 태양광발전실적",
+      "rows": 48,
+      "distinct_observed_days": 2,
+      "observed_seasons": [
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2023-12-22 15:00:00+00:00",
+      "last_observation": "2024-06-24 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:d413ce39ce5748686dead7a7",
+      "name": "한국남부발전(주)_삼척소내 태양광발전실적",
+      "rows": 19200,
+      "distinct_observed_days": 800,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2024-08-06 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:d8f10c54ed9cf01a17f41d46",
+      "name": "한국남부발전(주)_하동공설운동장 태양광발전실적",
+      "rows": 264,
+      "distinct_observed_days": 11,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2022-02-27 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:dab6a9d054aa183e74530b0a",
+      "name": "한국남부발전(주)_하동변전소 태양광발전실적",
+      "rows": 288,
+      "distinct_observed_days": 12,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2022-02-27 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:db953f46bedfe20cae2e6630",
+      "name": "한국남부발전(주)_부산복합자재창고 태양광발전실적",
+      "rows": 41952,
+      "distinct_observed_days": 1748,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:e81035ae2ac56894b8f9934b",
+      "name": "한국남부발전(주)_부산수처리장 태양광발전실적",
+      "rows": 41880,
+      "distinct_observed_days": 1745,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:e8d0a6838814df51c53a6448",
+      "name": "한국남부발전(주)_하동하수처리장 태양광발전실적",
+      "rows": 288,
+      "distinct_observed_days": 12,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2022-02-27 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    },
+    {
+      "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+      "name": "한국남부발전(주)_신인천소내 태양광발전실적",
+      "rows": 41976,
+      "distinct_observed_days": 1749,
+      "observed_seasons": [
+        "autumn",
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "first_observation": "2021-12-31 15:00:00+00:00",
+      "last_observation": "2026-10-31 14:00:00+00:00"
+    }
+  ],
+  "causal_cv_cold_start_coverage": [
+    {
+      "start": "2024-01-01 00:00:00+09:00",
+      "end_exclusive": "2024-04-01 00:00:00+09:00",
+      "unseen_plants": [
+        "iwest:5144c5695c4ce8cb8aab4ecb",
+        "komipo:49bbe2bdd156d4086d89b31d",
+        "komipo:d35c23c6063a3a500cf297d6",
+        "kospo:8b3f71f1cd86edbccebb7bfb"
+      ],
+      "unseen_plant_count": 4,
+      "unseen_rows": 2352
+    },
+    {
+      "start": "2024-04-01 00:00:00+09:00",
+      "end_exclusive": "2024-07-01 00:00:00+09:00",
+      "unseen_plants": [
+        "komipo:ef47e7b6d5fbb67921490f8b"
+      ],
+      "unseen_plant_count": 1,
+      "unseen_rows": 2184
+    },
+    {
+      "start": "2024-07-01 00:00:00+09:00",
+      "end_exclusive": "2024-10-01 00:00:00+09:00",
+      "unseen_plants": [
+        "iwest:da17cdad81c06b4484b0f6a4",
+        "komipo:7de3df476aa2270c958fd5a3",
+        "komipo:985ec1b328dc457bbedd21fc",
+        "kospo:3ab5953d75e2096f8a892747",
+        "kospo:d413ce39ce5748686dead7a7"
+      ],
+      "unseen_plant_count": 5,
+      "unseen_rows": 3768
+    },
+    {
+      "start": "2024-10-01 00:00:00+09:00",
+      "end_exclusive": "2025-01-01 00:00:00+09:00",
+      "unseen_plants": [],
+      "unseen_plant_count": 0,
+      "unseen_rows": 0
+    },
+    {
+      "start": "2025-01-01 00:00:00+09:00",
+      "end_exclusive": "2025-04-01 00:00:00+09:00",
+      "unseen_plants": [
+        "komipo:0304284afafcd30a506afb88"
+      ],
+      "unseen_plant_count": 1,
+      "unseen_rows": 24
+    },
+    {
+      "start": "2025-04-01 00:00:00+09:00",
+      "end_exclusive": "2025-07-01 00:00:00+09:00",
+      "unseen_plants": [],
+      "unseen_plant_count": 0,
+      "unseen_rows": 0
+    },
+    {
+      "start": "2025-07-01 00:00:00+09:00",
+      "end_exclusive": "2025-10-01 00:00:00+09:00",
+      "unseen_plants": [],
+      "unseen_plant_count": 0,
+      "unseen_rows": 0
+    },
+    {
+      "start": "2025-10-01 00:00:00+09:00",
+      "end_exclusive": "2026-01-01 00:00:00+09:00",
+      "unseen_plants": [],
+      "unseen_plant_count": 0,
+      "unseen_rows": 0
+    },
+    {
+      "start": "2026-01-01 00:00:00+09:00",
+      "end_exclusive": "2026-04-01 00:00:00+09:00",
+      "unseen_plants": [
+        "kospo:871b4136be597b0654d3b578"
+      ],
+      "unseen_plant_count": 1,
+      "unseen_rows": 24
+    },
+    {
+      "start": "2026-04-01 00:00:00+09:00",
+      "end_exclusive": "2026-07-01 00:00:00+09:00",
+      "unseen_plants": [],
+      "unseen_plant_count": 0,
+      "unseen_rows": 0
+    },
+    {
+      "start": "2026-07-01 00:00:00+09:00",
+      "end_exclusive": "2026-10-01 00:00:00+09:00",
+      "unseen_plants": [],
+      "unseen_plant_count": 0,
+      "unseen_rows": 0
+    },
+    {
+      "start": "2026-10-01 00:00:00+09:00",
+      "end_exclusive": "2026-11-01 00:00:00+09:00",
+      "unseen_plants": [
+        "kospo:584e53272c5eda4909cd0268",
+        "kospo:c4bb81fc034344ead79af4e3"
+      ],
+      "unseen_plant_count": 2,
+      "unseen_rows": 144
+    }
+  ],
+  "cold_start_note": "Primary WAPE retains these plants; this is diagnostic coverage, not an accuracy-based exclusion.",
+  "weather_models": [
+    "jma_gsm",
+    "gfs_global"
+  ],
+  "forecast_mode": "historical_fixed_lead",
+  "lead_days": [
+    1,
+    2
+  ],
+  "coordinate_status_by_plant": {
+    "site_representative": 66,
+    "provider_coordinates": 18,
+    "provider_coordinates_corrected": 4
+  },
+  "unavailable_radiation_fields": [
+    "jma1_shortwave_radiation",
+    "jma1_direct_radiation",
+    "jma1_diffuse_radiation",
+    "jma1_direct_normal_irradiance",
+    "jma2_shortwave_radiation",
+    "jma2_direct_radiation",
+    "jma2_diffuse_radiation",
+    "jma2_direct_normal_irradiance",
+    "jma1_radiation_clear_ratio",
+    "jma2_radiation_clear_ratio",
+    "revision_shortwave_radiation",
+    "revision_direct_radiation",
+    "revision_diffuse_radiation",
+    "revision_direct_normal_irradiance"
+  ]
+}

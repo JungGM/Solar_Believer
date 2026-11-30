@@ -1,0 +1,129 @@
+{
+  "spec": {
+    "name": "예보변화_ANN_GRU",
+    "family": "gru",
+    "topic": "multi_revision",
+    "nwp_mode": "jma_gfs",
+    "expert_kind": "gru"
+  },
+  "params": {
+    "width": 64,
+    "epochs": 24,
+    "alpha": 2.245756373472299e-06,
+    "learning_rate": 0.0018893377555706508
+  },
+  "selection_macro_wape": 50.66872202763393,
+  "completed_trials": 9,
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 54.23870053936615,
+      "params": {
+        "width": 64,
+        "epochs": 12,
+        "alpha": 0.0010458158427338563,
+        "learning_rate": 0.0013009308300303956
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 56.7184935573265,
+      "params": {
+        "width": 32,
+        "epochs": 24,
+        "alpha": 4.3565543662757405e-05,
+        "learning_rate": 0.0020048297930537764
+      }
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 58.73195283484509,
+      "params": {
+        "width": 32,
+        "epochs": 12,
+        "alpha": 1.9201753876074713e-06,
+        "learning_rate": 0.00043015440393754983
+      }
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "value": 55.703497233495646,
+      "params": {
+        "width": 32,
+        "epochs": 40,
+        "alpha": 4.505828440354023e-06,
+        "learning_rate": 0.0013134128413986037
+      }
+    },
+    {
+      "number": 4,
+      "state": "COMPLETE",
+      "value": 50.66872202763393,
+      "params": {
+        "width": 64,
+        "epochs": 24,
+        "alpha": 2.245756373472299e-06,
+        "learning_rate": 0.0018893377555706508
+      }
+    },
+    {
+      "number": 5,
+      "state": "COMPLETE",
+      "value": 52.612666581884326,
+      "params": {
+        "width": 64,
+        "epochs": 24,
+        "alpha": 6.970661062982605e-06,
+        "learning_rate": 0.0005816677733154607
+      }
+    },
+    {
+      "number": 6,
+      "state": "COMPLETE",
+      "value": 52.503769650636315,
+      "params": {
+        "width": 64,
+        "epochs": 24,
+        "alpha": 0.0008943636985863947,
+        "learning_rate": 0.0005814627017451771
+      }
+    },
+    {
+      "number": 7,
+      "state": "COMPLETE",
+      "value": 51.10165962618413,
+      "params": {
+        "width": 64,
+        "epochs": 24,
+        "alpha": 0.0013271252394018915,
+        "learning_rate": 0.002218237718233782
+      }
+    },
+    {
+      "number": 8,
+      "state": "COMPLETE",
+      "value": 52.091827373665765,
+      "params": {
+        "width": 64,
+        "epochs": 40,
+        "alpha": 5.125737661051373e-05,
+        "learning_rate": 0.0026475676367496213
+      }
+    },
+    {
+      "number": 9,
+      "state": "PRUNED",
+      "value": 53.13964579042629,
+      "params": {
+        "width": 32,
+        "epochs": 40,
+        "alpha": 0.00016801009489517967,
+        "learning_rate": 0.0006660550864268538
+      }
+    }
+  ]
+}

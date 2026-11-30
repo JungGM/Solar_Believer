@@ -1,0 +1,28 @@
+{
+  "Ver3_1": {
+    "rows": 2112,
+    "plants": 88,
+    "actual_generation_used": false,
+    "forecast_date": "2026-11-03",
+    "daylight_mean_weights": {
+      "JMA_GFS예보차이_XGBoost": 0.47269540828496376,
+      "GFS발전소개별_LightGBM": 0.1976534995746245,
+      "인근지역공유_LightGBM": 0.11253333054697245,
+      "GFS일사물리_HistGBR": 0.09253824678126149,
+      "JMA_예보변화_LightGBM": 0.1245795148121776
+    }
+  },
+  "Ver3_2": {
+    "rows": 2112,
+    "plants": 88,
+    "actual_generation_used": false,
+    "forecast_date": "2026-11-03",
+    "daylight_mean_weights": {
+      "JMA_GFS예보차이_XGBoost": 0.4765667775482364,
+      "GFS발전소개별_LightGBM": 0.21041113491568667,
+      "인근지역공유_LightGBM": 0.10013980624441751,
+      "GFS일사물리_HistGBR": 0.09014574010237679,
+      "JMA_예보변화_LightGBM": 0.12273654118928289
+    }
+  }
+}

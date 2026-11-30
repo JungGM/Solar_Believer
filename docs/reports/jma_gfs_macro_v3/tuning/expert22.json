@@ -1,0 +1,98 @@
+{
+  "spec": {
+    "name": "일사온도교호항_Ridge",
+    "family": "ridge",
+    "topic": "multi_physics",
+    "nwp_mode": "jma_gfs",
+    "warm_jma_index": 9,
+    "expert_kind": "polynomial"
+  },
+  "params": {
+    "alpha": 888.2046165341214,
+    "half_life": 365
+  },
+  "selection_macro_wape": 52.79493204972273,
+  "completed_trials": 10,
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 54.51478347911895,
+      "params": {
+        "alpha": 39.356137920314715
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 54.81544556894009,
+      "params": {
+        "alpha": 22.827049256429344
+      }
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 55.54153495606576,
+      "params": {
+        "alpha": 0.352554408039109
+      }
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "value": 54.438410515570695,
+      "params": {
+        "alpha": 44.47495172913008
+      }
+    },
+    {
+      "number": 4,
+      "state": "COMPLETE",
+      "value": 52.79493204972273,
+      "params": {
+        "alpha": 888.2046165341214
+      }
+    },
+    {
+      "number": 5,
+      "state": "COMPLETE",
+      "value": 52.82188148103459,
+      "params": {
+        "alpha": 814.7091727170964
+      }
+    },
+    {
+      "number": 6,
+      "state": "COMPLETE",
+      "value": 55.60561671689037,
+      "params": {
+        "alpha": 0.11819306117418019
+      }
+    },
+    {
+      "number": 7,
+      "state": "COMPLETE",
+      "value": 55.42355156673187,
+      "params": {
+        "alpha": 1.9384695996429713
+      }
+    },
+    {
+      "number": 8,
+      "state": "COMPLETE",
+      "value": 52.89588516089685,
+      "params": {
+        "alpha": 654.0493087845455
+      }
+    },
+    {
+      "number": 9,
+      "state": "COMPLETE",
+      "value": 55.297189333310435,
+      "params": {
+        "alpha": 4.929353888891804
+      }
+    }
+  ]
+}

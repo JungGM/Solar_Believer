@@ -1,0 +1,130 @@
+{
+  "spec": {
+    "name": "GFS온도일사_MLP",
+    "family": "mlp",
+    "topic": "multi_thermal",
+    "nwp_mode": "jma_gfs",
+    "warm_jma_index": 10
+  },
+  "params": {
+    "alpha": 0.00010412618643656188,
+    "width": 128,
+    "learning_rate": 0.002833683511296519,
+    "iterations": 160,
+    "half_life": 365
+  },
+  "selection_macro_wape": 47.291901796300486,
+  "completed_trials": 7,
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 48.3679434262816,
+      "params": {
+        "alpha": 0.002408531816841912,
+        "width": 192,
+        "learning_rate": 0.0020737570770056717,
+        "iterations": 120
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 50.283970723061,
+      "params": {
+        "alpha": 1.052856524112249e-06,
+        "width": 64,
+        "learning_rate": 0.0005917573166095148,
+        "iterations": 120
+      }
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 47.934906173677895,
+      "params": {
+        "alpha": 1.0184471783004886e-06,
+        "width": 128,
+        "learning_rate": 0.0020825058627409864,
+        "iterations": 200
+      }
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "value": 47.93631028229981,
+      "params": {
+        "alpha": 0.009104172833724238,
+        "width": 192,
+        "learning_rate": 0.0016554240046681406,
+        "iterations": 200
+      }
+    },
+    {
+      "number": 4,
+      "state": "COMPLETE",
+      "value": 52.862544724755374,
+      "params": {
+        "alpha": 1.2875908942632376e-05,
+        "width": 128,
+        "learning_rate": 0.000335075841586846,
+        "iterations": 120
+      }
+    },
+    {
+      "number": 5,
+      "state": "COMPLETE",
+      "value": 47.291901796300486,
+      "params": {
+        "alpha": 0.00010412618643656188,
+        "width": 128,
+        "learning_rate": 0.002833683511296519,
+        "iterations": 160
+      }
+    },
+    {
+      "number": 6,
+      "state": "PRUNED",
+      "value": 44.320272207864605,
+      "params": {
+        "alpha": 4.847436784848221e-05,
+        "width": 192,
+        "learning_rate": 0.001214797405046767,
+        "iterations": 200
+      }
+    },
+    {
+      "number": 7,
+      "state": "COMPLETE",
+      "value": 47.76579502222884,
+      "params": {
+        "alpha": 2.9854679008543974e-05,
+        "width": 128,
+        "learning_rate": 0.001937506157264648,
+        "iterations": 80
+      }
+    },
+    {
+      "number": 8,
+      "state": "PRUNED",
+      "value": 48.768789604789276,
+      "params": {
+        "alpha": 0.0032469825138211976,
+        "width": 128,
+        "learning_rate": 0.000300174574749958,
+        "iterations": 80
+      }
+    },
+    {
+      "number": 9,
+      "state": "PRUNED",
+      "value": 43.333850683961266,
+      "params": {
+        "alpha": 0.0001504112008687249,
+        "width": 128,
+        "learning_rate": 0.0024847862806254735,
+        "iterations": 160
+      }
+    }
+  ]
+}
