@@ -1,0 +1,95 @@
+{
+  "spec": {
+    "name": "태양주기_Ridge",
+    "family": "ridge",
+    "topic": "physics"
+  },
+  "params": {
+    "alpha": 39.356137920314715,
+    "half_life": 365
+  },
+  "selection_macro_wape": 64.18656563733924,
+  "completed_trials": 10,
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 65.91766257000296,
+      "params": {
+        "alpha": 0.4137707080177712
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 64.26377842479394,
+      "params": {
+        "alpha": 198.80241153973526
+      }
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 64.23028186510794,
+      "params": {
+        "alpha": 9.429069751590093
+      }
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "value": 64.54475782246745,
+      "params": {
+        "alpha": 669.7225798897693
+      }
+    },
+    {
+      "number": 4,
+      "state": "COMPLETE",
+      "value": 64.18656563733924,
+      "params": {
+        "alpha": 39.356137920314715
+      }
+    },
+    {
+      "number": 5,
+      "state": "COMPLETE",
+      "value": 75.60261243825369,
+      "params": {
+        "alpha": 0.10624576787968336
+      }
+    },
+    {
+      "number": 6,
+      "state": "COMPLETE",
+      "value": 64.19842709632078,
+      "params": {
+        "alpha": 16.253008332879325
+      }
+    },
+    {
+      "number": 7,
+      "state": "COMPLETE",
+      "value": 64.2490867203611,
+      "params": {
+        "alpha": 7.28743701771055
+      }
+    },
+    {
+      "number": 8,
+      "state": "COMPLETE",
+      "value": 64.19803284842486,
+      "params": {
+        "alpha": 81.13126528868436
+      }
+    },
+    {
+      "number": 9,
+      "state": "COMPLETE",
+      "value": 64.57087027047828,
+      "params": {
+        "alpha": 1.7130954391002502
+      }
+    }
+  ]
+}

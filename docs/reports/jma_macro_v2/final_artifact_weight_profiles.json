@@ -1,0 +1,28 @@
+{
+  "Ver2_1": {
+    "rows": 2112,
+    "plants": 88,
+    "actual_generation_used": false,
+    "forecast_date": "2026-11-03",
+    "daylight_mean_weights": {
+      "전체기상_XGBoost": 0.1437520109375346,
+      "발전소개별_LightGBM": 0.33038781709677595,
+      "예보변화_LightGBM": 0.2921417135733469,
+      "온도일사_MLP": 0.10645132471792301,
+      "운량변화_XGBoost": 0.12726713367441972
+    }
+  },
+  "Ver2_2": {
+    "rows": 2112,
+    "plants": 88,
+    "actual_generation_used": false,
+    "forecast_date": "2026-11-03",
+    "daylight_mean_weights": {
+      "전체기상_XGBoost": 0.16479278787342233,
+      "발전소개별_LightGBM": 0.26045990965192706,
+      "예보변화_LightGBM": 0.21274030043646516,
+      "온도일사_MLP": 0.17167355262825268,
+      "운량변화_XGBoost": 0.19033344940993277
+    }
+  }
+}

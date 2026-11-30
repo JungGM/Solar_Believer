@@ -1,0 +1,127 @@
+{
+  "spec": {
+    "name": "구름레짐_ExtraTrees",
+    "family": "extra",
+    "topic": "cloud"
+  },
+  "params": {
+    "trees": 120,
+    "depth": 20,
+    "min_leaf": 5,
+    "half_life": 365
+  },
+  "selection_macro_wape": 56.34338626186516,
+  "completed_trials": 10,
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 59.472207138265425,
+      "params": {
+        "trees": 80,
+        "depth": 24,
+        "min_leaf": 50,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 59.43689612583923,
+      "params": {
+        "trees": 180,
+        "depth": 16,
+        "min_leaf": 44,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 58.78091392448516,
+      "params": {
+        "trees": 100,
+        "depth": 21,
+        "min_leaf": 32,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "value": 58.85879375441944,
+      "params": {
+        "trees": 80,
+        "depth": 15,
+        "min_leaf": 31,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 4,
+      "state": "COMPLETE",
+      "value": 59.3573974821811,
+      "params": {
+        "trees": 140,
+        "depth": 13,
+        "min_leaf": 39,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 5,
+      "state": "COMPLETE",
+      "value": 58.683232246522664,
+      "params": {
+        "trees": 80,
+        "depth": 22,
+        "min_leaf": 25,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 6,
+      "state": "COMPLETE",
+      "value": 57.26387272310848,
+      "params": {
+        "trees": 80,
+        "depth": 21,
+        "min_leaf": 10,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 7,
+      "state": "COMPLETE",
+      "value": 58.4291561106441,
+      "params": {
+        "trees": 200,
+        "depth": 16,
+        "min_leaf": 19,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 8,
+      "state": "COMPLETE",
+      "value": 56.34338626186516,
+      "params": {
+        "trees": 120,
+        "depth": 20,
+        "min_leaf": 5,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 9,
+      "state": "COMPLETE",
+      "value": 56.902679573164306,
+      "params": {
+        "trees": 160,
+        "depth": 24,
+        "min_leaf": 9,
+        "half_life": 365
+      }
+    }
+  ]
+}

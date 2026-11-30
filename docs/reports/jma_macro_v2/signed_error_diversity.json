@@ -1,0 +1,2423 @@
+{
+  "2024": {
+    "defined_plants": 62,
+    "zero_energy_plants_excluded": 0,
+    "sign_convention": "prediction - actual; positive=overprediction",
+    "models": {
+      "운량태양_LightGBM": {
+        "signed_bias_pct": -5.470304962857295,
+        "overprediction_pct": 16.432654234473908,
+        "underprediction_pct": 21.902959197331135,
+        "macro_wape_pct": 38.33561343180505
+      },
+      "예보변화_LightGBM": {
+        "signed_bias_pct": -0.9723797789557398,
+        "overprediction_pct": 17.598900624296004,
+        "underprediction_pct": 18.571280403251738,
+        "macro_wape_pct": 36.17018102754774
+      },
+      "태양물리잔차_LightGBM": {
+        "signed_bias_pct": -0.7921182272886623,
+        "overprediction_pct": 18.607250152908215,
+        "underprediction_pct": 19.399368380196847,
+        "macro_wape_pct": 38.00661853310506
+      },
+      "전체기상_XGBoost": {
+        "signed_bias_pct": -3.5771318197654924,
+        "overprediction_pct": 15.78757313746777,
+        "underprediction_pct": 19.364704957233165,
+        "macro_wape_pct": 35.15227809470094
+      },
+      "운량변화_XGBoost": {
+        "signed_bias_pct": -1.898355316450027,
+        "overprediction_pct": 17.040793942125536,
+        "underprediction_pct": 18.939149258575593,
+        "macro_wape_pct": 35.97994320070113
+      },
+      "온습도_CatBoost": {
+        "signed_bias_pct": -0.7785087637102793,
+        "overprediction_pct": 19.39086287757773,
+        "underprediction_pct": 20.169371641288,
+        "macro_wape_pct": 39.56023451886572
+      },
+      "발전소기상_CatBoost": {
+        "signed_bias_pct": 0.9156273980840895,
+        "overprediction_pct": 19.79342003234565,
+        "underprediction_pct": 18.877792634261574,
+        "macro_wape_pct": 38.671212666607225
+      },
+      "태양물리_HistGBR": {
+        "signed_bias_pct": -2.470524181965694,
+        "overprediction_pct": 17.785550906057164,
+        "underprediction_pct": 20.256075088022822,
+        "macro_wape_pct": 38.041625994079986
+      },
+      "구름레짐_ExtraTrees": {
+        "signed_bias_pct": 0.8868783789923741,
+        "overprediction_pct": 19.056022652872276,
+        "underprediction_pct": 18.169144273879954,
+        "macro_wape_pct": 37.22516692675224
+      },
+      "태양주기_Ridge": {
+        "signed_bias_pct": -13.377721745402315,
+        "overprediction_pct": 18.166334158852383,
+        "underprediction_pct": 31.544055904254886,
+        "macro_wape_pct": 49.71039006310727
+      },
+      "온도일사_MLP": {
+        "signed_bias_pct": -4.204928089334067,
+        "overprediction_pct": 18.375262238761465,
+        "underprediction_pct": 22.580190328095654,
+        "macro_wape_pct": 40.95545256685712
+      },
+      "발전소개별_LightGBM": {
+        "signed_bias_pct": -6.977159125051726,
+        "overprediction_pct": 14.926566429459564,
+        "underprediction_pct": 21.903725554511382,
+        "macro_wape_pct": 36.83029198397095
+      }
+    },
+    "pairs": [
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "예보변화_LightGBM"
+        ],
+        "signed_error_correlation": 0.7944050371054737,
+        "opposite_direction_fraction": 0.10807176554212797,
+        "equal_blend_macro_wape_pct": 35.6516168067094,
+        "cancellation_gain_percentage_points": 1.6012804229669997,
+        "gain_vs_better_member_percentage_points": 0.5185642208383427
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "태양물리잔차_LightGBM"
+        ],
+        "signed_error_correlation": 0.9379663715803297,
+        "opposite_direction_fraction": 0.06657041568084457,
+        "equal_blend_macro_wape_pct": 37.57081671437468,
+        "cancellation_gain_percentage_points": 0.6002992680803787,
+        "gain_vs_better_member_percentage_points": 0.4358018187303827
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "전체기상_XGBoost"
+        ],
+        "signed_error_correlation": 0.9265706197735685,
+        "opposite_direction_fraction": 0.07533603275166931,
+        "equal_blend_macro_wape_pct": 35.9774739202522,
+        "cancellation_gain_percentage_points": 0.7664718430007933,
+        "gain_vs_better_member_percentage_points": -0.8251958255512619
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "운량변화_XGBoost"
+        ],
+        "signed_error_correlation": 0.8426349141583063,
+        "opposite_direction_fraction": 0.09087453156889977,
+        "equal_blend_macro_wape_pct": 36.03245754670407,
+        "cancellation_gain_percentage_points": 1.1253207695490208,
+        "gain_vs_better_member_percentage_points": -0.05251434600294402
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "온습도_CatBoost"
+        ],
+        "signed_error_correlation": 0.9251897023286935,
+        "opposite_direction_fraction": 0.06613709461533838,
+        "equal_blend_macro_wape_pct": 38.31742434964644,
+        "cancellation_gain_percentage_points": 0.6304996256889461,
+        "gain_vs_better_member_percentage_points": 0.0181890821586137
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "발전소기상_CatBoost"
+        ],
+        "signed_error_correlation": 0.8997758500839026,
+        "opposite_direction_fraction": 0.0707427151258631,
+        "equal_blend_macro_wape_pct": 37.66752814381486,
+        "cancellation_gain_percentage_points": 0.8358849053912709,
+        "gain_vs_better_member_percentage_points": 0.6680852879901877
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.946085665507293,
+        "opposite_direction_fraction": 0.06494201543964288,
+        "equal_blend_macro_wape_pct": 37.66437420339337,
+        "cancellation_gain_percentage_points": 0.5242455095491427,
+        "gain_vs_better_member_percentage_points": 0.3772517906866142
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.8574720068309731,
+        "opposite_direction_fraction": 0.07622910703018648,
+        "equal_blend_macro_wape_pct": 36.84761159565159,
+        "cancellation_gain_percentage_points": 0.932778583627053,
+        "gain_vs_better_member_percentage_points": 0.37755533110064476
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.8067543151719436,
+        "opposite_direction_fraction": 0.10988225661578549,
+        "equal_blend_macro_wape_pct": 42.316296359128394,
+        "cancellation_gain_percentage_points": 1.7067053883277672,
+        "gain_vs_better_member_percentage_points": -3.9806829273233433
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.7177215192764584,
+        "opposite_direction_fraction": 0.13511439298099798,
+        "equal_blend_macro_wape_pct": 36.87836835616437,
+        "cancellation_gain_percentage_points": 2.7671646431667085,
+        "gain_vs_better_member_percentage_points": 1.457245075640678
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.7788166904449402,
+        "opposite_direction_fraction": 0.1103837848493304,
+        "equal_blend_macro_wape_pct": 35.947231869833686,
+        "cancellation_gain_percentage_points": 1.6357208380543165,
+        "gain_vs_better_member_percentage_points": 0.8830601141372654
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "태양물리잔차_LightGBM"
+        ],
+        "signed_error_correlation": 0.7824120880507123,
+        "opposite_direction_fraction": 0.10837814778193192,
+        "equal_blend_macro_wape_pct": 35.42536997023633,
+        "cancellation_gain_percentage_points": 1.663029810090072,
+        "gain_vs_better_member_percentage_points": 0.7448110573114093
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "전체기상_XGBoost"
+        ],
+        "signed_error_correlation": 0.8691861663974156,
+        "opposite_direction_fraction": 0.08773729827286543,
+        "equal_blend_macro_wape_pct": 34.763464322739495,
+        "cancellation_gain_percentage_points": 0.8977652383848456,
+        "gain_vs_better_member_percentage_points": 0.38881377196144484
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "운량변화_XGBoost"
+        ],
+        "signed_error_correlation": 0.9233147360528272,
+        "opposite_direction_fraction": 0.07896711707731192,
+        "equal_blend_macro_wape_pct": 35.32403306185071,
+        "cancellation_gain_percentage_points": 0.7510290522737217,
+        "gain_vs_better_member_percentage_points": 0.655910138850416
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "온습도_CatBoost"
+        ],
+        "signed_error_correlation": 0.7501992619648598,
+        "opposite_direction_fraction": 0.1097153691307164,
+        "equal_blend_macro_wape_pct": 36.05133347799507,
+        "cancellation_gain_percentage_points": 1.8138742952116593,
+        "gain_vs_better_member_percentage_points": 0.11884754955266885
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "발전소기상_CatBoost"
+        ],
+        "signed_error_correlation": 0.7536830106685068,
+        "opposite_direction_fraction": 0.10709582939264409,
+        "equal_blend_macro_wape_pct": 35.69940803120445,
+        "cancellation_gain_percentage_points": 1.7212888158730344,
+        "gain_vs_better_member_percentage_points": 0.4707729963432925
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.7899471092404824,
+        "opposite_direction_fraction": 0.10594289517299736,
+        "equal_blend_macro_wape_pct": 35.53439476979944,
+        "cancellation_gain_percentage_points": 1.5715087410144213,
+        "gain_vs_better_member_percentage_points": 0.6357862577483004
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.8896222790112197,
+        "opposite_direction_fraction": 0.09052775003401006,
+        "equal_blend_macro_wape_pct": 35.66072815930609,
+        "cancellation_gain_percentage_points": 1.036945817843904,
+        "gain_vs_better_member_percentage_points": 0.5094528682416524
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.6584298192661349,
+        "opposite_direction_fraction": 0.1321168312609632,
+        "equal_blend_macro_wape_pct": 40.2741794971322,
+        "cancellation_gain_percentage_points": 2.6661060481953047,
+        "gain_vs_better_member_percentage_points": -4.103998469584461
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.7472128586133016,
+        "opposite_direction_fraction": 0.13450184476950217,
+        "equal_blend_macro_wape_pct": 35.95412306947093,
+        "cancellation_gain_percentage_points": 2.608693727731498,
+        "gain_vs_better_member_percentage_points": 0.21605795807681005
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.8571524934467498,
+        "opposite_direction_fraction": 0.10521684761761649,
+        "equal_blend_macro_wape_pct": 35.154136857378965,
+        "cancellation_gain_percentage_points": 1.3460996483803833,
+        "gain_vs_better_member_percentage_points": 1.016044170168776
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "전체기상_XGBoost"
+        ],
+        "signed_error_correlation": 0.9011367209827355,
+        "opposite_direction_fraction": 0.07903727848899783,
+        "equal_blend_macro_wape_pct": 35.70125032146139,
+        "cancellation_gain_percentage_points": 0.8781979924416095,
+        "gain_vs_better_member_percentage_points": -0.5489722267604478
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "운량변화_XGBoost"
+        ],
+        "signed_error_correlation": 0.8213245681827204,
+        "opposite_direction_fraction": 0.09853046889286643,
+        "equal_blend_macro_wape_pct": 35.6718308729786,
+        "cancellation_gain_percentage_points": 1.321449993924484,
+        "gain_vs_better_member_percentage_points": 0.30811232772252595
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "온습도_CatBoost"
+        ],
+        "signed_error_correlation": 0.9381509745512425,
+        "opposite_direction_fraction": 0.07295206189853623,
+        "equal_blend_macro_wape_pct": 38.17038011268442,
+        "cancellation_gain_percentage_points": 0.6130464133009716,
+        "gain_vs_better_member_percentage_points": -0.16376157957935789
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "발전소기상_CatBoost"
+        ],
+        "signed_error_correlation": 0.9177882583282454,
+        "opposite_direction_fraction": 0.07598216644685298,
+        "equal_blend_macro_wape_pct": 37.576659444645635,
+        "cancellation_gain_percentage_points": 0.7622561552105056,
+        "gain_vs_better_member_percentage_points": 0.42995908845942665
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.9667426509130552,
+        "opposite_direction_fraction": 0.051486460366323566,
+        "equal_blend_macro_wape_pct": 37.69898413292056,
+        "cancellation_gain_percentage_points": 0.3251381306719592,
+        "gain_vs_better_member_percentage_points": 0.3076344001845044
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.8640895317236668,
+        "opposite_direction_fraction": 0.07807718211187661,
+        "equal_blend_macro_wape_pct": 36.6906534719525,
+        "cancellation_gain_percentage_points": 0.9252392579761459,
+        "gain_vs_better_member_percentage_points": 0.5345134547997361
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.7659123904348469,
+        "opposite_direction_fraction": 0.11881468039334585,
+        "equal_blend_macro_wape_pct": 41.68641581653814,
+        "cancellation_gain_percentage_points": 2.172088481568024,
+        "gain_vs_better_member_percentage_points": -3.679797283433075
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.6859501934259219,
+        "opposite_direction_fraction": 0.14250546507639966,
+        "equal_blend_macro_wape_pct": 36.33782824129258,
+        "cancellation_gain_percentage_points": 3.143207308688517,
+        "gain_vs_better_member_percentage_points": 1.6687902918124848
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.7698450214853987,
+        "opposite_direction_fraction": 0.11518395937243146,
+        "equal_blend_macro_wape_pct": 35.65942302461353,
+        "cancellation_gain_percentage_points": 1.7590322339244735,
+        "gain_vs_better_member_percentage_points": 1.1708689593574206
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "운량변화_XGBoost"
+        ],
+        "signed_error_correlation": 0.8931682050652209,
+        "opposite_direction_fraction": 0.07332346784384602,
+        "equal_blend_macro_wape_pct": 34.87871018473223,
+        "cancellation_gain_percentage_points": 0.6874004629688013,
+        "gain_vs_better_member_percentage_points": 0.27356790996871183
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "온습도_CatBoost"
+        ],
+        "signed_error_correlation": 0.8840559340470265,
+        "opposite_direction_fraction": 0.08226056982884267,
+        "equal_blend_macro_wape_pct": 36.41462787322611,
+        "cancellation_gain_percentage_points": 0.9416284335572178,
+        "gain_vs_better_member_percentage_points": -1.26234977852517
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "발전소기상_CatBoost"
+        ],
+        "signed_error_correlation": 0.887464850246713,
+        "opposite_direction_fraction": 0.06929386345700794,
+        "equal_blend_macro_wape_pct": 36.0973609379384,
+        "cancellation_gain_percentage_points": 0.8143844427156877,
+        "gain_vs_better_member_percentage_points": -0.9450828432374578
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.9038048705083023,
+        "opposite_direction_fraction": 0.08169131255132281,
+        "equal_blend_macro_wape_pct": 35.739202909916514,
+        "cancellation_gain_percentage_points": 0.8577491344739507,
+        "gain_vs_better_member_percentage_points": -0.5869248152155748
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.8811433371054372,
+        "opposite_direction_fraction": 0.0683149363190158,
+        "equal_blend_macro_wape_pct": 35.45034567921682,
+        "cancellation_gain_percentage_points": 0.7383768315097683,
+        "gain_vs_better_member_percentage_points": -0.2980675845158771
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.7331017238044965,
+        "opposite_direction_fraction": 0.12696085930499224,
+        "equal_blend_macro_wape_pct": 40.16225659933724,
+        "cancellation_gain_percentage_points": 2.2690774795668665,
+        "gain_vs_better_member_percentage_points": -5.009978504636301
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.7325160154100426,
+        "opposite_direction_fraction": 0.13328311056044626,
+        "equal_blend_macro_wape_pct": 35.513483051139886,
+        "cancellation_gain_percentage_points": 2.5403822796391418,
+        "gain_vs_better_member_percentage_points": -0.36120495643894657
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.8150677371935211,
+        "opposite_direction_fraction": 0.09948574875326661,
+        "equal_blend_macro_wape_pct": 34.698456204200475,
+        "cancellation_gain_percentage_points": 1.2928288351354678,
+        "gain_vs_better_member_percentage_points": 0.45382189050046406
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "온습도_CatBoost"
+        ],
+        "signed_error_correlation": 0.7878745580549087,
+        "opposite_direction_fraction": 0.09819638288168797,
+        "equal_blend_macro_wape_pct": 36.314355237755656,
+        "cancellation_gain_percentage_points": 1.4557336220277661,
+        "gain_vs_better_member_percentage_points": -0.33441203705452693
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "발전소기상_CatBoost"
+        ],
+        "signed_error_correlation": 0.7910477696770942,
+        "opposite_direction_fraction": 0.09507113149109474,
+        "equal_blend_macro_wape_pct": 35.96885022482652,
+        "cancellation_gain_percentage_points": 1.3567277088276541,
+        "gain_vs_better_member_percentage_points": 0.011092975874611
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.8342319186209597,
+        "opposite_direction_fraction": 0.09578114767358586,
+        "equal_blend_macro_wape_pct": 35.82277136558815,
+        "cancellation_gain_percentage_points": 1.188013231802404,
+        "gain_vs_better_member_percentage_points": 0.15717183511297605
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.9266456264774771,
+        "opposite_direction_fraction": 0.06687306371789195,
+        "equal_blend_macro_wape_pct": 36.02139186148915,
+        "cancellation_gain_percentage_points": 0.5811632022375335,
+        "gain_vs_better_member_percentage_points": -0.041448660788020675
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.7070927058840386,
+        "opposite_direction_fraction": 0.11428673644707951,
+        "equal_blend_macro_wape_pct": 40.76058946780256,
+        "cancellation_gain_percentage_points": 2.0845771641016366,
+        "gain_vs_better_member_percentage_points": -4.780646267101432
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.7566982480278163,
+        "opposite_direction_fraction": 0.12785989307590168,
+        "equal_blend_macro_wape_pct": 35.99697446931114,
+        "cancellation_gain_percentage_points": 2.470723414467985,
+        "gain_vs_better_member_percentage_points": -0.017031268610011807
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.8686162308233001,
+        "opposite_direction_fraction": 0.09952779041776305,
+        "equal_blend_macro_wape_pct": 35.21364198720135,
+        "cancellation_gain_percentage_points": 1.1914756051346898,
+        "gain_vs_better_member_percentage_points": 0.76630121349978
+      },
+      {
+        "models": [
+          "온습도_CatBoost",
+          "발전소기상_CatBoost"
+        ],
+        "signed_error_correlation": 0.9668280305425279,
+        "opposite_direction_fraction": 0.06054489490410074,
+        "equal_blend_macro_wape_pct": 38.692689312934746,
+        "cancellation_gain_percentage_points": 0.42303427980172614,
+        "gain_vs_better_member_percentage_points": -0.02147664632752111
+      },
+      {
+        "models": [
+          "온습도_CatBoost",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.9177842367045969,
+        "opposite_direction_fraction": 0.07752652871199686,
+        "equal_blend_macro_wape_pct": 38.06139376950315,
+        "cancellation_gain_percentage_points": 0.7395364869697052,
+        "gain_vs_better_member_percentage_points": -0.019767775423161993
+      },
+      {
+        "models": [
+          "온습도_CatBoost",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.8517060172053177,
+        "opposite_direction_fraction": 0.0785958165557695,
+        "equal_blend_macro_wape_pct": 37.442122545674835,
+        "cancellation_gain_percentage_points": 0.9505781771341482,
+        "gain_vs_better_member_percentage_points": -0.21695561892259718
+      },
+      {
+        "models": [
+          "온습도_CatBoost",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.7854588354281742,
+        "opposite_direction_fraction": 0.11655216841073363,
+        "equal_blend_macro_wape_pct": 42.54407250867806,
+        "cancellation_gain_percentage_points": 2.0912397823084348,
+        "gain_vs_better_member_percentage_points": -2.9838379898123435
+      },
+      {
+        "models": [
+          "온습도_CatBoost",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.6675849169225302,
+        "opposite_direction_fraction": 0.14194206215939859,
+        "equal_blend_macro_wape_pct": 37.06429389706637,
+        "cancellation_gain_percentage_points": 3.193549645795052,
+        "gain_vs_better_member_percentage_points": 2.495940621799349
+      },
+      {
+        "models": [
+          "온습도_CatBoost",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.7328093985324597,
+        "opposite_direction_fraction": 0.11670743059241581,
+        "equal_blend_macro_wape_pct": 36.32756907756958,
+        "cancellation_gain_percentage_points": 1.8676941738487607,
+        "gain_vs_better_member_percentage_points": 0.5027229064013738
+      },
+      {
+        "models": [
+          "발전소기상_CatBoost",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.8932826732950395,
+        "opposite_direction_fraction": 0.08238487818298129,
+        "equal_blend_macro_wape_pct": 37.42423898027218,
+        "cancellation_gain_percentage_points": 0.9321803500714265,
+        "gain_vs_better_member_percentage_points": 0.6173870138078073
+      },
+      {
+        "models": [
+          "발전소기상_CatBoost",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.8595759402801673,
+        "opposite_direction_fraction": 0.07312473593495489,
+        "equal_blend_macro_wape_pct": 37.12703049603046,
+        "cancellation_gain_percentage_points": 0.8211593006492712,
+        "gain_vs_better_member_percentage_points": 0.09813643072178024
+      },
+      {
+        "models": [
+          "발전소기상_CatBoost",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.7804125676941711,
+        "opposite_direction_fraction": 0.12045897313407666,
+        "equal_blend_macro_wape_pct": 42.02533577776296,
+        "cancellation_gain_percentage_points": 2.165465587094284,
+        "gain_vs_better_member_percentage_points": -3.3541231111557366
+      },
+      {
+        "models": [
+          "발전소기상_CatBoost",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.6495292894700689,
+        "opposite_direction_fraction": 0.14569671884332175,
+        "equal_blend_macro_wape_pct": 36.50975920472958,
+        "cancellation_gain_percentage_points": 3.3035734120025917,
+        "gain_vs_better_member_percentage_points": 2.1614534618776418
+      },
+      {
+        "models": [
+          "발전소기상_CatBoost",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.732440962349662,
+        "opposite_direction_fraction": 0.11064129689201882,
+        "equal_blend_macro_wape_pct": 35.993922842472784,
+        "cancellation_gain_percentage_points": 1.7568294828163078,
+        "gain_vs_better_member_percentage_points": 0.8363691414981673
+      },
+      {
+        "models": [
+          "태양물리_HistGBR",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.8628750955693856,
+        "opposite_direction_fraction": 0.08015235182841003,
+        "equal_blend_macro_wape_pct": 36.687090250497526,
+        "cancellation_gain_percentage_points": 0.9463062099185793,
+        "gain_vs_better_member_percentage_points": 0.5380766762547111
+      },
+      {
+        "models": [
+          "태양물리_HistGBR",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.7770036839044439,
+        "opposite_direction_fraction": 0.11324373578286083,
+        "equal_blend_macro_wape_pct": 41.91569212019094,
+        "cancellation_gain_percentage_points": 1.9603159084026878,
+        "gain_vs_better_member_percentage_points": -3.8740661261109537
+      },
+      {
+        "models": [
+          "태양물리_HistGBR",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.7111164242571003,
+        "opposite_direction_fraction": 0.1396718299248671,
+        "equal_blend_macro_wape_pct": 36.55931059414343,
+        "cancellation_gain_percentage_points": 2.9392286863251185,
+        "gain_vs_better_member_percentage_points": 1.482315399936553
+      },
+      {
+        "models": [
+          "태양물리_HistGBR",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.7826373478975506,
+        "opposite_direction_fraction": 0.11388241588192613,
+        "equal_blend_macro_wape_pct": 35.76309781628129,
+        "cancellation_gain_percentage_points": 1.6728611727441778,
+        "gain_vs_better_member_percentage_points": 1.0671941676896637
+      },
+      {
+        "models": [
+          "구름레짐_ExtraTrees",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.7611087146692308,
+        "opposite_direction_fraction": 0.1035826942486268,
+        "equal_blend_macro_wape_pct": 41.74471521404155,
+        "cancellation_gain_percentage_points": 1.723063280888204,
+        "gain_vs_better_member_percentage_points": -4.519548287289311
+      },
+      {
+        "models": [
+          "구름레짐_ExtraTrees",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.735215873976176,
+        "opposite_direction_fraction": 0.13330614191128412,
+        "equal_blend_macro_wape_pct": 36.31710586247387,
+        "cancellation_gain_percentage_points": 2.7732038843307993,
+        "gain_vs_better_member_percentage_points": 0.908061064278364
+      },
+      {
+        "models": [
+          "구름레짐_ExtraTrees",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.8494774791090824,
+        "opposite_direction_fraction": 0.10491730024330607,
+        "equal_blend_macro_wape_pct": 35.665697157789154,
+        "cancellation_gain_percentage_points": 1.3620322975724353,
+        "gain_vs_better_member_percentage_points": 1.1645948261817978
+      },
+      {
+        "models": [
+          "태양주기_Ridge",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.639427906984196,
+        "opposite_direction_fraction": 0.14549007725667,
+        "equal_blend_macro_wape_pct": 41.74114621066889,
+        "cancellation_gain_percentage_points": 3.591775104313305,
+        "gain_vs_better_member_percentage_points": -0.7856936438117685
+      },
+      {
+        "models": [
+          "태양주기_Ridge",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.6573435502025234,
+        "opposite_direction_fraction": 0.13602947306824137,
+        "equal_blend_macro_wape_pct": 40.783964971570626,
+        "cancellation_gain_percentage_points": 2.4863760519684917,
+        "gain_vs_better_member_percentage_points": -3.953672987599674
+      },
+      {
+        "models": [
+          "온도일사_MLP",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.7417514716884129,
+        "opposite_direction_fraction": 0.13342925503278869,
+        "equal_blend_macro_wape_pct": 36.35186828541344,
+        "cancellation_gain_percentage_points": 2.541003990000595,
+        "gain_vs_better_member_percentage_points": 0.47842369855751343
+      }
+    ]
+  },
+  "2025": {
+    "defined_plants": 65,
+    "zero_energy_plants_excluded": 0,
+    "sign_convention": "prediction - actual; positive=overprediction",
+    "models": {
+      "운량태양_LightGBM": {
+        "signed_bias_pct": -3.9076488398353226,
+        "overprediction_pct": 16.473239777652662,
+        "underprediction_pct": 20.38088861748801,
+        "macro_wape_pct": 36.85412839514067
+      },
+      "예보변화_LightGBM": {
+        "signed_bias_pct": 0.5421094147515395,
+        "overprediction_pct": 17.64718511778925,
+        "underprediction_pct": 17.105075703037713,
+        "macro_wape_pct": 34.75226082082696
+      },
+      "태양물리잔차_LightGBM": {
+        "signed_bias_pct": 3.5098641050724697,
+        "overprediction_pct": 20.843267050239188,
+        "underprediction_pct": 17.333402945166853,
+        "macro_wape_pct": 38.176669995406044
+      },
+      "전체기상_XGBoost": {
+        "signed_bias_pct": -3.0097526678144,
+        "overprediction_pct": 15.568757010662166,
+        "underprediction_pct": 18.578509678476564,
+        "macro_wape_pct": 34.147266689138725
+      },
+      "운량변화_XGBoost": {
+        "signed_bias_pct": 2.3813959126214326,
+        "overprediction_pct": 18.31274497365659,
+        "underprediction_pct": 15.931349061035139,
+        "macro_wape_pct": 34.24409403469173
+      },
+      "온습도_CatBoost": {
+        "signed_bias_pct": 5.277465282871232,
+        "overprediction_pct": 22.924561190153163,
+        "underprediction_pct": 17.64709590728202,
+        "macro_wape_pct": 40.57165709743518
+      },
+      "발전소기상_CatBoost": {
+        "signed_bias_pct": 5.220059465637384,
+        "overprediction_pct": 22.097747160962935,
+        "underprediction_pct": 16.877687695325555,
+        "macro_wape_pct": 38.975434856288494
+      },
+      "태양물리_HistGBR": {
+        "signed_bias_pct": 2.425035048450661,
+        "overprediction_pct": 20.443827674897992,
+        "underprediction_pct": 18.01879262644733,
+        "macro_wape_pct": 38.46262030134532
+      },
+      "구름레짐_ExtraTrees": {
+        "signed_bias_pct": 2.800452807304733,
+        "overprediction_pct": 19.28033134056552,
+        "underprediction_pct": 16.479878533260788,
+        "macro_wape_pct": 35.76020987382631
+      },
+      "태양주기_Ridge": {
+        "signed_bias_pct": -30.637490279705894,
+        "overprediction_pct": 15.529234744830417,
+        "underprediction_pct": 46.16672502453675,
+        "macro_wape_pct": 61.69595976936717
+      },
+      "온도일사_MLP": {
+        "signed_bias_pct": 7.36958528009542,
+        "overprediction_pct": 22.982225726419337,
+        "underprediction_pct": 15.612640446323772,
+        "macro_wape_pct": 38.59486617274311
+      },
+      "발전소개별_LightGBM": {
+        "signed_bias_pct": -3.5425034295362035,
+        "overprediction_pct": 15.50577924190284,
+        "underprediction_pct": 19.048282671438933,
+        "macro_wape_pct": 34.55406191334177
+      }
+    },
+    "pairs": [
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "예보변화_LightGBM"
+        ],
+        "signed_error_correlation": 0.7787165828018312,
+        "opposite_direction_fraction": 0.10939182539982875,
+        "equal_blend_macro_wape_pct": 34.180049647267246,
+        "cancellation_gain_percentage_points": 1.6231449607165715,
+        "gain_vs_better_member_percentage_points": 0.5722111735597153
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "태양물리잔차_LightGBM"
+        ],
+        "signed_error_correlation": 0.9263056254815981,
+        "opposite_direction_fraction": 0.06482752271645657,
+        "equal_blend_macro_wape_pct": 36.89635609985184,
+        "cancellation_gain_percentage_points": 0.619043095421512,
+        "gain_vs_better_member_percentage_points": -0.04222770471117343
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "전체기상_XGBoost"
+        ],
+        "signed_error_correlation": 0.9492318555455078,
+        "opposite_direction_fraction": 0.06502171837107114,
+        "equal_blend_macro_wape_pct": 34.954580756337656,
+        "cancellation_gain_percentage_points": 0.5461167858020421,
+        "gain_vs_better_member_percentage_points": -0.8073140671989307
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "운량변화_XGBoost"
+        ],
+        "signed_error_correlation": 0.8453433591666455,
+        "opposite_direction_fraction": 0.08555775348174746,
+        "equal_blend_macro_wape_pct": 34.54264033774109,
+        "cancellation_gain_percentage_points": 1.0064708771751085,
+        "gain_vs_better_member_percentage_points": -0.29854630304936336
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "온습도_CatBoost"
+        ],
+        "signed_error_correlation": 0.8882676235431495,
+        "opposite_direction_fraction": 0.07214520869615643,
+        "equal_blend_macro_wape_pct": 37.91208663981137,
+        "cancellation_gain_percentage_points": 0.8008061064765593,
+        "gain_vs_better_member_percentage_points": -1.0579582446707008
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "발전소기상_CatBoost"
+        ],
+        "signed_error_correlation": 0.8742729925277309,
+        "opposite_direction_fraction": 0.07300420398989368,
+        "equal_blend_macro_wape_pct": 37.04445320696999,
+        "cancellation_gain_percentage_points": 0.8703284187445981,
+        "gain_vs_better_member_percentage_points": -0.1903248118293206
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.9399573879780712,
+        "opposite_direction_fraction": 0.06265309465443705,
+        "equal_blend_macro_wape_pct": 37.12495350886564,
+        "cancellation_gain_percentage_points": 0.5334208393773576,
+        "gain_vs_better_member_percentage_points": -0.27082511372496754
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.849912226848286,
+        "opposite_direction_fraction": 0.07349333420009094,
+        "equal_blend_macro_wape_pct": 35.40388542546279,
+        "cancellation_gain_percentage_points": 0.9032837090206969,
+        "gain_vs_better_member_percentage_points": 0.35632444836352306
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.6737466614695792,
+        "opposite_direction_fraction": 0.14309296154637963,
+        "equal_blend_macro_wape_pct": 46.15092183403408,
+        "cancellation_gain_percentage_points": 3.1241222482198463,
+        "gain_vs_better_member_percentage_points": -9.29679343889341
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.8104966813254187,
+        "opposite_direction_fraction": 0.13404989095702183,
+        "equal_blend_macro_wape_pct": 35.563006870951405,
+        "cancellation_gain_percentage_points": 2.1614904129904797,
+        "gain_vs_better_member_percentage_points": 1.2911215241892648
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.7893634978821168,
+        "opposite_direction_fraction": 0.10980939973107794,
+        "equal_blend_macro_wape_pct": 34.16166803796442,
+        "cancellation_gain_percentage_points": 1.542427116276801,
+        "gain_vs_better_member_percentage_points": 0.39239387537735126
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "태양물리잔차_LightGBM"
+        ],
+        "signed_error_correlation": 0.7765895474028882,
+        "opposite_direction_fraction": 0.10844185170231002,
+        "equal_blend_macro_wape_pct": 34.738607773759014,
+        "cancellation_gain_percentage_points": 1.725857634357486,
+        "gain_vs_better_member_percentage_points": 0.013653047067947455
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "전체기상_XGBoost"
+        ],
+        "signed_error_correlation": 0.8250346412169541,
+        "opposite_direction_fraction": 0.09623304108560285,
+        "equal_blend_macro_wape_pct": 33.347513956184194,
+        "cancellation_gain_percentage_points": 1.102249798798649,
+        "gain_vs_better_member_percentage_points": 0.7997527329545306
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "운량변화_XGBoost"
+        ],
+        "signed_error_correlation": 0.9054524863888052,
+        "opposite_direction_fraction": 0.08558076401030919,
+        "equal_blend_macro_wape_pct": 33.63954659053569,
+        "cancellation_gain_percentage_points": 0.8586308372236562,
+        "gain_vs_better_member_percentage_points": 0.6045474441560401
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "온습도_CatBoost"
+        ],
+        "signed_error_correlation": 0.7623714166977837,
+        "opposite_direction_fraction": 0.10970759320336146,
+        "equal_blend_macro_wape_pct": 35.90288690342896,
+        "cancellation_gain_percentage_points": 1.7590720557021156,
+        "gain_vs_better_member_percentage_points": -1.1506260826019954
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "발전소기상_CatBoost"
+        ],
+        "signed_error_correlation": 0.782911470328189,
+        "opposite_direction_fraction": 0.10038222887923726,
+        "equal_blend_macro_wape_pct": 35.406423444595816,
+        "cancellation_gain_percentage_points": 1.4574243939619036,
+        "gain_vs_better_member_percentage_points": -0.6541626237688547
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.7665218673293644,
+        "opposite_direction_fraction": 0.11161574819084524,
+        "equal_blend_macro_wape_pct": 34.838366034529436,
+        "cancellation_gain_percentage_points": 1.7690745265566965,
+        "gain_vs_better_member_percentage_points": -0.08610521370247426
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.908658206737753,
+        "opposite_direction_fraction": 0.08778856822220127,
+        "equal_blend_macro_wape_pct": 34.320415980891795,
+        "cancellation_gain_percentage_points": 0.9358193664348369,
+        "gain_vs_better_member_percentage_points": 0.43184483993516665
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.5975782681350428,
+        "opposite_direction_fraction": 0.14648028851742226,
+        "equal_blend_macro_wape_pct": 44.69554917562794,
+        "cancellation_gain_percentage_points": 3.528561119469126,
+        "gain_vs_better_member_percentage_points": -9.943288354800977
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.8202735708632662,
+        "opposite_direction_fraction": 0.1316606297459009,
+        "equal_blend_macro_wape_pct": 34.50628006023221,
+        "cancellation_gain_percentage_points": 2.167283436552825,
+        "gain_vs_better_member_percentage_points": 0.2459807605947546
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.8782081644771077,
+        "opposite_direction_fraction": 0.10176889934795343,
+        "equal_blend_macro_wape_pct": 33.55288677465507,
+        "cancellation_gain_percentage_points": 1.10027459242929,
+        "gain_vs_better_member_percentage_points": 1.0011751386866976
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "전체기상_XGBoost"
+        ],
+        "signed_error_correlation": 0.9187936546822137,
+        "opposite_direction_fraction": 0.07126333251361633,
+        "equal_blend_macro_wape_pct": 35.46437952623507,
+        "cancellation_gain_percentage_points": 0.6975888160373145,
+        "gain_vs_better_member_percentage_points": -1.3171128370963459
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "운량변화_XGBoost"
+        ],
+        "signed_error_correlation": 0.8207828011413961,
+        "opposite_direction_fraction": 0.09322685168682257,
+        "equal_blend_macro_wape_pct": 34.97010094905946,
+        "cancellation_gain_percentage_points": 1.2402810659894237,
+        "gain_vs_better_member_percentage_points": -0.7260069143677299
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "온습도_CatBoost"
+        ],
+        "signed_error_correlation": 0.949395956475451,
+        "opposite_direction_fraction": 0.0635108542779741,
+        "equal_blend_macro_wape_pct": 38.85224868636282,
+        "cancellation_gain_percentage_points": 0.5219148600577928,
+        "gain_vs_better_member_percentage_points": -0.675578690956776
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "발전소기상_CatBoost"
+        ],
+        "signed_error_correlation": 0.9386628711211104,
+        "opposite_direction_fraction": 0.06455638102254904,
+        "equal_blend_macro_wape_pct": 38.000780784153505,
+        "cancellation_gain_percentage_points": 0.5752716416937587,
+        "gain_vs_better_member_percentage_points": 0.17588921125253876
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.9722847062110374,
+        "opposite_direction_fraction": 0.04428186316106839,
+        "equal_blend_macro_wape_pct": 38.06570540078038,
+        "cancellation_gain_percentage_points": 0.2539397475952998,
+        "gain_vs_better_member_percentage_points": 0.11096459462566344
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.8640300691953396,
+        "opposite_direction_fraction": 0.06805231592529358,
+        "equal_blend_macro_wape_pct": 36.148613580678344,
+        "cancellation_gain_percentage_points": 0.8198263539378303,
+        "gain_vs_better_member_percentage_points": -0.3884037068520314
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.59418016657732,
+        "opposite_direction_fraction": 0.1556909520242042,
+        "equal_blend_macro_wape_pct": 45.98564165189588,
+        "cancellation_gain_percentage_points": 3.95067323049072,
+        "gain_vs_better_member_percentage_points": -7.808971656489838
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.7959457308605328,
+        "opposite_direction_fraction": 0.1348869279886814,
+        "equal_blend_macro_wape_pct": 36.1750199154502,
+        "cancellation_gain_percentage_points": 2.210748168624377,
+        "gain_vs_better_member_percentage_points": 2.0016500799558443
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.7805939492690741,
+        "opposite_direction_fraction": 0.11341369779712063,
+        "equal_blend_macro_wape_pct": 34.721382619909505,
+        "cancellation_gain_percentage_points": 1.643983334464405,
+        "gain_vs_better_member_percentage_points": -0.167320706567736
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "운량변화_XGBoost"
+        ],
+        "signed_error_correlation": 0.8732499879347134,
+        "opposite_direction_fraction": 0.07460175344631723,
+        "equal_blend_macro_wape_pct": 33.524816603878925,
+        "cancellation_gain_percentage_points": 0.6708637580362997,
+        "gain_vs_better_member_percentage_points": 0.6224500852597998
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "온습도_CatBoost"
+        ],
+        "signed_error_correlation": 0.8820695729127933,
+        "opposite_direction_fraction": 0.0759505376361147,
+        "equal_blend_macro_wape_pct": 36.5577393483607,
+        "cancellation_gain_percentage_points": 0.8017225449262588,
+        "gain_vs_better_member_percentage_points": -2.4104726592219734
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "발전소기상_CatBoost"
+        ],
+        "signed_error_correlation": 0.8955704732010011,
+        "opposite_direction_fraction": 0.06093975038648936,
+        "equal_blend_macro_wape_pct": 36.01516909857087,
+        "cancellation_gain_percentage_points": 0.5461816741427372,
+        "gain_vs_better_member_percentage_points": -1.8679024094321477
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.920480800170238,
+        "opposite_direction_fraction": 0.07421221377414425,
+        "equal_blend_macro_wape_pct": 35.5705965435245,
+        "cancellation_gain_percentage_points": 0.7343469517175183,
+        "gain_vs_better_member_percentage_points": -1.423329854385777
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.8732222952115125,
+        "opposite_direction_fraction": 0.06489814284015522,
+        "equal_blend_macro_wape_pct": 34.3270570302355,
+        "cancellation_gain_percentage_points": 0.6266812512470132,
+        "gain_vs_better_member_percentage_points": -0.17979034109677627
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.6383546323205258,
+        "opposite_direction_fraction": 0.15452834719718908,
+        "equal_blend_macro_wape_pct": 44.52590697540324,
+        "cancellation_gain_percentage_points": 3.3957062538497063,
+        "gain_vs_better_member_percentage_points": -10.378640286264513
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.8117498891212646,
+        "opposite_direction_fraction": 0.13417913994978256,
+        "equal_blend_macro_wape_pct": 34.33353837435009,
+        "cancellation_gain_percentage_points": 2.0375280565908205,
+        "gain_vs_better_member_percentage_points": -0.1862716852113664
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.8164610385800477,
+        "opposite_direction_fraction": 0.0984569432823513,
+        "equal_blend_macro_wape_pct": 33.164881277555466,
+        "cancellation_gain_percentage_points": 1.1857830236847833,
+        "gain_vs_better_member_percentage_points": 0.9823854115832589
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "온습도_CatBoost"
+        ],
+        "signed_error_correlation": 0.8036997080893894,
+        "opposite_direction_fraction": 0.09568259619095063,
+        "equal_blend_macro_wape_pct": 36.10773908499703,
+        "cancellation_gain_percentage_points": 1.3001364810664273,
+        "gain_vs_better_member_percentage_points": -1.8636450503053013
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "발전소기상_CatBoost"
+        ],
+        "signed_error_correlation": 0.819685524392966,
+        "opposite_direction_fraction": 0.08623296113843525,
+        "equal_blend_macro_wape_pct": 35.556179104079995,
+        "cancellation_gain_percentage_points": 1.0535853414101182,
+        "gain_vs_better_member_percentage_points": -1.3120850693882673
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.8227362745472072,
+        "opposite_direction_fraction": 0.09641782151275569,
+        "equal_blend_macro_wape_pct": 35.10327032821653,
+        "cancellation_gain_percentage_points": 1.2500868398019949,
+        "gain_vs_better_member_percentage_points": -0.8591762935248042
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.9398850522456093,
+        "opposite_direction_fraction": 0.06672981809822559,
+        "equal_blend_macro_wape_pct": 34.475298527212345,
+        "cancellation_gain_percentage_points": 0.5268534270466751,
+        "gain_vs_better_member_percentage_points": -0.23120449252061803
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.6235648449102867,
+        "opposite_direction_fraction": 0.13667895616748887,
+        "equal_blend_macro_wape_pct": 44.75515220014816,
+        "cancellation_gain_percentage_points": 3.2148747018812927,
+        "gain_vs_better_member_percentage_points": -10.511058165456433
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.857882729941293,
+        "opposite_direction_fraction": 0.1232710064451116,
+        "equal_blend_macro_wape_pct": 34.58368646270692,
+        "cancellation_gain_percentage_points": 1.8357936410104914,
+        "gain_vs_better_member_percentage_points": -0.3395924280151945
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.8750569733171305,
+        "opposite_direction_fraction": 0.10059023086492525,
+        "equal_blend_macro_wape_pct": 33.31107477106641,
+        "cancellation_gain_percentage_points": 1.0880032029503384,
+        "gain_vs_better_member_percentage_points": 0.9330192636253187
+      },
+      {
+        "models": [
+          "온습도_CatBoost",
+          "발전소기상_CatBoost"
+        ],
+        "signed_error_correlation": 0.9753387574603288,
+        "opposite_direction_fraction": 0.05568596065331491,
+        "equal_blend_macro_wape_pct": 39.427655840793754,
+        "cancellation_gain_percentage_points": 0.3458901360680833,
+        "gain_vs_better_member_percentage_points": -0.45222098450526005
+      },
+      {
+        "models": [
+          "온습도_CatBoost",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.9280489696409832,
+        "opposite_direction_fraction": 0.0699417329260639,
+        "equal_blend_macro_wape_pct": 38.898652512239366,
+        "cancellation_gain_percentage_points": 0.6184861871508907,
+        "gain_vs_better_member_percentage_points": -0.436032210894048
+      },
+      {
+        "models": [
+          "온습도_CatBoost",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.8502289848095563,
+        "opposite_direction_fraction": 0.07368780456395121,
+        "equal_blend_macro_wape_pct": 37.30046172196802,
+        "cancellation_gain_percentage_points": 0.8654717636627229,
+        "gain_vs_better_member_percentage_points": -1.5402518481417076
+      },
+      {
+        "models": [
+          "온습도_CatBoost",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.5771633025555608,
+        "opposite_direction_fraction": 0.15523977948681492,
+        "equal_blend_macro_wape_pct": 46.93896663929908,
+        "cancellation_gain_percentage_points": 4.194841794102089,
+        "gain_vs_better_member_percentage_points": -6.367309541863904
+      },
+      {
+        "models": [
+          "온습도_CatBoost",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.788276941558881,
+        "opposite_direction_fraction": 0.13509726249787718,
+        "equal_blend_macro_wape_pct": 37.310641441031855,
+        "cancellation_gain_percentage_points": 2.2726201940572843,
+        "gain_vs_better_member_percentage_points": 1.2842247317112552
+      },
+      {
+        "models": [
+          "온습도_CatBoost",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.7479173738819628,
+        "opposite_direction_fraction": 0.11487027688612009,
+        "equal_blend_macro_wape_pct": 35.80709401296388,
+        "cancellation_gain_percentage_points": 1.7557654924245991,
+        "gain_vs_better_member_percentage_points": -1.2530320996221107
+      },
+      {
+        "models": [
+          "발전소기상_CatBoost",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.9142701194730926,
+        "opposite_direction_fraction": 0.07278810549349742,
+        "equal_blend_macro_wape_pct": 37.99617053217646,
+        "cancellation_gain_percentage_points": 0.7228570466404516,
+        "gain_vs_better_member_percentage_points": 0.46644976916886094
+      },
+      {
+        "models": [
+          "발전소기상_CatBoost",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.8621938698168173,
+        "opposite_direction_fraction": 0.06847157750637359,
+        "equal_blend_macro_wape_pct": 36.68436691076532,
+        "cancellation_gain_percentage_points": 0.6834554542920812,
+        "gain_vs_better_member_percentage_points": -0.9241570369390075
+      },
+      {
+        "models": [
+          "발전소기상_CatBoost",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.5674954248533408,
+        "opposite_direction_fraction": 0.1600947568168545,
+        "equal_blend_macro_wape_pct": 46.04373090322535,
+        "cancellation_gain_percentage_points": 4.291966409602477,
+        "gain_vs_better_member_percentage_points": -7.068296046936858
+      },
+      {
+        "models": [
+          "발전소기상_CatBoost",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.7745840520272316,
+        "opposite_direction_fraction": 0.13788036692835237,
+        "equal_blend_macro_wape_pct": 36.45161781811544,
+        "cancellation_gain_percentage_points": 2.3335326964003587,
+        "gain_vs_better_member_percentage_points": 2.143248354627673
+      },
+      {
+        "models": [
+          "발전소기상_CatBoost",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.7557378791225232,
+        "opposite_direction_fraction": 0.1064719920542821,
+        "equal_blend_macro_wape_pct": 35.228205081540466,
+        "cancellation_gain_percentage_points": 1.5365433032746678,
+        "gain_vs_better_member_percentage_points": -0.6741431681986967
+      },
+      {
+        "models": [
+          "태양물리_HistGBR",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.8577897223447519,
+        "opposite_direction_fraction": 0.0734339459175155,
+        "equal_blend_macro_wape_pct": 36.245198260591906,
+        "cancellation_gain_percentage_points": 0.8662168269939097,
+        "gain_vs_better_member_percentage_points": -0.4849883867655933
+      },
+      {
+        "models": [
+          "태양물리_HistGBR",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.6413623131994125,
+        "opposite_direction_fraction": 0.15231276008584743,
+        "equal_blend_macro_wape_pct": 46.51036518926073,
+        "cancellation_gain_percentage_points": 3.568924846095517,
+        "gain_vs_better_member_percentage_points": -8.047744887915414
+      },
+      {
+        "models": [
+          "태양물리_HistGBR",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.7991048180104872,
+        "opposite_direction_fraction": 0.1349304764152244,
+        "equal_blend_macro_wape_pct": 36.33801153598951,
+        "cancellation_gain_percentage_points": 2.19073170105471,
+        "gain_vs_better_member_percentage_points": 2.1246087653558092
+      },
+      {
+        "models": [
+          "태양물리_HistGBR",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.7664608895331122,
+        "opposite_direction_fraction": 0.11514655822534328,
+        "equal_blend_macro_wape_pct": 34.78958140598682,
+        "cancellation_gain_percentage_points": 1.7187597013567202,
+        "gain_vs_better_member_percentage_points": -0.23551949264505367
+      },
+      {
+        "models": [
+          "구름레짐_ExtraTrees",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.6560725654904153,
+        "opposite_direction_fraction": 0.13348500634129568,
+        "equal_blend_macro_wape_pct": 45.76697365240038,
+        "cancellation_gain_percentage_points": 2.9611111691963563,
+        "gain_vs_better_member_percentage_points": -10.006763778574069
+      },
+      {
+        "models": [
+          "구름레짐_ExtraTrees",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.8375072563032557,
+        "opposite_direction_fraction": 0.13074623636812585,
+        "equal_blend_macro_wape_pct": 35.038831969337906,
+        "cancellation_gain_percentage_points": 2.138706053946804,
+        "gain_vs_better_member_percentage_points": 0.7213779044884063
+      },
+      {
+        "models": [
+          "구름레짐_ExtraTrees",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.8650312043199037,
+        "opposite_direction_fraction": 0.1028059181778524,
+        "equal_blend_macro_wape_pct": 33.94345325812239,
+        "cancellation_gain_percentage_points": 1.2136826354616548,
+        "gain_vs_better_member_percentage_points": 0.6106086552193801
+      },
+      {
+        "models": [
+          "태양주기_Ridge",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.5412127217930014,
+        "opposite_direction_fraction": 0.16719315900572398,
+        "equal_blend_macro_wape_pct": 44.88001970786581,
+        "cancellation_gain_percentage_points": 5.265393263189322,
+        "gain_vs_better_member_percentage_points": -6.285153535122703
+      },
+      {
+        "models": [
+          "태양주기_Ridge",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.5949792775665559,
+        "opposite_direction_fraction": 0.1564220126848245,
+        "equal_blend_macro_wape_pct": 44.63930912007708,
+        "cancellation_gain_percentage_points": 3.48570172127739,
+        "gain_vs_better_member_percentage_points": -10.08524720673531
+      },
+      {
+        "models": [
+          "온도일사_MLP",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.824566368009956,
+        "opposite_direction_fraction": 0.13231291077251747,
+        "equal_blend_macro_wape_pct": 34.593365799959386,
+        "cancellation_gain_percentage_points": 1.981098243083057,
+        "gain_vs_better_member_percentage_points": -0.03930388661761697
+      }
+    ]
+  },
+  "2026": {
+    "defined_plants": 46,
+    "zero_energy_plants_excluded": 1,
+    "sign_convention": "prediction - actual; positive=overprediction",
+    "models": {
+      "운량태양_LightGBM": {
+        "signed_bias_pct": -9.016822015803633,
+        "overprediction_pct": 15.352140077526865,
+        "underprediction_pct": 24.368962093330428,
+        "macro_wape_pct": 39.7211021708573
+      },
+      "예보변화_LightGBM": {
+        "signed_bias_pct": -0.48294773875243724,
+        "overprediction_pct": 15.467157667296439,
+        "underprediction_pct": 15.950105406048893,
+        "macro_wape_pct": 31.41726307334533
+      },
+      "태양물리잔차_LightGBM": {
+        "signed_bias_pct": 5.302096527193709,
+        "overprediction_pct": 21.10264799957207,
+        "underprediction_pct": 15.80055147237838,
+        "macro_wape_pct": 36.903199471950444
+      },
+      "전체기상_XGBoost": {
+        "signed_bias_pct": -6.426540305965343,
+        "overprediction_pct": 15.289938697389143,
+        "underprediction_pct": 21.71647900335445,
+        "macro_wape_pct": 37.0064177007436
+      },
+      "운량변화_XGBoost": {
+        "signed_bias_pct": 0.23722080860625466,
+        "overprediction_pct": 17.001835690256524,
+        "underprediction_pct": 16.764614881650264,
+        "macro_wape_pct": 33.766450571906795
+      },
+      "온습도_CatBoost": {
+        "signed_bias_pct": 1.9428780684899494,
+        "overprediction_pct": 19.21931201712055,
+        "underprediction_pct": 17.27643394863063,
+        "macro_wape_pct": 36.49574596575118
+      },
+      "발전소기상_CatBoost": {
+        "signed_bias_pct": 2.9629419305914655,
+        "overprediction_pct": 19.39987148400834,
+        "underprediction_pct": 16.436929553416864,
+        "macro_wape_pct": 35.8368010374252
+      },
+      "태양물리_HistGBR": {
+        "signed_bias_pct": 3.3914492516364545,
+        "overprediction_pct": 21.120410073071568,
+        "underprediction_pct": 17.728960821435138,
+        "macro_wape_pct": 38.849370894506706
+      },
+      "구름레짐_ExtraTrees": {
+        "signed_bias_pct": 0.25503693482167383,
+        "overprediction_pct": 16.638946372889162,
+        "underprediction_pct": 16.383909438067494,
+        "macro_wape_pct": 33.022855810956656
+      },
+      "태양주기_Ridge": {
+        "signed_bias_pct": -38.119096051290825,
+        "overprediction_pct": 15.264563923086477,
+        "underprediction_pct": 53.383659974377636,
+        "macro_wape_pct": 68.6482238974641
+      },
+      "온도일사_MLP": {
+        "signed_bias_pct": 2.5838312380449815,
+        "overprediction_pct": 19.069926817165236,
+        "underprediction_pct": 16.486095579120292,
+        "macro_wape_pct": 35.55602239628553
+      },
+      "발전소개별_LightGBM": {
+        "signed_bias_pct": -3.1662161710465804,
+        "overprediction_pct": 14.434915157330686,
+        "underprediction_pct": 17.601131328377285,
+        "macro_wape_pct": 32.03604648570798
+      }
+    },
+    "pairs": [
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "예보변화_LightGBM"
+        ],
+        "signed_error_correlation": 0.7791426268678806,
+        "opposite_direction_fraction": 0.1074665319503301,
+        "equal_blend_macro_wape_pct": 33.9945139614327,
+        "cancellation_gain_percentage_points": 1.57466866066861,
+        "gain_vs_better_member_percentage_points": -2.57725088808737
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "태양물리잔차_LightGBM"
+        ],
+        "signed_error_correlation": 0.8276174265620281,
+        "opposite_direction_fraction": 0.08532247184728682,
+        "equal_blend_macro_wape_pct": 36.79348210483351,
+        "cancellation_gain_percentage_points": 1.518668716570365,
+        "gain_vs_better_member_percentage_points": 0.1097173671169358
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "전체기상_XGBoost"
+        ],
+        "signed_error_correlation": 0.8885442726220423,
+        "opposite_direction_fraction": 0.07654848643543002,
+        "equal_blend_macro_wape_pct": 37.29292366655038,
+        "cancellation_gain_percentage_points": 1.070836269250064,
+        "gain_vs_better_member_percentage_points": -0.2865059658067821
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "운량변화_XGBoost"
+        ],
+        "signed_error_correlation": 0.8490006454777115,
+        "opposite_direction_fraction": 0.0887618202306989,
+        "equal_blend_macro_wape_pct": 35.59435921046439,
+        "cancellation_gain_percentage_points": 1.149417160917654,
+        "gain_vs_better_member_percentage_points": -1.8279086385575951
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "온습도_CatBoost"
+        ],
+        "signed_error_correlation": 0.844505884785022,
+        "opposite_direction_fraction": 0.08827957813146459,
+        "equal_blend_macro_wape_pct": 36.737332596997994,
+        "cancellation_gain_percentage_points": 1.3710914713062405,
+        "gain_vs_better_member_percentage_points": -0.24158663124681112
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "발전소기상_CatBoost"
+        ],
+        "signed_error_correlation": 0.8195700140119435,
+        "opposite_direction_fraction": 0.08862850584416433,
+        "equal_blend_macro_wape_pct": 36.22492255597261,
+        "cancellation_gain_percentage_points": 1.554029048168637,
+        "gain_vs_better_member_percentage_points": -0.3881215185474147
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.8232248784022153,
+        "opposite_direction_fraction": 0.08669671540436277,
+        "equal_blend_macro_wape_pct": 37.74997353628324,
+        "cancellation_gain_percentage_points": 1.5352629963987563,
+        "gain_vs_better_member_percentage_points": 1.099397358223463
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.8342122307447218,
+        "opposite_direction_fraction": 0.07433191487086721,
+        "equal_blend_macro_wape_pct": 35.28576192989962,
+        "cancellation_gain_percentage_points": 1.0862170610073552,
+        "gain_vs_better_member_percentage_points": -2.262906118942965
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.6544891641902248,
+        "opposite_direction_fraction": 0.14757253901001297,
+        "equal_blend_macro_wape_pct": 50.76126847156357,
+        "cancellation_gain_percentage_points": 3.4233945625971263,
+        "gain_vs_better_member_percentage_points": -11.040166300706268
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.7589687649659504,
+        "opposite_direction_fraction": 0.1339944156389802,
+        "equal_blend_macro_wape_pct": 35.21828877515468,
+        "cancellation_gain_percentage_points": 2.4202735084167317,
+        "gain_vs_better_member_percentage_points": 0.3377336211308446
+      },
+      {
+        "models": [
+          "운량태양_LightGBM",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.7304784380422106,
+        "opposite_direction_fraction": 0.11278987135573881,
+        "equal_blend_macro_wape_pct": 34.050855092798194,
+        "cancellation_gain_percentage_points": 1.827719235484443,
+        "gain_vs_better_member_percentage_points": -2.0148086070902167
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "태양물리잔차_LightGBM"
+        ],
+        "signed_error_correlation": 0.7948538605822427,
+        "opposite_direction_fraction": 0.10950130025155086,
+        "equal_blend_macro_wape_pct": 32.48688614316209,
+        "cancellation_gain_percentage_points": 1.6733451294858037,
+        "gain_vs_better_member_percentage_points": -1.0696230698167568
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "전체기상_XGBoost"
+        ],
+        "signed_error_correlation": 0.8145721008855399,
+        "opposite_direction_fraction": 0.10033863668166071,
+        "equal_blend_macro_wape_pct": 32.96023661146948,
+        "cancellation_gain_percentage_points": 1.2516037755749776,
+        "gain_vs_better_member_percentage_points": -1.5429735381241514
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "운량변화_XGBoost"
+        ],
+        "signed_error_correlation": 0.8923717066160349,
+        "opposite_direction_fraction": 0.08831129297753187,
+        "equal_blend_macro_wape_pct": 31.728895746271313,
+        "cancellation_gain_percentage_points": 0.8629610763547513,
+        "gain_vs_better_member_percentage_points": -0.31163267292598107
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "온습도_CatBoost"
+        ],
+        "signed_error_correlation": 0.814660797621848,
+        "opposite_direction_fraction": 0.10636717790675557,
+        "equal_blend_macro_wape_pct": 32.44771565741083,
+        "cancellation_gain_percentage_points": 1.508788862137428,
+        "gain_vs_better_member_percentage_points": -1.0304525840655003
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "발전소기상_CatBoost"
+        ],
+        "signed_error_correlation": 0.8167545788806373,
+        "opposite_direction_fraction": 0.10130158774516124,
+        "equal_blend_macro_wape_pct": 32.19839619473096,
+        "cancellation_gain_percentage_points": 1.4286358606543037,
+        "gain_vs_better_member_percentage_points": -0.7811331213856292
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.7669220327105402,
+        "opposite_direction_fraction": 0.11538028311841929,
+        "equal_blend_macro_wape_pct": 33.25896914946785,
+        "cancellation_gain_percentage_points": 1.8743478344581677,
+        "gain_vs_better_member_percentage_points": -1.8417060761225201
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.9102956275138335,
+        "opposite_direction_fraction": 0.08513803189924654,
+        "equal_blend_macro_wape_pct": 31.372666811688806,
+        "cancellation_gain_percentage_points": 0.8473926304621904,
+        "gain_vs_better_member_percentage_points": 0.04459626165652608
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.5353946990798676,
+        "opposite_direction_fraction": 0.15089951194762002,
+        "equal_blend_macro_wape_pct": 46.32721361176294,
+        "cancellation_gain_percentage_points": 3.7055298736417774,
+        "gain_vs_better_member_percentage_points": -14.909950538417611
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.8428802393229559,
+        "opposite_direction_fraction": 0.11835015401040493,
+        "equal_blend_macro_wape_pct": 31.911319830227537,
+        "cancellation_gain_percentage_points": 1.5753229045878892,
+        "gain_vs_better_member_percentage_points": -0.4940567568822054
+      },
+      {
+        "models": [
+          "예보변화_LightGBM",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.8942298469569031,
+        "opposite_direction_fraction": 0.10004849832474594,
+        "equal_blend_macro_wape_pct": 30.750719040030454,
+        "cancellation_gain_percentage_points": 0.9759357394961976,
+        "gain_vs_better_member_percentage_points": 0.666544033314878
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "전체기상_XGBoost"
+        ],
+        "signed_error_correlation": 0.7966854497830687,
+        "opposite_direction_fraction": 0.08685838967254354,
+        "equal_blend_macro_wape_pct": 35.387631904462445,
+        "cancellation_gain_percentage_points": 1.5671766818845745,
+        "gain_vs_better_member_percentage_points": 1.5155675674879987
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "운량변화_XGBoost"
+        ],
+        "signed_error_correlation": 0.8110674583707065,
+        "opposite_direction_fraction": 0.09636615711321594,
+        "equal_blend_macro_wape_pct": 33.98677479700016,
+        "cancellation_gain_percentage_points": 1.3480502249284598,
+        "gain_vs_better_member_percentage_points": -0.22032422509336413
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "온습도_CatBoost"
+        ],
+        "signed_error_correlation": 0.9112314662245068,
+        "opposite_direction_fraction": 0.07572308933387092,
+        "equal_blend_macro_wape_pct": 35.8384415607785,
+        "cancellation_gain_percentage_points": 0.8610311580723118,
+        "gain_vs_better_member_percentage_points": 0.6573044049726846
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "발전소기상_CatBoost"
+        ],
+        "signed_error_correlation": 0.8779401143754096,
+        "opposite_direction_fraction": 0.0717314474640112,
+        "equal_blend_macro_wape_pct": 35.36646315563916,
+        "cancellation_gain_percentage_points": 1.0035370990486625,
+        "gain_vs_better_member_percentage_points": 0.47033788178603686
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.9641729473061552,
+        "opposite_direction_fraction": 0.055445130584964246,
+        "equal_blend_macro_wape_pct": 37.39526370245907,
+        "cancellation_gain_percentage_points": 0.4810214807695057,
+        "gain_vs_better_member_percentage_points": -0.4920642305086247
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.8728367545836221,
+        "opposite_direction_fraction": 0.06982406869916438,
+        "equal_blend_macro_wape_pct": 34.05731240205162,
+        "cancellation_gain_percentage_points": 0.9057152394019274,
+        "gain_vs_better_member_percentage_points": -1.0344565910949655
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.47256554095275427,
+        "opposite_direction_fraction": 0.1758806432349052,
+        "equal_blend_macro_wape_pct": 47.49641583823197,
+        "cancellation_gain_percentage_points": 5.279295846475312,
+        "gain_vs_better_member_percentage_points": -10.593216366281524
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.756214822341069,
+        "opposite_direction_fraction": 0.1395627434000803,
+        "equal_blend_macro_wape_pct": 33.71514664866426,
+        "cancellation_gain_percentage_points": 2.5144642854537267,
+        "gain_vs_better_member_percentage_points": 1.8408757476212685
+      },
+      {
+        "models": [
+          "태양물리잔차_LightGBM",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.7346587596159551,
+        "opposite_direction_fraction": 0.12154470961569544,
+        "equal_blend_macro_wape_pct": 32.43318137676829,
+        "cancellation_gain_percentage_points": 2.0364416020609175,
+        "gain_vs_better_member_percentage_points": -0.3971348910603112
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "운량변화_XGBoost"
+        ],
+        "signed_error_correlation": 0.9109661303625578,
+        "opposite_direction_fraction": 0.07264499891837661,
+        "equal_blend_macro_wape_pct": 34.776723178213516,
+        "cancellation_gain_percentage_points": 0.6097109581116755,
+        "gain_vs_better_member_percentage_points": -1.0102726063067209
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "온습도_CatBoost"
+        ],
+        "signed_error_correlation": 0.8295359214424818,
+        "opposite_direction_fraction": 0.08985836539354122,
+        "equal_blend_macro_wape_pct": 35.39094788122121,
+        "cancellation_gain_percentage_points": 1.3601339520261768,
+        "gain_vs_better_member_percentage_points": 1.1047980845299747
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "발전소기상_CatBoost"
+        ],
+        "signed_error_correlation": 0.8337079955146279,
+        "opposite_direction_fraction": 0.08132113810029773,
+        "equal_blend_macro_wape_pct": 35.13139836922956,
+        "cancellation_gain_percentage_points": 1.290210999854835,
+        "gain_vs_better_member_percentage_points": 0.7054026681956387
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.7950760228895041,
+        "opposite_direction_fraction": 0.08665194805402843,
+        "equal_blend_macro_wape_pct": 36.44489357474859,
+        "cancellation_gain_percentage_points": 1.4830007228765596,
+        "gain_vs_better_member_percentage_points": 0.5615241259950068
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.8508045007547301,
+        "opposite_direction_fraction": 0.06920544026205527,
+        "equal_blend_macro_wape_pct": 34.097623949570306,
+        "cancellation_gain_percentage_points": 0.9170128062798211,
+        "gain_vs_better_member_percentage_points": -1.0747681386136492
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.6010133717396212,
+        "opposite_direction_fraction": 0.16122712840070264,
+        "equal_blend_macro_wape_pct": 48.66908174462223,
+        "cancellation_gain_percentage_points": 4.158239054481616,
+        "gain_vs_better_member_percentage_points": -11.662664043878635
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.7749240341328031,
+        "opposite_direction_fraction": 0.13274523185184145,
+        "equal_blend_macro_wape_pct": 34.153397554871326,
+        "cancellation_gain_percentage_points": 2.127822493643233,
+        "gain_vs_better_member_percentage_points": 1.4026248414142017
+      },
+      {
+        "models": [
+          "전체기상_XGBoost",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.7960848980491834,
+        "opposite_direction_fraction": 0.10814112367077405,
+        "equal_blend_macro_wape_pct": 33.0430589440988,
+        "cancellation_gain_percentage_points": 1.4781731491269823,
+        "gain_vs_better_member_percentage_points": -1.0070124583908253
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "온습도_CatBoost"
+        ],
+        "signed_error_correlation": 0.8427518286514643,
+        "opposite_direction_fraction": 0.09344891805340841,
+        "equal_blend_macro_wape_pct": 34.01970813063657,
+        "cancellation_gain_percentage_points": 1.111390138192414,
+        "gain_vs_better_member_percentage_points": -0.2532575587297785
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "발전소기상_CatBoost"
+        ],
+        "signed_error_correlation": 0.8456951404410374,
+        "opposite_direction_fraction": 0.09081746484943341,
+        "equal_blend_macro_wape_pct": 33.69637988506493,
+        "cancellation_gain_percentage_points": 1.1052459196010667,
+        "gain_vs_better_member_percentage_points": 0.07007068684186635
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.8046183565745639,
+        "opposite_direction_fraction": 0.09640843308880968,
+        "equal_blend_macro_wape_pct": 34.996973370882905,
+        "cancellation_gain_percentage_points": 1.310937362323844,
+        "gain_vs_better_member_percentage_points": -1.2305227989761107
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.920983012764903,
+        "opposite_direction_fraction": 0.06970467277128409,
+        "equal_blend_macro_wape_pct": 32.825774941938086,
+        "cancellation_gain_percentage_points": 0.5688782494936373,
+        "gain_vs_better_member_percentage_points": 0.19708086901857058
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.5751071619029114,
+        "opposite_direction_fraction": 0.13692799782860143,
+        "equal_blend_macro_wape_pct": 47.47701077435767,
+        "cancellation_gain_percentage_points": 3.7303264603277766,
+        "gain_vs_better_member_percentage_points": -13.710560202450878
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.8461558536228782,
+        "opposite_direction_fraction": 0.11444276769922042,
+        "equal_blend_macro_wape_pct": 33.1130255051337,
+        "cancellation_gain_percentage_points": 1.548210978962461,
+        "gain_vs_better_member_percentage_points": 0.6534250667730959
+      },
+      {
+        "models": [
+          "운량변화_XGBoost",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.8646203497776674,
+        "opposite_direction_fraction": 0.10562446066279783,
+        "equal_blend_macro_wape_pct": 31.7629126078461,
+        "cancellation_gain_percentage_points": 1.138335920961281,
+        "gain_vs_better_member_percentage_points": 0.27313387786187704
+      },
+      {
+        "models": [
+          "온습도_CatBoost",
+          "발전소기상_CatBoost"
+        ],
+        "signed_error_correlation": 0.9615463299836634,
+        "opposite_direction_fraction": 0.06821251547671581,
+        "equal_blend_macro_wape_pct": 35.71448296002346,
+        "cancellation_gain_percentage_points": 0.45179054156472276,
+        "gain_vs_better_member_percentage_points": 0.1223180774017365
+      },
+      {
+        "models": [
+          "온습도_CatBoost",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.8984761699839721,
+        "opposite_direction_fraction": 0.08430822409692684,
+        "equal_blend_macro_wape_pct": 36.631384321334146,
+        "cancellation_gain_percentage_points": 1.0411741087948012,
+        "gain_vs_better_member_percentage_points": -0.13563835558296233
+      },
+      {
+        "models": [
+          "온습도_CatBoost",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.8933603122025672,
+        "opposite_direction_fraction": 0.07639083308696905,
+        "equal_blend_macro_wape_pct": 33.96802384170011,
+        "cancellation_gain_percentage_points": 0.7912770466538099,
+        "gain_vs_better_member_percentage_points": -0.9451680307434529
+      },
+      {
+        "models": [
+          "온습도_CatBoost",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.49539216847710504,
+        "opposite_direction_fraction": 0.16649448985202153,
+        "equal_blend_macro_wape_pct": 47.527409640913,
+        "cancellation_gain_percentage_points": 5.044575290694642,
+        "gain_vs_better_member_percentage_points": -11.031663675161816
+      },
+      {
+        "models": [
+          "온습도_CatBoost",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.7966180572357879,
+        "opposite_direction_fraction": 0.1310369732457183,
+        "equal_blend_macro_wape_pct": 33.92433825464698,
+        "cancellation_gain_percentage_points": 2.101545926371373,
+        "gain_vs_better_member_percentage_points": 1.6316841416385444
+      },
+      {
+        "models": [
+          "온습도_CatBoost",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.8007801767814722,
+        "opposite_direction_fraction": 0.11646697230929073,
+        "equal_blend_macro_wape_pct": 32.663065124062655,
+        "cancellation_gain_percentage_points": 1.6028311016669183,
+        "gain_vs_better_member_percentage_points": -0.6270186383546772
+      },
+      {
+        "models": [
+          "발전소기상_CatBoost",
+          "태양물리_HistGBR"
+        ],
+        "signed_error_correlation": 0.8644223172750392,
+        "opposite_direction_fraction": 0.08524724546068776,
+        "equal_blend_macro_wape_pct": 36.10720001512582,
+        "cancellation_gain_percentage_points": 1.235885950840132,
+        "gain_vs_better_member_percentage_points": -0.2703989777006228
+      },
+      {
+        "models": [
+          "발전소기상_CatBoost",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.8986362851652308,
+        "opposite_direction_fraction": 0.07461791491003059,
+        "equal_blend_macro_wape_pct": 33.68942296572261,
+        "cancellation_gain_percentage_points": 0.7404054584683128,
+        "gain_vs_better_member_percentage_points": -0.6665671547659571
+      },
+      {
+        "models": [
+          "발전소기상_CatBoost",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.45692531272736975,
+        "opposite_direction_fraction": 0.17990904606027328,
+        "equal_blend_macro_wape_pct": 46.65013423454376,
+        "cancellation_gain_percentage_points": 5.59237823290088,
+        "gain_vs_better_member_percentage_points": -10.813333197118567
+      },
+      {
+        "models": [
+          "발전소기상_CatBoost",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.7768378252857605,
+        "opposite_direction_fraction": 0.13356164868599635,
+        "equal_blend_macro_wape_pct": 33.51084990830449,
+        "cancellation_gain_percentage_points": 2.185561808550868,
+        "gain_vs_better_member_percentage_points": 2.0451724879810342
+      },
+      {
+        "models": [
+          "발전소기상_CatBoost",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.8172754596108819,
+        "opposite_direction_fraction": 0.10886768831479494,
+        "equal_blend_macro_wape_pct": 32.4861729346643,
+        "cancellation_gain_percentage_points": 1.450250826902283,
+        "gain_vs_better_member_percentage_points": -0.4501264489563255
+      },
+      {
+        "models": [
+          "태양물리_HistGBR",
+          "구름레짐_ExtraTrees"
+        ],
+        "signed_error_correlation": 0.8622027882250546,
+        "opposite_direction_fraction": 0.0738522279897555,
+        "equal_blend_macro_wape_pct": 34.96040092867385,
+        "cancellation_gain_percentage_points": 0.9757124240578285,
+        "gain_vs_better_member_percentage_points": -1.9375451177171925
+      },
+      {
+        "models": [
+          "태양물리_HistGBR",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.5342538148319643,
+        "opposite_direction_fraction": 0.163018882121686,
+        "equal_blend_macro_wape_pct": 49.02690319717537,
+        "cancellation_gain_percentage_points": 4.721894198810034,
+        "gain_vs_better_member_percentage_points": -10.177532302668666
+      },
+      {
+        "models": [
+          "태양물리_HistGBR",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.7502080291013096,
+        "opposite_direction_fraction": 0.13836933165336912,
+        "equal_blend_macro_wape_pct": 34.72647374936025,
+        "cancellation_gain_percentage_points": 2.4762228960358623,
+        "gain_vs_better_member_percentage_points": 0.8295486469252751
+      },
+      {
+        "models": [
+          "태양물리_HistGBR",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.7161966765300856,
+        "opposite_direction_fraction": 0.12340280339867746,
+        "equal_blend_macro_wape_pct": 33.34644971987903,
+        "cancellation_gain_percentage_points": 2.096258970228304,
+        "gain_vs_better_member_percentage_points": -1.310403234171055
+      },
+      {
+        "models": [
+          "구름레짐_ExtraTrees",
+          "태양주기_Ridge"
+        ],
+        "signed_error_correlation": 0.5906496400870692,
+        "opposite_direction_fraction": 0.14450306412939037,
+        "equal_blend_macro_wape_pct": 47.282572545568435,
+        "cancellation_gain_percentage_points": 3.552967308641952,
+        "gain_vs_better_member_percentage_points": -14.259716734611779
+      },
+      {
+        "models": [
+          "구름레짐_ExtraTrees",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.8386078985858341,
+        "opposite_direction_fraction": 0.12275800679278873,
+        "equal_blend_macro_wape_pct": 32.55033565620932,
+        "cancellation_gain_percentage_points": 1.7391034474117717,
+        "gain_vs_better_member_percentage_points": 0.4725201547473361
+      },
+      {
+        "models": [
+          "구름레짐_ExtraTrees",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.8774730647901985,
+        "opposite_direction_fraction": 0.10419963929113635,
+        "equal_blend_macro_wape_pct": 31.4025129902726,
+        "cancellation_gain_percentage_points": 1.1269381580597149,
+        "gain_vs_better_member_percentage_points": 0.6335334954353762
+      },
+      {
+        "models": [
+          "태양주기_Ridge",
+          "온도일사_MLP"
+        ],
+        "signed_error_correlation": 0.5163488793041671,
+        "opposite_direction_fraction": 0.1594106746832989,
+        "equal_blend_macro_wape_pct": 47.35203767487844,
+        "cancellation_gain_percentage_points": 4.750085471996374,
+        "gain_vs_better_member_percentage_points": -11.796015278592911
+      },
+      {
+        "models": [
+          "태양주기_Ridge",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.5041995923576296,
+        "opposite_direction_fraction": 0.1653820497462312,
+        "equal_blend_macro_wape_pct": 46.35273874023505,
+        "cancellation_gain_percentage_points": 3.989396451350985,
+        "gain_vs_better_member_percentage_points": -14.31669225452707
+      },
+      {
+        "models": [
+          "온도일사_MLP",
+          "발전소개별_LightGBM"
+        ],
+        "signed_error_correlation": 0.8462704128420655,
+        "opposite_direction_fraction": 0.12289896157519088,
+        "equal_blend_macro_wape_pct": 32.28121784056464,
+        "cancellation_gain_percentage_points": 1.5148166004321006,
+        "gain_vs_better_member_percentage_points": -0.24517135485666586
+      }
+    ]
+  }
+}

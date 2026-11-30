@@ -271,10 +271,11 @@ def main():
                "계절중앙값_기준": report["baselines"]["seasonal_median"],
                "동일비중_평균": report["baselines"]["equal_mean"]}
     ordered = sorted(metrics, key=lambda n: metrics[n]["macro_plant_wape_pct"], reverse=True)
-    fig, ax = plt.subplots(figsize=(12, 8), layout="constrained")
+    fig, ax = plt.subplots(figsize=(12, max(8,.42*len(metrics))), layout="constrained")
     bars = ax.barh(ordered, [metrics[n]["macro_plant_wape_pct"] for n in ordered],
                    color=["#d97732" if n.startswith("Ver") else "#2874a6" for n in ordered])
     ax.bar_label(bars, fmt="%.2f%%", padding=3)
+    ax.margins(x=.15)
     ax.set_xlabel("발전소별 WAPE의 동일 비중 평균 (%) — 낮을수록 좋음")
     ax.set_title("사계절을 포함한 2026년 1~10월 과거 전용 교차검증")
     fig.savefig(dest / "model_comparison.png", dpi=180)
