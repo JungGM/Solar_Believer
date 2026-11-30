@@ -6,7 +6,7 @@ import json
 import math
 import os
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated
 
 import numpy as np
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
@@ -75,6 +75,13 @@ def normalized_weights(definition, values):
 
 def fixed_metrics(definition, values):
     weights = normalized_weights(definition, values)
+    if definition.get("evaluation_protocol") == "chronological_cv_v1":
+        from .model_cv_evaluation import fixed_preview
+        return weights, fixed_preview(definition, weights, data_directory())
+    if definition.get("supports_weight_preview") is False:
+        return weights, {scope: {"rows": 0, "normalized_mae": None, "normalized_rmse": None,
+                                "wape": None, "wape_plants": 0, "per_plant": {}}
+                         for scope in definition["metrics"]}
     manifest, arrays = experiment()
     template = next((m for m in manifest["models"] if m["evaluation_key"] == definition["evaluation_key"]), None)
     if template is None or [e["id"] for e in template["experts"]] != list(weights):
@@ -109,7 +116,7 @@ def lock_catalog(session):
 class PreviewRequest(BaseModel):
     model_id: str = Field(min_length=1, max_length=100)
     weights: dict[str, float] = Field(min_length=1, max_length=128)
-    scope: Literal["day", "all"] = "day"
+    scope: str = Field(default="day", min_length=1, max_length=40)
 
 
 class CreateRequest(BaseModel):
@@ -128,7 +135,7 @@ def with_fixed_weights(definition, values):
     definition = deepcopy(definition)
     definition.update(weighting_mode="fixed", metrics=metrics)
     for expert in definition["experts"]:
-        expert["weight"] = {scope: weights[expert["id"]] for scope in ("day", "all")}
+        expert["weight"] = {scope: weights[expert["id"]] for scope in definition["metrics"]}
     definition["updated_at"] = datetime.now(timezone.utc).isoformat()
     return definition
 
