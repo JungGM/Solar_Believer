@@ -56,6 +56,7 @@ def main():
     f = f[~f.scope_id.isin(excluded)].reset_index(drop=True)
     score_mask, cohort = evaluation_cohort(f)
     save_json(dest / "evaluation_cohort.json", cohort)
+    shutil.copy2(out / "snapshot/snapshot.json",dest / "input_snapshot_manifest.json")
     contracts, capacity_audit = capacity_contract_audit(f.scope_id, out / "capacity_contracts.json")
     save_json(dest / "capacity_unit_audit.json", capacity_audit)
     metric_note = ("WAPE는 실제 발전량 대비 오차이며 논문별 범위/용량 정규화 NMAE와 다르다. "
@@ -317,6 +318,7 @@ def main():
         acceptance={v: m["passes_6pct"] for v, m in capacity_scores.items()},
         wape_6pct_diagnostic={v: m["passes_macro_6pct"] for v, m in report["final_models"].items()}))
     presentation = ["# 발표용 모델 구조와 근거", "", "## 학습·평가", "",
+        "논문 출처와 실제 적용/미적용 범위: [연구 설계](../../VER3_RESEARCH_DESIGN.md).", "",
         f"{source_label} 예보, 2022-01-01~2026-10-31 정상 자료 {len(f):,}행, {f.scope_id.nunique()}개 발전소.",
         "최종 전문가 재학습에는 전 행을 사용했다. 비교 지표는 발전소별 WAPE의 동일 비중 평균이다.",
         period_note, "", metric_note, "",
@@ -367,7 +369,9 @@ def main():
         "비중만 변경하면 기존 모델과 다른 모델이 되므로 기존 검증 수치를 그대로 재사용하지 않는다.", "",
         "입출력 실행 검증: final_artifact_weight_profiles.json. 학습 전 행 사용 확인: verification.json.",
         "정확도는 evaluation.json을 사용한다. 6% 미만 충족 여부는 acceptance로 명시한다.",
-        "웹 DB 등록·기본 모델 변경은 수행하지 않았다. 바이너리는 로컬 artifacts에, 구조와 근거는 Git에 저장한다."]
+        "실제 DB 바이너리·구조 저장은 별도 등록 단계이며 db_registration.json을 확인한다. 기본 모델 활성화는 변경하지 않는다.",
+        "다른 PC의 복원·입력 계약: [DB 모델 저장 안내](../../MODEL_DATABASE_STORAGE.md).",
+        "과거 historical_fixed_lead 조회와 실제 운영 예보의 입수시각을 구분해 연결한다."]
     (dest / "WEB_HANDOFF.md").write_text("\n".join(handoff)+"\n", encoding="utf-8")
     save_json(out / "experiment_complete.json", dict(family=args.family, versions=list(versions),
         verified=True, minimum_observed_training_days=90, report_directory=str(dest.resolve()),
