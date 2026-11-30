@@ -14,6 +14,7 @@ blob의 `manifest`에는 실제 학습 구조, 조건별 비중, 1일 추론 비
 .venv/Scripts/python.exe -m alembic -c backend/alembic.ini upgrade head
 .venv/Scripts/python.exe -m scripts.store_solar_final_models publish --family Ver2
 .venv/Scripts/python.exe -m scripts.store_solar_final_models publish --family Ver3
+.venv/Scripts/python.exe -m scripts.store_solar_final_models publish --family Ver4
 ```
 
 각 계열의 최종 파일 두 개가 생성되고 `experiment_complete.json` 검증 표시가 있어야 등록할 수 있다.
@@ -25,6 +26,7 @@ DB에서 다시 읽은 전체 바이트의 SHA-256과 로컬 파일을 대조한
 ```powershell
 .venv/Scripts/python.exe -m scripts.store_solar_final_models fetch --version Ver2_2 --destination artifacts
 .venv/Scripts/python.exe -m scripts.store_solar_final_models fetch --version Ver3_2 --destination artifacts
+.venv/Scripts/python.exe -m scripts.store_solar_final_models fetch --version Ver4_2 --destination artifacts
 ```
 
 복원 위치는 등록된 상대 경로 아래이며, 기존의 다른 파일은 덮어쓰지 않는다.
