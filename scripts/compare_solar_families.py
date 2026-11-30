@@ -35,6 +35,10 @@ def main():
             forward = report["forward_evaluation"]["models"][name]
             rows.append(dict(family=family, model=name, cv_macro_wape_pct=metric["macro_plant_wape_pct"],
                 november_macro_wape_pct=forward["macro_plant_wape_pct"],
+                cv_macro_nmae_mean_actual_pct=metric.get("macro_nmae_mean_actual_pct"),
+                cv_macro_nrmse_mean_actual_pct=metric.get("macro_nrmse_mean_actual_pct"),
+                november_macro_nmae_mean_actual_pct=forward.get("macro_nmae_mean_actual_pct"),
+                november_macro_nrmse_mean_actual_pct=forward.get("macro_nrmse_mean_actual_pct"),
                 selected_using_2025_only=name == report["selected_from_2025_cv"],
                 cv_under_6pct=metric["passes_macro_6pct"], november_under_6pct=forward["passes_macro_6pct"]))
     result = dict(paired_cv_targets_identical=True, paired_november_targets_identical=True,
@@ -56,6 +60,15 @@ def main():
         "예보 입력과 최적화 설정이 함께 달라진 전체 파이프라인 비교다. 차이 전부를 GFS 하나의 인과 효과로 해석하지 않는다."]
     if args.research:
         lines += ["Ver4는 이전 2026년·11월 결과를 확인한 뒤 설계를 확장했다. 따라서 이 기간의 재평가를 새 블라인드 성능으로 표시하지 않는다."]
+    if all(r["cv_macro_nrmse_mean_actual_pct"] is not None for r in rows):
+        lines += ["", "## MAE·RMSE 추가 비교", "",
+            "발전소별 원시 MAE·RMSE는 각 계열의 mae_rmse_per_plant.csv에 있다. 아래는 각 발전소의 같은 평가 기간 실제값 절댓값 평균으로 정규화한 뒤 동일 비중 평균한 값이다. "
+            "NMAE는 WAPE와 같고 설비용량 NMAE와 다르다. 원시 단위가 다른 발전소의 MAE·RMSE를 합쳐 평균하지 않는다.","",
+            "| 모델 | CV NMAE | CV NRMSE | 11월 NMAE | 11월 NRMSE |","|---|---:|---:|---:|---:|"]
+        for r in rows:
+            values = [r[k] for k in ("cv_macro_nmae_mean_actual_pct","cv_macro_nrmse_mean_actual_pct",
+                "november_macro_nmae_mean_actual_pct","november_macro_nrmse_mean_actual_pct")]
+            lines.append("| "+r["model"]+" | "+" | ".join(f"{v:.3f}%" for v in values)+" |")
     (dest / "FAMILY_COMPARISON.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
     plt.rcParams.update({"font.family": "Malgun Gothic", "axes.unicode_minus": False})
     fig, axes = plt.subplots(1, 2, figsize=(11, 5), layout="constrained")

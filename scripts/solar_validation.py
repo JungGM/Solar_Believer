@@ -51,10 +51,20 @@ def macro_wape(plant_ids, actual, predicted, timestamps=None):
     rows["abs_error"] = (rows.predicted - rows.actual).abs()
     rows["abs_actual"] = rows.actual.abs()
     rows["signed_error"] = rows.predicted - rows.actual
+    rows["squared_error"] = rows.signed_error**2
+    if not np.isfinite(rows.squared_error).all():
+        raise ValueError("Non-finite squared prediction error")
     grouped = rows.groupby("scope_id").agg(rows=("actual", "size"), denominator=("abs_actual", "sum"),
-        absolute_error=("abs_error", "sum"), signed_error=("signed_error", "sum"))
+        absolute_error=("abs_error", "sum"), signed_error=("signed_error", "sum"),
+        squared_error=("squared_error", "sum"))
     grouped["wape_pct"] = 100 * grouped.absolute_error / grouped.denominator.where(grouped.denominator > 0)
     grouped["bias_pct"] = 100 * grouped.signed_error / grouped.denominator.where(grouped.denominator > 0)
+    grouped["mean_absolute_actual_raw"] = grouped.denominator/grouped.rows
+    grouped["mae_raw"] = grouped.absolute_error/grouped.rows
+    grouped["rmse_raw"] = np.sqrt(grouped.squared_error/grouped.rows)
+    normalizer = grouped.mean_absolute_actual_raw.where(grouped.mean_absolute_actual_raw>0)
+    grouped["nmae_mean_actual_pct"] = 100*grouped.mae_raw/normalizer
+    grouped["nrmse_mean_actual_pct"] = 100*grouped.rmse_raw/normalizer
     finite = grouped.wape_pct.dropna()
     result = {"macro_plant_wape_pct": float(finite.mean()) if len(finite) else None,
         "plant_count": len(grouped), "defined_wape_plants": len(finite),
@@ -66,6 +76,10 @@ def macro_wape(plant_ids, actual, predicted, timestamps=None):
         "fraction_defined_plants_under_6pct": float((finite < PASS_WAPE).mean()) if len(finite) else None,
         "per_plant": grouped.reset_index().replace({np.nan: None}).to_dict(orient="records")}
     result["passes_macro_6pct"] = bool(len(finite) and finite.mean() < PASS_WAPE)
+    result["macro_nmae_mean_actual_pct"] = float(finite.mean()) if len(finite) else None
+    normalized_rmse = grouped.nrmse_mean_actual_pct.dropna()
+    result["macro_nrmse_mean_actual_pct"] = float(normalized_rmse.mean()) if len(normalized_rmse) else None
+    result["mae_rmse_unit_policy"] = "Per-plant provider raw units; no pooled raw score across unverified units. Normalized scores divide by each plant's mean absolute actual in the same evaluation period, not capacity."
     if timestamps is not None:
         months = pd.to_datetime(pd.Series(timestamps), utc=True).dt.tz_convert("Asia/Seoul").dt.month
         seasons = months.map(SEASONS).to_numpy()

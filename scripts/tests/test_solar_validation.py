@@ -16,6 +16,31 @@ def test_each_plant_has_equal_weight_regardless_of_generation():
     assert result["macro_plant_wape_pct"] == pytest.approx(20)
 
 
+def test_mae_rmse_are_per_plant_and_normalized_before_equal_plant_mean():
+    r = macro_wape(["a","a","b","b","zero","zero"],
+        [0,2,0,20,0,0],[1,1,0,0,3,4])
+    plants = {p["scope_id"]:p for p in r["per_plant"]}
+    assert plants["a"]["mae_raw"]==pytest.approx(1)
+    assert plants["a"]["rmse_raw"]==pytest.approx(1)
+    assert plants["b"]["mae_raw"]==pytest.approx(10)
+    assert plants["b"]["rmse_raw"]==pytest.approx(np.sqrt(200))
+    assert plants["zero"]["mae_raw"]==pytest.approx(3.5)
+    assert plants["zero"]["rmse_raw"]==pytest.approx(np.sqrt(12.5))
+    assert plants["zero"]["nrmse_mean_actual_pct"] is None
+    assert r["macro_nmae_mean_actual_pct"]==pytest.approx(r["macro_plant_wape_pct"])
+    assert r["macro_nrmse_mean_actual_pct"]==pytest.approx((100+100*np.sqrt(2))/2)
+    assert "macro_mae_raw" not in r
+
+
+def test_seasonal_rmse_keeps_large_errors_and_empty_denominators_explicit():
+    r = macro_wape(["a"]*4,[2]*4,[2,2,2,6],
+        pd.to_datetime(["2026-01-01","2026-01-02","2026-07-01","2026-07-02"],utc=True))
+    assert r["per_plant"][0]["mae_raw"]==pytest.approx(1)
+    assert r["per_plant"][0]["rmse_raw"]==pytest.approx(2)
+    assert r["seasons"]["winter"]["macro_nrmse_mean_actual_pct"]==0
+    assert r["seasons"]["summer"]["macro_nrmse_mean_actual_pct"]==pytest.approx(100*np.sqrt(2))
+
+
 def test_zero_actual_hours_still_contribute_prediction_error():
     result = macro_wape(["a", "a"], [10, 0], [10, 2])
     assert result["macro_plant_wape_pct"] == pytest.approx(20)
