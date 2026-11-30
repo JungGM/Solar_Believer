@@ -1,6 +1,7 @@
 {
   "paired_cv_targets_identical": true,
   "paired_november_targets_identical": true,
+  "research_reuses_previously_observed_evaluation_periods": false,
   "metric": "equal arithmetic mean of per-plant WAPE percentages",
   "rows": [
     {
@@ -8,6 +9,10 @@
       "model": "Ver2_1",
       "cv_macro_wape_pct": 31.45910997405221,
       "november_macro_wape_pct": 36.806159301206804,
+      "cv_macro_nmae_mean_actual_pct": 31.45910997405221,
+      "cv_macro_nrmse_mean_actual_pct": 66.94938736734738,
+      "november_macro_nmae_mean_actual_pct": 36.806159301206804,
+      "november_macro_nrmse_mean_actual_pct": 82.88390928825862,
       "selected_using_2025_only": false,
       "cv_under_6pct": false,
       "november_under_6pct": false
@@ -17,6 +22,10 @@
       "model": "Ver2_2",
       "cv_macro_wape_pct": 30.976682858536748,
       "november_macro_wape_pct": 35.92629999921837,
+      "cv_macro_nmae_mean_actual_pct": 30.976682894130164,
+      "cv_macro_nrmse_mean_actual_pct": 66.6713956990984,
+      "november_macro_nmae_mean_actual_pct": 35.92629999921837,
+      "november_macro_nrmse_mean_actual_pct": 81.58028368652846,
       "selected_using_2025_only": true,
       "cv_under_6pct": false,
       "november_under_6pct": false
@@ -26,6 +35,10 @@
       "model": "Ver3_1",
       "cv_macro_wape_pct": 28.649589734189703,
       "november_macro_wape_pct": 36.97958674318271,
+      "cv_macro_nmae_mean_actual_pct": 28.649589734189703,
+      "cv_macro_nrmse_mean_actual_pct": 62.47857274216077,
+      "november_macro_nmae_mean_actual_pct": 36.97958674318271,
+      "november_macro_nrmse_mean_actual_pct": 82.7241784481866,
       "selected_using_2025_only": false,
       "cv_under_6pct": false,
       "november_under_6pct": false
@@ -35,6 +48,10 @@
       "model": "Ver3_2",
       "cv_macro_wape_pct": 28.504750032876334,
       "november_macro_wape_pct": 37.54679217429949,
+      "cv_macro_nmae_mean_actual_pct": 28.504750033128037,
+      "cv_macro_nrmse_mean_actual_pct": 62.449116417695144,
+      "november_macro_nmae_mean_actual_pct": 37.54679217429949,
+      "november_macro_nrmse_mean_actual_pct": 84.05975111138656,
       "selected_using_2025_only": true,
       "cv_under_6pct": false,
       "november_under_6pct": false

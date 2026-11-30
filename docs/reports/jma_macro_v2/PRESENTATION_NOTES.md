@@ -58,3 +58,5 @@ evaluation.json: 발전소별·계절별 결과. 목표 미달 결과도 수치 
 source_coverage.json: 발전소별 자료 기간·행 수와 CV 시점에 처음 등장한 발전소 목록. evaluation_cohort.json: 검증 전 90일 관측 기준에 따른 신규·단기 이력의 주 평가 제외. 학습에는 사용한다.
 
 논문 출처와 적용 범위: [연구 설계](../../VER3_RESEARCH_DESIGN.md).
+
+[MAE·RMSE 추가 평가](MAE_RMSE.md): 같은 동결 예측으로 계산한 발전소별 원시 오차와 정규화 비교.

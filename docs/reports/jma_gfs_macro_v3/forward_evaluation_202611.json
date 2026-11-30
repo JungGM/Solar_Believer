@@ -31,8 +31,14 @@
           "denominator": 8378400.0,
           "absolute_error": 2457549.014516188,
           "signed_error": 105465.69403109809,
+          "squared_error": 48494029016.88957,
           "wape_pct": 29.331960929487586,
-          "bias_pct": 1.2587808415819022
+          "bias_pct": 1.2587808415819022,
+          "mean_absolute_actual_raw": 13987.312186978297,
+          "mae_raw": 4102.752945769929,
+          "rmse_raw": 8997.683713888513,
+          "nmae_mean_actual_pct": 29.331960929487582,
+          "nrmse_mean_actual_pct": 64.32746759070012
         },
         {
           "scope_id": "iwest:2ed46dada9db618064ec246b",
@@ -40,8 +46,14 @@
           "denominator": 8141040.0,
           "absolute_error": 2673275.840835233,
           "signed_error": -366370.27098865365,
+          "squared_error": 166266117176.52155,
           "wape_pct": 32.837031151243984,
-          "bias_pct": -4.500288304548972
+          "bias_pct": -4.500288304548972,
+          "mean_absolute_actual_raw": 42401.25,
+          "mae_raw": 13923.31167101684,
+          "rmse_raw": 29427.357344729124,
+          "nmae_mean_actual_pct": 32.837031151243984,
+          "nrmse_mean_actual_pct": 69.40209862852893
         },
         {
           "scope_id": "iwest:32ea77744092176b407f7af7",
@@ -49,8 +61,14 @@
           "denominator": 360080.0,
           "absolute_error": 127159.98080980504,
           "signed_error": -109608.04868837087,
+          "squared_error": 1543534809.2146404,
           "wape_pct": 35.31436925400051,
-          "bias_pct": -30.439915765488465
+          "bias_pct": -30.439915765488465,
+          "mean_absolute_actual_raw": 7501.666666666667,
+          "mae_raw": 2649.166266870938,
+          "rmse_raw": 5670.712053346711,
+          "nmae_mean_actual_pct": 35.3143692540005,
+          "nrmse_mean_actual_pct": 75.59269566780776
         },
         {
           "scope_id": "iwest:48c448ace6ba05ac940ad259",
@@ -58,8 +76,14 @@
           "denominator": 86923200.0,
           "absolute_error": 22852776.997780375,
           "signed_error": -15587944.85384665,
+          "squared_error": 4451291234120.271,
           "wape_pct": 26.290768169810104,
-          "bias_pct": -17.93300851078498
+          "bias_pct": -17.93300851078498,
+          "mean_absolute_actual_raw": 145113.85642737895,
+          "mae_raw": 38151.54757559328,
+          "rmse_raw": 86204.43180973848,
+          "nmae_mean_actual_pct": 26.290768169810104,
+          "nrmse_mean_actual_pct": 59.404686728092564
         },
         {
           "scope_id": "iwest:50b2ac0ae8aa6e1d8c278760",
@@ -67,8 +91,14 @@
           "denominator": 894900.0,
           "absolute_error": 624875.2206580124,
           "signed_error": 601951.0116689872,
+          "squared_error": 11079839864.67978,
           "wape_pct": 69.82626222572493,
-          "bias_pct": 67.26461187495667
+          "bias_pct": 67.26461187495667,
+          "mean_absolute_actual_raw": 6214.583333333333,
+          "mae_raw": 4339.411254569531,
+          "rmse_raw": 8771.734856549734,
+          "nmae_mean_actual_pct": 69.82626222572493,
+          "nrmse_mean_actual_pct": 141.14759407119922
         },
         {
           "scope_id": "iwest:5144c5695c4ce8cb8aab4ecb",
@@ -76,8 +106,14 @@
           "denominator": 1321426418.0,
           "absolute_error": 614998956.9043505,
           "signed_error": 477041263.4271249,
+          "squared_error": 3368537529624693.5,
           "wape_pct": 46.540537447038574,
-          "bias_pct": 36.10047876514642
+          "bias_pct": 36.10047876514642,
+          "mean_absolute_actual_raw": 2502701.5492424243,
+          "mae_raw": 1164770.751712785,
+          "rmse_raw": 2525827.7707158686,
+          "nmae_mean_actual_pct": 46.540537447038574,
+          "nrmse_mean_actual_pct": 100.92405031196967
         },
         {
           "scope_id": "iwest:584d176e22a283b849eab0eb",
@@ -85,8 +121,14 @@
           "denominator": 16640640.0,
           "absolute_error": 5766220.537796959,
           "signed_error": 4276689.1700238595,
+          "squared_error": 657536442237.7054,
           "wape_pct": 34.651434907533364,
-          "bias_pct": 25.700268559525714
+          "bias_pct": 25.700268559525714,
+          "mean_absolute_actual_raw": 86670.0,
+          "mae_raw": 30032.398634359164,
+          "rmse_raw": 58520.6713050017,
+          "nmae_mean_actual_pct": 34.651434907533364,
+          "nrmse_mean_actual_pct": 67.52125453444293
         },
         {
           "scope_id": "iwest:70abb5dc091c96217ad8170e",
@@ -94,8 +136,14 @@
           "denominator": 25857456.0,
           "absolute_error": 6473636.546164471,
           "signed_error": 1720062.4132635817,
+          "squared_error": 379814241224.783,
           "wape_pct": 25.03586024148884,
-          "bias_pct": 6.652094518747636
+          "bias_pct": 6.652094518747636,
+          "mean_absolute_actual_raw": 43167.706176961605,
+          "mae_raw": 10807.406587920652,
+          "rmse_raw": 25180.95582515523,
+          "nmae_mean_actual_pct": 25.03586024148884,
+          "nrmse_mean_actual_pct": 58.33285586667142
         },
         {
           "scope_id": "iwest:70fd9e1abae244295a7e75a5",
@@ -103,8 +151,14 @@
           "denominator": 86105760.0,
           "absolute_error": 27914049.902022235,
           "signed_error": 2296278.8147721956,
+          "squared_error": 6040865133906.808,
           "wape_pct": 32.418330553057345,
-          "bias_pct": 2.6668120864065257
+          "bias_pct": 2.6668120864065257,
+          "mean_absolute_actual_raw": 143749.18196994992,
+          "mae_raw": 46601.084978334286,
+          "rmse_raw": 100423.68620547897,
+          "nmae_mean_actual_pct": 32.41833055305735,
+          "nrmse_mean_actual_pct": 69.86035317159026
         },
         {
           "scope_id": "iwest:7a48f8d7c2f166a1f6363c93",
@@ -112,8 +166,14 @@
           "denominator": 15676992.0,
           "absolute_error": 5289777.675236772,
           "signed_error": 3991938.0387967043,
+          "squared_error": 257208149992.928,
           "wape_pct": 33.742300023096085,
-          "bias_pct": 25.463673380688746
+          "bias_pct": 25.463673380688746,
+          "mean_absolute_actual_raw": 26171.939899833054,
+          "mae_raw": 8831.014482866063,
+          "rmse_raw": 20721.870326733137,
+          "nmae_mean_actual_pct": 33.74230002309609,
+          "nrmse_mean_actual_pct": 79.17590521008844
         },
         {
           "scope_id": "iwest:819f891a96f8e98b31a9285f",
@@ -121,8 +181,14 @@
           "denominator": 11397120.0,
           "absolute_error": 3302074.643749372,
           "signed_error": -1165885.8762550277,
+          "squared_error": 91330826936.635,
           "wape_pct": 28.972886516500417,
-          "bias_pct": -10.229653423452834
+          "bias_pct": -10.229653423452834,
+          "mean_absolute_actual_raw": 19026.911519198664,
+          "mae_raw": 5512.645482052374,
+          "rmse_raw": 12347.961984460208,
+          "nmae_mean_actual_pct": 28.972886516500413,
+          "nrmse_mean_actual_pct": 64.89735326724352
         },
         {
           "scope_id": "iwest:977cc9ee7b06c067a75e7947",
@@ -130,8 +196,14 @@
           "denominator": 14424960.0,
           "absolute_error": 4380589.37524648,
           "signed_error": -2974904.5775086274,
+          "squared_error": 162962694170.66827,
           "wape_pct": 30.368121473102732,
-          "bias_pct": -20.62331249104765
+          "bias_pct": -20.62331249104765,
+          "mean_absolute_actual_raw": 24081.736227045076,
+          "mae_raw": 7313.170910261236,
+          "rmse_raw": 16494.17837151539,
+          "nmae_mean_actual_pct": 30.368121473102736,
+          "nrmse_mean_actual_pct": 68.49248001060467
         },
         {
           "scope_id": "iwest:aaef7aece021a44afd2ee07d",
@@ -139,8 +211,14 @@
           "denominator": 29113200.0,
           "absolute_error": 22372200.606436703,
           "signed_error": -7107791.041016147,
+          "squared_error": 18425897679411.395,
           "wape_pct": 76.84555667682255,
-          "bias_pct": -24.414324227553642
+          "bias_pct": -24.414324227553642,
+          "mean_absolute_actual_raw": 151631.25,
+          "mae_raw": 116521.8781585245,
+          "rmse_raw": 309787.3739845891,
+          "nmae_mean_actual_pct": 76.84555667682255,
+          "nrmse_mean_actual_pct": 204.30311956446255
         },
         {
           "scope_id": "iwest:b13603958a98edce4eb1ec8b",
@@ -148,8 +226,14 @@
           "denominator": 412329600.0,
           "absolute_error": 113431367.32080431,
           "signed_error": 39170146.8608521,
+          "squared_error": 170238036212082.97,
           "wape_pct": 27.509877370143766,
-          "bias_pct": 9.49971742529571
+          "bias_pct": 9.49971742529571,
+          "mean_absolute_actual_raw": 1145360.0,
+          "mae_raw": 315087.13144667866,
+          "rmse_raw": 687665.204821687,
+          "nmae_mean_actual_pct": 27.509877370143766,
+          "nrmse_mean_actual_pct": 60.03921953112444
         },
         {
           "scope_id": "iwest:d21213a813837bc43c5a1e5e",
@@ -157,8 +241,14 @@
           "denominator": 4668000.0,
           "absolute_error": 1487676.2996883127,
           "signed_error": -1080466.0010384596,
+          "squared_error": 49454263571.85814,
           "wape_pct": 31.86967222982675,
-          "bias_pct": -23.146229670918157
+          "bias_pct": -23.146229670918157,
+          "mean_absolute_actual_raw": 24312.5,
+          "mae_raw": 7748.314060876629,
+          "rmse_raw": 16049.121142192214,
+          "nmae_mean_actual_pct": 31.86967222982675,
+          "nrmse_mean_actual_pct": 66.0118093252122
         },
         {
           "scope_id": "iwest:da17cdad81c06b4484b0f6a4",
@@ -166,8 +256,14 @@
           "denominator": 76401633.0,
           "absolute_error": 16779059.87314934,
           "signed_error": -4868785.858598768,
+          "squared_error": 8142472111762.886,
           "wape_pct": 21.96165083689944,
-          "bias_pct": -6.372620148837352
+          "bias_pct": -6.372620148837352,
+          "mean_absolute_actual_raw": 397925.171875,
+          "mae_raw": 87390.93683931947,
+          "rmse_raw": 205933.74885004084,
+          "nmae_mean_actual_pct": 21.961650836899437,
+          "nrmse_mean_actual_pct": 51.75187784167891
         },
         {
           "scope_id": "iwest:dd53ec6ed49cea8c0be62ad3",
@@ -175,8 +271,14 @@
           "denominator": 8520960.0,
           "absolute_error": 2921321.200178087,
           "signed_error": -2302078.819532109,
+          "squared_error": 78842104853.99771,
           "wape_pct": 34.28394453416149,
-          "bias_pct": -27.0166603238615
+          "bias_pct": -27.0166603238615,
+          "mean_absolute_actual_raw": 14225.308848080134,
+          "mae_raw": 4876.9969952889605,
+          "rmse_raw": 11472.701493367755,
+          "nmae_mean_actual_pct": 34.28394453416149,
+          "nrmse_mean_actual_pct": 80.64992905174165
         },
         {
           "scope_id": "iwest:e775958877ffbc9c609f16c5",
@@ -184,8 +286,14 @@
           "denominator": 11612160.0,
           "absolute_error": 4774796.570156572,
           "signed_error": -4091515.1124965,
+          "squared_error": 188846491118.25522,
           "wape_pct": 41.118935410436755,
-          "bias_pct": -35.23474627025894
+          "bias_pct": -35.23474627025894,
+          "mean_absolute_actual_raw": 19385.909849749583,
+          "mae_raw": 7971.279749844028,
+          "rmse_raw": 17755.83287821471,
+          "nmae_mean_actual_pct": 41.118935410436755,
+          "nrmse_mean_actual_pct": 91.59143427278482
         },
         {
           "scope_id": "iwest:e9471d6f6c95337596d68bb0",
@@ -193,8 +301,14 @@
           "denominator": 54616500.0,
           "absolute_error": 29320637.813942727,
           "signed_error": -22581821.68956448,
+          "squared_error": 8058584244787.923,
           "wape_pct": 53.684578495404736,
-          "bias_pct": -41.3461530664991
+          "bias_pct": -41.3461530664991,
+          "mean_absolute_actual_raw": 91179.46577629383,
+          "mae_raw": 48949.31187636515,
+          "rmse_raw": 115988.77561252796,
+          "nmae_mean_actual_pct": 53.68457849540473,
+          "nrmse_mean_actual_pct": 127.20931694983062
         },
         {
           "scope_id": "iwest:fda6f6360f59d5fb79ed8e15",
@@ -202,8 +316,14 @@
           "denominator": 6636384.0,
           "absolute_error": 7137162.431636629,
           "signed_error": 6999875.556092346,
+          "squared_error": 386460259485.4978,
           "wape_pct": 107.54595321242154,
-          "bias_pct": 105.47725321639534
+          "bias_pct": 105.47725321639534,
+          "mean_absolute_actual_raw": 11079.105175292154,
+          "mae_raw": 11915.129268174673,
+          "rmse_raw": 25400.30955227545,
+          "nmae_mean_actual_pct": 107.54595321242152,
+          "nrmse_mean_actual_pct": 229.2631864252128
         },
         {
           "scope_id": "kospo:02c0c7088b463720e8865795",
@@ -211,8 +331,14 @@
           "denominator": 10847.232,
           "absolute_error": 2936.324646571447,
           "signed_error": -1440.0824815645783,
+          "squared_error": 75621.88562584699,
           "wape_pct": 27.069805887542987,
-          "bias_pct": -13.27603651848304
+          "bias_pct": -13.27603651848304,
+          "mean_absolute_actual_raw": 18.108901502504175,
+          "mae_raw": 4.902044485094235,
+          "rmse_raw": 11.235964022827865,
+          "nmae_mean_actual_pct": 27.069805887542984,
+          "nrmse_mean_actual_pct": 62.046635027939764
         },
         {
           "scope_id": "kospo:070b176744d1488ed19b9acf",
@@ -220,8 +346,14 @@
           "denominator": 8448.834,
           "absolute_error": 2422.933584289546,
           "signed_error": -25.846692105386005,
+          "squared_error": 56585.90870905769,
           "wape_pct": 28.677727415280568,
-          "bias_pct": -0.30592022645238387
+          "bias_pct": -0.30592022645238387,
+          "mean_absolute_actual_raw": 14.104898163606011,
+          "mae_raw": 4.044964247561847,
+          "rmse_raw": 9.719428652823426,
+          "nmae_mean_actual_pct": 28.67772741528057,
+          "nrmse_mean_actual_pct": 68.90818026536243
         },
         {
           "scope_id": "kospo:30d0708fa7c0fce184d103cc",
@@ -229,8 +361,14 @@
           "denominator": 0.0,
           "absolute_error": 0.0,
           "signed_error": 0.0,
+          "squared_error": 0.0,
           "wape_pct": null,
-          "bias_pct": null
+          "bias_pct": null,
+          "mean_absolute_actual_raw": 0.0,
+          "mae_raw": 0.0,
+          "rmse_raw": 0.0,
+          "nmae_mean_actual_pct": null,
+          "nrmse_mean_actual_pct": null
         },
         {
           "scope_id": "kospo:333d8aafedf8ee742e19d2c6",
@@ -238,8 +376,14 @@
           "denominator": 36222.12,
           "absolute_error": 9239.136342647631,
           "signed_error": -4191.3769897458915,
+          "squared_error": 613231.4142718161,
           "wape_pct": 25.506890106508482,
-          "bias_pct": -11.571318823265702
+          "bias_pct": -11.571318823265702,
+          "mean_absolute_actual_raw": 60.47098497495827,
+          "mae_raw": 15.424267683885862,
+          "rmse_raw": 31.99622823847901,
+          "nmae_mean_actual_pct": 25.506890106508482,
+          "nrmse_mean_actual_pct": 52.91170344212024
         },
         {
           "scope_id": "kospo:3ab5953d75e2096f8a892747",
@@ -247,8 +391,14 @@
           "denominator": 56762.64,
           "absolute_error": 34799.7294075646,
           "signed_error": 16473.9432785689,
+          "squared_error": 13344384.254332013,
           "wape_pct": 61.30745400066769,
-          "bias_pct": 29.022510719319783
+          "bias_pct": 29.022510719319783,
+          "mean_absolute_actual_raw": 94.76233722871453,
+          "mae_raw": 58.09637630645175,
+          "rmse_raw": 149.25739526275092,
+          "nmae_mean_actual_pct": 61.30745400066768,
+          "nrmse_mean_actual_pct": 157.50708522786783
         },
         {
           "scope_id": "kospo:5ea8487005414904ab5ebd06",
@@ -256,8 +406,14 @@
           "denominator": 12864.2,
           "absolute_error": 3098.06061477924,
           "signed_error": -1137.987524296483,
+          "squared_error": 90197.55075076794,
           "wape_pct": 24.082808217994433,
-          "bias_pct": -8.846158519740698
+          "bias_pct": -8.846158519740698,
+          "mean_absolute_actual_raw": 21.47612687813022,
+          "mae_raw": 5.172054448713255,
+          "rmse_raw": 12.271113163920765,
+          "nmae_mean_actual_pct": 24.08280821799443,
+          "nrmse_mean_actual_pct": 57.13839014620837
         },
         {
           "scope_id": "kospo:6c84adb42035f9f69491a9b5",
@@ -265,8 +421,14 @@
           "denominator": 25285.68,
           "absolute_error": 5309.5362960065095,
           "signed_error": -1637.4949256070859,
+          "squared_error": 522540.38633993705,
           "wape_pct": 20.998194614526916,
-          "bias_pct": -6.47597741333073
+          "bias_pct": -6.47597741333073,
+          "mean_absolute_actual_raw": 81.04384615384616,
+          "mae_raw": 17.0177445384824,
+          "rmse_raw": 40.92442950826219,
+          "nmae_mean_actual_pct": 20.998194614526913,
+          "nrmse_mean_actual_pct": 50.496652676842395
         },
         {
           "scope_id": "kospo:8b3f71f1cd86edbccebb7bfb",
@@ -274,8 +436,14 @@
           "denominator": 72705.6,
           "absolute_error": 23968.263807444273,
           "signed_error": -814.6117818367551,
+          "squared_error": 5465281.617360349,
           "wape_pct": 32.96618665886022,
-          "bias_pct": -1.1204250867013752
+          "bias_pct": -1.1204250867013752,
+          "mean_absolute_actual_raw": 121.37829716193657,
+          "mae_raw": 40.01379600575004,
+          "rmse_raw": 95.51968057891042,
+          "nmae_mean_actual_pct": 32.96618665886021,
+          "nrmse_mean_actual_pct": 78.69584827959241
         },
         {
           "scope_id": "kospo:90df5dadaa9e638bcf6e227a",
@@ -283,8 +451,14 @@
           "denominator": 106449.6,
           "absolute_error": 24174.073139064265,
           "signed_error": -6966.423861710477,
+          "squared_error": 4664399.003878199,
           "wape_pct": 22.70940721154825,
-          "bias_pct": -6.544340102462082
+          "bias_pct": -6.544340102462082,
+          "mean_absolute_actual_raw": 177.71218697829718,
+          "mae_raw": 40.35738420544953,
+          "rmse_raw": 88.24384757130272,
+          "nmae_mean_actual_pct": 22.709407211548246,
+          "nrmse_mean_actual_pct": 49.65548456284507
         },
         {
           "scope_id": "kospo:916b948605a3e0c8c1ebfe7b",
@@ -292,8 +466,14 @@
           "denominator": 35207.28,
           "absolute_error": 11055.808419694571,
           "signed_error": 3071.4298932825764,
+          "squared_error": 964692.4964287371,
           "wape_pct": 31.402052131532372,
-          "bias_pct": 8.723848855357689
+          "bias_pct": 8.723848855357689,
+          "mean_absolute_actual_raw": 58.7767612687813,
+          "mae_raw": 18.457109214849034,
+          "rmse_raw": 40.13109769723729,
+          "nmae_mean_actual_pct": 31.402052131532376,
+          "nrmse_mean_actual_pct": 68.27715040936175
         },
         {
           "scope_id": "kospo:9c448d1d39d37f94ac2807c5",
@@ -301,8 +481,14 @@
           "denominator": 24197.8,
           "absolute_error": 7364.38874907137,
           "signed_error": -4723.413232509035,
+          "squared_error": 429099.4749304286,
           "wape_pct": 30.434125205892148,
-          "bias_pct": -19.520011044429804
+          "bias_pct": -19.520011044429804,
+          "mean_absolute_actual_raw": 40.396994991652754,
+          "mae_raw": 12.294472035177579,
+          "rmse_raw": 26.76489724293287,
+          "nmae_mean_actual_pct": 30.434125205892148,
+          "nrmse_mean_actual_pct": 66.25467376586627
         },
         {
           "scope_id": "kospo:b50e35261208de47a21dbca2",
@@ -310,8 +496,14 @@
           "denominator": 32862.681,
           "absolute_error": 15964.598305591746,
           "signed_error": -5314.608765424701,
+          "squared_error": 3334900.4460139307,
           "wape_pct": 48.57971966922524,
-          "bias_pct": -16.172170388121106
+          "bias_pct": -16.172170388121106,
+          "mean_absolute_actual_raw": 105.32910576923076,
+          "mae_raw": 51.16858431279406,
+          "rmse_raw": 103.38657301997142,
+          "nmae_mean_actual_pct": 48.57971966922525,
+          "nrmse_mean_actual_pct": 98.15574932012116
         },
         {
           "scope_id": "kospo:b7bdf25d8db97b54e2228419",
@@ -319,8 +511,14 @@
           "denominator": 35938.054,
           "absolute_error": 9932.52065688062,
           "signed_error": -5712.1115635964115,
+          "squared_error": 867281.6665875302,
           "wape_pct": 27.637892293446445,
-          "bias_pct": -15.894326285993147
+          "bias_pct": -15.894326285993147,
+          "mean_absolute_actual_raw": 59.9967512520868,
+          "mae_raw": 16.58183749061873,
+          "rmse_raw": 38.05105231066721,
+          "nmae_mean_actual_pct": 27.637892293446445,
+          "nrmse_mean_actual_pct": 63.421854544738736
         },
         {
           "scope_id": "kospo:d413ce39ce5748686dead7a7",
@@ -328,8 +526,14 @@
           "denominator": 146512.8,
           "absolute_error": 29820.723845198587,
           "signed_error": -11373.603585383813,
+          "squared_error": 8074544.486961184,
           "wape_pct": 20.35366455708893,
-          "bias_pct": -7.762873677510643
+          "bias_pct": -7.762873677510643,
+          "mean_absolute_actual_raw": 244.5956594323873,
+          "mae_raw": 49.78418004206776,
+          "rmse_raw": 116.1035782382906,
+          "nmae_mean_actual_pct": 20.353664557088933,
+          "nrmse_mean_actual_pct": 47.467554619621
         },
         {
           "scope_id": "kospo:db953f46bedfe20cae2e6630",
@@ -337,8 +541,14 @@
           "denominator": 6123.6,
           "absolute_error": 3076.951824415011,
           "signed_error": 1994.935336281319,
+          "squared_error": 63718.59649555307,
           "wape_pct": 50.24743328132161,
-          "bias_pct": 32.577819195919375
+          "bias_pct": 32.577819195919375,
+          "mean_absolute_actual_raw": 10.223038397328882,
+          "mae_raw": 5.136814398021721,
+          "rmse_raw": 10.313823365429391,
+          "nmae_mean_actual_pct": 50.24743328132163,
+          "nrmse_mean_actual_pct": 100.88804291417149
         },
         {
           "scope_id": "kospo:e81035ae2ac56894b8f9934b",
@@ -346,8 +556,14 @@
           "denominator": 7830.56,
           "absolute_error": 1787.3567661895167,
           "signed_error": -442.1503373331702,
+          "squared_error": 25648.600207746134,
           "wape_pct": 22.825401582894667,
-          "bias_pct": -5.646471482667526
+          "bias_pct": -5.646471482667526,
+          "mean_absolute_actual_raw": 13.07272120200334,
+          "mae_raw": 2.983901112169477,
+          "rmse_raw": 6.5436252999659255,
+          "nmae_mean_actual_pct": 22.825401582894667,
+          "nrmse_mean_actual_pct": 50.05557143652037
         },
         {
           "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
@@ -355,11 +571,20 @@
           "denominator": 12050.218,
           "absolute_error": 4376.19672517203,
           "signed_error": -2109.7544364448295,
+          "squared_error": 141094.93243162107,
           "wape_pct": 36.31632826204496,
-          "bias_pct": -17.508018829574944
+          "bias_pct": -17.508018829574944,
+          "mean_absolute_actual_raw": 20.117225375626045,
+          "mae_raw": 7.305837604627762,
+          "rmse_raw": 15.347664493173768,
+          "nmae_mean_actual_pct": 36.31632826204496,
+          "nrmse_mean_actual_pct": 76.29115947455129
         }
       ],
       "passes_macro_6pct": false,
+      "macro_nmae_mean_actual_pct": 36.97958674318271,
+      "macro_nrmse_mean_actual_pct": 82.7241784481866,
+      "mae_rmse_unit_policy": "Per-plant provider raw units; no pooled raw score across unverified units. Normalized scores divide by each plant's mean absolute actual in the same evaluation period, not capacity.",
       "seasons": {
         "autumn": {
           "macro_plant_wape_pct": 36.97958674318271,
@@ -371,7 +596,10 @@
           "p90_plant_wape_pct": 57.49601624803621,
           "plants_under_6pct": 0,
           "fraction_defined_plants_under_6pct": 0.0,
-          "passes_macro_6pct": false
+          "passes_macro_6pct": false,
+          "macro_nmae_mean_actual_pct": 36.97958674318271,
+          "macro_nrmse_mean_actual_pct": 82.7241784481866,
+          "mae_rmse_unit_policy": "Per-plant provider raw units; no pooled raw score across unverified units. Normalized scores divide by each plant's mean absolute actual in the same evaluation period, not capacity."
         }
       }
     },
@@ -392,8 +620,14 @@
           "denominator": 8378400.0,
           "absolute_error": 2504890.0587383797,
           "signed_error": -50917.22457639042,
+          "squared_error": 49428101995.32962,
           "wape_pct": 29.896997741076813,
-          "bias_pct": -0.6077201443759002
+          "bias_pct": -0.6077201443759002,
+          "mean_absolute_actual_raw": 13987.312186978297,
+          "mae_raw": 4181.786408578263,
+          "rmse_raw": 9083.925334973219,
+          "nmae_mean_actual_pct": 29.89699774107681,
+          "nrmse_mean_actual_pct": 64.94403795055092
         },
         {
           "scope_id": "iwest:2ed46dada9db618064ec246b",
@@ -401,8 +635,14 @@
           "denominator": 8141040.0,
           "absolute_error": 2683808.4594314634,
           "signed_error": -363370.27821006207,
+          "squared_error": 165697048858.00638,
           "wape_pct": 32.96640797037557,
-          "bias_pct": -4.463438064547798
+          "bias_pct": -4.463438064547798,
+          "mean_absolute_actual_raw": 42401.25,
+          "mae_raw": 13978.169059538872,
+          "rmse_raw": 29376.95462096295,
+          "nmae_mean_actual_pct": 32.96640797037557,
+          "nrmse_mean_actual_pct": 69.28322778447087
         },
         {
           "scope_id": "iwest:32ea77744092176b407f7af7",
@@ -410,8 +650,14 @@
           "denominator": 360080.0,
           "absolute_error": 146728.16496832258,
           "signed_error": -131661.39351173554,
+          "squared_error": 2144256076.3820837,
           "wape_pct": 40.74876832046284,
-          "bias_pct": -36.56448386795588
+          "bias_pct": -36.56448386795588,
+          "mean_absolute_actual_raw": 7501.666666666667,
+          "mae_raw": 3056.8367701733873,
+          "rmse_raw": 6683.71166278838,
+          "nmae_mean_actual_pct": 40.74876832046284,
+          "nrmse_mean_actual_pct": 89.09635631355316
         },
         {
           "scope_id": "iwest:48c448ace6ba05ac940ad259",
@@ -419,8 +665,14 @@
           "denominator": 86923200.0,
           "absolute_error": 23039825.02886665,
           "signed_error": -15586740.540720271,
+          "squared_error": 4409519359298.41,
           "wape_pct": 26.5059558654843,
-          "bias_pct": -17.93162301976949
+          "bias_pct": -17.93162301976949,
+          "mean_absolute_actual_raw": 145113.85642737895,
+          "mae_raw": 38463.81473934332,
+          "rmse_raw": 85798.9979287247,
+          "nmae_mean_actual_pct": 26.5059558654843,
+          "nrmse_mean_actual_pct": 59.12529653683493
         },
         {
           "scope_id": "iwest:50b2ac0ae8aa6e1d8c278760",
@@ -428,8 +680,14 @@
           "denominator": 894900.0,
           "absolute_error": 625021.9752660352,
           "signed_error": 586914.9354229652,
+          "squared_error": 11506306961.325209,
           "wape_pct": 69.84266122092247,
-          "bias_pct": 65.58441562442343
+          "bias_pct": 65.58441562442343,
+          "mean_absolute_actual_raw": 6214.583333333333,
+          "mae_raw": 4340.430383791911,
+          "rmse_raw": 8938.954606308687,
+          "nmae_mean_actual_pct": 69.84266122092247,
+          "nrmse_mean_actual_pct": 143.8383577280647
         },
         {
           "scope_id": "iwest:5144c5695c4ce8cb8aab4ecb",
@@ -437,8 +695,14 @@
           "denominator": 1321426418.0,
           "absolute_error": 618265625.4034244,
           "signed_error": 466682356.25781536,
+          "squared_error": 3418910278120846.5,
           "wape_pct": 46.78774519576953,
-          "bias_pct": 35.316560188356654
+          "bias_pct": 35.316560188356654,
+          "mean_absolute_actual_raw": 2502701.5492424243,
+          "mae_raw": 1170957.623870122,
+          "rmse_raw": 2544643.1694988906,
+          "nmae_mean_actual_pct": 46.78774519576953,
+          "nrmse_mean_actual_pct": 101.67585384957955
         },
         {
           "scope_id": "iwest:584d176e22a283b849eab0eb",
@@ -446,8 +710,14 @@
           "denominator": 16640640.0,
           "absolute_error": 5744390.31019209,
           "signed_error": 4265132.722822725,
+          "squared_error": 663209963747.8436,
           "wape_pct": 34.52024868149356,
-          "bias_pct": 25.63082142767781
+          "bias_pct": 25.63082142767781,
+          "mean_absolute_actual_raw": 86670.0,
+          "mae_raw": 29918.69953225047,
+          "rmse_raw": 58772.60042899825,
+          "nmae_mean_actual_pct": 34.52024868149356,
+          "nrmse_mean_actual_pct": 67.81193080535162
         },
         {
           "scope_id": "iwest:70abb5dc091c96217ad8170e",
@@ -455,8 +725,14 @@
           "denominator": 25857456.0,
           "absolute_error": 6480670.608503274,
           "signed_error": 1193634.5996212459,
+          "squared_error": 376096400411.4371,
           "wape_pct": 25.06306346805066,
-          "bias_pct": 4.616210502770442
+          "bias_pct": 4.616210502770442,
+          "mean_absolute_actual_raw": 43167.706176961605,
+          "mae_raw": 10819.149596833511,
+          "rmse_raw": 25057.409888819093,
+          "nmae_mean_actual_pct": 25.06306346805066,
+          "nrmse_mean_actual_pct": 58.046655956419826
         },
         {
           "scope_id": "iwest:70fd9e1abae244295a7e75a5",
@@ -464,8 +740,14 @@
           "denominator": 86105760.0,
           "absolute_error": 29439287.90743111,
           "signed_error": -852613.4857372872,
+          "squared_error": 6932837079545.302,
           "wape_pct": 34.189684763749966,
-          "bias_pct": -0.9901933224180208
+          "bias_pct": -0.9901933224180208,
+          "mean_absolute_actual_raw": 143749.18196994992,
+          "mae_raw": 49147.392165995174,
+          "rmse_raw": 107582.61242755137,
+          "nmae_mean_actual_pct": 34.18968476374996,
+          "nrmse_mean_actual_pct": 74.84050410112317
         },
         {
           "scope_id": "iwest:7a48f8d7c2f166a1f6363c93",
@@ -473,8 +755,14 @@
           "denominator": 15676992.0,
           "absolute_error": 5128507.3436711,
           "signed_error": 3475376.392859673,
+          "squared_error": 246585407693.8989,
           "wape_pct": 32.71359291164466,
-          "bias_pct": 22.168643020674327
+          "bias_pct": 22.168643020674327,
+          "mean_absolute_actual_raw": 26171.939899833054,
+          "mae_raw": 8561.781875911687,
+          "rmse_raw": 20289.450028539442,
+          "nmae_mean_actual_pct": 32.71359291164466,
+          "nrmse_mean_actual_pct": 77.52367652605248
         },
         {
           "scope_id": "iwest:819f891a96f8e98b31a9285f",
@@ -482,8 +770,14 @@
           "denominator": 11397120.0,
           "absolute_error": 3344894.794876834,
           "signed_error": -1348591.463995898,
+          "squared_error": 92896909713.69336,
           "wape_pct": 29.348596793548143,
-          "bias_pct": -11.832739007713332
+          "bias_pct": -11.832739007713332,
+          "mean_absolute_actual_raw": 19026.911519198664,
+          "mae_raw": 5584.131544034781,
+          "rmse_raw": 12453.379486061685,
+          "nmae_mean_actual_pct": 29.348596793548136,
+          "nrmse_mean_actual_pct": 65.451397477178
         },
         {
           "scope_id": "iwest:977cc9ee7b06c067a75e7947",
@@ -491,8 +785,14 @@
           "denominator": 14424960.0,
           "absolute_error": 4455132.88247627,
           "signed_error": -3095078.7822468816,
+          "squared_error": 166157437986.47678,
           "wape_pct": 30.884888987395946,
-          "bias_pct": -21.45641154115423
+          "bias_pct": -21.45641154115423,
+          "mean_absolute_actual_raw": 24081.736227045076,
+          "mae_raw": 7437.6174999603845,
+          "rmse_raw": 16655.07076782514,
+          "nmae_mean_actual_pct": 30.884888987395946,
+          "nrmse_mean_actual_pct": 69.16058963024686
         },
         {
           "scope_id": "iwest:aaef7aece021a44afd2ee07d",
@@ -500,8 +800,14 @@
           "denominator": 29113200.0,
           "absolute_error": 22545925.096920714,
           "signed_error": -8320250.959971516,
+          "squared_error": 18330256213479.066,
           "wape_pct": 77.44227737562588,
-          "bias_pct": -28.5789640437036
+          "bias_pct": -28.5789640437036,
+          "mean_absolute_actual_raw": 151631.25,
+          "mae_raw": 117426.69321312872,
+          "rmse_raw": 308982.33678513643,
+          "nmae_mean_actual_pct": 77.44227737562588,
+          "nrmse_mean_actual_pct": 203.77220182853893
         },
         {
           "scope_id": "iwest:b13603958a98edce4eb1ec8b",
@@ -509,8 +815,14 @@
           "denominator": 412329600.0,
           "absolute_error": 119179431.53799078,
           "signed_error": 47312122.20221181,
+          "squared_error": 184628942188113.5,
           "wape_pct": 28.90392335112269,
-          "bias_pct": 11.47434533009801
+          "bias_pct": 11.47434533009801,
+          "mean_absolute_actual_raw": 1145360.0,
+          "mae_raw": 331053.9764944188,
+          "rmse_raw": 716141.1681678129,
+          "nmae_mean_actual_pct": 28.903923351122685,
+          "nrmse_mean_actual_pct": 62.52542154150772
         },
         {
           "scope_id": "iwest:d21213a813837bc43c5a1e5e",
@@ -518,8 +830,14 @@
           "denominator": 4668000.0,
           "absolute_error": 1461706.7465303994,
           "signed_error": -1065320.236939803,
+          "squared_error": 48561465309.300064,
           "wape_pct": 31.313340756863738,
-          "bias_pct": -22.821770285771272
+          "bias_pct": -22.821770285771272,
+          "mean_absolute_actual_raw": 24312.5,
+          "mae_raw": 7613.055971512497,
+          "rmse_raw": 15903.593885846614,
+          "nmae_mean_actual_pct": 31.313340756863745,
+          "nrmse_mean_actual_pct": 65.41323963330227
         },
         {
           "scope_id": "iwest:da17cdad81c06b4484b0f6a4",
@@ -527,8 +845,14 @@
           "denominator": 76401633.0,
           "absolute_error": 16788165.414362144,
           "signed_error": -5412929.537673694,
+          "squared_error": 8179458729054.181,
           "wape_pct": 21.97356882982088,
-          "bias_pct": -7.0848348721469
+          "bias_pct": -7.0848348721469,
+          "mean_absolute_actual_raw": 397925.171875,
+          "mae_raw": 87438.36153313617,
+          "rmse_raw": 206400.93882334253,
+          "nmae_mean_actual_pct": 21.97356882982088,
+          "nrmse_mean_actual_pct": 51.869284330718116
         },
         {
           "scope_id": "iwest:dd53ec6ed49cea8c0be62ad3",
@@ -536,8 +860,14 @@
           "denominator": 8520960.0,
           "absolute_error": 3651033.3814836917,
           "signed_error": -3177377.6291285674,
+          "squared_error": 116451416832.62166,
           "wape_pct": 42.84767657028893,
-          "bias_pct": -37.28896308782775
+          "bias_pct": -37.28896308782775,
+          "mean_absolute_actual_raw": 14225.308848080134,
+          "mae_raw": 6095.214326350069,
+          "rmse_raw": 13943.088284375139,
+          "nmae_mean_actual_pct": 42.847676570288925,
+          "nrmse_mean_actual_pct": 98.01606723116537
         },
         {
           "scope_id": "iwest:e775958877ffbc9c609f16c5",
@@ -545,8 +875,14 @@
           "denominator": 11612160.0,
           "absolute_error": 5335669.846194006,
           "signed_error": -4820912.93591874,
+          "squared_error": 226321421066.13626,
           "wape_pct": 45.94898663292622,
-          "bias_pct": -41.51607397692367
+          "bias_pct": -41.51607397692367,
+          "mean_absolute_actual_raw": 19385.909849749583,
+          "mae_raw": 8907.629125532563,
+          "rmse_raw": 19437.903400089537,
+          "nmae_mean_actual_pct": 45.94898663292622,
+          "nrmse_mean_actual_pct": 100.26820278616238
         },
         {
           "scope_id": "iwest:e9471d6f6c95337596d68bb0",
@@ -554,8 +890,14 @@
           "denominator": 54616500.0,
           "absolute_error": 30256969.411691166,
           "signed_error": -23139130.204282835,
+          "squared_error": 8154095464236.698,
           "wape_pct": 55.39895345123024,
-          "bias_pct": -42.366556268312394
+          "bias_pct": -42.366556268312394,
+          "mean_absolute_actual_raw": 91179.46577629383,
+          "mae_raw": 50512.469802489424,
+          "rmse_raw": 116674.10674911553,
+          "nmae_mean_actual_pct": 55.398953451230234,
+          "nrmse_mean_actual_pct": 127.96094576313055
         },
         {
           "scope_id": "iwest:fda6f6360f59d5fb79ed8e15",
@@ -563,8 +905,14 @@
           "denominator": 6636384.0,
           "absolute_error": 6591003.131463208,
           "signed_error": 6405934.858984815,
+          "squared_error": 346281810423.00244,
           "wape_pct": 99.31618079157577,
-          "bias_pct": 96.52748935240659
+          "bias_pct": 96.52748935240659,
+          "mean_absolute_actual_raw": 11079.105175292154,
+          "mae_raw": 11003.344125981983,
+          "rmse_raw": 24043.707086382576,
+          "nmae_mean_actual_pct": 99.31618079157576,
+          "nrmse_mean_actual_pct": 217.01849297363083
         },
         {
           "scope_id": "kospo:02c0c7088b463720e8865795",
@@ -572,8 +920,14 @@
           "denominator": 10847.232,
           "absolute_error": 3135.805866955661,
           "signed_error": -1658.6996606214734,
+          "squared_error": 87518.01552882628,
           "wape_pct": 28.908811639279595,
-          "bias_pct": -15.291455558629828
+          "bias_pct": -15.291455558629828,
+          "mean_absolute_actual_raw": 18.108901502504175,
+          "mae_raw": 5.235068225301604,
+          "rmse_raw": 12.087467504230164,
+          "nmae_mean_actual_pct": 28.908811639279595,
+          "nrmse_mean_actual_pct": 66.74876166596113
         },
         {
           "scope_id": "kospo:070b176744d1488ed19b9acf",
@@ -581,8 +935,14 @@
           "denominator": 8448.834,
           "absolute_error": 2527.3917876652445,
           "signed_error": -245.75718313835156,
+          "squared_error": 61542.81643764545,
           "wape_pct": 29.91408977458007,
-          "bias_pct": -2.908770407115959
+          "bias_pct": -2.908770407115959,
+          "mean_absolute_actual_raw": 14.104898163606011,
+          "mae_raw": 4.219351899274198,
+          "rmse_raw": 10.136202365452165,
+          "nmae_mean_actual_pct": 29.91408977458007,
+          "nrmse_mean_actual_pct": 71.86299573297153
         },
         {
           "scope_id": "kospo:30d0708fa7c0fce184d103cc",
@@ -590,8 +950,14 @@
           "denominator": 0.0,
           "absolute_error": 0.0,
           "signed_error": 0.0,
+          "squared_error": 0.0,
           "wape_pct": null,
-          "bias_pct": null
+          "bias_pct": null,
+          "mean_absolute_actual_raw": 0.0,
+          "mae_raw": 0.0,
+          "rmse_raw": 0.0,
+          "nmae_mean_actual_pct": null,
+          "nrmse_mean_actual_pct": null
         },
         {
           "scope_id": "kospo:333d8aafedf8ee742e19d2c6",
@@ -599,8 +965,14 @@
           "denominator": 36222.12,
           "absolute_error": 9334.095301649319,
           "signed_error": -4436.003688322687,
+          "squared_error": 636983.6553522345,
           "wape_pct": 25.769047481619847,
-          "bias_pct": -12.246670510513152
+          "bias_pct": -12.246670510513152,
+          "mean_absolute_actual_raw": 60.47098497495827,
+          "mae_raw": 15.582796830800199,
+          "rmse_raw": 32.60999507131686,
+          "nmae_mean_actual_pct": 25.769047481619843,
+          "nrmse_mean_actual_pct": 53.92668084507146
         },
         {
           "scope_id": "kospo:3ab5953d75e2096f8a892747",
@@ -608,8 +980,14 @@
           "denominator": 56762.64,
           "absolute_error": 35163.44803990269,
           "signed_error": 16661.163515803295,
+          "squared_error": 13517042.35017403,
           "wape_pct": 61.948225170468966,
-          "bias_pct": 29.35234075758861
+          "bias_pct": 29.35234075758861,
+          "mean_absolute_actual_raw": 94.76233722871453,
+          "mae_raw": 58.70358604324322,
+          "rmse_raw": 150.21988530214756,
+          "nmae_mean_actual_pct": 61.94822517046897,
+          "nrmse_mean_actual_pct": 158.52277359894885
         },
         {
           "scope_id": "kospo:5ea8487005414904ab5ebd06",
@@ -617,8 +995,14 @@
           "denominator": 12864.2,
           "absolute_error": 3075.1974450639195,
           "signed_error": -1329.2603768294975,
+          "squared_error": 87510.95238666123,
           "wape_pct": 23.905081117083995,
-          "bias_pct": -10.333020139841555
+          "bias_pct": -10.333020139841555,
+          "mean_absolute_actual_raw": 21.47612687813022,
+          "mae_raw": 5.133885551024908,
+          "rmse_raw": 12.086979734806295,
+          "nmae_mean_actual_pct": 23.90508111708399,
+          "nrmse_mean_actual_pct": 56.28100356919956
         },
         {
           "scope_id": "kospo:6c84adb42035f9f69491a9b5",
@@ -626,8 +1010,14 @@
           "denominator": 25285.68,
           "absolute_error": 6113.048958676547,
           "signed_error": -2561.326599682392,
+          "squared_error": 589986.2891649993,
           "wape_pct": 24.175932617499498,
-          "bias_pct": -10.129553959721044
+          "bias_pct": -10.129553959721044,
+          "mean_absolute_actual_raw": 81.04384615384616,
+          "mae_raw": 19.593105636783804,
+          "rmse_raw": 43.48541934995757,
+          "nmae_mean_actual_pct": 24.175932617499495,
+          "nrmse_mean_actual_pct": 53.65665798660253
         },
         {
           "scope_id": "kospo:8b3f71f1cd86edbccebb7bfb",
@@ -635,8 +1025,14 @@
           "denominator": 72705.6,
           "absolute_error": 23875.401159239023,
           "signed_error": -1024.2719562887128,
+          "squared_error": 5456323.63116372,
           "wape_pct": 32.83846245576547,
-          "bias_pct": -1.4087937604375904
+          "bias_pct": -1.4087937604375904,
+          "mean_absolute_actual_raw": 121.37829716193657,
+          "mae_raw": 39.85876654296999,
+          "rmse_raw": 95.44136669215456,
+          "nmae_mean_actual_pct": 32.83846245576547,
+          "nrmse_mean_actual_pct": 78.63132777750349
         },
         {
           "scope_id": "kospo:90df5dadaa9e638bcf6e227a",
@@ -644,8 +1040,14 @@
           "denominator": 106449.6,
           "absolute_error": 24424.561054186557,
           "signed_error": -7666.913351466878,
+          "squared_error": 4854758.213361226,
           "wape_pct": 22.944718490427917,
-          "bias_pct": -7.202388126838314
+          "bias_pct": -7.202388126838314,
+          "mean_absolute_actual_raw": 177.71218697829718,
+          "mae_raw": 40.775561025353184,
+          "rmse_raw": 90.02650521747191,
+          "nmae_mean_actual_pct": 22.944718490427917,
+          "nrmse_mean_actual_pct": 50.65859958634478
         },
         {
           "scope_id": "kospo:916b948605a3e0c8c1ebfe7b",
@@ -653,8 +1055,14 @@
           "denominator": 35207.28,
           "absolute_error": 10896.744804133283,
           "signed_error": 2484.837761791343,
+          "squared_error": 942980.0715443498,
           "wape_pct": 30.950260298816847,
-          "bias_pct": 7.05773851825913
+          "bias_pct": 7.05773851825913,
+          "mean_absolute_actual_raw": 58.7767612687813,
+          "mae_raw": 18.191560607901973,
+          "rmse_raw": 39.67691034592092,
+          "nmae_mean_actual_pct": 30.95026029881684,
+          "nrmse_mean_actual_pct": 67.5044175443449
         },
         {
           "scope_id": "kospo:9c448d1d39d37f94ac2807c5",
@@ -662,8 +1070,14 @@
           "denominator": 24197.8,
           "absolute_error": 7497.998530266878,
           "signed_error": -4995.202221906965,
+          "squared_error": 445093.328490993,
           "wape_pct": 30.986281935824245,
-          "bias_pct": -20.643208150769762
+          "bias_pct": -20.643208150769762,
+          "mean_absolute_actual_raw": 40.396994991652754,
+          "mae_raw": 12.51752676171432,
+          "rmse_raw": 27.25913880822231,
+          "nmae_mean_actual_pct": 30.98628193582424,
+          "nrmse_mean_actual_pct": 67.47813497973024
         },
         {
           "scope_id": "kospo:b50e35261208de47a21dbca2",
@@ -671,8 +1085,14 @@
           "denominator": 32862.681,
           "absolute_error": 16075.450242773984,
           "signed_error": -6911.290607940249,
+          "squared_error": 3368279.565691384,
           "wape_pct": 48.91703827443045,
-          "bias_pct": -21.030817929736926
+          "bias_pct": -21.030817929736926,
+          "mean_absolute_actual_raw": 105.32910576923076,
+          "mae_raw": 51.52387898324995,
+          "rmse_raw": 103.9026844636578,
+          "nmae_mean_actual_pct": 48.91703827443045,
+          "nrmse_mean_actual_pct": 98.64574820496611
         },
         {
           "scope_id": "kospo:b7bdf25d8db97b54e2228419",
@@ -680,8 +1100,14 @@
           "denominator": 35938.054,
           "absolute_error": 9986.297314317597,
           "signed_error": -6324.567774958759,
+          "squared_error": 866516.8729293193,
           "wape_pct": 27.787529381300384,
-          "bias_pct": -17.59852599408627
+          "bias_pct": -17.59852599408627,
+          "mean_absolute_actual_raw": 59.9967512520868,
+          "mae_raw": 16.67161488199933,
+          "rmse_raw": 38.03427135990202,
+          "nmae_mean_actual_pct": 27.787529381300388,
+          "nrmse_mean_actual_pct": 63.39388477901812
         },
         {
           "scope_id": "kospo:d413ce39ce5748686dead7a7",
@@ -689,8 +1115,14 @@
           "denominator": 146512.8,
           "absolute_error": 29604.68831154434,
           "signed_error": -9760.001717274954,
+          "squared_error": 8201961.205569477,
           "wape_pct": 20.20621291214443,
-          "bias_pct": -6.661535181414153
+          "bias_pct": -6.661535181414153,
+          "mean_absolute_actual_raw": 244.5956594323873,
+          "mae_raw": 49.42351971877186,
+          "rmse_raw": 117.01605276038767,
+          "nmae_mean_actual_pct": 20.20621291214443,
+          "nrmse_mean_actual_pct": 47.84060887749891
         },
         {
           "scope_id": "kospo:db953f46bedfe20cae2e6630",
@@ -698,8 +1130,14 @@
           "denominator": 6123.6,
           "absolute_error": 2864.260966120333,
           "signed_error": 1819.9382444910364,
+          "squared_error": 58668.92348532436,
           "wape_pct": 46.77413557581051,
-          "bias_pct": 29.72007062007702
+          "bias_pct": 29.72007062007702,
+          "mean_absolute_actual_raw": 10.223038397328882,
+          "mae_raw": 4.781737839933777,
+          "rmse_raw": 9.89670553482044,
+          "nmae_mean_actual_pct": 46.77413557581051,
+          "nrmse_mean_actual_pct": 96.80786817162198
         },
         {
           "scope_id": "kospo:e81035ae2ac56894b8f9934b",
@@ -707,8 +1145,14 @@
           "denominator": 7830.56,
           "absolute_error": 1801.8602706327881,
           "signed_error": -495.1079985760125,
+          "squared_error": 26430.946862622306,
           "wape_pct": 23.01061827803871,
-          "bias_pct": -6.322766169673848
+          "bias_pct": -6.322766169673848,
+          "mean_absolute_actual_raw": 13.07272120200334,
+          "mae_raw": 3.008113974345222,
+          "rmse_raw": 6.642674158122527,
+          "nmae_mean_actual_pct": 23.01061827803871,
+          "nrmse_mean_actual_pct": 50.813247337551765
         },
         {
           "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
@@ -716,11 +1160,20 @@
           "denominator": 12050.218,
           "absolute_error": 4342.2422149935055,
           "signed_error": -2323.239454787582,
+          "squared_error": 139051.11122539765,
           "wape_pct": 36.0345531922618,
-          "bias_pct": -19.2796466818076
+          "bias_pct": -19.2796466818076,
+          "mean_absolute_actual_raw": 20.117225375626045,
+          "mae_raw": 7.249152278787155,
+          "rmse_raw": 15.236100221478186,
+          "nmae_mean_actual_pct": 36.03455319226179,
+          "nrmse_mean_actual_pct": 75.73658860499812
         }
       ],
       "passes_macro_6pct": false,
+      "macro_nmae_mean_actual_pct": 37.54679217429949,
+      "macro_nrmse_mean_actual_pct": 84.05975111138656,
+      "mae_rmse_unit_policy": "Per-plant provider raw units; no pooled raw score across unverified units. Normalized scores divide by each plant's mean absolute actual in the same evaluation period, not capacity.",
       "seasons": {
         "autumn": {
           "macro_plant_wape_pct": 37.54679217429949,
@@ -732,7 +1185,10 @@
           "p90_plant_wape_pct": 58.67358931084961,
           "plants_under_6pct": 0,
           "fraction_defined_plants_under_6pct": 0.0,
-          "passes_macro_6pct": false
+          "passes_macro_6pct": false,
+          "macro_nmae_mean_actual_pct": 37.54679217429949,
+          "macro_nrmse_mean_actual_pct": 84.05975111138656,
+          "mae_rmse_unit_policy": "Per-plant provider raw units; no pooled raw score across unverified units. Normalized scores divide by each plant's mean absolute actual in the same evaluation period, not capacity."
         }
       }
     }

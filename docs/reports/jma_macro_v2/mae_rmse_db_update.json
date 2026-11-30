@@ -1,0 +1,19 @@
+{
+  "models": [
+    {
+      "version": "Ver2_1",
+      "sha256": "585c28674393439fa74b303744b351c0fdbc576664012c2757f2a012ed0b4127",
+      "status": "candidate",
+      "active": false
+    },
+    {
+      "version": "Ver2_2",
+      "sha256": "0c02cd8479304bee3db5ac49e328c6fcb57225d34aceb4d904c223a3ed063d15",
+      "status": "candidate",
+      "active": false
+    }
+  ],
+  "committed_metrics_verified": true,
+  "binary_bytes_unchanged": true,
+  "activation_unchanged": true
+}
