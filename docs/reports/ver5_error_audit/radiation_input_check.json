@@ -1,0 +1,346 @@
+{
+  "retained_training_rows": 2110450,
+  "by_year": {
+    "2022": {
+      "gfs1_shortwave_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "gfs1_direct_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "gfs1_diffuse_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "gfs1_direct_normal_irradiance": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "gfs2_shortwave_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "gfs2_direct_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "gfs2_diffuse_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "gfs2_direct_normal_irradiance": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "jma1_shortwave_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "jma2_shortwave_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      }
+    },
+    "2023": {
+      "gfs1_shortwave_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "gfs1_direct_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "gfs1_diffuse_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "gfs1_direct_normal_irradiance": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "gfs2_shortwave_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "gfs2_direct_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "gfs2_diffuse_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "gfs2_direct_normal_irradiance": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "jma1_shortwave_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "jma2_shortwave_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      }
+    },
+    "2024": {
+      "gfs1_shortwave_radiation": {
+        "nonmissing_pct": 95.032861,
+        "daylight_positive_pct": 95.846297,
+        "daylight_median_w_m2": 318.0,
+        "max_w_m2": 1055.0
+      },
+      "gfs1_direct_radiation": {
+        "nonmissing_pct": 95.032861,
+        "daylight_positive_pct": 95.054708,
+        "daylight_median_w_m2": 187.0,
+        "max_w_m2": 976.0
+      },
+      "gfs1_diffuse_radiation": {
+        "nonmissing_pct": 95.032861,
+        "daylight_positive_pct": 95.765924,
+        "daylight_median_w_m2": 100.0,
+        "max_w_m2": 398.0
+      },
+      "gfs1_direct_normal_irradiance": {
+        "nonmissing_pct": 95.032861,
+        "daylight_positive_pct": 95.054708,
+        "daylight_median_w_m2": 436.8999938964844,
+        "max_w_m2": 1022.7000122070312
+      },
+      "gfs2_shortwave_radiation": {
+        "nonmissing_pct": 94.76889,
+        "daylight_positive_pct": 95.656259,
+        "daylight_median_w_m2": 325.0,
+        "max_w_m2": 1049.0
+      },
+      "gfs2_direct_radiation": {
+        "nonmissing_pct": 94.76889,
+        "daylight_positive_pct": 94.923609,
+        "daylight_median_w_m2": 194.0,
+        "max_w_m2": 971.0
+      },
+      "gfs2_diffuse_radiation": {
+        "nonmissing_pct": 94.76889,
+        "daylight_positive_pct": 95.586959,
+        "daylight_median_w_m2": 100.0,
+        "max_w_m2": 404.0
+      },
+      "gfs2_direct_normal_irradiance": {
+        "nonmissing_pct": 94.76889,
+        "daylight_positive_pct": 94.923609,
+        "daylight_median_w_m2": 444.29998779296875,
+        "max_w_m2": 1021.4000244140625
+      },
+      "jma1_shortwave_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "jma2_shortwave_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      }
+    },
+    "2025": {
+      "gfs1_shortwave_radiation": {
+        "nonmissing_pct": 100.0,
+        "daylight_positive_pct": 99.896436,
+        "daylight_median_w_m2": 323.0,
+        "max_w_m2": 1059.0
+      },
+      "gfs1_direct_radiation": {
+        "nonmissing_pct": 100.0,
+        "daylight_positive_pct": 99.287361,
+        "daylight_median_w_m2": 194.0,
+        "max_w_m2": 983.0
+      },
+      "gfs1_diffuse_radiation": {
+        "nonmissing_pct": 100.0,
+        "daylight_positive_pct": 99.861207,
+        "daylight_median_w_m2": 99.0,
+        "max_w_m2": 398.0
+      },
+      "gfs1_direct_normal_irradiance": {
+        "nonmissing_pct": 100.0,
+        "daylight_positive_pct": 99.287361,
+        "daylight_median_w_m2": 449.1000061035156,
+        "max_w_m2": 1035.699951171875
+      },
+      "gfs2_shortwave_radiation": {
+        "nonmissing_pct": 100.0,
+        "daylight_positive_pct": 99.917658,
+        "daylight_median_w_m2": 327.0,
+        "max_w_m2": 1050.0
+      },
+      "gfs2_direct_radiation": {
+        "nonmissing_pct": 100.0,
+        "daylight_positive_pct": 99.284389,
+        "daylight_median_w_m2": 194.0,
+        "max_w_m2": 971.0
+      },
+      "gfs2_diffuse_radiation": {
+        "nonmissing_pct": 100.0,
+        "daylight_positive_pct": 99.873516,
+        "daylight_median_w_m2": 100.0,
+        "max_w_m2": 398.0
+      },
+      "gfs2_direct_normal_irradiance": {
+        "nonmissing_pct": 100.0,
+        "daylight_positive_pct": 99.284389,
+        "daylight_median_w_m2": 445.79998779296875,
+        "max_w_m2": 1028.199951171875
+      },
+      "jma1_shortwave_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "jma2_shortwave_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      }
+    },
+    "2026": {
+      "gfs1_shortwave_radiation": {
+        "nonmissing_pct": 100.0,
+        "daylight_positive_pct": 99.897158,
+        "daylight_median_w_m2": 366.0,
+        "max_w_m2": 1061.0
+      },
+      "gfs1_direct_radiation": {
+        "nonmissing_pct": 99.638752,
+        "daylight_positive_pct": 98.397917,
+        "daylight_median_w_m2": 230.0,
+        "max_w_m2": 984.0
+      },
+      "gfs1_diffuse_radiation": {
+        "nonmissing_pct": 99.638752,
+        "daylight_positive_pct": 99.505074,
+        "daylight_median_w_m2": 99.0,
+        "max_w_m2": 395.0
+      },
+      "gfs1_direct_normal_irradiance": {
+        "nonmissing_pct": 99.638752,
+        "daylight_positive_pct": 98.397917,
+        "daylight_median_w_m2": 498.1000061035156,
+        "max_w_m2": 1028.199951171875
+      },
+      "gfs2_shortwave_radiation": {
+        "nonmissing_pct": 100.0,
+        "daylight_positive_pct": 99.880286,
+        "daylight_median_w_m2": 367.0,
+        "max_w_m2": 1055.0
+      },
+      "gfs2_direct_radiation": {
+        "nonmissing_pct": 100.0,
+        "daylight_positive_pct": 99.382146,
+        "daylight_median_w_m2": 229.0,
+        "max_w_m2": 977.0
+      },
+      "gfs2_diffuse_radiation": {
+        "nonmissing_pct": 100.0,
+        "daylight_positive_pct": 99.828061,
+        "daylight_median_w_m2": 101.0,
+        "max_w_m2": 398.0
+      },
+      "gfs2_direct_normal_irradiance": {
+        "nonmissing_pct": 100.0,
+        "daylight_positive_pct": 99.382146,
+        "daylight_median_w_m2": 489.3999938964844,
+        "max_w_m2": 1033.9000244140625
+      },
+      "jma1_shortwave_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      },
+      "jma2_shortwave_radiation": {
+        "nonmissing_pct": 0.0,
+        "daylight_positive_pct": 0.0,
+        "daylight_median_w_m2": null,
+        "max_w_m2": null
+      }
+    }
+  },
+  "ghi_equals_direct_plus_diffuse_2026_max_absolute_difference_w_m2": 285.0,
+  "input_status": "GFS physical radiation forecast features used where available; JMA ground radiation entirely missing; no fabricated zero radiation filling",
+  "selected_feature_verification": "HistoryExpert._input fitting construction for new XGBoost includes GFS GHI, direct, diffuse, DNI, radiation ratios, lagged forecast radiation and interactions; final fitted architecture recorded after training",
+  "limitation": "nonmissing coverage is not a forecast accuracy certification; clear-sky and extraterrestrial irradiance proxies are not surface radiation observations",
+  "component_consistency": {
+    "tolerance_w_m2": 1.0,
+    "lead1": {
+      "available_rows": 1231464,
+      "inconsistent_rows": 829,
+      "inconsistent_fraction_pct": 0.06731824884852501,
+      "first_target_utc": "2026-04-03T21:00:00+00:00",
+      "last_target_utc": "2026-04-18T09:00:00+00:00",
+      "maximum_abs_difference_w_m2": 285.0
+    },
+    "lead2": {
+      "available_rows": 1230870,
+      "inconsistent_rows": 0
+    },
+    "confirmed_database_example": {
+      "location_id": "3b73ea493474247378d7a078",
+      "target_end_utc": "2026-04-09T03:00:00+00:00",
+      "lead_days": 1,
+      "ghi": 17.0,
+      "direct": 0.0,
+      "diffuse": 302.0,
+      "unit": "W/m²",
+      "same_database_json_record": true
+    },
+    "conclusion": "An inconsistency already exists within one stored source JSON, not introduced by training feature joins. Upstream cause not established; no source values or evaluation labels modified."
+  },
+  "reference": "https://open-meteo.com/en/docs/gfs-api"
+}
