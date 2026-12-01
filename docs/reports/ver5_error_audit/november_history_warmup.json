@@ -1,0 +1,13 @@
+{
+  "start": "2026-11-01 00:00:00+09:00",
+  "end_exclusive": "2026-11-03 00:00:00+09:00",
+  "rows": 2280,
+  "plants": 48,
+  "invalid_rows": 0,
+  "db_snapshot_at": "2026-12-01 09:04:12.495995+00:00",
+  "db_transaction_snapshot": "207666:207666:",
+  "sha256": "d45b6f0d0f2d5799a1d811b229f9e9d3f0205e8128e6fe3bfdff7210bdbfe7c7",
+  "usage": "past-generation features only; no added evaluation rows or parameter refitting",
+  "historical_availability_verified": false,
+  "release_assumption_hours_after_interval_end": 24
+}

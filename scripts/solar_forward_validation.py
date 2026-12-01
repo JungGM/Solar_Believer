@@ -48,6 +48,47 @@ def read_labels(frame, first, last):
     return pd.DataFrame(rows, columns=["scope_id", "target_start", "generation_raw"]), stamp
 
 
+def forward_history_context(directory, frame, actual, first):
+    """Freeze the gap after training as input history, never as extra score rows."""
+    directory = Path(directory)
+    cutoff = pd.Timestamp(json.loads((directory/"snapshot/snapshot.json").read_text(encoding="utf-8"))["end_exclusive"])
+    frozen = directory/"forward_validation"
+    frozen.mkdir(parents=True,exist_ok=True)
+    path,receipt = frozen/"history_warmup.parquet",frozen/"history_warmup.json"
+    if path.exists():
+        provenance = json.loads(receipt.read_text(encoding="utf-8"))
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=provenance["sha256"]:
+            raise ValueError("Frozen generation history changed")
+        if provenance["start"]!=str(cutoff) or provenance["end_exclusive"]!=str(first):
+            raise ValueError("Frozen generation history window changed")
+        warmup = pd.read_parquet(path)
+    else:
+        if cutoff<first:
+            warmup,stamp = read_labels(frame,cutoff,first)
+        else:
+            warmup,stamp = actual.iloc[:0].copy(),(None,None)
+        warmup.target_start = pd.to_datetime(warmup.target_start,utc=True)
+        valid = np.isfinite(warmup.generation_raw)&(warmup.generation_raw>=0)
+        invalid = int((~valid).sum())
+        warmup = warmup.loc[valid].reset_index(drop=True)
+        if warmup.duplicated(["scope_id","target_start"]).any():
+            raise ValueError("Ambiguous warmup generation history")
+        if not ((warmup.target_start>=cutoff)&(warmup.target_start<first)).all():
+            raise ValueError("Generation history escaped the warmup window")
+        warmup.to_parquet(path,index=False)
+        provenance = dict(start=str(cutoff),end_exclusive=str(first),rows=len(warmup),
+            plants=warmup.scope_id.nunique(),invalid_rows=invalid,
+            db_snapshot_at=stamp[0],db_transaction_snapshot=stamp[1],
+            sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+            usage="past-generation features only; no added evaluation rows or parameter refitting",
+            historical_availability_verified=False,release_assumption_hours_after_interval_end=24)
+        save_json(receipt,provenance)
+    context = pd.concat([warmup,actual],ignore_index=True)
+    if context.duplicated(["scope_id","target_start"]).any():
+        raise ValueError("Warmup overlaps frozen evaluation observations")
+    return context,provenance
+
+
 def score_forward(directory, destination, frame, actual, stamp, first, last, versions, frozen_labels):
     if actual.empty:
         raise ValueError("No forward generation labels")
@@ -70,12 +111,16 @@ def score_forward(directory, destination, frame, actual, stamp, first, last, ver
         models={}, primary_metric="equal arithmetic mean of per-plant WAPE percentages")
     assert not evidence["forecast_input_has_generation_labels"]
     predictions = frame[["scope_id", "target_start"]].copy()
+    history_context = None
     for version in versions:
         model = joblib.load(directory / f"{version}.joblib")
         assert pd.Timestamp(model.training_end, tz="Asia/Seoul")+pd.Timedelta(days=1) <= first-pd.Timedelta(days=2)
         if getattr(model,"uses_generation_history",False):
             from scripts.solar_history_models import predict_with_frozen_training_history
-            values,_ = predict_with_frozen_training_history(model,frame,directory,extra_history=actual)
+            if history_context is None:
+                history_context,provenance = forward_history_context(directory,frame,actual,first)
+                evidence["generation_history_warmup"] = provenance
+            values,_ = predict_with_frozen_training_history(model,frame,directory,extra_history=history_context)
             evidence.update(past_generation_used=True,minimum_generation_lag_hours=96,
                 past_generation_release_assumed_hours_after_interval_end=24,
                 availability_verified_for_historical_archives=False,sequential_fixed_lead_validation=True)

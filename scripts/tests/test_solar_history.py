@@ -140,3 +140,33 @@ def test_each_history_candidate_can_fit_reload_and_predict(number,tmp_path):
     assert np.isfinite(pred).all() and (pred>=0).all()
     subset = np.arange(200,len(frame),7)
     assert np.allclose(pred[subset],model.predict(X.iloc[subset],frame.scope_id.iloc[subset]))
+
+
+def test_forward_history_warmup_is_frozen_and_does_not_add_evaluation_rows(tmp_path,monkeypatch):
+    import json
+    from scripts import solar_forward_validation as forward
+    snapshot = tmp_path/"snapshot"
+    snapshot.mkdir()
+    (snapshot/"snapshot.json").write_text(json.dumps({"end_exclusive":"2026-11-01T00:00:00+09:00"}),encoding="utf-8")
+    first = pd.Timestamp("2026-11-03",tz="Asia/Seoul")
+    actual = pd.DataFrame({"scope_id":["a"],"target_start":[first],"generation_raw":[99.]})
+    before = actual.copy(deep=True)
+    warmup = pd.DataFrame({"scope_id":["a"]*3,
+        "target_start":pd.date_range("2026-11-01",periods=3,freq="h",tz="Asia/Seoul"),
+        "generation_raw":[1.,2.,-1.]})
+    calls=[]
+    def read(frame,start,end):
+        calls.append((start,end))
+        return warmup.copy(),("snapshot","transaction")
+    monkeypatch.setattr(forward,"read_labels",read)
+    context,evidence = forward.forward_history_context(tmp_path,actual,actual,first)
+    assert len(context)==3 and evidence["rows"]==2 and evidence["invalid_rows"]==1
+    pd.testing.assert_frame_equal(actual,before)
+    assert (context.target_start.iloc[:2]<first).all()
+    again,_ = forward.forward_history_context(tmp_path,actual,actual,first)
+    pd.testing.assert_frame_equal(context,again)
+    assert len(calls)==1
+    path = tmp_path/"forward_validation/history_warmup.parquet"
+    path.write_bytes(path.read_bytes()+b"changed")
+    with pytest.raises(ValueError,match="history changed"):
+        forward.forward_history_context(tmp_path,actual,actual,first)
