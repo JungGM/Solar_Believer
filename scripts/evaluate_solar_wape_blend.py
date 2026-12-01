@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.optimize import linprog
+from scipy.optimize import linprog,minimize
 from scipy.sparse import csr_matrix,eye,hstack,vstack
 
 from scripts.solar_dataset import save_json
@@ -38,25 +38,58 @@ def simplex_lad(P,y,row_weights=None):
     return weights/weights.sum()
 
 
+def refine_full_lad(P,y,initial,row_weights=None):
+    """Numerically refine the sampled solution against every supplied row."""
+    P,y = np.asarray(P,dtype=float),np.asarray(y,dtype=float)
+    weight = np.ones(len(y))/len(y) if row_weights is None else np.asarray(row_weights,dtype=float)
+    weight = weight/weight.sum()
+    def objective(w):
+        residual = P@w-y
+        return float(weight@np.abs(residual)),P.T@(weight*np.sign(residual))
+    before = objective(initial)[0]
+    result = minimize(objective,initial,jac=True,method="SLSQP",bounds=[(0.,1.)]*P.shape[1],
+        constraints=[dict(type="eq",fun=lambda w:w.sum()-1.,jac=lambda w:np.ones(len(w)))],
+        options=dict(maxiter=120,ftol=1e-8))
+    candidate = np.maximum(result.x,0.)
+    candidate = candidate/candidate.sum() if candidate.sum()>0 else initial
+    after = objective(candidate)[0]
+    accepted = np.isfinite(after) and after<=before+1e-10
+    return (candidate if accepted else initial),dict(rows=len(y),initial_loss=before,
+        final_loss=after if accepted else before,refinement_accepted=bool(accepted),
+        solver_converged=bool(result.success),solver_status=int(result.status))
+
+
 class WapeTables:
-    def fit(self,P,y,plants,cloud,indices):
+    def fit(self,P,y,plants,cloud,indices,global_maximum=12000,group_maximum=256,refine_full=False):
         plants,cloud,y = np.asarray(plants),np.asarray(cloud),np.asarray(y)
         data = pd.DataFrame({"plant":plants[indices],"y":y[indices]})
         scales = data.groupby("plant").y.apply(lambda s:s.abs().mean()).to_dict()
+        self.scales = scales
         valid = indices[np.array([scales[p]>0 for p in plants[indices]])]
-        sample = plant_balanced_indices(valid,plants,12000)
+        sample = plant_balanced_indices(valid,plants,global_maximum)
         scale = np.array([scales[p] for p in plants[sample]])
         counts = pd.Series(plants[sample]).value_counts().to_dict()
         weight = np.array([1/counts[p] for p in plants[sample]])
         self.global_weights = simplex_lad(P[sample]/scale[:,None],y[sample]/scale,weight)
+        self.full_refinement = {}
+        if refine_full:
+            fullscale = np.array([scales[p] for p in plants[valid]])
+            counts = pd.Series(plants[valid]).value_counts().to_dict()
+            fullweight = np.array([1/counts[p] for p in plants[valid]])
+            self.global_weights,audit = refine_full_lad(P[valid]/fullscale[:,None],y[valid]/fullscale,
+                self.global_weights,fullweight)
+            self.full_refinement["global"] = audit
         self.tables = {"plant":{},"plant_cloud":{}}
         for mode in self.tables:
             keys = self.keys(plants[valid],cloud[valid],mode)
             for key in sorted(set(keys)):
                 own = valid[keys==key]
-                selected = own[np.linspace(0,len(own)-1,min(len(own),256),dtype=int)]
+                selected = own[np.linspace(0,len(own)-1,min(len(own),group_maximum),dtype=int)]
                 normalization = scales[plants[selected[0]]]
                 weights = simplex_lad(P[selected]/normalization,y[selected]/normalization)
+                if refine_full:
+                    weights,audit = refine_full_lad(P[own]/normalization,y[own]/normalization,weights)
+                    self.full_refinement[f"{mode}:{key}"] = audit
                 self.tables[mode][key] = (weights,len(own))
         return self
 
@@ -65,9 +98,12 @@ class WapeTables:
         return np.asarray(plants,dtype=str) if mode=="plant" else np.array([f"{p}|{c}" for p,c in zip(plants,cloud)])
 
     def predict(self,P,plants,cloud,mode,shrink):
+        return np.sum(np.asarray(P)*self.effective_weights(plants,cloud,mode,shrink),axis=1)
+
+    def effective_weights(self,plants,cloud,mode,shrink):
         if mode=="global":
-            return np.asarray(P)@self.global_weights
-        result = np.empty(len(P))
+            return np.tile(self.global_weights,(len(plants),1))
+        result = np.empty((len(plants),len(self.global_weights)))
         keys = self.keys(plants,cloud,mode)
         table = self.tables[mode]
         for key in set(keys):
@@ -75,7 +111,7 @@ class WapeTables:
             weights,count = table.get(key,(self.global_weights,0))
             amount = count/(count+shrink) if count else 0.
             weights = amount*weights+(1-amount)*self.global_weights
-            result[selected] = P[selected]@weights
+            result[selected] = weights
         return result
 
 

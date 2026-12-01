@@ -26,13 +26,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output")
     parser.add_argument("--destination")
-    parser.add_argument("--family", choices=["Ver2", "Ver3", "Ver4", "Ver5"], default="Ver2")
+    parser.add_argument("--family", choices=["Ver2", "Ver3", "Ver4", "Ver5", "Ver6"], default="Ver2")
     parser.add_argument("--jma-baseline", default="artifacts/jma_macro_v2")
     args = parser.parse_args()
     specs, versions = SPECS, ("Ver2_1", "Ver2_2")
     feature_builder, forecast_builder = features, forecast_frame
     source_label, folder = "JMA", "jma_macro_v2"
-    if args.family in {"Ver3","Ver4","Ver5"}:
+    if args.family in {"Ver3","Ver4","Ver5","Ver6"}:
         from scripts.solar_multinwp_models import MULTI_SPECS
         from scripts.solar_multinwp_data import multi_features, forecast_frame as multi_forecast_frame
         specs, versions = MULTI_SPECS, ("Ver3_1", "Ver3_2")
@@ -42,25 +42,39 @@ def main():
             from scripts.solar_research_models import RESEARCH_SPECS
             specs,versions = RESEARCH_SPECS,("Ver4_1","Ver4_2")
             folder = "jma_gfs_research_v4"
-        if args.family == "Ver5":
+        if args.family in {"Ver5","Ver6"}:
             from scripts.solar_history_models import HISTORY_SPECS
             specs,versions = HISTORY_SPECS,("Ver5_1","Ver5_2")
             source_label,folder = "JMA + GFS + 과거 발전 상태","jma_gfs_history_v5"
-    target_pct = 10 if args.family == "Ver5" else 6
+    if args.family == "Ver6":
+        versions = ("Ver6_1","Ver6_2")
+        source_label,folder = "JMA + GFS + 과거 발전 상태 + WAPE 직접 결합","jma_gfs_wape_v6"
+        def frozen_wape_forecasts(first,last,directory):
+            frozen = pd.read_parquet("artifacts/jma_gfs_history_v5/forward_validation/forecasts.parquet")
+            return frozen.loc[(frozen.target_start>=first)&(frozen.target_start<last)].reset_index(drop=True)
+        forecast_builder = frozen_wape_forecasts
+    target_pct = 10 if args.family in {"Ver5","Ver6"} else 6
     first_version, second_version = versions
     period_note = ("JMA 후보는 2023년 최적화 결과를 재사용하고 GFS 신규 후보는 2024년 사계절로 최적화했다. "
         "2024년 OOF는 개발·메타학습 자료이며 독립 평가가 아니다. 2025년 구조 선택, 2026년 1~10월 비교다."
-        if args.family in {"Ver3","Ver4","Ver5"} else "2023년 네 계절로 최적화, 2024년 OOF로 메타학습, 2025년 구조 선택, 2026년 1~10월 비교다.")
+        if args.family in {"Ver3","Ver4","Ver5","Ver6"} else "2023년 네 계절로 최적화, 2024년 OOF로 메타학습, 2025년 구조 선택, 2026년 1~10월 비교다.")
     if args.family == "Ver4":
         period_note = ("기존 24개 모델의 동결 예측·최적화 결과를 비교군으로 재사용하고 신규 16개 후보는 2024년 사계절로 최적화했다. "
             "2024년 OOF 메타학습, 2025년 조합 선택, 2026년 1~10월 및 11월 재평가다. "
             "2026년과 11월 결과는 앞선 개발에서 이미 확인했으므로 새로운 블라인드 시험이 아니다.")
-    if args.family == "Ver5":
+    if args.family in {"Ver5","Ver6"}:
         period_note = ("기존 예보 전용 40개 후보를 보존하고 발전 실적 이력 후보 8개를 2024년 사계절에서 최적화했다. "
             "2024년 OOF 메타학습, 2025년 조합 선택, 2026년 1~10월 및 11월 재평가다. "
             "검증 분기 안에서도 각 목표 시각보다 96시간 이상 오래된 실적만 순차적으로 사용한다. "
             "과거 수집 자료의 실제 당시 입수 시각은 인증되지 않았고 실적이 시간 구간 종료 후 24시간 안에 입수된다는 가정이다. "
             "예보 전용 계열과 입력 조건이 다르며 이미 본 기간이므로 새로운 블라인드 시험이 아니다.")
+    if args.family == "Ver6":
+        period_note = ("Ver4·Ver5의 전기간 학습 전문가 10개를 재사용하고, 비음수·합 1의 WAPE 직접 최소화 결합을 비교했다. "
+            "Ver6_1은 2024년으로 적합·2025년으로 설정 선택 후 2024~2025년 메타 재학습으로 2026년을 검증한다. "
+            "Ver6_2는 2025년 월별 검증으로 90/180/365일 창과 축소값을 선택하고, 2026년에는 각 월 시작 96시간 이전의 OOF와 실측으로만 비중을 갱신한다. "
+            "최종 전문가들은 2022~2026-10-31 정상 자료 전 행으로 학습했다. 최종 가중치는 해당 학습 종료 시점의 고정 파일이며 월별 CV 프로토콜을 유지하려면 이후 월의 비중을 다시 학습해야 한다. "
+            "기본 모델 입력에는 96시간 이상 지난 발전 이력이 포함된다. 당시 실적 입수 시각은 미인증이고 구간 종료 후 24시간 내 입수를 가정한다. "
+            "2026년 및 11월은 이전 개발에서 이미 본 기간의 재평가이며 새로운 블라인드 시험이 아니다.")
     out = Path(args.output or "artifacts/"+folder)
     dest = Path(args.destination or "docs/reports/"+folder)
     review = out / "calibration_review_required.json"
@@ -85,7 +99,7 @@ def main():
     report["metric_interpretation"] = metric_note
     report["primary_acceptance_metric"] = "equal-plant capacity NMAE at actual utilization >=10%"
     report["selection_metric"] = "equal-plant WAPE proxy until verified capacity/unit contracts are available"
-    if args.family == "Ver5":
+    if args.family in {"Ver5","Ver6"}:
         plan["strict_target_less_than_pct"] = 10
         save_json(out/"plan.json",plan)
         metric_note = ("주 지표는 발전소별 WAPE의 동일 비중 평균이며 목표는 10% 미만이다. "
@@ -117,9 +131,9 @@ def main():
         plants=plant_coverage.reset_index().to_dict(orient="records"),
         causal_cv_cold_start_coverage=cold_start,
         cold_start_note="Primary WAPE retains these plants; this is diagnostic coverage, not an accuracy-based exclusion.",
-        weather_models=["jma_gsm", "gfs_global"] if args.family in {"Ver3","Ver4","Ver5"} else ["jma_gsm"], forecast_mode="historical_fixed_lead", lead_days=[1, 2],
+        weather_models=["jma_gsm", "gfs_global"] if args.family in {"Ver3","Ver4","Ver5","Ver6"} else ["jma_gsm"], forecast_mode="historical_fixed_lead", lead_days=[1, 2],
         coordinate_status_by_plant=f[["scope_id", "coordinate_status"]].drop_duplicates().coordinate_status.value_counts().to_dict(),
-        unavailable_radiation_fields=[c for c in X if ("radiation" in c or "irradiance" in c) and X[c].isna().all()]))
+        unavailable_radiation_fields=[c for c in (f if args.family=="Ver6" else X) if ("radiation" in c or "irradiance" in c) and (f if args.family=="Ver6" else X)[c].isna().all()]))
     windows = quarter_windows("2024-01-01")
     parts = [np.flatnonzero((f.target_start >= a) & (f.target_start < b)) for a, b in windows]
     idx = np.concatenate(parts)
@@ -242,13 +256,20 @@ def main():
                            output_equation="clip_to_nonnegative(sum(effective_weight_i * expert_i) + additive_correction_raw); effective weights include anchor shrinkage; solar-night/zero-only/unavailable plant unit forced to 0",
                            stack_depth=model.stack.depth,
                            stack_input_features=model.stack.design(np.zeros((1, len(model.stack.names))), X.iloc[:1]).attrs["source_features"],
-                           error_gate_template=model.stack.gates[0].get_params(),
-                           signed_error_gate_template=model.stack.signed_gates[0].get_params(),
+                           error_gate_template=model.stack.gates[0].get_params() if model.stack.gates else {},
+                           signed_error_gate_template=model.stack.signed_gates[0].get_params() if model.stack.signed_gates else {},
                            error_gate_count=len(model.stack.gates), signed_error_gate_count=len(model.stack.signed_gates),
                            residual_model_params=model.stack.residual.get_params() if model.stack.correction else None,
                            meta_unit_normalization_scales=model.stack.scales,
                            meta_scales_added_from_full_training=model.additional_meta_scale_plants,
                            correction_strength=model.stack.correction_strength))
+        if getattr(model.stack,"weight_method",None)=="constrained_lad":
+            fitted[-1].update(weight_method="constrained_lad",weight_tables=model.stack.weight_manifest(),
+                weight_definition="nonnegative unit-sum coefficients from shrunk LAD weight tables",
+                anchor_expert=None,
+                output_equation="nonnegative sum of raw expert predictions times nonnegative unit-sum LAD table coefficients; additive correction is zero; base experts enforce their solar-night and own-unit rules",
+                meta_training_rows=model.stack.meta_training_rows,
+                meta_training_start=model.stack.meta_training_start,meta_training_end=model.stack.meta_training_end)
         # Reuse the common raw-forecast join; the split file is only its resource membership contract.
         known = set().union(*(set(e.scales) for e in model.experts.values()))
         save_json(out / "split.json", {"scales": {p: 1. for p in known}})
@@ -271,17 +292,17 @@ def main():
         profile_dir = out / "predictions"
         profile_dir.mkdir(exist_ok=True)
         pd.concat([values, weights.add_prefix("weight_")], axis=1).to_csv(profile_dir / f"2026-11-03_{version}.csv", index=False, encoding="utf-8-sig")
-        inference_profiles[version] = dict(rows=len(values), plants=frame.scope_id.nunique(), actual_generation_used=args.family=="Ver5",
-            current_target_generation_used=False,minimum_generation_lag_hours=96 if args.family=="Ver5" else None,
+        inference_profiles[version] = dict(rows=len(values), plants=frame.scope_id.nunique(), actual_generation_used=args.family in {"Ver5","Ver6"},
+            current_target_generation_used=False,minimum_generation_lag_hours=96 if args.family in {"Ver5","Ver6"} else None,
             forecast_date="2026-11-03", daylight_mean_weights=weights.loc[day].mean().to_dict())
         del model
     save_json(dest / "fitted_architecture.json", fitted)
     save_json(dest / "final_artifact_weight_profiles.json", inference_profiles)
     baseline_forward = Path(args.jma_baseline) / "forward_validation"
     forward = evaluate_forward(out, dest, versions=versions, forecast_builder=forecast_builder,
-        frozen_labels=baseline_forward/"actual.parquet" if args.family in {"Ver3","Ver4","Ver5"} else None,
+        frozen_labels=baseline_forward/"actual.parquet" if args.family in {"Ver3","Ver4","Ver5","Ver6"} else None,
         frozen_forecast_base=baseline_forward/"forecasts.parquet" if args.family in {"Ver3","Ver4","Ver5"} else None)
-    if args.family in {"Ver4","Ver5"}:
+    if args.family in {"Ver4","Ver5","Ver6"}:
         forward["prior_development_outcomes_already_observed"] = True
         forward["fresh_blind_test"] = False
         save_json(dest/"forward_evaluation_202611.json",forward)
@@ -297,7 +318,7 @@ def main():
     report["target_compliance"] = {v:dict(capacity_nmae_available=m["available"],
         passes_6pct=m["passes_6pct"],status="evaluated" if m["available"] else "not_evaluable_missing_verified_capacity_or_units")
         for v,m in capacity_scores.items()}
-    if args.family == "Ver5":
+    if args.family in {"Ver5","Ver6"}:
         report["target_compliance"] = {v:dict(metric="equal-plant WAPE",threshold_pct=10.,
             observed_pct=m["macro_plant_wape_pct"],passes=m["macro_plant_wape_pct"]<10.,
             status="retrospective_evaluation",operational_accuracy_certified=False)
@@ -357,7 +378,7 @@ def main():
         retained_rows=len(f), final_artifact_inference_verified=True, final_versions=[r["version"] for r in fitted],
         post_training_november_matched_rows=forward["matched_rows"], november_used_for_model_selection=False,
         acceptance=({v:m["macro_plant_wape_pct"]<10. for v,m in report["final_models"].items()}
-            if args.family=="Ver5" else {v:m["passes_6pct"] for v,m in capacity_scores.items()}),
+            if args.family in {"Ver5","Ver6"} else {v:m["passes_6pct"] for v,m in capacity_scores.items()}),
         wape_6pct_diagnostic={v: m["passes_macro_6pct"] for v, m in report["final_models"].items()}))
     presentation = ["# 발표용 모델 구조와 근거", "", "## 학습·평가", "",
         "논문 출처와 실제 적용/미적용 범위: [기존 연구](../../VER3_RESEARCH_DESIGN.md), [확장 연구](../../VER4_RESEARCH_DESIGN.md).", "",
@@ -396,8 +417,21 @@ def main():
         "evaluation.json: 발전소별·계절별 결과. 목표 미달 결과도 수치 그대로 사용한다."]
     presentation += ["source_coverage.json: 발전소별 자료 기간·행 수와 CV 시점에 처음 등장한 발전소 목록. "
         "evaluation_cohort.json: 검증 전 90일 관측 기준에 따른 신규·단기 이력의 주 평가 제외. 학습에는 사용한다."]
-    if args.family=="Ver5":
+    if args.family in {"Ver5","Ver6"}:
         presentation += ["", "추가 이력 설계와 가용성 계약: [Ver5 설계](../../VER5_RESEARCH_DESIGN.md)."]
+    if args.family=="Ver6":
+        presentation += ["", "## WAPE 직접 결합의 실제 구조", "",
+            "오차 예측 게이트나 잔차 신경망 대신 발전소·구름 조건별 LAD 가중치표를 사용한다. 비음수·합 1의 제약을 지킨다.",
+            "유효 비중 = N/(N+축소값)×국소 비중 + 축소값/(N+축소값)×전역 비중. 처음 보는 조건은 전역 비중을 사용한다. 추가 가산 보정은 0이다.",
+            "Ver6_1은 장기 표, Ver6_2는 월별 갱신 검증 방식이다. 최종 파일은 2026년 11월 예측용 시점에 동결된 표이며 이후 월에는 해당 월 이전 자료로 표를 갱신해야 같은 검증 프로토콜이 된다.",
+            "최종 메타 수치 최적화는 선택된 과거 범위의 모든 OOF 행으로 목적함수를 계산한다. 수치 수렴 여부·전후 학습 손실은 fitted_architecture.json의 weight_tables.final_meta_full_row_refinement에 보존한다.",
+            "설계: [Ver6 직접 오차 최적화](../../VER6_RESEARCH_DESIGN.md)."]
+        presentation = [line for line in presentation if not line.startswith(("유효 비중은 (","가산 보정·"))]
+        presentation = [line.replace(f"미래 실제 발전량은 가중치 계산에 넣지 않는다. {source_label} 예보와 모델 출력으로 예상 오차를 추정한다.",
+            "가중치는 과거 OOF와 실측의 절대오차로 학습하며, 추론 시 발전소 ID와 예보 구름 구간으로 표를 조회한다. 미래 실제 발전량은 입력하지 않는다.")
+            .replace("정확도·과대과소 예상 오차 → 동적 비중","과거 OOF의 WAPE 최소화 → 조건별 비중")
+            .replace(f"{first_version}: 동적 가중 결합",f"{first_version}: 장기 LAD 가중 결합")
+            .replace(f"{second_version}: 비선형 잔차 스태킹",f"{second_version}: 월별 적응 LAD 가중 결합") for line in presentation]
     (dest / "PRESENTATION_NOTES.md").write_text("\n".join(presentation)+"\n", encoding="utf-8")
     handoff = ["# 웹 연결용 최종 모델", "", f"이번 재학습의 최종 산출물: **{first_version}, {second_version}**.", "",
         "같은 전문가 구성의 두 결합 방식이다. 과거 artifacts/jma_20261031의 Ver1/Ver2는 별도 구버전이다.", "",
@@ -407,7 +441,7 @@ def main():
         f"CLI 예: .venv/Scripts/python.exe -m scripts.predict_solar_jma --models {out} --version {first_version} --date 2026-11-03",
         "입력 스키마·시간 결합은 scripts/predict_solar_jma.py의 계열별 forecast builder를 따른다.",
         ("현재 목표 실측은 사용하지 않는다. 96시간 이상 오래된 발전 이력이 필요하며 기본 추론은 예측 원점 이전에 수집된 DB 실적을 조회한다. 과거 모의 검증은 명시적 동결 이력을 공급한다."
-            if args.family=="Ver5" else f"실제 발전량 입력 없이 {source_label} 예보와 발전소 메타데이터로 추론한다."),
+            if args.family in {"Ver5","Ver6"} else f"실제 발전량 입력 없이 {source_label} 예보와 발전소 메타데이터로 추론한다."),
         "학습하지 않은 발전소와 이상 자료로 제외된 발전소는 예외로 거부한다.",
         "values.prediction_raw가 최종 출력이며 원시 발전량과 같은 발전소별 단위를 사용한다.",
         "values.additive_correction_raw는 절삭 전 가산 보정량이다. effective_weights는 합 1의 실제 전문가 계수다.",
@@ -417,9 +451,9 @@ def main():
         "실제 DB 바이너리·구조 저장은 별도 등록 단계이며 db_registration.json을 확인한다. 기본 모델 활성화는 변경하지 않는다.",
         "다른 PC의 복원·입력 계약: [DB 모델 저장 안내](../../MODEL_DATABASE_STORAGE.md).",
         "과거 historical_fixed_lead 조회와 실제 운영 예보의 입수시각을 구분해 연결한다."]
-    if args.family=="Ver5":
-        handoff += ["", "## Ver5 웹 실행 연결 조건", "",
-            "예보 수집기의 계열 판정에 Ver5_를 추가해 JMA와 GFS를 모두 공급한다. 발전 이력과 당시 입수 시각도 실행 입력으로 동결·해시 기록해야 재실행을 검증할 수 있다.",
+    if args.family in {"Ver5","Ver6"}:
+        handoff += ["", f"## {args.family} 웹 실행 연결 조건", "",
+            f"예보 수집기의 계열 판정에 {args.family}_를 추가해 JMA와 GFS를 모두 공급한다. 발전 이력과 당시 입수 시각도 실행 입력으로 동결·해시 기록해야 재실행을 검증할 수 있다.",
             "기본 model.predict(frame)는 DB에서 예측 원점 전에 수집된 자체 발전 이력을 조회한다. 과거 일괄 수입 자료만으로 운영 가용성을 충족했다고 보지 않는다.",
             "명시적 history를 전달하면 generation_raw는 그 이력 프레임에만 포함한다. 목표 예보 프레임에는 현재 실측을 넣지 않는다.",
             "수동 고정 비중 추론은 JMA 전용 feature_frame 경로를 그대로 사용하면 안 된다. solar_history_models.add_history로 같은 이력 특성을 구성하고 별도 성능을 평가한다.",

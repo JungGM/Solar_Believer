@@ -18,6 +18,7 @@ def main():
     parser.add_argument("--destination", default="docs/reports/jma_gfs_macro_v3")
     parser.add_argument("--research", help="Optional additional Ver4 experiment")
     parser.add_argument("--history", help="Optional Ver5 with causal past-generation inputs")
+    parser.add_argument("--wape", help="Optional Ver6 constrained LAD experiment")
     args = parser.parse_args()
     jma, combined, dest = Path(args.jma), Path(args.combined), Path(args.destination)
     experiments = [("Ver2",jma),("Ver3",combined)]
@@ -25,6 +26,8 @@ def main():
         experiments.append(("Ver4",Path(args.research)))
     if args.history:
         experiments.append(("Ver5",Path(args.history)))
+    if args.wape:
+        experiments.append(("Ver6",Path(args.wape)))
     keys = ["scope_id", "target_start", "generation_raw", "evaluation_eligible"]
     for filename in ["cv_final_predictions.parquet", "forward_validation/matched_predictions.parquet"]:
         a = pd.read_parquet(jma / filename, columns=keys).sort_values(keys[:2]).reset_index(drop=True)
@@ -50,7 +53,7 @@ def main():
         metric="equal arithmetic mean of per-plant WAPE percentages", rows=rows,
         best_observed_cv_model=min(rows,key=lambda r:r["cv_macro_wape_pct"])["model"],
         best_observed_november_model=min(rows,key=lambda r:r["november_macro_wape_pct"])["model"],
-        primary_target_metric=("equal-plant WAPE <10% for Ver5; same frozen evaluation population" if args.history else
+        primary_target_metric=("equal-plant WAPE <10% for Ver5; same frozen evaluation population" if (args.history or args.wape) else
             "capacity NMAE; separate from WAPE; requires verified capacity and units"),
         note="Different forecast inputs and optimized configurations; this compares full pipelines, not a causal ablation.")
     save_json(dest / "family_comparison.json", result)
@@ -70,6 +73,8 @@ def main():
         lines += ["Ver5는 96시간 이상 오래된 자체 발전 실적을 추가한 순차 예측이다. 과거 실적은 시간 구간 종료 후 24시간 내 입수를 가정하며 실제 당시 입수 시각은 미인증이다. 입력 조건이 다른 전체 파이프라인 비교이며 주 목표는 발전소별 WAPE 평균 10% 미만이다."]
         result["ver5_input_regime"] = "JMA/GFS plus generation at least 96h old; unverified 24h release assumption"
         save_json(dest / "family_comparison.json",result)
+    if args.wape:
+        lines += ["Ver6는 장기 LAD 표와 월별 오차 적응 LAD 표를 비교한다. Ver6_2의 CV는 각 월 시작 96시간 이전 OOF·실측만으로 비중을 갱신한다. 최종 고정 파일을 이후 월에 사용할 때는 같은 월별 재학습 조건을 유지해야 한다. 주 목표는 WAPE 평균 10% 미만이며, 2026년은 이미 확인한 기간의 재평가다."]
     if all(r["cv_macro_nrmse_mean_actual_pct"] is not None for r in rows):
         lines += ["", "## MAE·RMSE 추가 비교", "",
             "발전소별 원시 MAE·RMSE는 각 계열의 mae_rmse_per_plant.csv에 있다. 아래는 각 발전소의 같은 평가 기간 실제값 절댓값 평균으로 정규화한 뒤 동일 비중 평균한 값이다. "
@@ -85,8 +90,10 @@ def main():
     for ax, field, title in zip(axes, ["cv_macro_wape_pct", "november_macro_wape_pct"],
                                ["2026년 사계절 CV", "최종 파일의 11월 추가 평가"]):
         bars = ax.bar([r["model"] for r in rows], [r[field] for r in rows],
-                      color=[{"Ver2":"#2874a6","Ver3":"#d97732","Ver4":"#2d8b57","Ver5":"#8b4a9e"}[r["family"]] for r in rows])
+                      color=[{"Ver2":"#2874a6","Ver3":"#d97732","Ver4":"#2d8b57","Ver5":"#8b4a9e","Ver6":"#bc4168"}[r["family"]] for r in rows])
         ax.bar_label(bars, fmt="%.2f%%", padding=3)
+        if args.wape:
+            ax.tick_params(axis="x",labelrotation=35)
         ax.set_title(title)
         ax.set_ylabel("발전소 평균 WAPE (%)")
         ax.margins(y=.15)

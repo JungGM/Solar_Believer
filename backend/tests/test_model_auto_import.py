@@ -61,6 +61,30 @@ def test_history_model_catalog_discloses_input_and_availability_contract():
     assert "96시간" in metadata["validation_note"] and "미인증" in metadata["validation_note"]
 
 
+@pytest.mark.parametrize("days",[None,90])
+def test_lad_catalog_does_not_claim_error_prediction_gates(days):
+    from backend.app.model_auto_import import display_definition
+    data = manifest("Ver6_2" if days else "Ver6_1")
+    data["feature_schema"] = dict(past_generation_required=True,meta_weight_method="constrained_lad")
+    data["architecture"]["weight_tables"] = dict(window_days=days)
+    definition = display_definition(data)
+    assert definition["gate"]["kind"]=="constrained_lad_tables"
+    assert "가중치표" in definition["combination_description"]
+    assert "오차·부호 게이트" not in definition["combination_description"]
+    assert ("월 시작 96시간" in definition["evaluation_metadata"]["validation_note"])==bool(days)
+
+
+def test_publisher_can_import_only_its_requested_versions(factory):
+    from backend.app.model_auto_import import sync_verified_models
+    seed({"default_model":"Ver1_1","models":[{"id":"Ver1_1","family":"Ver1","user_edit":True}]},factory)
+    with factory.begin() as session:
+        publish(session,manifest("Ver2_1"))
+        publish(session,manifest("Ver3_1"))
+        assert sync_verified_models(session,versions=["Ver3_1"])==["Ver3_1"]
+        assert session.get(ModelAnalysisVariant,"Ver2_1") is None
+        assert session.get(ModelAnalysisVariant,"Ver1_1").definition["user_edit"]
+
+
 @pytest.fixture
 def client_and_factory(factory):
     seed({"default_model": "Ver1_1", "models": [{"id": "Ver1_1", "family": "Ver1", "user_edit": True}]}, factory)

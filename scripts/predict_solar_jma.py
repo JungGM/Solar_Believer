@@ -51,7 +51,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--models", default="artifacts/jma_20261031")
     parser.add_argument("--date", required=True, help="KST generation interval date, e.g. 2026-11-03")
-    parser.add_argument("--version", choices=["Ver1", "Ver2", "Ver2_1", "Ver2_2", "Ver3_1", "Ver3_2", "Ver4_1", "Ver4_2", "Ver5_1", "Ver5_2"])
+    parser.add_argument("--version", choices=["Ver1", "Ver2", "Ver2_1", "Ver2_2", "Ver3_1", "Ver3_2", "Ver4_1", "Ver4_2", "Ver5_1", "Ver5_2", "Ver6_1", "Ver6_2"])
     args = parser.parse_args()
     directory = Path(args.models)
     version = args.version
@@ -63,7 +63,7 @@ def main():
     start = pd.Timestamp(args.date, tz="Asia/Seoul")
     end = start + pd.Timedelta(days=1)
     builder = forecast_frame
-    if version.startswith(("Ver3_","Ver4_","Ver5_")):
+    if version.startswith(("Ver3_","Ver4_","Ver5_","Ver6_")):
         from scripts.solar_multinwp_data import forecast_frame as multi_forecast_frame
         builder = multi_forecast_frame
     frame = builder(start.to_pydatetime(), end.to_pydatetime(), directory)

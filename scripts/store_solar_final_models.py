@@ -18,7 +18,8 @@ from scripts.solar_dataset import WEATHER, save_json
 FAMILIES = {"Ver2":("jma_macro_v2",["Ver2_1","Ver2_2"]),
             "Ver3":("jma_gfs_macro_v3",["Ver3_1","Ver3_2"]),
             "Ver4":("jma_gfs_research_v4",["Ver4_1","Ver4_2"]),
-            "Ver5":("jma_gfs_history_v5",["Ver5_1","Ver5_2"])}
+            "Ver5":("jma_gfs_history_v5",["Ver5_1","Ver5_2"]),
+            "Ver6":("jma_gfs_wape_v6",["Ver6_1","Ver6_2"])}
 
 
 def read_json(path):
@@ -44,13 +45,16 @@ def bundles_for(family):
         "scripts/solar_dataset.py","scripts/solar_experts.py","scripts/solar_multinwp_data.py",
         "scripts/solar_transfer_models.py","scripts/solar_weather_gru.py"]
     source_hashes = {p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in source_paths}
-    if family in {"Ver4","Ver5"}:
+    if family in {"Ver4","Ver5","Ver6"}:
         source_hashes["scripts/solar_research_models.py"] = hashlib.sha256(Path("scripts/solar_research_models.py").read_bytes()).hexdigest()
-    if family == "Ver5":
+    if family in {"Ver5","Ver6"}:
         source_hashes["scripts/solar_history_models.py"] = hashlib.sha256(Path("scripts/solar_history_models.py").read_bytes()).hexdigest()
+    if family == "Ver6":
+        for name in ("solar_wape_models.py","evaluate_solar_wape_blend.py"):
+            source_hashes["scripts/"+name] = hashlib.sha256(Path("scripts",name).read_bytes()).hexdigest()
     required = ["scope_id","target_start","location_id","latitude","longitude"]
     required += [f"jma{lead}_{v}" for lead in (1,2) for v in WEATHER]
-    if family in {"Ver3","Ver4","Ver5"}:
+    if family in {"Ver3","Ver4","Ver5","Ver6"}:
         required += [f"gfs{lead}_{v}" for lead in (1,2) for v in WEATHER]
         required += [f"gfs{lead}_past{lag}h_{v}" for lead in (1,2) for lag in (1,3)
                      for v in ("temperature_2m","cloud_cover","shortwave_radiation")]
@@ -61,14 +65,21 @@ def bundles_for(family):
         model_class={"Ver2":"scripts.solar_macro_models.FullHistoryModel",
                      "Ver3":"scripts.solar_multinwp_models.MultiHistoryModel",
                      "Ver4":"scripts.solar_research_models.ResearchHistoryModel",
-                     "Ver5":"scripts.solar_history_models.HistoryModel"}[family])
-    if family == "Ver5":
+                     "Ver5":"scripts.solar_history_models.HistoryModel",
+                     "Ver6":"scripts.solar_history_models.HistoryModel"}[family])
+    if family in {"Ver5","Ver6"}:
         schema.update(past_generation_required=True,current_target_generation_labels_required=False,
             past_generation_columns=["scope_id","target_start","generation_raw","available_at"],
             minimum_generation_lag_hours=96,
             historical_release_assumption_hours_after_interval_end=24,
             historical_availability_verified=False,sequential_fixed_lead_evaluation=True,
             live_history_policy="recorded before forecast origin; arrival within 48h of observation start")
+    if family == "Ver6":
+        plan = read_json(out/"plan.json")
+        schema.update(engineered_columns=plan["engineered_base_feature_columns"],
+            meta_context_columns=pq.read_schema(out/"features.parquet").names,
+            meta_weight_method="constrained_lad",current_artifact_weight_month="2026-11",
+            meta_refresh_policy="Ver6_2 CV refits weight tables monthly; frozen artifact must be refreshed for later months to preserve that protocol")
     bundles = []
     for version in versions:
         path = out/f"{version}.joblib"
@@ -90,7 +101,7 @@ def bundles_for(family):
             verification=verification,requirements=Path("requirements-models.txt").read_text(encoding="utf-8"),
             presentation_notes=(reports/"PRESENTATION_NOTES.md").read_text(encoding="utf-8"),
             results=(reports/"RESULTS.md").read_text(encoding="utf-8"))
-        if family == "Ver5":
+        if family in {"Ver5","Ver6"}:
             forward = evaluation["forward_evaluation"]
             manifest["history_evaluation_provenance"] = dict(
                 input_regime=evaluation["input_regime"],
@@ -111,10 +122,10 @@ def bundles_for(family):
     return bundles,run,reports
 
 
-def legacy_definitions(session):
+def legacy_definitions(session, identifiers=None):
     rows = session.scalars(select(ModelAnalysisVariant).order_by(ModelAnalysisVariant.id)).all()
-    return hashlib.sha256(json.dumps([(r.id,r.family,r.definition,r.revision) for r in rows],
-        sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+    return {r.id: (r.family, r.definition, r.revision) for r in rows
+            if identifiers is None or r.id in identifiers}
 
 
 def main():
@@ -134,14 +145,19 @@ def main():
     with session_factory()() as session, session.begin():
         before = legacy_definitions(session)
         receipt = publish_models(session,bundles,run)
+        # Publish the correct architecture description atomically, before an
+        # older running API image can auto-import this new source manifest.
+        from backend.app.model_auto_import import sync_verified_models
+        analysis_ids = sync_verified_models(session,versions=[b["version"] for b in bundles])
     # A separate committed read verifies the actual stored bytes, not just metadata.
     with session_factory()() as session:
         for b in bundles:
             row,content = verified_database_bytes(session,b["version"])
             if row.sha256 != b["sha256"] or content != b["content"]:
                 raise ValueError("Database round-trip differs from the local final artifact")
-        after = legacy_definitions(session)
+        after = legacy_definitions(session, identifiers=before)
     result = dict(family=args.family,models=receipt,actual_model_bytes_stored=True,
+        new_analysis_variant_ids=analysis_ids,
         committed_round_trip_sha256_verified=True,existing_analysis_variants_unchanged=before==after,
         website_activation_changed=False,artifact_table="model_artifact_blobs",registry_table="model_versions")
     save_json(reports/"db_registration.json",result)

@@ -181,3 +181,74 @@ def test_constrained_lad_can_cancel_opposite_errors_without_negative_weights():
     assert (weights>=0).all() and np.allclose(P@weights,y)
     assert np.allclose(simplex_lad(P*1000,y*1000),weights)
     assert np.allclose(simplex_lad([[0.,1.],[0.,1.]],[0.,1.],[.9,.1]),[1.,0.])
+
+
+def test_monthly_weight_fit_cannot_see_recent_or_future_labels():
+    from scripts.evaluate_solar_rolling_blend import past_month_indices
+    times = pd.Series(pd.date_range("2025-01-01",periods=24*150,freq="h",tz="Asia/Seoul"))
+    first = pd.Timestamp("2025-04-01",tz="Asia/Seoul")
+    selected = past_month_indices(times,first,30)
+    assert times.iloc[selected].max()<first-pd.Timedelta(hours=96)
+    assert times.iloc[selected].min()>=first-pd.Timedelta(hours=96,days=30)
+    assert len(selected)==24*30
+
+
+def test_full_lad_refinement_uses_all_rows_and_preserves_simplex():
+    from scripts.evaluate_solar_wape_blend import refine_full_lad
+    y = np.arange(1.,101.)
+    P = np.column_stack([y*.5,y*1.5])
+    w,audit = refine_full_lad(P,y,np.array([1.,0.]))
+    assert (w>=0).all() and np.isclose(w.sum(),1.)
+    assert np.allclose(w,[.5,.5],atol=1e-5)
+    assert audit["rows"]==len(y) and audit["final_loss"]<=audit["initial_loss"]
+
+
+def test_deployable_lad_tables_match_diagnostic_and_batch_subsets():
+    from scripts.evaluate_solar_wape_blend import WapeTables
+    from scripts.solar_wape_models import WapeTableStack,MonthlyCVTableStack
+    tables = WapeTables()
+    tables.global_weights = np.array([.5,.5])
+    tables.tables = {"plant_cloud":{"a|0":(np.array([.8,.2]),100)}}
+    X = pd.DataFrame({"gfs1_cloud_cover":[10.,90.,10.],"jma1_cloud_cover":[10.,90.,10.],"forecast_month":[1,1,2]})
+    plants = np.array(["a","a","a"])
+    P = np.array([[10.,20.],[20.,30.],[30.,40.]])
+    stack = WapeTableStack(["one","two"],tables,"plant_cloud",100,{"a":1.})
+    pred = stack.predict(P,X,plants)
+    assert np.allclose(pred,tables.predict(P,plants,np.array([0,2,0]),"plant_cloud",100))
+    assert np.allclose(stack.predict(P[[2]],X.iloc[[2]],plants[[2]]),pred[[2]])
+    weights,correction = stack.contributions(P,X,plants)
+    assert np.allclose(weights.sum(axis=1),1.) and (weights>=0).all() and (correction==0).all()
+    monthly = MonthlyCVTableStack(["one","two"],{1:tables,2:tables},"plant_cloud",100,{"a":1.},90)
+    assert np.allclose(monthly.predict(P,X,plants),pred)
+
+
+def test_history_artifact_with_lad_weights_reload_and_subset(tmp_path):
+    import joblib
+    from scripts.solar_history_models import HistoryModel,LocalHistoryExpert,add_history
+    from scripts.solar_wape_models import WapeTableStack,forecast_cloud_bins
+    from scripts.evaluate_solar_wape_blend import WapeTables
+    frame=sample_forecasts()
+    weather=multi_features(frame)
+    y=weather.clear_ghi.to_numpy()*np.where(frame.scope_id=="a",.1,10.)
+    history=frame[["scope_id","target_start"]].copy()
+    history["generation_raw"]=y
+    X=add_history(frame,weather,history)
+    params=dict(half_life=180,iterations=10,depth=3,leaves=8,min_leaf=5,
+                learning_rate=.08,l2=1,feature_fraction=.9)
+    experts={}
+    for number,cls in ((40,HistoryExpert),(41,LocalHistoryExpert)):
+        spec=HISTORY_SPECS[number]
+        experts[spec["name"]]=cls(spec,params,2).fit(X,y,frame.scope_id,frame.target_start)
+    P=np.column_stack([e.predict(X,frame.scope_id) for e in experts.values()])
+    tables=WapeTables().fit(P,y,frame.scope_id.to_numpy(),forecast_cloud_bins(X),np.arange(len(y)),refine_full=True)
+    stack=WapeTableStack(list(experts),tables,"plant_cloud",100,tables.scales)
+    model=HistoryModel("test_lad",experts,stack,list(X.columns),[])
+    joblib.dump(model,tmp_path/"model.joblib")
+    model=joblib.load(tmp_path/"model.joblib")
+    values,weights=model.predict(frame,history=history)
+    subset=np.arange(200,len(frame),9)
+    small,small_weights=model.predict(frame.iloc[subset],history=history)
+    assert np.isfinite(values.prediction_raw).all() and (values.prediction_raw>=0).all()
+    assert np.allclose(weights.sum(axis=1),1.) and (weights.to_numpy()>=0).all()
+    assert np.allclose(values.prediction_raw.iloc[subset],small.prediction_raw)
+    assert np.allclose(weights.iloc[subset],small_weights)

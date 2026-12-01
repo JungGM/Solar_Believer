@@ -74,14 +74,23 @@ def display_definition(manifest):
             " 이 모델은 JMA/GFS와 최소 96시간 전 발전 이력을 사용한 순차 모의 검증입니다. "
             "과거 실적은 시간 구간 종료 후 24시간 내 입수를 가정했으며 당시 입수 시각은 미인증입니다. "
             "예보 전용 모델과 입력 조건이 다르고, 이미 개발에서 확인한 기간의 재평가입니다.")
+    if manifest.get("feature_schema",{}).get("meta_weight_method")=="constrained_lad":
+        definition["gate"]["kind"] = "constrained_lad_tables"
+        definition["combination_description"] = "발전소·예보 구름 조건별 WAPE 최소화 가중치표를 관측량에 따라 전역 비중과 축소 결합합니다. 비중은 비음수·합 1이며 가산 보정은 없습니다."
+        if architecture.get("weight_tables",{}).get("window_days"):
+            definition["evaluation_metadata"]["validation_note"] += (
+                " 월별 교차검증은 월 시작 96시간 이전의 OOF·실측만으로 비중을 갱신합니다. "
+                "배포 파일은 학습 종료 시점에 동결된 표이며 이후 월에도 같은 검증 조건을 유지하려면 표를 재학습해야 합니다.")
+        else:
+            definition["evaluation_metadata"]["validation_note"] += " 장기 OOF 오차로 학습한 가중치표를 사용하는 고정 메타 모델입니다."
     json.dumps(definition, allow_nan=False)
     return definition
 
 
-def sync_verified_models(session):
+def sync_verified_models(session, versions=None):
     from .model_analysis import ModelAnalysisCatalog, ModelAnalysisVariant
 
-    if not inspect(session.get_bind()).has_table("model_artifact_blobs"):
+    if not inspect(session.connection()).has_table("model_artifact_blobs"):
         return []
     catalog = session.scalar(select(ModelAnalysisCatalog).where(ModelAnalysisCatalog.id == "main").with_for_update())
     if catalog is None:
@@ -89,10 +98,13 @@ def sync_verified_models(session):
     metadata = deepcopy(catalog.definition)
     imports = metadata.setdefault("auto_imports", {})
     counters = dict(catalog.next_variants)
-    rows = session.execute(select(ModelVersion.version, ModelVersion.sha256, ModelArtifactBlob.manifest)
+    query = (select(ModelVersion.version, ModelVersion.sha256, ModelArtifactBlob.manifest)
                            .join(ModelArtifactBlob, ModelArtifactBlob.sha256 == ModelVersion.sha256)
                            .where(ModelVersion.version.not_in(list(imports)))
-                           .order_by(ModelVersion.version)).all()
+                           .order_by(ModelVersion.version))
+    if versions is not None:
+        query = query.where(ModelVersion.version.in_(versions))
+    rows = session.execute(query).all()
     added = []
     for version, sha256, manifest in rows:
         # This receipt survives deletion, preventing an automatic resurrection.
