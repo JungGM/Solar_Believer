@@ -79,7 +79,7 @@ def bundles_for(family):
         schema.update(engineered_columns=plan["engineered_base_feature_columns"],
             meta_context_columns=pq.read_schema(out/"features.parquet").names,
             meta_weight_method="constrained_lad",current_artifact_weight_month="2026-11",
-            meta_refresh_policy="Ver6_2 CV refits weight tables monthly; frozen artifact must be refreshed for later months to preserve that protocol")
+            meta_refresh_policy="Ver6_2 and Ver6_3 CV refit weight tables monthly; frozen artifacts must be refreshed for later months to preserve that protocol")
     bundles = []
     for version in versions:
         path = out/f"{version}.joblib"
@@ -92,6 +92,8 @@ def bundles_for(family):
             target_compliance=evaluation.get("target_compliance",{}).get(version),
             evaluation_cohort_policy=evaluation["evaluation_cohort_policy"],
             inference_verified=True,operational_accuracy_target_certified=False)
+        if family == "Ver6":
+            metrics["cv_protocol"] = evaluation["variant_protocols"][version]
         manifest = dict(family=family,version=version,sha256=digest,size_bytes=len(content),
             code_git_commit=commit,source_file_sha256=source_hashes,feature_schema=schema,
             architecture=architectures[version],conditional_cv_weights=conditional[version],
