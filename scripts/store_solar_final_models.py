@@ -90,6 +90,16 @@ def bundles_for(family):
             verification=verification,requirements=Path("requirements-models.txt").read_text(encoding="utf-8"),
             presentation_notes=(reports/"PRESENTATION_NOTES.md").read_text(encoding="utf-8"),
             results=(reports/"RESULTS.md").read_text(encoding="utf-8"))
+        if family == "Ver5":
+            forward = evaluation["forward_evaluation"]
+            manifest["history_evaluation_provenance"] = dict(
+                input_regime=evaluation["input_regime"],
+                retrospective_not_fresh_blind_test=True,
+                minimum_generation_lag_hours=forward["minimum_generation_lag_hours"],
+                historical_availability_verified=False,
+                release_assumption_hours_after_interval_end=24,
+                pre_evaluation_warmup=forward["generation_history_warmup"],
+                frozen_forward_input_sha256=forward["source_sha256"])
         json.dumps(manifest,allow_nan=False)
         bundles.append(dict(version=version,sha256=digest,content=content,manifest=manifest,
             artifact_path=path.relative_to(root).as_posix(),feature_schema=schema,metrics=metrics))
