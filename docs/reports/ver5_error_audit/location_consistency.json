@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-01T05:57:05.979421+00:00",
+  "frozen_snapshot_sha256": "9c5396a31804ee8c570cf3d5036ac1bd4dac015b0a2edceaba5445a7062ad721",
+  "retained_plants": 88,
+  "changed_over_10m": [],
+  "missing_current_mapping": [],
+  "limitation": "Current registry consistency only; not an independent physical-coordinate accuracy certification",
+  "source_data_changed": false
+}
