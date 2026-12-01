@@ -19,7 +19,7 @@ FAMILIES = {"Ver2":("jma_macro_v2",["Ver2_1","Ver2_2"]),
             "Ver3":("jma_gfs_macro_v3",["Ver3_1","Ver3_2"]),
             "Ver4":("jma_gfs_research_v4",["Ver4_1","Ver4_2"]),
             "Ver5":("jma_gfs_history_v5",["Ver5_1","Ver5_2"]),
-            "Ver6":("jma_gfs_wape_v6",["Ver6_1","Ver6_2"])}
+            "Ver6":("jma_gfs_wape_v6",["Ver6_1","Ver6_2","Ver6_3"])}
 
 
 def read_json(path):

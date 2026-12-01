@@ -1,4 +1,4 @@
-"""Prepare Ver6, await verified Ver5 experts, verify and store the two LAD models."""
+"""Prepare Ver6, await verified Ver5 experts, verify and store the LAD model variants."""
 import argparse
 from datetime import datetime,timezone
 import json
@@ -26,7 +26,7 @@ def main():
         print("Ver6 pipeline already completed")
         return
     state=dict(pid=os.getpid(),status="running",started_at=datetime.now(timezone.utc).isoformat(),
-        versions=["Ver6_1","Ver6_2"],automatic_web_activation=False,steps=[])
+        versions=["Ver6_1","Ver6_2","Ver6_3"],automatic_web_activation=False,steps=[])
     def record():
         state["updated_at"]=datetime.now(timezone.utc).isoformat()
         save_json(out/"pipeline.json",state)

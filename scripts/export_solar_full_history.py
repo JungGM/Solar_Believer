@@ -47,14 +47,14 @@ def main():
             specs,versions = HISTORY_SPECS,("Ver5_1","Ver5_2")
             source_label,folder = "JMA + GFS + 과거 발전 상태","jma_gfs_history_v5"
     if args.family == "Ver6":
-        versions = ("Ver6_1","Ver6_2")
+        versions = ("Ver6_1","Ver6_2","Ver6_3")
         source_label,folder = "JMA + GFS + 과거 발전 상태 + WAPE 직접 결합","jma_gfs_wape_v6"
         def frozen_wape_forecasts(first,last,directory):
             frozen = pd.read_parquet("artifacts/jma_gfs_history_v5/forward_validation/forecasts.parquet")
             return frozen.loc[(frozen.target_start>=first)&(frozen.target_start<last)].reset_index(drop=True)
         forecast_builder = frozen_wape_forecasts
     target_pct = 10 if args.family in {"Ver5","Ver6"} else 6
-    first_version, second_version = versions
+    first_version, second_version = versions[:2]
     period_note = ("JMA 후보는 2023년 최적화 결과를 재사용하고 GFS 신규 후보는 2024년 사계절로 최적화했다. "
         "2024년 OOF는 개발·메타학습 자료이며 독립 평가가 아니다. 2025년 구조 선택, 2026년 1~10월 비교다."
         if args.family in {"Ver3","Ver4","Ver5","Ver6"} else "2023년 네 계절로 최적화, 2024년 OOF로 메타학습, 2025년 구조 선택, 2026년 1~10월 비교다.")
@@ -71,7 +71,7 @@ def main():
     if args.family == "Ver6":
         period_note = ("Ver4·Ver5의 전기간 학습 전문가 10개를 재사용하고, 비음수·합 1의 WAPE 직접 최소화 결합을 비교했다. "
             "Ver6_1은 2024년으로 적합·2025년으로 설정 선택 후 2024~2025년 메타 재학습으로 2026년을 검증한다. "
-            "Ver6_2는 2025년 월별 검증으로 90/180/365일 창과 축소값을 선택하고, 2026년에는 각 월 시작 96시간 이전의 OOF와 실측으로만 비중을 갱신한다. "
+            "Ver6_2는 2025년 월별 검증으로 90/180/365일 창과 축소값을 선택하고, Ver6_3은 30/60일도 추가한 확장 탐색 후보다. 두 월별 후보 모두 2026년에는 각 월 시작 96시간 이전의 OOF와 실측으로만 비중을 갱신한다. "
             "최종 전문가들은 2022~2026-10-31 정상 자료 전 행으로 학습했다. 최종 가중치는 해당 학습 종료 시점의 고정 파일이며 월별 CV 프로토콜을 유지하려면 이후 월의 비중을 다시 학습해야 한다. "
             "기본 모델 입력에는 96시간 이상 지난 발전 이력이 포함된다. 당시 실적 입수 시각은 미인증이고 구간 종료 후 24시간 내 입수를 가정한다. "
             "2026년 및 11월은 이전 개발에서 이미 본 기간의 재평가이며 새로운 블라인드 시험이 아니다.")
@@ -363,7 +363,7 @@ def main():
         +period_note+" "
         "과거 개발에서 본 기간이 겹치므로 새로운 운영 독립 시험으로 표시하지 않는다.", "",
         "## 산출물", "", "권장 후보: **" + report["selected_from_2025_cv"] + "** (2025년 CV로 선택).", "",
-        f"파일: `{out.resolve()}/{first_version}.joblib`, `{second_version}.joblib`. 각 최종 전문가가 정상 자료 전 행으로 적합됐음을 검사했다.", "",
+        "파일: "+", ".join(f"`{out.resolve()}/{v}.joblib`" for v in versions)+". 각 최종 전문가가 정상 자료 전 행으로 적합됐음을 검사했다.", "",
         "구조·변수·하이퍼파라미터·해시는 fitted_architecture.json, 계절/발전소별 오차는 evaluation.json, "
         "비중은 conditional_cv_weights.json 및 final_artifact_weight_profiles.json에 있다.", "",
         f"{source_label} 고정 24/48시간 전 예보의 과거 모의 검증이다. 실제 발표·입수시각을 인증한 운영 성능과 구분한다. "
@@ -423,7 +423,7 @@ def main():
         presentation += ["", "## WAPE 직접 결합의 실제 구조", "",
             "오차 예측 게이트나 잔차 신경망 대신 발전소·구름 조건별 LAD 가중치표를 사용한다. 비음수·합 1의 제약을 지킨다.",
             "유효 비중 = N/(N+축소값)×국소 비중 + 축소값/(N+축소값)×전역 비중. 처음 보는 조건은 전역 비중을 사용한다. 추가 가산 보정은 0이다.",
-            "Ver6_1은 장기 표, Ver6_2는 월별 갱신 검증 방식이다. 최종 파일은 2026년 11월 예측용 시점에 동결된 표이며 이후 월에는 해당 월 이전 자료로 표를 갱신해야 같은 검증 프로토콜이 된다.",
+            "Ver6_1은 장기 표, Ver6_2는 안정형 월별 표, Ver6_3은 단기 창까지 탐색한 월별 표다. 최종 파일은 2026년 11월 예측용 시점에 동결된 표이며 이후 월에는 해당 월 이전 자료로 표를 갱신해야 같은 검증 프로토콜이 된다.",
             "최종 메타 수치 최적화는 선택된 과거 범위의 모든 OOF 행으로 목적함수를 계산한다. 수치 수렴 여부·전후 학습 손실은 fitted_architecture.json의 weight_tables.final_meta_full_row_refinement에 보존한다.",
             "설계: [Ver6 직접 오차 최적화](../../VER6_RESEARCH_DESIGN.md)."]
         presentation = [line for line in presentation if not line.startswith(("유효 비중은 (","가산 보정·"))]
@@ -432,9 +432,12 @@ def main():
             .replace("정확도·과대과소 예상 오차 → 동적 비중","과거 OOF의 WAPE 최소화 → 조건별 비중")
             .replace(f"{first_version}: 동적 가중 결합",f"{first_version}: 장기 LAD 가중 결합")
             .replace(f"{second_version}: 비선형 잔차 스태킹",f"{second_version}: 월별 적응 LAD 가중 결합") for line in presentation]
+    if args.family=="Ver6":
+        graph_position=next(i for i,line in enumerate(presentation) if line.startswith(f'M --> B["{second_version}'))
+        presentation.insert(graph_position+1,'M --> C["Ver6_3: 단기 창 확장 월별 적응 LAD"]')
     (dest / "PRESENTATION_NOTES.md").write_text("\n".join(presentation)+"\n", encoding="utf-8")
-    handoff = ["# 웹 연결용 최종 모델", "", f"이번 재학습의 최종 산출물: **{first_version}, {second_version}**.", "",
-        "같은 전문가 구성의 두 결합 방식이다. 과거 artifacts/jma_20261031의 Ver1/Ver2는 별도 구버전이다.", "",
+    handoff = ["# 웹 연결용 최종 모델", "", "이번 재학습의 최종 산출물: **"+", ".join(versions)+"**.", "",
+        f"같은 전문가 구성의 {len(versions)}개 결합 방식이다. 과거 artifacts/jma_20261031의 Ver1/Ver2는 별도 구버전이다.", "",
         "```python", "import joblib", f'model = joblib.load(r"{out.resolve()}/{first_version}.joblib")',
         "values, effective_weights = model.predict(forecast_frame)", "```", "",
         "실행 환경: 이 저장소의 scripts 패키지와 requirements-models.txt가 설치된 Python 환경.",

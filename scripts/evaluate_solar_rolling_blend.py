@@ -61,7 +61,7 @@ def main():
     selection_rows = np.flatnonzero((times>=pd.Timestamp("2025-01-01",tz="Asia/Seoul"))&
         (times<pd.Timestamp("2025-12-30",tz="Asia/Seoul")))
     candidates=[]
-    for days in (90,180,365):
+    for days in (30,60,90,180,365):
         predictions = {c:np.zeros(len(times)) for c in configs}
         for start in pd.date_range("2025-01-01","2025-12-01",freq="MS",tz="Asia/Seoul"):
             end = start+pd.offsets.MonthBegin(1)
