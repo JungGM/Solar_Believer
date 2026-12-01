@@ -1,0 +1,260 @@
+{
+  "completed_at": "2026-12-01T15:40:13.484334+09:00",
+  "backup_directory": "C:\\Users\\jgm20\\OneDrive\\문서\\ChatGPT\\심설 이두희\\db-inspection\\기상청_미사용자료_백업_20261201",
+  "deleted": [
+    {
+      "table": "public.observations",
+      "predicate": "NOT is_demo AND source IN ('kma_vilage_forecast','kma_vilage_fcst','kma_asos')",
+      "rows": 393601
+    },
+    {
+      "table": "public.weather_forecast_grids",
+      "predicate": "metadata->>'endpoint' LIKE 'https://apihub.kma.go.kr/%'",
+      "rows": 31601
+    },
+    {
+      "table": "public.source_dataset_rows",
+      "predicate": "dataset='raw/kma_obs_20220101_20261031.csv'",
+      "rows": 719781
+    },
+    {
+      "table": "collector_f4866e64c967937a22ed.observations",
+      "predicate": "true",
+      "rows": 873
+    },
+    {
+      "table": "collector_f4866e64c967937a22ed.raw_responses",
+      "predicate": "true",
+      "rows": 31610
+    },
+    {
+      "table": "collector_5335406269cf3a3964d1.records",
+      "predicate": "true",
+      "rows": 393601
+    },
+    {
+      "table": "collector_5335406269cf3a3964d1.revisions",
+      "predicate": "true",
+      "rows": 0
+    },
+    {
+      "table": "collector_5335406269cf3a3964d1.raw_responses",
+      "predicate": "true",
+      "rows": 527
+    },
+    {
+      "table": "collector_0608af7ee96d11834a6c.records",
+      "predicate": "true",
+      "rows": 0
+    },
+    {
+      "table": "collector_0608af7ee96d11834a6c.revisions",
+      "predicate": "true",
+      "rows": 0
+    },
+    {
+      "table": "collector_0608af7ee96d11834a6c.raw_responses",
+      "predicate": "true",
+      "rows": 2
+    }
+  ],
+  "remaining_matching_rows": {
+    "public.observations": 0,
+    "public.weather_forecast_grids": 0,
+    "public.source_dataset_rows": 0,
+    "collector_f4866e64c967937a22ed.observations": 0,
+    "collector_f4866e64c967937a22ed.raw_responses": 0,
+    "collector_5335406269cf3a3964d1.records": 0,
+    "collector_5335406269cf3a3964d1.revisions": 0,
+    "collector_5335406269cf3a3964d1.raw_responses": 0,
+    "collector_0608af7ee96d11834a6c.records": 0,
+    "collector_0608af7ee96d11834a6c.revisions": 0,
+    "collector_0608af7ee96d11834a6c.raw_responses": 0
+  },
+  "schema_dropped": false,
+  "preserved": [
+    "generation",
+    "open_meteo_*",
+    "models",
+    "experiments",
+    "SMP",
+    "VPP",
+    "KMA calls/tasks/settings history"
+  ],
+  "local_files_removed": false,
+  "local_files_archived": [
+    {
+      "from": "C:\\Users\\jgm20\\Solar_Believer\\data\\kma_hub",
+      "to": "C:\\Users\\jgm20\\OneDrive\\문서\\ChatGPT\\심설 이두희\\db-inspection\\기상청_미사용자료_백업_20261201\\기존_로컬파일\\kma_hub"
+    },
+    {
+      "from": "C:\\Users\\jgm20\\Solar_Believer\\data\\raw\\kma_obs_20220101_20261031.csv",
+      "to": "C:\\Users\\jgm20\\OneDrive\\문서\\ChatGPT\\심설 이두희\\db-inspection\\기상청_미사용자료_백업_20261201\\기존_로컬파일\\kma_obs_20220101_20261031.csv"
+    }
+  ],
+  "post_cleanup": {
+    "observations": [
+      {
+        "source": "demo",
+        "kind": "generation",
+        "is_demo": true,
+        "rows": 1
+      },
+      {
+        "source": "demo",
+        "kind": "market",
+        "is_demo": true,
+        "rows": 1
+      },
+      {
+        "source": "demo",
+        "kind": "weather_observation",
+        "is_demo": true,
+        "rows": 1
+      },
+      {
+        "source": "ewp_solar",
+        "kind": "generation",
+        "is_demo": false,
+        "rows": 185472
+      },
+      {
+        "source": "iwest_generation",
+        "kind": "generation",
+        "is_demo": false,
+        "rows": 1462872
+      },
+      {
+        "source": "koen_solar",
+        "kind": "generation",
+        "is_demo": false,
+        "rows": 958248
+      },
+      {
+        "source": "komipo_solar",
+        "kind": "generation",
+        "is_demo": false,
+        "rows": 384072
+      },
+      {
+        "source": "kospo_solar",
+        "kind": "generation",
+        "is_demo": false,
+        "rows": 611232
+      },
+      {
+        "source": "kpx_smp",
+        "kind": "market",
+        "is_demo": false,
+        "rows": 86184
+      },
+      {
+        "source": "open_meteo_gfs_global",
+        "kind": "weather_forecast",
+        "is_demo": false,
+        "rows": 6648
+      },
+      {
+        "source": "open_meteo_jma_gsm",
+        "kind": "weather_forecast",
+        "is_demo": false,
+        "rows": 26040
+      }
+    ],
+    "weather": [
+      {
+        "model": "gfs_global",
+        "mode": "historical_fixed_lead",
+        "rows": 6064632
+      },
+      {
+        "model": "gfs_global",
+        "mode": "live_forecast",
+        "rows": 6648
+      },
+      {
+        "model": "jma_gsm",
+        "mode": "historical_fixed_lead",
+        "rows": 6671112
+      },
+      {
+        "model": "jma_gsm",
+        "mode": "live_forecast",
+        "rows": 26040
+      }
+    ],
+    "registry": [
+      {
+        "version": "Ver1_1",
+        "sha256": "ebe7b12d1655124223c646f4c4d24f028b072c3a09d6c6af454cba7cc3ce29d8",
+        "status": "candidate",
+        "active": false
+      },
+      {
+        "version": "Ver1_2",
+        "sha256": "0ac248b4c6e6eebfa08a8fd5b044402d1956d391d93d55c79e282c420b3897da",
+        "status": "candidate",
+        "active": false
+      },
+      {
+        "version": "Ver2_1",
+        "sha256": "585c28674393439fa74b303744b351c0fdbc576664012c2757f2a012ed0b4127",
+        "status": "candidate",
+        "active": false
+      },
+      {
+        "version": "Ver2_2",
+        "sha256": "0c02cd8479304bee3db5ac49e328c6fcb57225d34aceb4d904c223a3ed063d15",
+        "status": "candidate",
+        "active": false
+      },
+      {
+        "version": "Ver3_1",
+        "sha256": "1eed850643a32b8e74e80f7d3db99d237a6623c1709470ab7f00e31e9094db89",
+        "status": "candidate",
+        "active": false
+      },
+      {
+        "version": "Ver3_2",
+        "sha256": "e0242f027349d59185b7dc726f36da9fd61fbf120d7970bd593321189c06f960",
+        "status": "candidate",
+        "active": false
+      },
+      {
+        "version": "Ver4_1",
+        "sha256": "7ec4ac14c27e74e830c7b4fbe0ac787dc675cbe5a9fead77f83da9ee1a46a8fb",
+        "status": "candidate",
+        "active": false
+      },
+      {
+        "version": "Ver4_2",
+        "sha256": "8db735d4715199152dd57c495846fe6bbdc616bb73d063adb8252c4a64271a59",
+        "status": "candidate",
+        "active": false
+      }
+    ],
+    "counts": {
+      "model_artifact_blobs": 8,
+      "training_runs": 5,
+      "plants": 28,
+      "forecast_experiments": 5,
+      "forecast_experiment_models": 28,
+      "predictions": 0,
+      "settlements": 0,
+      "vpp_portfolios": 0
+    }
+  },
+  "preservation_verified": true,
+  "validation": {
+    "current_document_links": 43,
+    "compose_config_valid": true,
+    "tests": {
+      "command": "python -m pytest backend/tests/test_model_artifacts.py backend/tests/test_prediction_lab.py backend/tests/test_forecast_schedule.py -q -p no:cacheprovider",
+      "passed": 15,
+      "skipped": 9,
+      "skip_reason": "RUN_POSTGRES_TESTS not enabled; isolated PostgreSQL variants skipped",
+      "warnings": 1
+    },
+    "full_restore_rehearsal": false
+  }
+}

@@ -1,0 +1,1342 @@
+{
+  "checked_at": "2026-12-01T15:24:50.252297+09:00",
+  "runtime_checkout": "C:\\Users\\jgm20\\Solar_Believer",
+  "read_only_database": true,
+  "catalog": {
+    "tables": [
+      {
+        "table_schema": "collector_0608af7ee96d11834a6c",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_0608af7ee96d11834a6c",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_0608af7ee96d11834a6c",
+        "table_name": "records",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_0608af7ee96d11834a6c",
+        "table_name": "requests",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_0608af7ee96d11834a6c",
+        "table_name": "revisions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_1594a67251fd9813f9de",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_1594a67251fd9813f9de",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_1594a67251fd9813f9de",
+        "table_name": "records",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_1594a67251fd9813f9de",
+        "table_name": "requests",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_1594a67251fd9813f9de",
+        "table_name": "revisions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_175a84630353eff8e8a7",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_175a84630353eff8e8a7",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_175a84630353eff8e8a7",
+        "table_name": "records",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_175a84630353eff8e8a7",
+        "table_name": "requests",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_175a84630353eff8e8a7",
+        "table_name": "revisions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_1fa5ade7e050aa5f97d2",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_1fa5ade7e050aa5f97d2",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_1fa5ade7e050aa5f97d2",
+        "table_name": "records",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_1fa5ade7e050aa5f97d2",
+        "table_name": "requests",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_1fa5ade7e050aa5f97d2",
+        "table_name": "revisions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_2f911a0c315566f5ec78",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_2f911a0c315566f5ec78",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_2f911a0c315566f5ec78",
+        "table_name": "records",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_2f911a0c315566f5ec78",
+        "table_name": "requests",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_2f911a0c315566f5ec78",
+        "table_name": "revisions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_388fc859035b79f1b386",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_388fc859035b79f1b386",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_388fc859035b79f1b386",
+        "table_name": "records",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_388fc859035b79f1b386",
+        "table_name": "requests",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_388fc859035b79f1b386",
+        "table_name": "revisions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_5335406269cf3a3964d1",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_5335406269cf3a3964d1",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_5335406269cf3a3964d1",
+        "table_name": "records",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_5335406269cf3a3964d1",
+        "table_name": "requests",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_5335406269cf3a3964d1",
+        "table_name": "revisions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_6c0d95519e1c85c1b672",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_6c0d95519e1c85c1b672",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_6c0d95519e1c85c1b672",
+        "table_name": "records",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_6c0d95519e1c85c1b672",
+        "table_name": "requests",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_6c0d95519e1c85c1b672",
+        "table_name": "revisions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_78f68a7c174d4c3024a9",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_78f68a7c174d4c3024a9",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_78f68a7c174d4c3024a9",
+        "table_name": "records",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_78f68a7c174d4c3024a9",
+        "table_name": "requests",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_78f68a7c174d4c3024a9",
+        "table_name": "revisions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_7c22670c007270acdbe1",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_7c22670c007270acdbe1",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_7c22670c007270acdbe1",
+        "table_name": "records",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_7c22670c007270acdbe1",
+        "table_name": "requests",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_7c22670c007270acdbe1",
+        "table_name": "revisions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_94265ecb81fe2ae0754d",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_94265ecb81fe2ae0754d",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_94265ecb81fe2ae0754d",
+        "table_name": "records",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_94265ecb81fe2ae0754d",
+        "table_name": "requests",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_94265ecb81fe2ae0754d",
+        "table_name": "revisions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_a5071eac0b210936e0d1",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_a5071eac0b210936e0d1",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_a5071eac0b210936e0d1",
+        "table_name": "records",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_a5071eac0b210936e0d1",
+        "table_name": "requests",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_a5071eac0b210936e0d1",
+        "table_name": "revisions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_a816e31de3878372bd19",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_a816e31de3878372bd19",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_a816e31de3878372bd19",
+        "table_name": "records",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_a816e31de3878372bd19",
+        "table_name": "requests",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_a816e31de3878372bd19",
+        "table_name": "revisions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_ae283100f9caac1589e5",
+        "table_name": "blocks",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_ae283100f9caac1589e5",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_ae283100f9caac1589e5",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_b1ed7a4606ab60d0eef2",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_b1ed7a4606ab60d0eef2",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_b1ed7a4606ab60d0eef2",
+        "table_name": "records",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_b1ed7a4606ab60d0eef2",
+        "table_name": "requests",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_b1ed7a4606ab60d0eef2",
+        "table_name": "revisions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_c5cf40e1cb825a71101d",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_c5cf40e1cb825a71101d",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_c5cf40e1cb825a71101d",
+        "table_name": "records",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_c5cf40e1cb825a71101d",
+        "table_name": "requests",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_c5cf40e1cb825a71101d",
+        "table_name": "revisions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_dda31b4676408df87828",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_dda31b4676408df87828",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_dda31b4676408df87828",
+        "table_name": "records",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_dda31b4676408df87828",
+        "table_name": "requests",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_dda31b4676408df87828",
+        "table_name": "revisions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_ef65b7002b17f3f40fab",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_ef65b7002b17f3f40fab",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_ef65b7002b17f3f40fab",
+        "table_name": "records",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_ef65b7002b17f3f40fab",
+        "table_name": "requests",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_ef65b7002b17f3f40fab",
+        "table_name": "revisions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_f4866e64c967937a22ed",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_f4866e64c967937a22ed",
+        "table_name": "observations",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_f4866e64c967937a22ed",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_f4866e64c967937a22ed",
+        "table_name": "settings",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_f4866e64c967937a22ed",
+        "table_name": "tasks",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_fd26c812fa42f9062b85",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_fd26c812fa42f9062b85",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_fd26c812fa42f9062b85",
+        "table_name": "records",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_fd26c812fa42f9062b85",
+        "table_name": "requests",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_fd26c812fa42f9062b85",
+        "table_name": "revisions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_fe44e34a2b484db5ff1e",
+        "table_name": "calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_fe44e34a2b484db5ff1e",
+        "table_name": "raw_responses",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_fe44e34a2b484db5ff1e",
+        "table_name": "records",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_fe44e34a2b484db5ff1e",
+        "table_name": "requests",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "collector_fe44e34a2b484db5ff1e",
+        "table_name": "revisions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "alembic_version",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "collector_location_sources",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "collector_migrations",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "collector_resource_location_audits",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "collector_resource_locations",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "collector_resource_registry",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "collector_runtime_state",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "collector_training_locations",
+        "table_type": "VIEW"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "forecast_experiment_models",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "forecast_experiments",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "job_runs",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "model_analysis_catalog",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "model_analysis_variants",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "model_artifact_blobs",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "model_versions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "observations",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "open_meteo_calls",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "open_meteo_hourly",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "open_meteo_locations",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "open_meteo_requests",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "open_meteo_state",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "open_meteo_tasks",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "plants",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "prediction_lab_workers",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "predictions",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "settlements",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "source_dataset_rows",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "training_runs",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "vpp_memberships",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "vpp_portfolios",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "vpp_settlements",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "weather_forecast_grids",
+        "table_type": "BASE TABLE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "web_assets",
+        "table_type": "BASE TABLE"
+      }
+    ],
+    "foreign_keys": [
+      {
+        "table_name": "forecast_experiment_models",
+        "conname": "forecast_experiment_models_experiment_id_fkey",
+        "definition": "FOREIGN KEY (experiment_id) REFERENCES forecast_experiments(id)"
+      },
+      {
+        "table_name": "model_versions",
+        "conname": "model_versions_training_run_id_fkey",
+        "definition": "FOREIGN KEY (training_run_id) REFERENCES training_runs(id)"
+      },
+      {
+        "table_name": "open_meteo_hourly",
+        "conname": "open_meteo_hourly_request_id_fkey",
+        "definition": "FOREIGN KEY (request_id) REFERENCES open_meteo_requests(request_id)"
+      },
+      {
+        "table_name": "predictions",
+        "conname": "predictions_model_version_id_fkey",
+        "definition": "FOREIGN KEY (model_version_id) REFERENCES model_versions(id)"
+      },
+      {
+        "table_name": "settlements",
+        "conname": "settlements_prediction_id_fkey",
+        "definition": "FOREIGN KEY (prediction_id) REFERENCES predictions(id)"
+      },
+      {
+        "table_name": "vpp_memberships",
+        "conname": "vpp_memberships_plant_id_fkey",
+        "definition": "FOREIGN KEY (plant_id) REFERENCES plants(id)"
+      },
+      {
+        "table_name": "vpp_memberships",
+        "conname": "vpp_memberships_portfolio_id_fkey",
+        "definition": "FOREIGN KEY (portfolio_id) REFERENCES vpp_portfolios(id)"
+      },
+      {
+        "table_name": "vpp_settlements",
+        "conname": "vpp_settlements_model_version_id_fkey",
+        "definition": "FOREIGN KEY (model_version_id) REFERENCES model_versions(id)"
+      },
+      {
+        "table_name": "vpp_settlements",
+        "conname": "vpp_settlements_portfolio_id_fkey",
+        "definition": "FOREIGN KEY (portfolio_id) REFERENCES vpp_portfolios(id)"
+      }
+    ]
+  },
+  "model_registry": [
+    {
+      "version": "Ver1_1",
+      "artifact_path": "jma_20261031/Ver1.joblib",
+      "sha256": "ebe7b12d1655124223c646f4c4d24f028b072c3a09d6c6af454cba7cc3ce29d8",
+      "status": "candidate",
+      "active": false,
+      "size_bytes": 42620128,
+      "artifact_format": "joblib"
+    },
+    {
+      "version": "Ver1_2",
+      "artifact_path": "jma_20261031/Ver2.joblib",
+      "sha256": "0ac248b4c6e6eebfa08a8fd5b044402d1956d391d93d55c79e282c420b3897da",
+      "status": "candidate",
+      "active": false,
+      "size_bytes": 43769503,
+      "artifact_format": "joblib"
+    },
+    {
+      "version": "Ver2_1",
+      "artifact_path": "jma_macro_v2/Ver2_1.joblib",
+      "sha256": "585c28674393439fa74b303744b351c0fdbc576664012c2757f2a012ed0b4127",
+      "status": "candidate",
+      "active": false,
+      "size_bytes": 64875494,
+      "artifact_format": "joblib"
+    },
+    {
+      "version": "Ver2_2",
+      "artifact_path": "jma_macro_v2/Ver2_2.joblib",
+      "sha256": "0c02cd8479304bee3db5ac49e328c6fcb57225d34aceb4d904c223a3ed063d15",
+      "status": "candidate",
+      "active": false,
+      "size_bytes": 67588365,
+      "artifact_format": "joblib"
+    },
+    {
+      "version": "Ver3_1",
+      "artifact_path": "jma_gfs_macro_v3/Ver3_1.joblib",
+      "sha256": "1eed850643a32b8e74e80f7d3db99d237a6623c1709470ab7f00e31e9094db89",
+      "status": "candidate",
+      "active": false,
+      "size_bytes": 72083940,
+      "artifact_format": "joblib"
+    },
+    {
+      "version": "Ver3_2",
+      "artifact_path": "jma_gfs_macro_v3/Ver3_2.joblib",
+      "sha256": "e0242f027349d59185b7dc726f36da9fd61fbf120d7970bd593321189c06f960",
+      "status": "candidate",
+      "active": false,
+      "size_bytes": 74273956,
+      "artifact_format": "joblib"
+    },
+    {
+      "version": "Ver4_1",
+      "artifact_path": "jma_gfs_research_v4/Ver4_1.joblib",
+      "sha256": "7ec4ac14c27e74e830c7b4fbe0ac787dc675cbe5a9fead77f83da9ee1a46a8fb",
+      "status": "candidate",
+      "active": false,
+      "size_bytes": 151147230,
+      "artifact_format": "joblib"
+    },
+    {
+      "version": "Ver4_2",
+      "artifact_path": "jma_gfs_research_v4/Ver4_2.joblib",
+      "sha256": "8db735d4715199152dd57c495846fe6bbdc616bb73d063adb8252c4a64271a59",
+      "status": "candidate",
+      "active": false,
+      "size_bytes": 153390513,
+      "artifact_format": "joblib"
+    }
+  ],
+  "observations": [
+    {
+      "kind": "generation",
+      "source": "demo",
+      "is_demo": true,
+      "rows": 1,
+      "first_target": "2026-11-16T17:00:00+00:00",
+      "last_target": "2026-11-16T17:00:00+00:00"
+    },
+    {
+      "kind": "generation",
+      "source": "ewp_solar",
+      "is_demo": false,
+      "rows": 185472,
+      "first_target": "2022-03-31T15:00:00+00:00",
+      "last_target": "2026-06-30T14:00:00+00:00"
+    },
+    {
+      "kind": "generation",
+      "source": "iwest_generation",
+      "is_demo": false,
+      "rows": 1462872,
+      "first_target": "2021-12-31T15:00:00+00:00",
+      "last_target": "2026-11-30T14:00:00+00:00"
+    },
+    {
+      "kind": "generation",
+      "source": "koen_solar",
+      "is_demo": false,
+      "rows": 958248,
+      "first_target": "2021-12-31T15:00:00+00:00",
+      "last_target": "2026-11-30T14:00:00+00:00"
+    },
+    {
+      "kind": "generation",
+      "source": "komipo_solar",
+      "is_demo": false,
+      "rows": 384072,
+      "first_target": "2023-12-25T15:00:00+00:00",
+      "last_target": "2026-11-30T14:00:00+00:00"
+    },
+    {
+      "kind": "generation",
+      "source": "kospo_solar",
+      "is_demo": false,
+      "rows": 611232,
+      "first_target": "2021-12-31T15:00:00+00:00",
+      "last_target": "2026-11-30T14:00:00+00:00"
+    },
+    {
+      "kind": "market",
+      "source": "demo",
+      "is_demo": true,
+      "rows": 1,
+      "first_target": "2026-11-16T17:00:00+00:00",
+      "last_target": "2026-11-16T17:00:00+00:00"
+    },
+    {
+      "kind": "market",
+      "source": "kpx_smp",
+      "is_demo": false,
+      "rows": 86184,
+      "first_target": "2021-12-31T15:00:00+00:00",
+      "last_target": "2026-12-01T14:00:00+00:00"
+    },
+    {
+      "kind": "weather_forecast",
+      "source": "kma_vilage_forecast",
+      "is_demo": false,
+      "rows": 393601,
+      "first_target": "2026-11-18T18:00:00+00:00",
+      "last_target": "2026-11-25T15:00:00+00:00"
+    },
+    {
+      "kind": "weather_forecast",
+      "source": "open_meteo_gfs_global",
+      "is_demo": false,
+      "rows": 6648,
+      "first_target": "2026-11-23T15:00:00+00:00",
+      "last_target": "2026-12-03T14:00:00+00:00"
+    },
+    {
+      "kind": "weather_forecast",
+      "source": "open_meteo_jma_gsm",
+      "is_demo": false,
+      "rows": 26040,
+      "first_target": "2026-11-23T15:00:00+00:00",
+      "last_target": "2026-12-03T14:00:00+00:00"
+    },
+    {
+      "kind": "weather_observation",
+      "source": "demo",
+      "is_demo": true,
+      "rows": 1,
+      "first_target": "2026-11-16T17:00:00+00:00",
+      "last_target": "2026-11-16T17:00:00+00:00"
+    }
+  ],
+  "weather": [
+    {
+      "model": "gfs_global",
+      "mode": "historical_fixed_lead",
+      "rows": 6064632,
+      "first_target": "2021-12-31T15:00:00+00:00",
+      "last_target": "2026-12-01T14:00:00+00:00"
+    },
+    {
+      "model": "gfs_global",
+      "mode": "live_forecast",
+      "rows": 6648,
+      "first_target": "2026-11-23T15:00:00+00:00",
+      "last_target": "2026-12-03T14:00:00+00:00"
+    },
+    {
+      "model": "jma_gsm",
+      "mode": "historical_fixed_lead",
+      "rows": 6671112,
+      "first_target": "2021-12-31T15:00:00+00:00",
+      "last_target": "2026-12-01T14:00:00+00:00"
+    },
+    {
+      "model": "jma_gsm",
+      "mode": "live_forecast",
+      "rows": 26040,
+      "first_target": "2026-11-23T15:00:00+00:00",
+      "last_target": "2026-12-03T14:00:00+00:00"
+    }
+  ],
+  "counts": {
+    "model_versions": 8,
+    "model_artifact_blobs": 8,
+    "predictions": 0,
+    "settlements": 0,
+    "training_runs": 5,
+    "plants": 28,
+    "vpp_portfolios": 0,
+    "forecast_experiments": 5,
+    "forecast_experiment_models": 28,
+    "kma_observations": 873
+  },
+  "experiments": [
+    {
+      "input_mode": "archive",
+      "target_date": "2026-11-22",
+      "status": "completed",
+      "models": 11
+    },
+    {
+      "input_mode": "archive",
+      "target_date": "2026-11-23",
+      "status": "completed",
+      "models": 4
+    },
+    {
+      "input_mode": "archive",
+      "target_date": "2026-11-23",
+      "status": "failed",
+      "models": 4
+    },
+    {
+      "input_mode": "live",
+      "target_date": "2026-12-02",
+      "status": "completed",
+      "models": 9
+    }
+  ],
+  "lab_worker": [
+    {
+      "id": "default",
+      "heartbeat_at": "2026-12-01T06:15:28.692061+00:00",
+      "job_id": null
+    }
+  ],
+  "alembic": [
+    {
+      "version_num": "0006"
+    }
+  ],
+  "local_final_artifacts": [
+    {
+      "path": "artifacts/jma_20261031/Ver1.joblib",
+      "bytes": 42620128,
+      "sha256": "ebe7b12d1655124223c646f4c4d24f028b072c3a09d6c6af454cba7cc3ce29d8",
+      "registry_matches": [
+        "Ver1_1"
+      ]
+    },
+    {
+      "path": "artifacts/jma_20261031/Ver1_evaluation_stack.joblib",
+      "bytes": 377161,
+      "sha256": "c012e260ace7e7ea35dab677363b799fd0ffd8cd19916809dc7f6389b9ff584a",
+      "registry_matches": []
+    },
+    {
+      "path": "artifacts/jma_20261031/Ver2.joblib",
+      "bytes": 43769503,
+      "sha256": "0ac248b4c6e6eebfa08a8fd5b044402d1956d391d93d55c79e282c420b3897da",
+      "registry_matches": [
+        "Ver1_2"
+      ]
+    },
+    {
+      "path": "artifacts/jma_20261031/Ver2_evaluation_stack.joblib",
+      "bytes": 1522476,
+      "sha256": "ca6e9a2df1bf8d64547bcef0f4554893b797498400e2a6b0574c6e4d1046dbf3",
+      "registry_matches": []
+    },
+    {
+      "path": "artifacts/jma_gfs_macro_v3/Ver3_1.joblib",
+      "bytes": 72083940,
+      "sha256": "1eed850643a32b8e74e80f7d3db99d237a6623c1709470ab7f00e31e9094db89",
+      "registry_matches": [
+        "Ver3_1"
+      ]
+    },
+    {
+      "path": "artifacts/jma_gfs_macro_v3/Ver3_1_cv_stack.joblib",
+      "bytes": 688994,
+      "sha256": "8b5e15db2cd508e3c796e6839755962132124f905a484128619dd51ccccaf75d",
+      "registry_matches": []
+    },
+    {
+      "path": "artifacts/jma_gfs_macro_v3/Ver3_2.joblib",
+      "bytes": 74273956,
+      "sha256": "e0242f027349d59185b7dc726f36da9fd61fbf120d7970bd593321189c06f960",
+      "registry_matches": [
+        "Ver3_2"
+      ]
+    },
+    {
+      "path": "artifacts/jma_gfs_macro_v3/Ver3_2_cv_stack.joblib",
+      "bytes": 2920151,
+      "sha256": "0fc89472db2110c4839b53c11a0730093d014cdc6d057b1a196128e621783955",
+      "registry_matches": []
+    },
+    {
+      "path": "artifacts/jma_gfs_research_v4/Ver4_1.joblib",
+      "bytes": 151147230,
+      "sha256": "7ec4ac14c27e74e830c7b4fbe0ac787dc675cbe5a9fead77f83da9ee1a46a8fb",
+      "registry_matches": [
+        "Ver4_1"
+      ]
+    },
+    {
+      "path": "artifacts/jma_gfs_research_v4/Ver4_1_cv_stack.joblib",
+      "bytes": 738460,
+      "sha256": "62dd59eff8c4b9a69d3324368980f19824142e9f3e19658b29cdb6897e62ab0e",
+      "registry_matches": []
+    },
+    {
+      "path": "artifacts/jma_gfs_research_v4/Ver4_2.joblib",
+      "bytes": 153390513,
+      "sha256": "8db735d4715199152dd57c495846fe6bbdc616bb73d063adb8252c4a64271a59",
+      "registry_matches": [
+        "Ver4_2"
+      ]
+    },
+    {
+      "path": "artifacts/jma_gfs_research_v4/Ver4_2_cv_stack.joblib",
+      "bytes": 2701112,
+      "sha256": "cfdf1295466b344dd7725ecd0ef9034758fc1c19ad44f7fbf54c42d3cb483dce",
+      "registry_matches": []
+    },
+    {
+      "path": "artifacts/jma_macro_v2/Ver2_1.joblib",
+      "bytes": 64875494,
+      "sha256": "585c28674393439fa74b303744b351c0fdbc576664012c2757f2a012ed0b4127",
+      "registry_matches": [
+        "Ver2_1"
+      ]
+    },
+    {
+      "path": "artifacts/jma_macro_v2/Ver2_1_cv_stack.joblib",
+      "bytes": 806551,
+      "sha256": "2f10cfbf95edb59714f65d1ebdf24272ae6d983f06a4de142af9966d004587bf",
+      "registry_matches": []
+    },
+    {
+      "path": "artifacts/jma_macro_v2/Ver2_2.joblib",
+      "bytes": 67588365,
+      "sha256": "0c02cd8479304bee3db5ac49e328c6fcb57225d34aceb4d904c223a3ed063d15",
+      "registry_matches": [
+        "Ver2_2"
+      ]
+    },
+    {
+      "path": "artifacts/jma_macro_v2/Ver2_2_cv_stack.joblib",
+      "bytes": 3325287,
+      "sha256": "25fdf34b89dfe18db5644850c74e71e6faa847b88602bfd61902c76945e022f4",
+      "registry_matches": []
+    },
+    {
+      "path": "artifacts/jma_ver1_chronological/Ver1_1_cv_stack.joblib",
+      "bytes": 375219,
+      "sha256": "cb71f9f7b0113cbbbea7c78094c0da64eb74efea57debe1afa3eb895d1e599c6",
+      "registry_matches": []
+    },
+    {
+      "path": "artifacts/jma_ver1_chronological/Ver1_2_cv_stack.joblib",
+      "bytes": 1538605,
+      "sha256": "78e5de40cb1b9b60dca7023f31217904a886677a98d4510f439c2ed198397762",
+      "registry_matches": []
+    }
+  ],
+  "stored_blob_hashes": [
+    {
+      "sha256": "0ac248b4c6e6eebfa08a8fd5b044402d1956d391d93d55c79e282c420b3897da",
+      "size_bytes": 43769503,
+      "bytes_match_sha256": true
+    },
+    {
+      "sha256": "0c02cd8479304bee3db5ac49e328c6fcb57225d34aceb4d904c223a3ed063d15",
+      "size_bytes": 67588365,
+      "bytes_match_sha256": true
+    },
+    {
+      "sha256": "1eed850643a32b8e74e80f7d3db99d237a6623c1709470ab7f00e31e9094db89",
+      "size_bytes": 72083940,
+      "bytes_match_sha256": true
+    },
+    {
+      "sha256": "585c28674393439fa74b303744b351c0fdbc576664012c2757f2a012ed0b4127",
+      "size_bytes": 64875494,
+      "bytes_match_sha256": true
+    },
+    {
+      "sha256": "7ec4ac14c27e74e830c7b4fbe0ac787dc675cbe5a9fead77f83da9ee1a46a8fb",
+      "size_bytes": 151147230,
+      "bytes_match_sha256": true
+    },
+    {
+      "sha256": "8db735d4715199152dd57c495846fe6bbdc616bb73d063adb8252c4a64271a59",
+      "size_bytes": 153390513,
+      "bytes_match_sha256": true
+    },
+    {
+      "sha256": "e0242f027349d59185b7dc726f36da9fd61fbf120d7970bd593321189c06f960",
+      "size_bytes": 74273956,
+      "bytes_match_sha256": true
+    },
+    {
+      "sha256": "ebe7b12d1655124223c646f4c4d24f028b072c3a09d6c6af454cba7cc3ce29d8",
+      "size_bytes": 42620128,
+      "bytes_match_sha256": true
+    }
+  ],
+  "runtime_services": [
+    {
+      "Service": "collect-ewp",
+      "Name": "solar-collect-ewp",
+      "State": "running",
+      "Health": "",
+      "Status": "Up 3 minutes",
+      "Publishers": []
+    },
+    {
+      "Service": "collect-iwest",
+      "Name": "solar-collect-iwest",
+      "State": "running",
+      "Health": "",
+      "Status": "Up 3 minutes",
+      "Publishers": []
+    },
+    {
+      "Service": "collect-jma",
+      "Name": "solar-collect-jma",
+      "State": "running",
+      "Health": "",
+      "Status": "Up 3 minutes",
+      "Publishers": []
+    },
+    {
+      "Service": "collect-koen",
+      "Name": "solar-collect-koen",
+      "State": "running",
+      "Health": "",
+      "Status": "Up 3 minutes",
+      "Publishers": []
+    },
+    {
+      "Service": "collect-komipo",
+      "Name": "solar-collect-komipo",
+      "State": "running",
+      "Health": "",
+      "Status": "Up 3 minutes",
+      "Publishers": []
+    },
+    {
+      "Service": "collect-kospo",
+      "Name": "solar-collect-kospo",
+      "State": "running",
+      "Health": "",
+      "Status": "Up 3 minutes",
+      "Publishers": []
+    },
+    {
+      "Service": "collect-kpx-smp",
+      "Name": "solar-collect-kpx-smp",
+      "State": "running",
+      "Health": "",
+      "Status": "Up 3 minutes",
+      "Publishers": []
+    },
+    {
+      "Service": "collect-noaa-gfs",
+      "Name": "solar-collect-noaa-gfs",
+      "State": "running",
+      "Health": "",
+      "Status": "Up 3 minutes",
+      "Publishers": []
+    },
+    {
+      "Service": "db-postgres",
+      "Name": "solar-db-postgres",
+      "State": "running",
+      "Health": "healthy",
+      "Status": "Up 3 minutes (healthy)",
+      "Publishers": [
+        {
+          "URL": "127.0.0.1",
+          "TargetPort": 5432,
+          "PublishedPort": 5433,
+          "Protocol": "tcp"
+        }
+      ]
+    },
+    {
+      "Service": "job-scheduler",
+      "Name": "solar-jobs-scheduler",
+      "State": "running",
+      "Health": "",
+      "Status": "Up 3 minutes",
+      "Publishers": []
+    },
+    {
+      "Service": "setup-database",
+      "Name": "solar-setup-database",
+      "State": "created",
+      "Health": "",
+      "Status": "Created",
+      "Publishers": []
+    },
+    {
+      "Service": "setup-web-assets",
+      "Name": "solar-setup-web-assets",
+      "State": "created",
+      "Health": "",
+      "Status": "Created",
+      "Publishers": []
+    },
+    {
+      "Service": "sync-locations",
+      "Name": "solar-sync-locations",
+      "State": "running",
+      "Health": "",
+      "Status": "Up 3 minutes",
+      "Publishers": []
+    },
+    {
+      "Service": "web-backend",
+      "Name": "solar-web-backend",
+      "State": "running",
+      "Health": "healthy",
+      "Status": "Up 2 minutes (healthy)",
+      "Publishers": [
+        {
+          "URL": "127.0.0.1",
+          "TargetPort": 8000,
+          "PublishedPort": 8000,
+          "Protocol": "tcp"
+        }
+      ]
+    },
+    {
+      "Service": "web-frontend",
+      "Name": "solar-web-frontend",
+      "State": "running",
+      "Health": "healthy",
+      "Status": "Up 9 minutes (healthy)",
+      "Publishers": [
+        {
+          "URL": "127.0.0.1",
+          "TargetPort": 80,
+          "PublishedPort": 3000,
+          "Protocol": "tcp"
+        }
+      ]
+    }
+  ],
+  "runtime_source_hashes": [
+    {
+      "path": "backend/app/jobs.py",
+      "local_sha256": "589f85e18635e6564fbc11693b02dc6534edbde1de30ee8e74a290acfbf94684",
+      "container_sha256": "589f85e18635e6564fbc11693b02dc6534edbde1de30ee8e74a290acfbf94684",
+      "matches": true
+    },
+    {
+      "path": "backend/app/worker.py",
+      "local_sha256": "6df5a51a680031d44c1492ef24b465cace4f5e8cdc2732a0962cd2748e755575",
+      "container_sha256": "1b958d076cc278c72a41b8301672847132ca5b69f46fd8029c15f5252093dc34",
+      "matches": false
+    },
+    {
+      "path": "backend/app/main.py",
+      "local_sha256": "37b41b5a60b623a5a8b4bba909d9675f42b713a1c1d7c4cd66af6a16c3cd6507",
+      "container_sha256": "37b41b5a60b623a5a8b4bba909d9675f42b713a1c1d7c4cd66af6a16c3cd6507",
+      "matches": true
+    },
+    {
+      "path": "backend/app/prediction_lab.py",
+      "local_sha256": "df0751fbbcf52761b0ff4c3a3ef36777ab4377d866718cd63fb2f225704a25f8",
+      "container_sha256": "df0751fbbcf52761b0ff4c3a3ef36777ab4377d866718cd63fb2f225704a25f8",
+      "matches": true
+    }
+  ],
+  "legacy_weather_observations": {
+    "rows": 873,
+    "stations": 97,
+    "first_tm_kst": "2026-11-21T00:00:00+09:00",
+    "last_tm_kst": "2026-11-22T02:00:00+09:00",
+    "fields_examples": [
+      "TM",
+      "STN",
+      "WD",
+      "WS",
+      "PA",
+      "PS",
+      "TA"
+    ],
+    "note": "Before cleanup; not current model input"
+  },
+  "scheduler_container_worker_matches_local": true
+}

@@ -1,3 +1,5 @@
+> **2026-12-01 현재 상태:** [실제 시스템 구조](현재_시스템_구조.md)와 [모델 위치·실행](예측모델_위치와_실행흐름.md)을 먼저 확인하세요. 아래의 모델 미구현·DB 미연결 표는 이전 날짜 체크포인트입니다.
+
 # 현재 진행 상황
 
 > **2026-11-22 11:51 KST PostgreSQL 전환 갱신:** 기존 수집 자료와 CSV 7개를 PostgreSQL로 이전했고, 자동수집도 PostgreSQL에 직접 적재한다. 아래 SQLite·DB 미연결·이전 테스트 결과는 그 이전 체크포인트 기록이다. 현재 실행·복원 방법은 [PostgreSQL 인계](POSTGRES_HANDOFF.md), 실제 건수는 [적재 대조](reports/postgres_ingestion_20261122.json), 복원 검증은 [빈 DB 복원 결과](reports/postgres_restore_20261122.json)를 따른다. 수집기 테스트는 PostgreSQL에서 74개 통과했으며 모델·정산·격자 매핑 완료를 뜻하지 않는다.
