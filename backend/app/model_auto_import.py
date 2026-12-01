@@ -67,6 +67,13 @@ def display_definition(manifest):
     definition["evaluation_metadata"].update(normalization_scheme="equal_plant_mean_actual",
         validation_note="과거순 교차검증과 11월 전방 평가를 구분합니다. MAE·RMSE는 발전소별 원천 단위이고, 전체 정규화 값은 "
         "같은 평가 기간의 발전소별 실제값 절댓값 평균으로 나눈 배수를 동일 비중 평균합니다. 기록에 없는 값은 미정의이며 설비용량 정규화가 아닙니다.")
+    if manifest.get("feature_schema",{}).get("past_generation_required"):
+        definition["evaluation_metadata"].update(past_generation_required=True,
+            minimum_generation_lag_hours=96,historical_availability_verified=False)
+        definition["evaluation_metadata"]["validation_note"] += (
+            " 이 모델은 JMA/GFS와 최소 96시간 전 발전 이력을 사용한 순차 모의 검증입니다. "
+            "과거 실적은 시간 구간 종료 후 24시간 내 입수를 가정했으며 당시 입수 시각은 미인증입니다. "
+            "예보 전용 모델과 입력 조건이 다르고, 이미 개발에서 확인한 기간의 재평가입니다.")
     json.dumps(definition, allow_nan=False)
     return definition
 

@@ -50,6 +50,17 @@ def test_recorded_mae_rmse_are_projected_with_mean_actual_normalization():
     assert definition["evaluation_metadata"]["normalization_scheme"]=="equal_plant_mean_actual"
 
 
+def test_history_model_catalog_discloses_input_and_availability_contract():
+    from backend.app.model_auto_import import display_definition
+    data = manifest("Ver5_1")
+    data["feature_schema"] = dict(past_generation_required=True,minimum_generation_lag_hours=96)
+    metadata = display_definition(data)["evaluation_metadata"]
+    assert metadata["past_generation_required"]
+    assert metadata["minimum_generation_lag_hours"]==96
+    assert metadata["historical_availability_verified"] is False
+    assert "96시간" in metadata["validation_note"] and "미인증" in metadata["validation_note"]
+
+
 @pytest.fixture
 def client_and_factory(factory):
     seed({"default_model": "Ver1_1", "models": [{"id": "Ver1_1", "family": "Ver1", "user_edit": True}]}, factory)

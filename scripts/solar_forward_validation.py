@@ -73,7 +73,14 @@ def score_forward(directory, destination, frame, actual, stamp, first, last, ver
     for version in versions:
         model = joblib.load(directory / f"{version}.joblib")
         assert pd.Timestamp(model.training_end, tz="Asia/Seoul")+pd.Timedelta(days=1) <= first-pd.Timedelta(days=2)
-        values, _ = model.predict(frame)
+        if getattr(model,"uses_generation_history",False):
+            from scripts.solar_history_models import predict_with_frozen_training_history
+            values,_ = predict_with_frozen_training_history(model,frame,directory,extra_history=actual)
+            evidence.update(past_generation_used=True,minimum_generation_lag_hours=96,
+                past_generation_release_assumed_hours_after_interval_end=24,
+                availability_verified_for_historical_archives=False,sequential_fixed_lead_validation=True)
+        else:
+            values, _ = model.predict(frame)
         assert np.isfinite(values.prediction_raw).all()
         predictions[version] = values.prediction_raw.to_numpy()
         del model

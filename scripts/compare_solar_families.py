@@ -17,11 +17,14 @@ def main():
     parser.add_argument("--combined", default="artifacts/jma_gfs_macro_v3")
     parser.add_argument("--destination", default="docs/reports/jma_gfs_macro_v3")
     parser.add_argument("--research", help="Optional additional Ver4 experiment")
+    parser.add_argument("--history", help="Optional Ver5 with causal past-generation inputs")
     args = parser.parse_args()
     jma, combined, dest = Path(args.jma), Path(args.combined), Path(args.destination)
     experiments = [("Ver2",jma),("Ver3",combined)]
     if args.research:
         experiments.append(("Ver4",Path(args.research)))
+    if args.history:
+        experiments.append(("Ver5",Path(args.history)))
     keys = ["scope_id", "target_start", "generation_raw", "evaluation_eligible"]
     for filename in ["cv_final_predictions.parquet", "forward_validation/matched_predictions.parquet"]:
         a = pd.read_parquet(jma / filename, columns=keys).sort_values(keys[:2]).reset_index(drop=True)
@@ -60,6 +63,10 @@ def main():
         "예보 입력과 최적화 설정이 함께 달라진 전체 파이프라인 비교다. 차이 전부를 GFS 하나의 인과 효과로 해석하지 않는다."]
     if args.research:
         lines += ["Ver4는 이전 2026년·11월 결과를 확인한 뒤 설계를 확장했다. 따라서 이 기간의 재평가를 새 블라인드 성능으로 표시하지 않는다."]
+    if args.history:
+        lines += ["Ver5는 96시간 이상 오래된 자체 발전 실적을 추가한 순차 예측이다. 과거 실적은 시간 구간 종료 후 24시간 내 입수를 가정하며 실제 당시 입수 시각은 미인증이다. 입력 조건이 다른 전체 파이프라인 비교이며 주 목표는 발전소별 WAPE 평균 10% 미만이다."]
+        result["ver5_input_regime"] = "JMA/GFS plus generation at least 96h old; unverified 24h release assumption"
+        save_json(dest / "family_comparison.json",result)
     if all(r["cv_macro_nrmse_mean_actual_pct"] is not None for r in rows):
         lines += ["", "## MAE·RMSE 추가 비교", "",
             "발전소별 원시 MAE·RMSE는 각 계열의 mae_rmse_per_plant.csv에 있다. 아래는 각 발전소의 같은 평가 기간 실제값 절댓값 평균으로 정규화한 뒤 동일 비중 평균한 값이다. "
@@ -75,7 +82,7 @@ def main():
     for ax, field, title in zip(axes, ["cv_macro_wape_pct", "november_macro_wape_pct"],
                                ["2026년 사계절 CV", "최종 파일의 11월 추가 평가"]):
         bars = ax.bar([r["model"] for r in rows], [r[field] for r in rows],
-                      color=[{"Ver2":"#2874a6","Ver3":"#d97732","Ver4":"#2d8b57"}[r["family"]] for r in rows])
+                      color=[{"Ver2":"#2874a6","Ver3":"#d97732","Ver4":"#2d8b57","Ver5":"#8b4a9e"}[r["family"]] for r in rows])
         ax.bar_label(bars, fmt="%.2f%%", padding=3)
         ax.set_title(title)
         ax.set_ylabel("발전소 평균 WAPE (%)")
