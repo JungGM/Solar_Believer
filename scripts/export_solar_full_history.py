@@ -423,7 +423,8 @@ def main():
             "기본 model.predict(frame)는 DB에서 예측 원점 전에 수집된 자체 발전 이력을 조회한다. 과거 일괄 수입 자료만으로 운영 가용성을 충족했다고 보지 않는다.",
             "명시적 history를 전달하면 generation_raw는 그 이력 프레임에만 포함한다. 목표 예보 프레임에는 현재 실측을 넣지 않는다.",
             "수동 고정 비중 추론은 JMA 전용 feature_frame 경로를 그대로 사용하면 안 된다. solar_history_models.add_history로 같은 이력 특성을 구성하고 별도 성능을 평가한다.",
-            "기존 예측 실험의 Ver3_/Ver4_ 판정과 예보 전용 입력 동결만으로는 이 계열의 연결 완료를 주장하지 않는다."]
+            "기존 예측 실험의 Ver3_/Ver4_ 판정과 예보 전용 입력 동결만으로는 이 계열의 연결 완료를 주장하지 않는다.",
+            "위 CLI는 DB에서 예측 원점 전에 입수된 발전 이력이 있어야 실행된다. 과거 2026-11-03 모의 재현은 scripts.solar_history_models.predict_with_frozen_training_history(model, forecast_frame, artifact_directory)를 사용한다. 과거 모의 입력과 실제 당시 입수된 운영 입력을 구분한다."]
     (dest / "WEB_HANDOFF.md").write_text("\n".join(handoff)+"\n", encoding="utf-8")
     save_json(out / "experiment_complete.json", dict(family=args.family, versions=list(versions),
         verified=True, minimum_observed_training_days=90, report_directory=str(dest.resolve()),

@@ -43,13 +43,15 @@ def main():
                 november_macro_nmae_mean_actual_pct=forward.get("macro_nmae_mean_actual_pct"),
                 november_macro_nrmse_mean_actual_pct=forward.get("macro_nrmse_mean_actual_pct"),
                 selected_using_2025_only=name == report["selected_from_2025_cv"],
-                cv_under_6pct=metric["passes_macro_6pct"], november_under_6pct=forward["passes_macro_6pct"]))
+                cv_under_6pct=metric["passes_macro_6pct"], november_under_6pct=forward["passes_macro_6pct"],
+                cv_under_10pct=metric["macro_plant_wape_pct"]<10.,november_under_10pct=forward["macro_plant_wape_pct"]<10.))
     result = dict(paired_cv_targets_identical=True, paired_november_targets_identical=True,
         research_reuses_previously_observed_evaluation_periods=bool(args.research),
         metric="equal arithmetic mean of per-plant WAPE percentages", rows=rows,
         best_observed_cv_model=min(rows,key=lambda r:r["cv_macro_wape_pct"])["model"],
         best_observed_november_model=min(rows,key=lambda r:r["november_macro_wape_pct"])["model"],
-        primary_target_metric="capacity NMAE; separate from WAPE; requires verified capacity and units",
+        primary_target_metric=("equal-plant WAPE <10% for Ver5; same frozen evaluation population" if args.history else
+            "capacity NMAE; separate from WAPE; requires verified capacity and units"),
         note="Different forecast inputs and optimized configurations; this compares full pipelines, not a causal ablation.")
     save_json(dest / "family_comparison.json", result)
     lines = ["# "+"·".join(f for f,_ in experiments)+" 동일 자료 비교", "", "Ver1은 기존 파일과 구조를 그대로 보존한다.", "",
@@ -57,7 +59,8 @@ def main():
         "| 모델 | 2026년 1~10월 CV WAPE | 11월 3~28일 WAPE | 2025년 선택 후보 |", "|---|---:|---:|---|"]
     for r in rows:
         lines.append(f"| {r['model']} | {r['cv_macro_wape_pct']:.3f}% | {r['november_macro_wape_pct']:.3f}% | {'예' if r['selected_using_2025_only'] else ''} |")
-    lines += ["", "WAPE와 용량 NMAE는 분모가 다르다. 용량 NMAE 6% 목표는 검증된 용량·단위가 없으면 판정을 보류한다. 11월은 가을만 포함하므로 사계절 CV와 구분한다.",
+    lines += ["", ("Ver5의 주 목표는 발전소별 WAPE 평균 10% 미만이다. WAPE와 설비용량 NMAE의 분모를 구분한다. 11월은 가을만 포함하므로 사계절 CV와 구분한다." if args.history else
+        "WAPE와 용량 NMAE는 분모가 다르다. 용량 NMAE 6% 목표는 검증된 용량·단위가 없으면 판정을 보류한다. 11월은 가을만 포함하므로 사계절 CV와 구분한다."),
         f"관측된 최저 CV 오차는 {result['best_observed_cv_model']}, 최저 11월 오차는 {result['best_observed_november_model']}였다. 이 기록으로 2025년 선택 결과를 다시 맞추지 않았다.",
         "신규 GFS 모델은 일사량 제공 시기에 맞춰 2024년으로 최적화했으며, 2024년 OOF는 독립 평가로 취급하지 않는다.",
         "예보 입력과 최적화 설정이 함께 달라진 전체 파이프라인 비교다. 차이 전부를 GFS 하나의 인과 효과로 해석하지 않는다."]
