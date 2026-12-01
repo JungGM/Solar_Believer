@@ -7,19 +7,15 @@ if __name__ == "__main__":
     import sys
 
     if "--kma-hub" in sys.argv:
-        from scripts.collect_kma_hub import main
-
-        sys.argv.remove("--kma-hub")
+        raise SystemExit("KMA collection was removed. Use the JMA/GFS provider services.")
     elif "--continuous" in sys.argv:
         from scripts.maintain_public_data import main
 
         sys.argv.remove("--continuous")
     elif "--approved-history" in sys.argv:
-        from scripts.collect_public_history import main
-
-        sys.argv.remove("--approved-history")
+        raise SystemExit("The standalone history collector was retired. Use --continuous --recover-missing.")
     else:
-        from API.api_collector import main
+        from scripts.maintain_public_data import main
 
     raise SystemExit(main())
 

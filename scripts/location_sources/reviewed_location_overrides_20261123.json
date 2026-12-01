@@ -1,0 +1,872 @@
+[
+  {
+    "source": "koen",
+    "resource": "85S1:1",
+    "latitude": 34.91097303344854,
+    "longitude": 128.10896158920633,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://www.koenergy.kr/kosep/hw/fr/ov/ovhw40/main.do?menuCd=FN030702",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Official Daum map WCONGNAMUL /2.5, EPSG:5181 to4326.",
+      "raw_map_xy": [
+        753367,
+        394449
+      ],
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "85S2:2",
+    "latitude": 34.91097303344854,
+    "longitude": 128.10896158920633,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://www.koenergy.kr/kosep/hw/fr/ov/ovhw40/main.do?menuCd=FN030702",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Official Daum map WCONGNAMUL /2.5, EPSG:5181 to4326.",
+      "raw_map_xy": [
+        753367,
+        394449
+      ],
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "85S3:3",
+    "latitude": 34.91097303344854,
+    "longitude": 128.10896158920633,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://www.koenergy.kr/kosep/hw/fr/ov/ovhw40/main.do?menuCd=FN030702",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Official Daum map WCONGNAMUL /2.5, EPSG:5181 to4326.",
+      "raw_map_xy": [
+        753367,
+        394449
+      ],
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "85S4:4",
+    "latitude": 34.91097303344854,
+    "longitude": 128.10896158920633,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://www.koenergy.kr/kosep/hw/fr/ov/ovhw40/main.do?menuCd=FN030702",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Official Daum map WCONGNAMUL /2.5, EPSG:5181 to4326.",
+      "raw_map_xy": [
+        753367,
+        394449
+      ],
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "855A:1",
+    "latitude": 34.91097303344854,
+    "longitude": 128.10896158920633,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://www.koenergy.kr/kosep/hw/fr/ov/ovhw40/main.do?menuCd=FN030702",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Official Daum map WCONGNAMUL /2.5, EPSG:5181 to4326.",
+      "raw_map_xy": [
+        753367,
+        394449
+      ],
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "855B:2",
+    "latitude": 34.91097303344854,
+    "longitude": 128.10896158920633,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://www.koenergy.kr/kosep/hw/fr/ov/ovhw40/main.do?menuCd=FN030702",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Official Daum map WCONGNAMUL /2.5, EPSG:5181 to4326.",
+      "raw_map_xy": [
+        753367,
+        394449
+      ],
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "85S6:1",
+    "latitude": 34.91097303344854,
+    "longitude": 128.10896158920633,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://www.koenergy.kr/kosep/hw/fr/ov/ovhw40/main.do?menuCd=FN030702",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Official Daum map WCONGNAMUL /2.5, EPSG:5181 to4326.",
+      "raw_map_xy": [
+        753367,
+        394449
+      ],
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "997I:1",
+    "latitude": 34.8382733543763,
+    "longitude": 127.69225808280706,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://www.koenergy.kr/kosep/hw/fr/ov/ovhw44/main.do?menuCd=FN030706",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Official Daum map WCONGNAMUL /2.5, EPSG:5181 to4326.",
+      "raw_map_xy": [
+        658299,
+        373429
+      ],
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "9973:1",
+    "latitude": 37.2424686,
+    "longitude": 126.4384467,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=Yeongheung+Power+Station&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "997J:2",
+    "latitude": 37.2424686,
+    "longitude": 126.4384467,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=Yeongheung+Power+Station&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "987A:1",
+    "latitude": 37.2424686,
+    "longitude": 126.4384467,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=Yeongheung+Power+Station&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "987B:2",
+    "latitude": 37.2424686,
+    "longitude": 126.4384467,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=Yeongheung+Power+Station&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "987C:3",
+    "latitude": 37.2424686,
+    "longitude": 126.4384467,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=Yeongheung+Power+Station&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "9875:1",
+    "latitude": 37.2424686,
+    "longitude": 126.4384467,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=Yeongheung+Power+Station&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "84S1:1",
+    "latitude": 37.7391674,
+    "longitude": 128.9794302,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.koenergy.kr/kosep/hw/fr/ov/ovhw43/main.do?menuCd=FN030705",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=영동화력발전소&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "C005:1",
+    "latitude": 35.15671422,
+    "longitude": 128.0980014,
+    "status": "provider_coordinates",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://www.data.go.kr/data/15107742/standard.do",
+      "accuracy": "official_permit_point_not_surveyed_unit",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Permit name/address match operator inventory; surveyed unit accuracy unspecified.",
+      "permit_record": {
+        "SOLAR_GEN_FCLT_NM": "경상대가좌캠퍼스 태양광발전소",
+        "LCTN_ROAD_NM_ADDR": "경상남도 진주시 진주대로 501",
+        "LCTN_LOTNO_ADDR": "",
+        "LATITUDE": "35.15671422",
+        "LONGITUDE": "128.09800140",
+        "INSTL_DTL_PSTN_SE_NM": "옥상",
+        "OPRTNG_STTS_SE_NM": "정상가동",
+        "CAPA": "905",
+        "SPLY_VOLT": "22900",
+        "FREQ": "60",
+        "INSTL_YR": "2013",
+        "DETLS_USG": "발전사업용",
+        "PRMSN_YMD": "2013-10-04",
+        "PRMSN_INST": "경상남도 진주시청",
+        "INSTL_AREA": "",
+        "CRTR_YMD": "2026-01-28"
+      },
+      "evidence_file": "national_search_경상대.json"
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "85M1:1",
+    "latitude": 35.21166807,
+    "longitude": 128.6276006,
+    "status": "provider_coordinates",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://www.data.go.kr/data/15107742/standard.do",
+      "accuracy": "official_permit_point_not_surveyed_unit",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Permit name/address match operator inventory; surveyed unit accuracy unspecified.",
+      "permit_record": {
+        "SOLAR_GEN_FCLT_NM": "두산엔진 마이크로그리드 태양광발전소",
+        "LCTN_ROAD_NM_ADDR": "경상남도 창원시 성산구 공단로21번길 18, 지이파워시스템즈코리아 (주) (신촌동)",
+        "LCTN_LOTNO_ADDR": "경상남도 창원시 성산구 신촌동 67",
+        "LATITUDE": "35.21166807",
+        "LONGITUDE": "128.6276006",
+        "INSTL_DTL_PSTN_SE_NM": "",
+        "OPRTNG_STTS_SE_NM": "정상가동",
+        "CAPA": "75.24",
+        "SPLY_VOLT": "380",
+        "FREQ": "60",
+        "INSTL_YR": "2017",
+        "DETLS_USG": "",
+        "PRMSN_YMD": "2017-05-16",
+        "PRMSN_INST": "경상남도 창원시",
+        "INSTL_AREA": "",
+        "CRTR_YMD": "2026-01-01"
+      },
+      "evidence_file": "national_search_두산엔진.json"
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "8760:1",
+    "latitude": 37.5358912,
+    "longitude": 126.6085455,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15003550/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=신인천복합화력발전소&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "997S:1",
+    "latitude": 37.5358912,
+    "longitude": 126.6085455,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15003550/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=신인천복합화력발전소&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "997Y:1",
+    "latitude": 37.5358912,
+    "longitude": 126.6085455,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15003550/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=신인천복합화력발전소&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "9985:1",
+    "latitude": 37.5358912,
+    "longitude": 126.6085455,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15003550/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=신인천복합화력발전소&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "9988:1",
+    "latitude": 37.5358912,
+    "longitude": 126.6085455,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15003550/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=신인천복합화력발전소&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "9989:1",
+    "latitude": 37.5358912,
+    "longitude": 126.6085455,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15003550/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=신인천복합화력발전소&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "997N:1",
+    "latitude": 35.087114,
+    "longitude": 129.0000123,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15003550/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=부산복합화력발전소&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "997Q:1",
+    "latitude": 35.087114,
+    "longitude": 129.0000123,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15003550/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=부산복합화력발전소&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "997R:1",
+    "latitude": 35.087114,
+    "longitude": 129.0000123,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15003550/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=부산복합화력발전소&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "B997:1",
+    "latitude": 35.087114,
+    "longitude": 129.0000123,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15003550/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=부산복합화력발전소&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "B997:2",
+    "latitude": 35.087114,
+    "longitude": 129.0000123,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15003550/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=부산복합화력발전소&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "997D:1",
+    "latitude": 33.2370917,
+    "longitude": 126.3417099,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15003550/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=남제주화력발전소&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "9977:1",
+    "latitude": 37.1631351,
+    "longitude": 128.4906403,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15003550/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=영월복합화력발전소&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "H997:1",
+    "latitude": 34.9509661,
+    "longitude": 127.8203152,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15003550/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=하동화력발전소&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "H997:2",
+    "latitude": 34.9509661,
+    "longitude": 127.8203152,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15003550/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=하동화력발전소&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "H997:3",
+    "latitude": 34.9509661,
+    "longitude": 127.8203152,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15003550/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=하동화력발전소&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "S997:1",
+    "latitude": 37.18617515,
+    "longitude": 129.34084505,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15003550/fileData.do",
+      "coordinate_source": "https://www.openstreetmap.org/way/814635249",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Operator-tagged Samcheok Green Power bounding rectangle centre; distinct from Blue Power.",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "S997:2",
+    "latitude": 37.18617515,
+    "longitude": 129.34084505,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15003550/fileData.do",
+      "coordinate_source": "https://www.openstreetmap.org/way/814635249",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Operator-tagged Samcheok Green Power bounding rectangle centre; distinct from Blue Power.",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "S997:3",
+    "latitude": 37.18617515,
+    "longitude": 129.34084505,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15003550/fileData.do",
+      "coordinate_source": "https://www.openstreetmap.org/way/814635249",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Operator-tagged Samcheok Green Power bounding rectangle centre; distinct from Blue Power.",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "9987:21",
+    "latitude": 35.11583,
+    "longitude": 129.0429,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15147894/fileData.do",
+      "coordinate_source": "https://www.data.go.kr/data/15147894/fileData.do",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Host site point from unit 1; not a unit 21 measured coordinate.",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "88E1:001",
+    "latitude": 37.5112229,
+    "longitude": 126.6091428,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "coordinate_source": "https://www.openstreetmap.org/way/235152926",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Verified KOMIPO operator tag.",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "88E1:002",
+    "latitude": 37.5112229,
+    "longitude": 126.6091428,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "coordinate_source": "https://www.openstreetmap.org/way/235152926",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Verified KOMIPO operator tag.",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "88E1:003",
+    "latitude": 37.5112229,
+    "longitude": 126.6091428,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "coordinate_source": "https://www.openstreetmap.org/way/235152926",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Verified KOMIPO operator tag.",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "8573:001",
+    "latitude": 36.1362266,
+    "longitude": 126.4961046,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "coordinate_source": "https://www.openstreetmap.org/way/814635248",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Historical host site, currently brownfield; no assertion of current operation.",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "8573:002",
+    "latitude": 36.1362266,
+    "longitude": 126.4961046,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "coordinate_source": "https://www.openstreetmap.org/way/814635248",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Historical host site, currently brownfield; no assertion of current operation.",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "A901:001",
+    "latitude": 36.1443,
+    "longitude": 126.4959132,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "coordinate_source": "https://www.openstreetmap.org/way/1162630405",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "A901:002",
+    "latitude": 36.1443,
+    "longitude": 126.4959132,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "coordinate_source": "https://www.openstreetmap.org/way/1162630405",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "8575:001",
+    "latitude": 34.7601554,
+    "longitude": 127.7523445,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "coordinate_source": "https://www.openstreetmap.org/way/533798857",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Energy Park solar feature bounding rectangle centre.",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "8995:001",
+    "latitude": 37.5739,
+    "longitude": 126.82953,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "coordinate_source": "https://data.kma.go.kr/tmeta/stn/selectStnDetail.do?isSelectStn=Y&pgmNo=82&stdStnNo=404",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Station 404 inside Seonam water recycling centre. Not Seoul thermal power station or array position.",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "881B:001",
+    "latitude": 33.4551212,
+    "longitude": 126.5619516,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=제주대학교+아라캠퍼스&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "881A:001",
+    "latitude": 33.5344762,
+    "longitude": 126.5946879,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=제주화력발전소&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "수질복원센터태양광|qcap=1.5",
+    "latitude": 36.4651321,
+    "longitude": 127.2477505,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15083004/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=세종+수질복원센터&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "영암F1태양광|qcap=13.296",
+    "latitude": 34.7352339,
+    "longitude": 126.4146344,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15083004/fileData.do",
+      "coordinate_source": "https://nominatim.openstreetmap.org/search?q=Korea+International+Circuit&format=jsonv2",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "",
+      "attribution": "© OpenStreetMap contributors",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "[서인천]발전부지내 태양광 2단계|qcap=0.09",
+    "latitude": 37.536078,
+    "longitude": 126.604889,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15083004/fileData.do",
+      "coordinate_source": "https://www.iwest.co.kr/sites/iwest/style/js/script.js",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "weather_join_eligible": true
+    }
+  }
+]

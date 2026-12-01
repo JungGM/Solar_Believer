@@ -177,6 +177,8 @@ def clean_day(value):
 
 
 def record_identity(source, row):
+    if source == "ewp":
+        return clean_day(row["날짜"]), str(row["발전기명"]).strip(), str(row["발전기명"]).strip()
     if source == "koen":
         return clean_day(row["dgenYmd"]), f"{row['ippt']}:{row['hogi']}", row.get("ipptNam", "")
     if source == "kospo":

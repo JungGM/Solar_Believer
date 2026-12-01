@@ -16,8 +16,9 @@ x-python: &python
 
 x-collector: &collector
   <<: *python
+  image: solar-believer-collectors:latest
   depends_on:
-    migrate:
+    setup-database:
       condition: service_completed_successfully
   volumes:
     - ./data:/app/data
@@ -25,7 +26,11 @@ x-collector: &collector
   restart: unless-stopped
 
 services:
-  db:
+  db-postgres:
+    container_name: solar-db-postgres
+    networks:
+      default:
+        aliases: [db]
     image: postgres:17.7-alpine
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-solar_believer}
@@ -41,15 +46,22 @@ services:
       timeout: 3s
       retries: 20
 
-  migrate:
+  setup-database:
+    image: solar-believer-setup-database:latest
+    container_name: solar-setup-database
     <<: *python
     command: [alembic, -c, backend/alembic.ini, upgrade, head]
     depends_on:
-      db:
+      db-postgres:
         condition: service_healthy
     restart: "no"
 
-  api:
+  web-backend:
+    image: solar-believer-web-backend:latest
+    container_name: solar-web-backend
+    networks:
+      default:
+        aliases: [api]
     <<: *python
     environment:
       POSTGRES_HOST: db
@@ -64,7 +76,7 @@ services:
     ports:
       - "127.0.0.1:${API_PORT:-8000}:8000"
     depends_on:
-      migrate:
+      setup-database:
         condition: service_completed_successfully
     healthcheck:
       test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready')"]
@@ -72,31 +84,37 @@ services:
       timeout: 3s
       retries: 6
 
-  worker:
+  job-scheduler:
+    image: solar-believer-job-scheduler:latest
+    container_name: solar-jobs-scheduler
     <<: *python
     command: [python, -m, backend.app.worker]
     depends_on:
-      migrate:
+      setup-database:
         condition: service_completed_successfully
     restart: unless-stopped
 
-  web-publish:
+  setup-web-assets:
+    image: solar-believer-setup-web-assets:latest
+    container_name: solar-setup-web-assets
     <<: *python
     command: [python, -m, backend.app.publish_web]
     depends_on:
-      migrate:
+      setup-database:
         condition: service_completed_successfully
     restart: "no"
 
-  web:
+  web-frontend:
+    image: solar-believer-web-frontend:latest
+    container_name: solar-web-frontend
     build: ./frontend
     restart: unless-stopped
     ports:
       - "127.0.0.1:${WEB_PORT:-3000}:80"
     depends_on:
-      api:
+      web-backend:
         condition: service_healthy
-      web-publish:
+      setup-web-assets:
         condition: service_completed_successfully
     healthcheck:
       test: [CMD, wget, -q, --spider, http://127.0.0.1/]
@@ -104,20 +122,59 @@ services:
       timeout: 3s
       retries: 6
 
-  collector:
+  collect-koen:
     <<: *collector
     profiles: [collector]
-    command: [python, api.py, --continuous]
+    container_name: solar-collect-koen
+    command: [python, api.py, --continuous, --sources, koen, --recover-missing]
 
-  open-meteo-collector:
+  collect-kospo:
     <<: *collector
     profiles: [collector]
-    command: [python, -m, scripts.collect_open_meteo]
+    container_name: solar-collect-kospo
+    command: [python, api.py, --continuous, --sources, kospo, --recover-missing]
 
-  kma-collector:
+  collect-komipo:
     <<: *collector
-    profiles: [kma]
-    command: [python, api.py, --kma-hub, --forecast-only]
+    profiles: [collector]
+    container_name: solar-collect-komipo
+    command: [python, api.py, --continuous, --sources, komipo, --recover-missing]
+
+  collect-iwest:
+    <<: *collector
+    profiles: [collector]
+    container_name: solar-collect-iwest
+    command: [python, api.py, --continuous, --sources, iwest, --recover-missing]
+
+  collect-kpx-smp:
+    <<: *collector
+    profiles: [collector]
+    container_name: solar-collect-kpx-smp
+    command: [python, api.py, --continuous, --sources, smp, --recover-missing]
+
+  collect-noaa-gfs:
+    <<: *collector
+    profiles: [collector]
+    container_name: solar-collect-noaa-gfs
+    command: [python, -m, scripts.collect_open_meteo, --models, gfs_global, --recover-missing]
+
+  collect-jma:
+    <<: *collector
+    profiles: [collector]
+    container_name: solar-collect-jma
+    command: [python, -m, scripts.collect_open_meteo, --models, jma_gsm, --recover-missing]
+
+  sync-locations:
+    <<: *collector
+    profiles: [collector]
+    container_name: solar-sync-locations
+    command: [python, -m, scripts.refresh_web_locations]
+
+  collect-ewp:
+    <<: *collector
+    profiles: [collector]
+    container_name: solar-collect-ewp
+    command: [python, -m, scripts.collect_ewp]
 
   tests:
     profiles: [test]
@@ -133,7 +190,7 @@ services:
       DATA_GO_KR_API_KEY: ""
       KMA_APIHUB_KEY: ""
     depends_on:
-      db:
+      db-postgres:
         condition: service_healthy
 
 volumes:

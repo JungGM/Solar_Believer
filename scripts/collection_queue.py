@@ -4,6 +4,7 @@ import hashlib
 import gzip
 import json
 import math
+import time
 from datetime import date
 
 from scripts.collect_public_history import APIError, ENDPOINTS, dump, now, parse_response
@@ -49,6 +50,13 @@ def run_queue(job, queue, path):
     skipped = []
     waiting = None
     for task in queue["tasks"].values():
+        if queue.get("repair_missing") and task["state"] in {"skipped", "complete_with_gaps"} and task.get("recovery_retries", 0) < 3 and task.get("retry_at", 0) <= time.time():
+            # Replay successful pages from the DB cache, then retry failed/empty pages.
+            task.update(state="pending", cursor=1, received=0, total=None, skipped_pages=[])
+            task["recovery_retries"] = task.get("recovery_retries", 0) + 1
+            task.pop("previous_fingerprint", None)
+        if task.get("retry_at", 0) > time.time():
+            continue
         if task["state"] != "pending":
             continue
         while task["state"] == "pending":
@@ -64,7 +72,7 @@ def run_queue(job, queue, path):
                 prior = job.db.execute(
                     "SELECT status,metadata,path FROM requests WHERE id=?", (identity,)
                 ).fetchone()
-                if prior and prior[0] == "error":
+                if prior and prior[0] == "error" and not queue.get("repair_missing"):
                     error_code = json.loads(prior[1]).get("error_code")
                     if error_code is None:
                         try:
@@ -122,6 +130,8 @@ def run_queue(job, queue, path):
                         task["state"] = "complete_with_gaps" if task["skipped_pages"] else "complete"
                 task["cursor"] += 1
             task["updated_at_utc"] = now()
+            if task["state"] in {"skipped", "complete_with_gaps"}:
+                task["retry_at"] = time.time() + 3600
             dump(path, queue)
         if waiting:
             break

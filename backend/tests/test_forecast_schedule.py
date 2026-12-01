@@ -11,18 +11,12 @@ from backend.app.models import JobRun, Observation
 from sqlalchemy import select
 
 
-def test_eight_daily_forecast_attempts():
+def test_provider_containers_own_collection_schedules():
     scheduler = build_scheduler(Settings(_env_file=None))
-    trigger = scheduler.get_job("forecast").trigger
-    now = datetime.fromisoformat("2026-11-17T00:00:00+09:00")
-    attempts = []
-    previous = None
-    for _ in range(8):
-        previous = trigger.get_next_fire_time(previous, now)
-        attempts.append(previous.strftime("%H:%M"))
-        now = previous
-    assert attempts == ["02:20", "05:20", "08:20", "11:20", "14:20", "17:20", "20:20", "23:20"]
-    assert trigger.get_next_fire_time(previous, now).date() == (now + timedelta(days=1)).date()
+    assert scheduler.get_job("forecast") is None
+    assert scheduler.get_job("collect") is None
+    assert scheduler.get_job("predict") is not None
+    assert scheduler.get_job("retrain") is not None
 
 
 @pytest.mark.parametrize(

@@ -15,6 +15,7 @@ import requests
 from psycopg.types.json import Jsonb
 
 from scripts.open_meteo_store import Store, identity
+from scripts.link_plant_locations import weather_join_eligible
 
 ROOT = Path(__file__).resolve().parents[1]
 UTC = timezone.utc
@@ -78,6 +79,21 @@ def known_locations(store):
             for row in csv.DictReader(stream):
                 if row.get("coordinate_source"):
                     members.append(row)
+    # Reviewed provider points use the same exact source/resource identities as
+    # the map. Reviewed site proxies retain their precision in the weather join.
+    if store.query("SELECT to_regclass('public.collector_resource_locations')").fetchone()[0]:
+        for source, resource, scope, lat, lon, status, provenance in store.query(
+            "SELECT source,resource,scope_id,latitude,longitude,status,provenance "
+            "FROM public.collector_resource_locations"
+        ).fetchall():
+            # Remove old members first so a corrected/site-only/unverified
+            # review cannot silently retain the former weather coordinate.
+            members = [m for m in members if (m.get("source"), m.get("resource_id")) != (source, resource)]
+            if weather_join_eligible(status, provenance):
+                members.append({"source": source, "resource_id": resource, "scope_id": scope,
+                                "latitude": lat, "longitude": lon, "coordinate_status": status,
+                                "coordinate_source": provenance.get("coordinate_source"),
+                                "coordinate_provenance": provenance})
     # Explicit metadata takes precedence, matching exact source/resource identifiers.
     unique = {(m["source"], m["resource_id"]): m for m in members}
     locations = {}
@@ -93,6 +109,31 @@ def known_locations(store):
                                                  "longitude": lon, "members": []})
         item["members"].append(member)
     return list(locations.values())
+
+
+def reconcile_reviewed_locations(store):
+    """Detach superseded resource joins while preserving raw weather history."""
+    if not store.query("SELECT to_regclass('public.collector_resource_locations')").fetchone()[0]:
+        return
+    reviewed = {(s, r): (float(lat), float(lon), status, provenance)
+                for s, r, lat, lon, status, provenance in store.query(
+                    "SELECT source,resource,latitude,longitude,status,provenance "
+                    "FROM public.collector_resource_locations").fetchall()}
+    for location_id, lat, lon, members in store.query(
+            "SELECT location_id,latitude,longitude,members FROM public.open_meteo_locations").fetchall():
+        kept = []
+        for member in members:
+            review = reviewed.get((member.get("source"), member.get("resource_id")))
+            if review is None or (weather_join_eligible(review[2], review[3])
+                    and abs(float(lat) - review[0]) < 1e-7 and abs(float(lon) - review[1]) < 1e-7):
+                kept.append(member)
+        if len(kept) != len(members):
+            store.query("UPDATE public.open_meteo_locations SET members=%s,updated_at=now() WHERE location_id=%s",
+                        (Jsonb(kept), location_id))
+            if not kept:
+                store.query("""UPDATE public.open_meteo_tasks SET state='location_superseded',
+                    error='Resource coordinate reviewed; raw history retained'
+                    WHERE location_id=%s AND state IN ('pending','retry','running')""", (location_id,))
 
 
 class Collector:
@@ -114,27 +155,36 @@ class Collector:
         if not self.locations:
             raise ValueError("No registered plant coordinates; add source-backed generator metadata first")
         end = min(self.args.end or today, today)
+        reconcile_reviewed_locations(self.store)
         for location in self.locations:
             self.store.query("""INSERT INTO public.open_meteo_locations VALUES(%s,%s,%s,%s,now())
                 ON CONFLICT(location_id) DO UPDATE SET members=excluded.members,updated_at=now()""",
                 (location["location_id"], location["latitude"], location["longitude"], Jsonb(location["members"])))
+            self.store.query("UPDATE public.open_meteo_tasks SET state='pending',error=NULL "
+                             "WHERE location_id=%s AND state='location_superseded'", (location["location_id"],))
             for model in self.args.models:
+                if self.args.no_history:
+                    continue
+                model_end = min(end, self.args.jma_end) if model == 'jma_gsm' and self.args.jma_end else end
                 for lead in self.args.lead_days:
                     stream = identity([location["location_id"], model, lead, VARIABLES])
                     previous = self.store.state("seeded:" + stream)
                     start = max(self.args.start, date.fromisoformat(previous["end"]) + timedelta(days=1)) if previous else self.args.start
-                    for first, last in chunks(start, end):
+                    for first, last in chunks(start, model_end):
                         task_id = identity([stream, str(first), str(last)])
                         self.store.query("""INSERT INTO public.open_meteo_tasks
                             (task_id,location_id,model,lead_days,start_date,end_date)
                             VALUES(%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING""",
                             (task_id, location["location_id"], model, lead, first, last))
-                    if start <= end:
-                        self.store.state("seeded:" + stream, {"end": str(end)})
+                    if start <= model_end:
+                        self.store.state("seeded:" + stream, {"end": str(model_end)})
         self.store.conn.commit()
 
     def reserve(self, cost, mode, at):
-        limits = [(60, 400), (3600, 4000), (86400, self.args.daily_budget - (500 if mode == "historical_fixed_lead" else 0))]
+        # Both model containers share one provider quota. Count and reserve atomically.
+        self.store.query("SELECT pg_advisory_xact_lock(hashtextextended('open_meteo:quota',0))")
+        live_reserve = min(2000, self.args.daily_budget // 3) if not self.args.no_live else 0
+        limits = [(60, 400), (3600, 4000), (86400, self.args.daily_budget - (live_reserve if mode == "historical_fixed_lead" else 0))]
         for seconds, limit in limits:
             rows = self.store.query("SELECT at,cost FROM public.open_meteo_calls WHERE at>%s ORDER BY at",
                                     (at - timedelta(seconds=seconds),)).fetchall()
@@ -189,8 +239,10 @@ class Collector:
             return None
 
     def collect_live(self, current):
+        if self.args.no_live:
+            return
         tomorrow = current.astimezone(KST).date() + timedelta(days=1)
-        for model in self.args.models:
+        for model in self.args.live_models or self.args.models:
             try:
                 response = self.session.get(METADATA.format(MODELS[model]), timeout=(10, 20))
                 response.raise_for_status()
@@ -212,8 +264,7 @@ class Collector:
                             "mode": "live_forecast", "lead_days": 0,
                             "start_date": tomorrow, "end_date": tomorrow}
                     result = self.fetch(task, location, metadata)
-                    if result and all(result[1]["non_null_hours"][v] == 24 for v in
-                                      ("temperature_2m", "cloud_cover")):
+                    if result:
                         self.store.state(key, {"cycle": cycle, "request_id": result[0],
                                               "target_date_kst": str(tomorrow)})
                     if self.stop.is_set():
@@ -224,11 +275,21 @@ class Collector:
                 self.last_error = "metadata:" + model + ":" + type(exc).__name__
 
     def history_one(self):
-        task = self.store.query("""SELECT task_id,location_id,model,lead_days,start_date,end_date,attempts
-            FROM public.open_meteo_tasks WHERE state!='complete' AND due_at<=now()
-            ORDER BY CASE WHEN state IN ('pending','error') THEN 0 ELSE 1 END,start_date,lead_days,
-            CASE WHEN model='jma_gsm' THEN 0 ELSE 1 END,location_id
-            LIMIT 1""").fetchone()
+        # Finish the first model's entire date range before moving to the next.
+        # A transport-error backoff must not spend that model's quota on GFS.
+        task = self.store.query("""WITH candidates AS (
+            SELECT task_id,location_id,model,lead_days,start_date,end_date,attempts,due_at
+            FROM public.open_meteo_tasks WHERE state IN ('pending','error')
+            AND start_date>=%s AND end_date<=%s AND model=ANY(%s) AND location_id=ANY(%s)
+            AND (model<>'jma_gsm' OR %s::date IS NULL OR end_date<=%s::date)
+        ), first_model AS (
+            SELECT model FROM candidates ORDER BY array_position(%s::text[],model) LIMIT 1
+        ) SELECT task_id,location_id,model,lead_days,start_date,end_date,attempts FROM candidates
+            WHERE due_at<=now() AND model=(SELECT model FROM first_model)
+            ORDER BY start_date,lead_days,location_id LIMIT 1""",
+            (self.args.start,self.args.end or datetime.now(KST).date(),self.args.models,
+             [location['location_id'] for location in self.locations],
+             self.args.jma_end,self.args.jma_end,self.args.models)).fetchone()
         if not task:
             self.store.conn.commit()
             return False
@@ -246,33 +307,50 @@ class Collector:
         counts = self.store.query("SELECT state,count(*) FROM public.open_meteo_tasks GROUP BY state").fetchall()
         usage = self.store.query("SELECT coalesce(sum(cost),0) FROM public.open_meteo_calls WHERE at>now()-interval '24 hours'").fetchone()[0]
         locations = self.store.query("SELECT count(*),coalesce(sum(jsonb_array_length(members)),0) FROM public.open_meteo_locations").fetchone()
+        if self.locations:
+            locations = (len(self.locations), sum(len(loc["members"]) for loc in self.locations))
         result = {"state": state, "pid": os.getpid(), "started_at_utc": self.started.isoformat(),
                   "updated_at_utc": datetime.now(UTC).isoformat(), "database": "PostgreSQL",
                   "history_start_kst": str(self.args.start), "history_target_end_kst": str(self.args.end or datetime.now(KST).date()),
                   "location_count": locations[0], "coordinate_resource_members": locations[1],
                   "models": self.args.models, "variables": list(VARIABLES), "lead_days": self.args.lead_days,
+                  "model_priority": self.args.models,
+                  "live_models": [] if self.args.no_live else (self.args.live_models or self.args.models),
+                  "jma_history_end_kst": str(self.args.jma_end) if self.args.jma_end else None,
+                  "live_enabled": not self.args.no_live,
+                  "collection_policy": "history_only" if self.args.no_live else "latest_first",
+                  "retry_missing_data": False,
                   "hourly_snapshot_rows": row[0], "first_target_utc": str(row[1]), "last_target_utc": str(row[2]),
                   "task_counts": dict(counts), "weighted_calls_last_24h": usage,
                   "daily_budget": self.args.daily_budget, "poll_seconds": self.args.poll_seconds,
                   "metadata": self.last_metadata, "last_error": self.last_error,
                   "time_contract": "Live: tomorrow 00..23 KST. Archive: fixed 24h/48h lead, not a fixed daily issue.",
                   "limitations": ["Registered coordinates only; missing plant locations are not inferred.",
-                                  "NULL is missing, never zero. Partial archive responses are retried after 30 days.",
+                                  "NULL is missing, never zero. Missing fields are retained without automatic re-requests.",
                                   "Model metadata is a run reference, not proof every seamless field uses that run.",
                                   "Hourly weather rows are snapshots, not a complete-fleet or training-completion claim."]}
-        self.store.state("status", result)
+        model_key = "+".join(sorted(self.args.models))
+        self.store.state("status:" + model_key, result)
+        # Preserve the web's existing aggregate status contract.
+        reports = self.store.query("SELECT document FROM public.open_meteo_state WHERE key LIKE %s", ("status:%",)).fetchall()
+        aggregate = dict(result)
+        aggregate["models"] = sorted({model for (report,) in reports for model in report["models"]})
+        aggregate["live_models"] = sorted({model for (report,) in reports for model in report["live_models"]})
+        aggregate["provider_statuses"] = {"+".join(report["models"]): report for (report,) in reports}
+        self.store.state("status", aggregate)
         self.args.output.mkdir(parents=True, exist_ok=True)
         temp = self.args.output / ("collector_status." + str(os.getpid()) + ".tmp")
         temp.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-        temp.replace(self.args.output / "collector_status.json")
+        temp.replace(self.args.output / (model_key + "_collector_status.json"))
         return result
 
     def run(self):
         namespace = os.environ.get("COLLECTOR_SERVICE_SCHEMA", "public")
-        locked = self.store.conn.execute("SELECT pg_try_advisory_lock(hashtextextended(%s,0))", (namespace + ":open_meteo_collector",)).fetchone()[0]
-        self.store.conn.commit()
-        if not locked:
-            raise RuntimeError("An Open-Meteo collector already owns this PostgreSQL database")
+        for model in sorted(set(self.args.models + (self.args.live_models or []))):
+            locked = self.store.conn.execute("SELECT pg_try_advisory_lock(hashtextextended(%s,0))", (namespace + ":open_meteo_collector:" + model,)).fetchone()[0]
+            self.store.conn.commit()
+            if not locked:
+                raise RuntimeError("An Open-Meteo collector already owns model " + model)
         self.args.output.mkdir(parents=True, exist_ok=True)
         started_seconds = time.time()
         last_report = 0.0
@@ -289,10 +367,26 @@ class Collector:
                     blocked = self.store.state("provider_block")
                     if blocked and datetime.fromisoformat(blocked["until"]) > current:
                         raise QuotaWait((datetime.fromisoformat(blocked["until"]) - current).total_seconds())
+                    # Explicit live models keep fresh forecasts while other models backfill.
+                    if not self.args.no_live and (
+                            not self.last_live_check or time.monotonic() - self.last_live_check >= self.args.poll_seconds):
+                        self.collect_live(current)
+                        self.last_live_check = time.monotonic()
                     # Historical training data has priority. Live polling uses the
                     # reserved quota once pending history is drained or quota-limited.
                     fetched = self.history_one() if not self.args.no_history else False
-                    if not fetched and (not self.last_live_check or time.monotonic() - self.last_live_check >= self.args.poll_seconds):
+                    if self.args.recover_missing and not self.args.no_history and not fetched:
+                        remaining = self.store.query("""SELECT count(*) FROM public.open_meteo_tasks
+                            WHERE model=ANY(%s) AND location_id=ANY(%s)
+                            AND start_date>=%s AND end_date<=%s AND state IN ('pending','error')""",
+                            (self.args.models, [loc['location_id'] for loc in self.locations],
+                             self.args.start, self.args.end)).fetchone()[0]
+                        self.store.conn.commit()
+                        if not remaining:
+                            self.args.no_history = True
+                            self.store.state("recovery_complete:" + "+".join(self.args.models),
+                                             {"through_kst": str(self.args.end), "finished_at_utc": datetime.now(UTC).isoformat()})
+                    if not self.args.no_live and not fetched and (not self.last_live_check or time.monotonic() - self.last_live_check >= self.args.poll_seconds):
                         self.collect_live(current)
                         self.last_live_check = time.monotonic()
                     if time.monotonic() - last_report > 15:
@@ -303,7 +397,7 @@ class Collector:
                     self.stop.wait(self.args.delay if fetched else 10)
                 except QuotaWait as exc:
                     blocked = self.store.state("provider_block")
-                    if (not blocked or datetime.fromisoformat(blocked["until"]) <= datetime.now(UTC)) and (
+                    if not self.args.no_live and (not blocked or datetime.fromisoformat(blocked["until"]) <= datetime.now(UTC)) and (
                             not self.last_live_check or time.monotonic() - self.last_live_check >= self.args.poll_seconds):
                         try:
                             self.collect_live(datetime.now(UTC))
@@ -329,7 +423,9 @@ def parser():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--start", type=date.fromisoformat, default=date(2022, 1, 1))
     p.add_argument("--end", type=date.fromisoformat)
-    p.add_argument("--models", nargs="+", choices=tuple(MODELS), default=list(MODELS))
+    p.add_argument("--jma-end", type=date.fromisoformat, help="Limit only JMA history; preserve other models' date ranges")
+    p.add_argument("--models", nargs="+", choices=tuple(MODELS), default=["jma_gsm","gfs_global"])
+    p.add_argument("--live-models", nargs="+", choices=tuple(MODELS), help="Independent models for latest forecasts")
     p.add_argument("--lead-days", nargs="+", type=int, choices=(1, 2), default=[1, 2])
     p.add_argument("--daily-budget", type=int, default=9000)
     p.add_argument("--poll-seconds", type=int, default=300)
@@ -337,6 +433,8 @@ def parser():
     p.add_argument("--output", type=Path, default=ROOT / "data/open_meteo")
     p.add_argument("--once", action="store_true")
     p.add_argument("--no-history", action="store_true")
+    p.add_argument("--recover-missing", action="store_true", help="Finish a fixed history range while always polling latest first")
+    p.add_argument("--no-live", action="store_true", help="Only historical forecasts; never fall back to current forecasts")
     p.add_argument("--max-requests", type=int, default=0)
     return p
 
@@ -344,7 +442,13 @@ def parser():
 def main():
     p = parser()
     args = p.parse_args()
-    if ((args.end and args.end < args.start) or not 1000 <= args.daily_budget <= 9000
+    # Operational mode is latest-only. Recovery is explicitly bounded to today's date.
+    if not args.recover_missing and not args.no_live:
+        args.no_history = True
+    if args.recover_missing and args.end is None:
+        args.end = datetime.now(KST).date()
+    if ((args.end and args.end < args.start) or (args.jma_end and args.jma_end < args.start)
+            or (args.no_live and args.no_history) or not 1000 <= args.daily_budget <= 9000
             or args.poll_seconds < 60 or args.max_requests < 0 or args.delay < 0.5 or not math.isfinite(args.delay)):
         p.error("Invalid date range, quota or intervals")
     collector = Collector(args)

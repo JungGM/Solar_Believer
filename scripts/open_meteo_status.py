@@ -34,7 +34,7 @@ def snapshot():
         provider_meta = conn.execute("SELECT document FROM public.open_meteo_state WHERE key='provider_metadata'").fetchone()
         registry = conn.execute("SELECT count(*) FROM public.collector_resource_registry WHERE source!='forecast'").fetchone()[0]
     return {"checked_at_utc": datetime.now(timezone.utc).isoformat(), "database": "PostgreSQL",
-            "priority": "historical_training_forecasts_first", "registered_coordinate_locations": locations,
+            "priority": "latest_forecasts_first", "registered_coordinate_locations": locations,
             "coordinate_resource_members": members, "other_registered_source_keys_not_mapped_here": max(0, registry - members),
             "models": list(MODELS), "requested_variables": list(VARIABLES), "task_counts": dict(tasks),
             "received_http_responses": raw[0], "compressed_response_bytes": raw[1],

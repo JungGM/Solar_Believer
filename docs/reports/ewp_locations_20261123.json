@@ -1,0 +1,317 @@
+{
+  "verified_at_utc": "2026-11-22T16:33:40.711622+00:00",
+  "operating_checkout": "C:\\Users\\jgm20\\Solar_Believer",
+  "web_http": 200,
+  "location_mapping": {
+    "updated_at_utc": "2026-11-22T16:32:49.790175+00:00",
+    "sources": {
+      "koen": {
+        "total": 23,
+        "mapped": 23,
+        "statuses": {
+          "legacy_unverified": 23
+        },
+        "unmapped": []
+      },
+      "kospo": {
+        "total": 32,
+        "mapped": 10,
+        "statuses": {
+          "provider_coordinates": 10
+        },
+        "unmapped": [
+          {
+            "resource": "8760:1",
+            "name": "한국남부발전(주)_신인천소내 태양광발전실적"
+          },
+          {
+            "resource": "9977:1",
+            "name": "한국남부발전(주)_영월본부 태양광발전실적"
+          },
+          {
+            "resource": "997D:1",
+            "name": "한국남부발전(주)_남제주소내 태양광발전실적"
+          },
+          {
+            "resource": "997J:1",
+            "name": "한국남부발전(주)_하동보건소 태양광발전실적"
+          },
+          {
+            "resource": "997N:1",
+            "name": "한국남부발전(주)_부산복합자재창고 태양광발전실적"
+          },
+          {
+            "resource": "997Q:1",
+            "name": "한국남부발전(주)_부산수처리장 태양광발전실적"
+          },
+          {
+            "resource": "997R:1",
+            "name": "한국남부발전(주)_부산운동장 태양광발전실적"
+          },
+          {
+            "resource": "997S:1",
+            "name": "한국남부발전(주)_신인천전망대 태양광발전실적"
+          },
+          {
+            "resource": "997V:1",
+            "name": "한국남부발전(주)_영월철도부지 태양광발전실적"
+          },
+          {
+            "resource": "997Y:1",
+            "name": "한국남부발전(주)_신인천해수구취수구 태양광발전실적"
+          },
+          {
+            "resource": "9985:1",
+            "name": "한국남부발전(주)_신인천 주차장 태양광발전실적"
+          },
+          {
+            "resource": "9987:21",
+            "name": "한국남부발전(주)_부산역선상주차장 태양광발전실적"
+          },
+          {
+            "resource": "9988:1",
+            "name": "한국남부발전(주)_신인천 북측부지 태양광발전실적"
+          },
+          {
+            "resource": "9989:1",
+            "name": "한국남부발전(주)_신인천 1, 2단계 주차장 태양광발전실적"
+          },
+          {
+            "resource": "B997:1",
+            "name": "한국남부발전(주)_부산본부 태양광발전실적"
+          },
+          {
+            "resource": "B997:2",
+            "name": "한국남부발전(주)_부산본부 태양광발전실적"
+          },
+          {
+            "resource": "H997:1",
+            "name": "한국남부발전(주)_하동본부 태양광발전실적"
+          },
+          {
+            "resource": "H997:2",
+            "name": "한국남부발전(주)_하동본부 태양광발전실적"
+          },
+          {
+            "resource": "H997:3",
+            "name": "한국남부발전(주)_하동본부 태양광발전실적"
+          },
+          {
+            "resource": "S997:1",
+            "name": "한국남부발전(주)_삼척소내 태양광발전실적"
+          },
+          {
+            "resource": "S997:2",
+            "name": "한국남부발전(주)_삼척소내 태양광발전실적"
+          },
+          {
+            "resource": "S997:3",
+            "name": "한국남부발전(주)_삼척소내 태양광발전실적"
+          }
+        ]
+      },
+      "komipo": {
+        "total": 25,
+        "mapped": 11,
+        "statuses": {
+          "site_representative": 11
+        },
+        "unmapped": [
+          {
+            "resource": "8573:001",
+            "name": "서천태양광"
+          },
+          {
+            "resource": "8573:002",
+            "name": "서천태양광"
+          },
+          {
+            "resource": "8575:001",
+            "name": "여수엑스포태양광"
+          },
+          {
+            "resource": "881A:001",
+            "name": "제주태양광"
+          },
+          {
+            "resource": "881B:001",
+            "name": "제주대태양광"
+          },
+          {
+            "resource": "881E:001",
+            "name": "제주성읍리태양광"
+          },
+          {
+            "resource": "881E:002",
+            "name": "제주성읍리태양광"
+          },
+          {
+            "resource": "88E1:001",
+            "name": "인천태양광"
+          },
+          {
+            "resource": "88E1:002",
+            "name": "인천태양광"
+          },
+          {
+            "resource": "88E1:003",
+            "name": "인천태양광"
+          },
+          {
+            "resource": "8911:001",
+            "name": "괴산중부1호태양광"
+          },
+          {
+            "resource": "8995:001",
+            "name": "서울태양광"
+          },
+          {
+            "resource": "A901:001",
+            "name": "신서천태양광"
+          },
+          {
+            "resource": "A901:002",
+            "name": "신서천태양광"
+          }
+        ]
+      },
+      "iwest": {
+        "total": 34,
+        "mapped": 13,
+        "statuses": {
+          "site_representative": 13
+        },
+        "unmapped": [
+          {
+            "resource": "[서인천]발전부지내 태양광 2단계|qcap=0.09",
+            "name": "[서인천]발전부지내 태양광 2단계"
+          },
+          {
+            "resource": "경기도선부태양광|qcap=0.08",
+            "name": "경기도선부태양광"
+          },
+          {
+            "resource": "경기도안산공단태양광|qcap=0.21",
+            "name": "경기도안산공단태양광"
+          },
+          {
+            "resource": "경기도안산목내태양광|qcap=0.18",
+            "name": "경기도안산목내태양광"
+          },
+          {
+            "resource": "경기도안산성곡태양광|qcap=0.17",
+            "name": "경기도안산성곡태양광"
+          },
+          {
+            "resource": "경기도안산연성정수장태양광|qcap=1.49",
+            "name": "경기도안산연성정수장태양광"
+          },
+          {
+            "resource": "경기도안산와동태양광|qcap=0.21",
+            "name": "경기도안산와동태양광"
+          },
+          {
+            "resource": "경기도안산초지태양광|qcap=0.16",
+            "name": "경기도안산초지태양광"
+          },
+          {
+            "resource": "고흥태양광|qcap=0.995",
+            "name": "고흥태양광"
+          },
+          {
+            "resource": "만도평택공장태양광|qcap=3.555",
+            "name": "만도평택공장태양광"
+          },
+          {
+            "resource": "삼랑진태양광|qcap=1",
+            "name": "삼랑진태양광"
+          },
+          {
+            "resource": "삼랑진태양광|qcap=2",
+            "name": "삼랑진태양광"
+          },
+          {
+            "resource": "새빛태양광|qcap=0.128",
+            "name": "새빛태양광"
+          },
+          {
+            "resource": "세종시자전거도로태양광|qcap=0.55",
+            "name": "세종시자전거도로태양광"
+          },
+          {
+            "resource": "세종시자전거도로태양광|qcap=0.638",
+            "name": "세종시자전거도로태양광"
+          },
+          {
+            "resource": "세종시자전거도로태양광|qcap=0.688",
+            "name": "세종시자전거도로태양광"
+          },
+          {
+            "resource": "세종시폐기물매립장태양광|qcap=1.628",
+            "name": "세종시폐기물매립장태양광"
+          },
+          {
+            "resource": "수질복원센터태양광|qcap=1.5",
+            "name": "수질복원센터태양광"
+          },
+          {
+            "resource": "아산폐기물매립장태양광|qcap=1.045",
+            "name": "아산폐기물매립장태양광"
+          },
+          {
+            "resource": "영암F1태양광|qcap=13.296",
+            "name": "영암F1태양광"
+          },
+          {
+            "resource": "이원호수상태양광|qcap=43.024",
+            "name": "이원호수상태양광"
+          }
+        ]
+      },
+      "ewp": {
+        "total": 5,
+        "mapped": 5,
+        "statuses": {
+          "provider_coordinates_corrected": 5
+        },
+        "unmapped": []
+      }
+    }
+  },
+  "ewp_hourly_rows": 185472,
+  "ewp_unique_keys": 185472,
+  "locations": [
+    {
+      "source": "ewp",
+      "status": "provider_coordinates_corrected",
+      "count": 5
+    },
+    {
+      "source": "iwest",
+      "status": "site_representative",
+      "count": 13
+    },
+    {
+      "source": "koen",
+      "status": "legacy_unverified",
+      "count": 23
+    },
+    {
+      "source": "komipo",
+      "status": "site_representative",
+      "count": 11
+    },
+    {
+      "source": "kospo",
+      "status": "provider_coordinates",
+      "count": 10
+    }
+  ],
+  "validation": {
+    "collector_postgres_workspace_tests_passed": 23,
+    "open_meteo_tests_passed": 10,
+    "unrelated_prediction_vpp_tests_failed": 2,
+    "frontend_build": "passed",
+    "changed_python_ruff": "passed"
+  }
+}

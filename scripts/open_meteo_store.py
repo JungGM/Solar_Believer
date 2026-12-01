@@ -95,6 +95,7 @@ def parse_hourly(document, variables, lead_days, start, end):
 class Store:
     def __init__(self):
         self.conn = connect_postgres()
+        self.conn.execute("SELECT pg_advisory_xact_lock(hashtextextended('open_meteo:initialise',0))")
         ensure_service_tables(self.conn)
         for statement in DDL.split(";"):
             if statement.strip():
@@ -118,6 +119,7 @@ class Store:
         rows, units, coverage = parse_hourly(
             document, variables, task.get("lead_days", 0), task["start_date"], task["end_date"]
         )
+        coverage["missing_data_retry"] = False
         request_id = identity([task, params, hashlib.sha256(body).hexdigest()])
         initialised = metadata.get("last_run_initialisation_time")
         available = metadata.get("last_run_availability_time")
@@ -161,11 +163,9 @@ class Store:
         if task.get("task_id"):
             counts = coverage["non_null_hours"].values()
             state = "complete" if all(n == len(rows) for n in counts) else "partial" if any(counts) else "unavailable"
-            recent = task["end_date"] >= (received + timedelta(hours=9)).date() - timedelta(days=3)
-            retry = received + (timedelta(hours=6) if recent else timedelta(days=30 if state == "partial" else 90))
             self.query("""UPDATE public.open_meteo_tasks SET state=%s,request_id=%s,coverage=%s,
                 error=NULL,due_at=%s WHERE task_id=%s""",
-                (state, request_id, Jsonb(coverage), retry, task["task_id"]))
+                (state, request_id, Jsonb(coverage), received, task["task_id"]))
         self.conn.commit()
         return request_id, coverage
 

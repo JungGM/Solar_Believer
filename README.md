@@ -1,5 +1,9 @@
 # Solar Believer
 
+**2026-12-01 수집 운영 변경:** [발전사 5곳·전력거래소·NOAA GFS·JMA 기관별 Docker 분리](docs/COLLECTOR_SERVICES.md).
+최신 자료 우선 조회, 과거 미수집분은 각 기관 안에서 복구하며 PostgreSQL에 저장한다. KMA 수집은 제거했다.
+[발표 참고용 변경 전후 구성·데이터 흐름·검증·한계](docs/PRESENTATION_COLLECTION_20261201.md)를 함께 기록했다.
+
 **Docker 실행·업데이트:** [현재 서비스 구성, 다른 PC 설치, DB 보존 업데이트, 수집기 선택 실행](docs/DOCKER.md).
 
 **2026-11-22 PostgreSQL 전환·데이터 이전:** [실제 적재·백업·다른 PC 복원](docs/POSTGRES_HANDOFF.md). 수집기 검증 74개 PostgreSQL 통과, 원천/서비스 건수 대조 통과.

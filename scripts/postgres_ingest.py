@@ -15,6 +15,7 @@ from psycopg.types.json import Jsonb
 ROOT = Path(__file__).resolve().parents[1]
 KST = timezone(timedelta(hours=9))
 SERVICE_SOURCES = {
+    "ewp": "ewp_solar",
     "koen": "koen_solar",
     "kospo": "kospo_solar",
     "komipo": "komipo_solar",
@@ -84,7 +85,7 @@ def identity(source, resource, row):
     if source == "koen":
         known = koen_metadata().get((str(row["ippt"]), str(int(row["hogi"]))))
     scope = known["plant_id"] if known else f"{source}:{hashlib.sha256(resource.encode()).hexdigest()[:24]}"
-    name = next((str(row[k]) for k in ("ipptNam", "ipptnm", "ncodR", "genNm") if row.get(k)), resource)
+    name = next((str(row[k]) for k in ("발전기명", "ipptNam", "ipptnm", "ncodR", "genNm") if row.get(k)), resource)
     return scope, name, known
 
 
@@ -157,7 +158,7 @@ def ingest_daily_records(conn, source, records):
                     max(day, previous[3]) if previous else day,
                     {
                         "provider_resource_key": resource,
-                        "capacity_raw": row.get("qcap"),
+                        "capacity_raw": row.get("설비용량(MW)") if source == "ewp" else row.get("qcap"),
                         "unit_status": "not_independently_verified",
                         "provider_metadata": known,
                         "is_solar_by_name": "태양광" in name,
@@ -179,11 +180,19 @@ def ingest_daily_records(conn, source, records):
                 if source == "smp":
                     values.update(smp_krw_kwh=numeric(row.get("smp")), unit="KRW/kWh")
                 else:
-                    prefix = {"koen": "qhorGen", "kospo": "qhorgen", "komipo": "q", "iwest": "q"}[source]
+                    prefix = {"koen": "qhorGen", "kospo": "qhorgen", "komipo": "q", "iwest": "q", "ewp": ""}[source]
+                    field = f"{hour:02d}시" if source == "ewp" else f"{prefix}{hour:02d}"
                     values.update(
-                        generation_raw=numeric(row.get(f"{prefix}{hour:02d}")),
+                        generation_raw=numeric(row.get(field)),
                         unit_status="not_independently_verified",
                     )
+                    if source == "ewp":
+                        values.update(
+                            source_dataset="15099650",
+                            source_field=field,
+                            provider_documented_unit="Wh",
+                            interval_status="provider_hour_end_convention_not_independently_verified",
+                        )
                 key = f"{day}:{hashlib.sha256(resource.encode()).hexdigest()[:32]}:{hour:02d}"
                 copy.write_row(
                     (

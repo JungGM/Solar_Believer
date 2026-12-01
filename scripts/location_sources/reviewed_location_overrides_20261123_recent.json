@@ -1,0 +1,156 @@
+[
+  {
+    "source": "iwest",
+    "resource": "서인천연료전지1~2단계|qcap=11.2",
+    "latitude": 37.536078,
+    "longitude": 126.604889,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.iwest.co.kr/sites/iwest/style/js/script.js",
+      "identity_source": "https://www.iwest.co.kr/iwest/561/subview.do",
+      "site_name": "서인천발전본부 연료전지 단지",
+      "accuracy": "shared_site_representative_not_individual_stage",
+      "technology": "fuel_cell",
+      "weather_join_eligible": false,
+      "weather_exclusion_reason": "Non-solar resource; excluded from solar weather/training targets",
+      "reviewed_at": "2026-11-23",
+      "match": "exact source resource identity; official operation names and stages; shared site point",
+      "review_note": "Original source capacity identities retained; this point does not certify stage equipment capacity or boundaries.",
+      "attribution": "한국서부발전",
+      "coordinate_method": "official site guide point",
+      "source_snapshot": "iwest_official_site_map.js"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "서인천연료전지1~2단계|qcap=5.445",
+    "latitude": 37.536078,
+    "longitude": 126.604889,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.iwest.co.kr/sites/iwest/style/js/script.js",
+      "identity_source": "https://www.iwest.co.kr/iwest/561/subview.do",
+      "site_name": "서인천발전본부 연료전지 단지",
+      "accuracy": "shared_site_representative_not_individual_stage",
+      "technology": "fuel_cell",
+      "weather_join_eligible": false,
+      "weather_exclusion_reason": "Non-solar resource; excluded from solar weather/training targets",
+      "reviewed_at": "2026-11-23",
+      "match": "exact source resource identity; official operation names and stages; shared site point",
+      "review_note": "Original source capacity identities retained; this point does not certify stage equipment capacity or boundaries.",
+      "attribution": "한국서부발전",
+      "coordinate_method": "official site guide point",
+      "source_snapshot": "iwest_official_site_map.js"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "서인천연료전지3~5단계|qcap=18.04",
+    "latitude": 37.536078,
+    "longitude": 126.604889,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.iwest.co.kr/sites/iwest/style/js/script.js",
+      "identity_source": "https://www.iwest.co.kr/iwest/561/subview.do",
+      "site_name": "서인천발전본부 연료전지 단지",
+      "accuracy": "shared_site_representative_not_individual_stage",
+      "technology": "fuel_cell",
+      "weather_join_eligible": false,
+      "weather_exclusion_reason": "Non-solar resource; excluded from solar weather/training targets",
+      "reviewed_at": "2026-11-23",
+      "match": "exact source resource identity; official operation names and stages; shared site point",
+      "review_note": "Original source capacity identities retained; this point does not certify stage equipment capacity or boundaries.",
+      "attribution": "한국서부발전",
+      "coordinate_method": "official site guide point",
+      "source_snapshot": "iwest_official_site_map.js"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "서인천연료전지3~5단계|qcap=20.24",
+    "latitude": 37.536078,
+    "longitude": 126.604889,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.iwest.co.kr/sites/iwest/style/js/script.js",
+      "identity_source": "https://www.iwest.co.kr/iwest/561/subview.do",
+      "site_name": "서인천발전본부 연료전지 단지",
+      "accuracy": "shared_site_representative_not_individual_stage",
+      "technology": "fuel_cell",
+      "weather_join_eligible": false,
+      "weather_exclusion_reason": "Non-solar resource; excluded from solar weather/training targets",
+      "reviewed_at": "2026-11-23",
+      "match": "exact source resource identity; official operation names and stages; shared site point",
+      "review_note": "Original source capacity identities retained; this point does not certify stage equipment capacity or boundaries.",
+      "attribution": "한국서부발전",
+      "coordinate_method": "official site guide point",
+      "source_snapshot": "iwest_official_site_map.js"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "서인천연료전지3~5단계|qcap=22",
+    "latitude": 37.536078,
+    "longitude": 126.604889,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.iwest.co.kr/sites/iwest/style/js/script.js",
+      "identity_source": "https://www.iwest.co.kr/iwest/561/subview.do",
+      "site_name": "서인천발전본부 연료전지 단지",
+      "accuracy": "shared_site_representative_not_individual_stage",
+      "technology": "fuel_cell",
+      "weather_join_eligible": false,
+      "weather_exclusion_reason": "Non-solar resource; excluded from solar weather/training targets",
+      "reviewed_at": "2026-11-23",
+      "match": "exact source resource identity; official operation names and stages; shared site point",
+      "review_note": "Original source capacity identities retained; this point does not certify stage equipment capacity or boundaries.",
+      "attribution": "한국서부발전",
+      "coordinate_method": "official site guide point",
+      "source_snapshot": "iwest_official_site_map.js"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "화성남양연료전지2단계|qcap=19.8",
+    "latitude": 37.2209824,
+    "longitude": 126.84386843333334,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.openstreetmap.org/way/1278682302",
+      "identity_source": "https://www.iwest.co.kr/iwest/686/subview.do",
+      "site_name": "화성남양 연료전지 단지",
+      "accuracy": "shared_site_representative_not_individual_stage",
+      "technology": "fuel_cell",
+      "weather_join_eligible": false,
+      "weather_exclusion_reason": "Non-solar resource; excluded from solar weather/training targets",
+      "reviewed_at": "2026-11-23",
+      "match": "exact source resource identity; official operation names and stages; shared site point",
+      "review_note": "OSM surveyed/aerial plant polygon names 한국서부발전 as operator and fuel_cell as technology. Aggregate 39.6 MW label differs from official stage total 40.04 MW; use only shared-site representative, not capacity verification.",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+      "coordinate_method": "mean of closed polygon vertices",
+      "source_snapshot": "osm_namyang_fuelcell.osm"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "화성남양연료전지|qcap=20.24",
+    "latitude": 37.2209824,
+    "longitude": 126.84386843333334,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.openstreetmap.org/way/1278682302",
+      "identity_source": "https://www.iwest.co.kr/iwest/686/subview.do",
+      "site_name": "화성남양 연료전지 단지",
+      "accuracy": "shared_site_representative_not_individual_stage",
+      "technology": "fuel_cell",
+      "weather_join_eligible": false,
+      "weather_exclusion_reason": "Non-solar resource; excluded from solar weather/training targets",
+      "reviewed_at": "2026-11-23",
+      "match": "exact source resource identity; official operation names and stages; shared site point",
+      "review_note": "OSM surveyed/aerial plant polygon names 한국서부발전 as operator and fuel_cell as technology. Aggregate 39.6 MW label differs from official stage total 40.04 MW; use only shared-site representative, not capacity verification.",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+      "coordinate_method": "mean of closed polygon vertices",
+      "source_snapshot": "osm_namyang_fuelcell.osm"
+    }
+  }
+]

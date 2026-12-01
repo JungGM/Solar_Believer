@@ -1,0 +1,1465 @@
+{
+  "checked_at": "2026-11-23",
+  "api_status": 200,
+  "api_counts": {
+    "koen_solar": {
+      "provider_coordinates": 2,
+      "site_representative": 19,
+      "site_candidate": 2
+    },
+    "ewp_solar": {
+      "provider_coordinates_corrected": 5
+    },
+    "komipo_solar": {
+      "site_representative": 24,
+      "missing": 1
+    },
+    "kospo_solar": {
+      "provider_coordinates": 10,
+      "site_representative": 21,
+      "missing": 1
+    },
+    "iwest_generation_solar": {
+      "site_representative": 26,
+      "provider_coordinates": 7,
+      "missing": 1
+    }
+  },
+  "db_counts": [
+    [
+      "ewp",
+      "provider_coordinates_corrected",
+      true,
+      5
+    ],
+    [
+      "iwest",
+      "missing",
+      false,
+      1
+    ],
+    [
+      "iwest",
+      "provider_coordinates",
+      true,
+      7
+    ],
+    [
+      "iwest",
+      "site_representative",
+      true,
+      26
+    ],
+    [
+      "koen",
+      "provider_coordinates",
+      true,
+      2
+    ],
+    [
+      "koen",
+      "site_candidate",
+      false,
+      2
+    ],
+    [
+      "koen",
+      "site_representative",
+      true,
+      19
+    ],
+    [
+      "komipo",
+      "missing",
+      false,
+      1
+    ],
+    [
+      "komipo",
+      "site_representative",
+      true,
+      24
+    ],
+    [
+      "kospo",
+      "missing",
+      false,
+      1
+    ],
+    [
+      "kospo",
+      "provider_coordinates",
+      true,
+      10
+    ],
+    [
+      "kospo",
+      "site_representative",
+      true,
+      21
+    ]
+  ],
+  "koen_audits": [
+    {
+      "resource": "84S1:1",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_representative",
+        "latitude": 37.7391674,
+        "resource": "84S1:1",
+        "scope_id": "KOEN_84S1",
+        "longitude": 128.9794302,
+        "provenance": {
+          "accuracy": "site_representative_not_unit_location",
+          "attribution": "© OpenStreetMap contributors",
+          "review_note": "",
+          "reviewed_at": "2026-11-23",
+          "identity_source": "https://www.koenergy.kr/kosep/hw/fr/ov/ovhw43/main.do?menuCd=FN030705",
+          "coordinate_source": "https://nominatim.openstreetmap.org/search?q=영동화력발전소&format=jsonv2",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 37.7125,
+            "longitude": 129.0085,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": true
+        }
+      },
+      "previous_registered": {
+        "nx": "94",
+        "ny": "129",
+        "hogi": "1",
+        "ippt": "84S1",
+        "asos_stn": "101",
+        "latitude": "37.7125",
+        "plant_id": "KOEN_84S1",
+        "smp_zone": "land",
+        "longitude": "129.0085",
+        "vpp_group": "VPP_CENTRAL_20MW",
+        "plant_name": "영동태양광 #1",
+        "capacity_kw": "1100.0",
+        "region_code": "42",
+        "region_name": "강원",
+        "facility_name": "영동태양광",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "855A:1",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_representative",
+        "latitude": 34.91097303344854,
+        "resource": "855A:1",
+        "scope_id": "KOEN_855A",
+        "longitude": 128.10896158920633,
+        "provenance": {
+          "accuracy": "site_representative_not_unit_location",
+          "raw_map_xy": [
+            753367,
+            394449
+          ],
+          "review_note": "Official Daum map WCONGNAMUL /2.5, EPSG:5181 to4326.",
+          "reviewed_at": "2026-11-23",
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://www.koenergy.kr/kosep/hw/fr/ov/ovhw40/main.do?menuCd=FN030702",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 34.9072,
+            "longitude": 128.119,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": true
+        }
+      },
+      "previous_registered": {
+        "nx": "81",
+        "ny": "69",
+        "hogi": "1",
+        "ippt": "855A",
+        "asos_stn": "155",
+        "latitude": "34.9072",
+        "plant_id": "KOEN_855A",
+        "smp_zone": "land",
+        "longitude": "128.119",
+        "vpp_group": "VPP_SOUTH_20MW",
+        "plant_name": "삼천포태양광#5 #1",
+        "capacity_kw": "4500.0",
+        "region_code": "48",
+        "region_name": "경남",
+        "facility_name": "삼천포태양광#5",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "855B:2",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_representative",
+        "latitude": 34.91097303344854,
+        "resource": "855B:2",
+        "scope_id": "KOEN_855B",
+        "longitude": 128.10896158920633,
+        "provenance": {
+          "accuracy": "site_representative_not_unit_location",
+          "raw_map_xy": [
+            753367,
+            394449
+          ],
+          "review_note": "Official Daum map WCONGNAMUL /2.5, EPSG:5181 to4326.",
+          "reviewed_at": "2026-11-23",
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://www.koenergy.kr/kosep/hw/fr/ov/ovhw40/main.do?menuCd=FN030702",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 34.9076,
+            "longitude": 128.1196,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": true
+        }
+      },
+      "previous_registered": {
+        "nx": "81",
+        "ny": "69",
+        "hogi": "2",
+        "ippt": "855B",
+        "asos_stn": "155",
+        "latitude": "34.9076",
+        "plant_id": "KOEN_855B",
+        "smp_zone": "land",
+        "longitude": "128.1196",
+        "vpp_group": "VPP_SOUTH_20MW",
+        "plant_name": "삼천포태양광#5 #2",
+        "capacity_kw": "6500.0",
+        "region_code": "48",
+        "region_name": "경남",
+        "facility_name": "삼천포태양광#5",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "85G1:1",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_representative",
+        "latitude": 34.9161256,
+        "resource": "85G1:1",
+        "scope_id": "KOEN_85G1",
+        "longitude": 127.6867421,
+        "provenance": {
+          "accuracy": "site_representative_not_unit_location",
+          "review_note": "Official host parcel matches. Coordinate from another permitted array on that property; no unit-level identity claim.",
+          "reviewed_at": "2026-11-23",
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://www.data.go.kr/data/15138606/fileData.do",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 34.9082,
+            "longitude": 127.6978,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": true,
+          "parcel_coordinate_record": {
+            "경도": "127.6867421",
+            "위도": "34.9161256",
+            "주소": "전라남도 광양시 도이동 775(건물)",
+            "주파수": "60",
+            "공급전압": "380",
+            "설비용량": "997.65",
+            "허가기관": "전라남도 광양시",
+            "허가일자": "2022-06-07",
+            "가동상태구분명": "",
+            "데이터기준일자": "2024-09-30",
+            "태양광발전시설명": "SOLVIC 7호"
+          }
+        }
+      },
+      "previous_registered": {
+        "nx": "73",
+        "ny": "70",
+        "hogi": "1",
+        "ippt": "85G1",
+        "asos_stn": "165",
+        "latitude": "34.9082",
+        "plant_id": "KOEN_85G1",
+        "smp_zone": "land",
+        "longitude": "127.6978",
+        "vpp_group": "VPP_SOUTH_20MW",
+        "plant_name": "광양항세방태양광 #1",
+        "capacity_kw": "3250.0",
+        "region_code": "46",
+        "region_name": "전남",
+        "facility_name": "광양항세방태양광",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "85M1:1",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "provider_coordinates",
+        "latitude": 35.21166807,
+        "resource": "85M1:1",
+        "scope_id": "KOEN_85M1",
+        "longitude": 128.6276006,
+        "provenance": {
+          "accuracy": "official_permit_point_not_surveyed_unit",
+          "review_note": "Permit name/address match operator inventory; surveyed unit accuracy unspecified.",
+          "reviewed_at": "2026-11-23",
+          "evidence_file": "national_search_두산엔진.json",
+          "permit_record": {
+            "CAPA": "75.24",
+            "FREQ": "60",
+            "CRTR_YMD": "2026-01-01",
+            "INSTL_YR": "2017",
+            "LATITUDE": "35.21166807",
+            "DETLS_USG": "",
+            "LONGITUDE": "128.6276006",
+            "PRMSN_YMD": "2017-05-16",
+            "SPLY_VOLT": "380",
+            "INSTL_AREA": "",
+            "PRMSN_INST": "경상남도 창원시",
+            "LCTN_LOTNO_ADDR": "경상남도 창원시 성산구 신촌동 67",
+            "LCTN_ROAD_NM_ADDR": "경상남도 창원시 성산구 공단로21번길 18, 지이파워시스템즈코리아 (주) (신촌동)",
+            "OPRTNG_STTS_SE_NM": "정상가동",
+            "SOLAR_GEN_FCLT_NM": "두산엔진 마이크로그리드 태양광발전소",
+            "INSTL_DTL_PSTN_SE_NM": ""
+          },
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://www.data.go.kr/data/15107742/standard.do",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 35.2054,
+            "longitude": 128.6412,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          }
+        }
+      },
+      "previous_registered": {
+        "nx": "90",
+        "ny": "77",
+        "hogi": "1",
+        "ippt": "85M1",
+        "asos_stn": "155",
+        "latitude": "35.2054",
+        "plant_id": "KOEN_85M1",
+        "smp_zone": "land",
+        "longitude": "128.6412",
+        "vpp_group": "VPP_SOUTH_20MW",
+        "plant_name": "두산엔진MG태양광 #1",
+        "capacity_kw": "75.0",
+        "region_code": "48",
+        "region_name": "경남",
+        "facility_name": "두산엔진MG태양광",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "85S1:1",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_representative",
+        "latitude": 34.91097303344854,
+        "resource": "85S1:1",
+        "scope_id": "KOEN_85S1",
+        "longitude": 128.10896158920633,
+        "provenance": {
+          "accuracy": "site_representative_not_unit_location",
+          "raw_map_xy": [
+            753367,
+            394449
+          ],
+          "review_note": "Official Daum map WCONGNAMUL /2.5, EPSG:5181 to4326.",
+          "reviewed_at": "2026-11-23",
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://www.koenergy.kr/kosep/hw/fr/ov/ovhw40/main.do?menuCd=FN030702",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 34.9056,
+            "longitude": 128.1167,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": true
+        }
+      },
+      "previous_registered": {
+        "nx": "81",
+        "ny": "69",
+        "hogi": "1",
+        "ippt": "85S1",
+        "asos_stn": "155",
+        "latitude": "34.9056",
+        "plant_id": "KOEN_85S1",
+        "smp_zone": "land",
+        "longitude": "128.1167",
+        "vpp_group": "VPP_SOUTH_20MW",
+        "plant_name": "삼천포태양광 #1",
+        "capacity_kw": "100.0",
+        "region_code": "48",
+        "region_name": "경남",
+        "facility_name": "삼천포태양광",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "85S2:2",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_representative",
+        "latitude": 34.91097303344854,
+        "resource": "85S2:2",
+        "scope_id": "KOEN_85S2",
+        "longitude": 128.10896158920633,
+        "provenance": {
+          "accuracy": "site_representative_not_unit_location",
+          "raw_map_xy": [
+            753367,
+            394449
+          ],
+          "review_note": "Official Daum map WCONGNAMUL /2.5, EPSG:5181 to4326.",
+          "reviewed_at": "2026-11-23",
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://www.koenergy.kr/kosep/hw/fr/ov/ovhw40/main.do?menuCd=FN030702",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 34.906,
+            "longitude": 128.1172,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": true
+        }
+      },
+      "previous_registered": {
+        "nx": "81",
+        "ny": "69",
+        "hogi": "2",
+        "ippt": "85S2",
+        "asos_stn": "155",
+        "latitude": "34.906",
+        "plant_id": "KOEN_85S2",
+        "smp_zone": "land",
+        "longitude": "128.1172",
+        "vpp_group": "VPP_SOUTH_20MW",
+        "plant_name": "삼천포태양광 #2",
+        "capacity_kw": "1100.0",
+        "region_code": "48",
+        "region_name": "경남",
+        "facility_name": "삼천포태양광",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "85S3:3",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_representative",
+        "latitude": 34.91097303344854,
+        "resource": "85S3:3",
+        "scope_id": "KOEN_85S3",
+        "longitude": 128.10896158920633,
+        "provenance": {
+          "accuracy": "site_representative_not_unit_location",
+          "raw_map_xy": [
+            753367,
+            394449
+          ],
+          "review_note": "Official Daum map WCONGNAMUL /2.5, EPSG:5181 to4326.",
+          "reviewed_at": "2026-11-23",
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://www.koenergy.kr/kosep/hw/fr/ov/ovhw40/main.do?menuCd=FN030702",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 34.9064,
+            "longitude": 128.1178,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": true
+        }
+      },
+      "previous_registered": {
+        "nx": "81",
+        "ny": "69",
+        "hogi": "3",
+        "ippt": "85S3",
+        "asos_stn": "155",
+        "latitude": "34.9064",
+        "plant_id": "KOEN_85S3",
+        "smp_zone": "land",
+        "longitude": "128.1178",
+        "vpp_group": "VPP_SOUTH_20MW",
+        "plant_name": "삼천포태양광 #3",
+        "capacity_kw": "400.0",
+        "region_code": "48",
+        "region_name": "경남",
+        "facility_name": "삼천포태양광",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "85S4:4",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_representative",
+        "latitude": 34.91097303344854,
+        "resource": "85S4:4",
+        "scope_id": "KOEN_85S4",
+        "longitude": 128.10896158920633,
+        "provenance": {
+          "accuracy": "site_representative_not_unit_location",
+          "raw_map_xy": [
+            753367,
+            394449
+          ],
+          "review_note": "Official Daum map WCONGNAMUL /2.5, EPSG:5181 to4326.",
+          "reviewed_at": "2026-11-23",
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://www.koenergy.kr/kosep/hw/fr/ov/ovhw40/main.do?menuCd=FN030702",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 34.9068,
+            "longitude": 128.1184,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": true
+        }
+      },
+      "previous_registered": {
+        "nx": "81",
+        "ny": "69",
+        "hogi": "4",
+        "ippt": "85S4",
+        "asos_stn": "155",
+        "latitude": "34.9068",
+        "plant_id": "KOEN_85S4",
+        "smp_zone": "land",
+        "longitude": "128.1184",
+        "vpp_group": "VPP_SOUTH_20MW",
+        "plant_name": "삼천포태양광 #4",
+        "capacity_kw": "2650.0",
+        "region_code": "48",
+        "region_name": "경남",
+        "facility_name": "삼천포태양광",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "85S5:1",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_representative",
+        "latitude": 36.133248200863,
+        "resource": "85S5:1",
+        "scope_id": "KOEN_85S5",
+        "longitude": 128.448172151916,
+        "provenance": {
+          "accuracy": "site_representative_not_unit_location",
+          "attribution": "Esri World Geocoding Service",
+          "review_note": "Exact official inventory address geocoded; host site point, not a surveyed array coordinate.",
+          "reviewed_at": "2026-11-23",
+          "evidence_file": "arcgis_address_1.json",
+          "geocode_query": "경상북도 구미시 첨단기업로 8",
+          "geocode_result": {
+            "score": 100,
+            "extent": {
+              "xmax": 128.448182151916,
+              "xmin": 128.448162151916,
+              "ymax": 36.133258200863,
+              "ymin": 36.133238200863
+            },
+            "address": "경상북도 구미시 금전동 첨단기업로 8",
+            "location": {
+              "x": 128.448172151916,
+              "y": 36.133248200863
+            },
+            "attributes": {
+              "Score": 100,
+              "Addr_type": "StreetAddress",
+              "LongLabel": "경상북도 구미시 금전동 첨단기업로 8",
+              "PlaceName": "",
+              "Match_addr": "경상북도 구미시 금전동 첨단기업로 8"
+            }
+          },
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 36.1035,
+            "longitude": 128.3842,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": true
+        }
+      },
+      "previous_registered": {
+        "nx": "84",
+        "ny": "96",
+        "hogi": "1",
+        "ippt": "85S5",
+        "asos_stn": "136",
+        "latitude": "36.1035",
+        "plant_id": "KOEN_85S5",
+        "smp_zone": "land",
+        "longitude": "128.3842",
+        "vpp_group": "VPP_CENTRAL_20MW",
+        "plant_name": "구미태양광 #1",
+        "capacity_kw": "1033.3",
+        "region_code": "47",
+        "region_name": "경북",
+        "facility_name": "구미태양광",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "85S6:1",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_representative",
+        "latitude": 34.91097303344854,
+        "resource": "85S6:1",
+        "scope_id": "KOEN_85S6",
+        "longitude": 128.10896158920633,
+        "provenance": {
+          "accuracy": "site_representative_not_unit_location",
+          "raw_map_xy": [
+            753367,
+            394449
+          ],
+          "review_note": "Official Daum map WCONGNAMUL /2.5, EPSG:5181 to4326.",
+          "reviewed_at": "2026-11-23",
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://www.koenergy.kr/kosep/hw/fr/ov/ovhw40/main.do?menuCd=FN030702",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 34.9085,
+            "longitude": 128.121,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": true
+        }
+      },
+      "previous_registered": {
+        "nx": "81",
+        "ny": "69",
+        "hogi": "1",
+        "ippt": "85S6",
+        "asos_stn": "155",
+        "latitude": "34.9085",
+        "plant_id": "KOEN_85S6",
+        "smp_zone": "land",
+        "longitude": "128.121",
+        "vpp_group": "VPP_SOUTH_20MW",
+        "plant_name": "삼천포태양광#6 #1",
+        "capacity_kw": "1050.0",
+        "region_code": "48",
+        "region_name": "경남",
+        "facility_name": "삼천포태양광#6",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "9875:1",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_representative",
+        "latitude": 37.2424686,
+        "resource": "9875:1",
+        "scope_id": "KOEN_9875",
+        "longitude": 126.4384467,
+        "provenance": {
+          "accuracy": "site_representative_not_unit_location",
+          "attribution": "© OpenStreetMap contributors",
+          "review_note": "",
+          "reviewed_at": "2026-11-23",
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://nominatim.openstreetmap.org/search?q=Yeongheung+Power+Station&format=jsonv2",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 37.246,
+            "longitude": 126.445,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": true
+        }
+      },
+      "previous_registered": {
+        "nx": "51",
+        "ny": "120",
+        "hogi": "1",
+        "ippt": "9875",
+        "asos_stn": "112",
+        "latitude": "37.246",
+        "plant_id": "KOEN_9875",
+        "smp_zone": "land",
+        "longitude": "126.445",
+        "vpp_group": "VPP_CENTRAL_20MW",
+        "plant_name": "영흥태양광#5 #1",
+        "capacity_kw": "4500.0",
+        "region_code": "28",
+        "region_name": "인천",
+        "facility_name": "영흥태양광#5",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "987A:1",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_representative",
+        "latitude": 37.2424686,
+        "resource": "987A:1",
+        "scope_id": "KOEN_987A",
+        "longitude": 126.4384467,
+        "provenance": {
+          "accuracy": "site_representative_not_unit_location",
+          "attribution": "© OpenStreetMap contributors",
+          "review_note": "",
+          "reviewed_at": "2026-11-23",
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://nominatim.openstreetmap.org/search?q=Yeongheung+Power+Station&format=jsonv2",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 37.2435,
+            "longitude": 126.4401,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": true
+        }
+      },
+      "previous_registered": {
+        "nx": "51",
+        "ny": "120",
+        "hogi": "1",
+        "ippt": "987A",
+        "asos_stn": "112",
+        "latitude": "37.2435",
+        "plant_id": "KOEN_987A",
+        "smp_zone": "land",
+        "longitude": "126.4401",
+        "vpp_group": "VPP_CENTRAL_20MW",
+        "plant_name": "영흥태양광 #3 #1",
+        "capacity_kw": "3500.0",
+        "region_code": "28",
+        "region_name": "인천",
+        "facility_name": "영흥태양광 #3",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "987B:2",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_representative",
+        "latitude": 37.2424686,
+        "resource": "987B:2",
+        "scope_id": "KOEN_987B",
+        "longitude": 126.4384467,
+        "provenance": {
+          "accuracy": "site_representative_not_unit_location",
+          "attribution": "© OpenStreetMap contributors",
+          "review_note": "",
+          "reviewed_at": "2026-11-23",
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://nominatim.openstreetmap.org/search?q=Yeongheung+Power+Station&format=jsonv2",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 37.244,
+            "longitude": 126.441,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": true
+        }
+      },
+      "previous_registered": {
+        "nx": "51",
+        "ny": "120",
+        "hogi": "2",
+        "ippt": "987B",
+        "asos_stn": "112",
+        "latitude": "37.244",
+        "plant_id": "KOEN_987B",
+        "smp_zone": "land",
+        "longitude": "126.441",
+        "vpp_group": "VPP_CENTRAL_20MW",
+        "plant_name": "영흥태양광 #3 #2",
+        "capacity_kw": "1500.0",
+        "region_code": "28",
+        "region_name": "인천",
+        "facility_name": "영흥태양광 #3",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "987C:3",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_representative",
+        "latitude": 37.2424686,
+        "resource": "987C:3",
+        "scope_id": "KOEN_987C",
+        "longitude": 126.4384467,
+        "provenance": {
+          "accuracy": "site_representative_not_unit_location",
+          "attribution": "© OpenStreetMap contributors",
+          "review_note": "",
+          "reviewed_at": "2026-11-23",
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://nominatim.openstreetmap.org/search?q=Yeongheung+Power+Station&format=jsonv2",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 37.2445,
+            "longitude": 126.442,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": true
+        }
+      },
+      "previous_registered": {
+        "nx": "51",
+        "ny": "120",
+        "hogi": "3",
+        "ippt": "987C",
+        "asos_stn": "112",
+        "latitude": "37.2445",
+        "plant_id": "KOEN_987C",
+        "smp_zone": "land",
+        "longitude": "126.442",
+        "vpp_group": "VPP_CENTRAL_20MW",
+        "plant_name": "영흥태양광 #3 #3",
+        "capacity_kw": "1800.0",
+        "region_code": "28",
+        "region_name": "인천",
+        "facility_name": "영흥태양광 #3",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "9973:1",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_representative",
+        "latitude": 37.2424686,
+        "resource": "9973:1",
+        "scope_id": "KOEN_9973",
+        "longitude": 126.4384467,
+        "provenance": {
+          "accuracy": "site_representative_not_unit_location",
+          "attribution": "© OpenStreetMap contributors",
+          "review_note": "",
+          "reviewed_at": "2026-11-23",
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://nominatim.openstreetmap.org/search?q=Yeongheung+Power+Station&format=jsonv2",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 37.2408,
+            "longitude": 126.4363,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": true
+        }
+      },
+      "previous_registered": {
+        "nx": "51",
+        "ny": "120",
+        "hogi": "1",
+        "ippt": "9973",
+        "asos_stn": "112",
+        "latitude": "37.2408",
+        "plant_id": "KOEN_9973",
+        "smp_zone": "land",
+        "longitude": "126.4363",
+        "vpp_group": "VPP_CENTRAL_20MW",
+        "plant_name": "영흥태양광 #1",
+        "capacity_kw": "1000.0",
+        "region_code": "28",
+        "region_name": "인천",
+        "facility_name": "영흥태양광",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "9978:1",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_representative",
+        "latitude": 36.73574892652,
+        "resource": "9978:1",
+        "scope_id": "KOEN_9978",
+        "longitude": 128.391311722059,
+        "provenance": {
+          "accuracy": "site_representative_not_unit_location",
+          "attribution": "Esri World Geocoding Service",
+          "review_note": "Exact official inventory address geocoded; host site point, not a surveyed array coordinate.",
+          "reviewed_at": "2026-11-23",
+          "evidence_file": "arcgis_address_0.json",
+          "geocode_query": "경북 예천군 용문면 선리 산42-6",
+          "geocode_result": {
+            "score": 100,
+            "extent": {
+              "xmax": 128.393161722058,
+              "xmin": 128.389461722059,
+              "ymax": 36.73759892652,
+              "ymin": 36.73389892652
+            },
+            "address": "경북 예천군 용문면 선리 산42-6",
+            "location": {
+              "x": 128.391311722059,
+              "y": 36.73574892652
+            },
+            "attributes": {
+              "Score": 100,
+              "Addr_type": "PointAddress",
+              "LongLabel": "경북 예천군 용문면 선리 산42-6",
+              "PlaceName": "",
+              "Match_addr": "경북 예천군 용문면 선리 산42-6"
+            }
+          },
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 36.5862,
+            "longitude": 128.4528,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": true
+        }
+      },
+      "previous_registered": {
+        "nx": "85",
+        "ny": "106",
+        "hogi": "1",
+        "ippt": "9978",
+        "asos_stn": "136",
+        "latitude": "36.5862",
+        "plant_id": "KOEN_9978",
+        "smp_zone": "land",
+        "longitude": "128.4528",
+        "vpp_group": "VPP_CENTRAL_20MW",
+        "plant_name": "예천태양광 #1",
+        "capacity_kw": "2100.0",
+        "region_code": "47",
+        "region_name": "경북",
+        "facility_name": "예천태양광",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "997I:1",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_representative",
+        "latitude": 34.8382733543763,
+        "resource": "997I:1",
+        "scope_id": "KOEN_997I",
+        "longitude": 127.69225808280706,
+        "provenance": {
+          "accuracy": "site_representative_not_unit_location",
+          "raw_map_xy": [
+            658299,
+            373429
+          ],
+          "review_note": "Official Daum map WCONGNAMUL /2.5, EPSG:5181 to4326.",
+          "reviewed_at": "2026-11-23",
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://www.koenergy.kr/kosep/hw/fr/ov/ovhw44/main.do?menuCd=FN030706",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 34.839,
+            "longitude": 127.6745,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": true
+        }
+      },
+      "previous_registered": {
+        "nx": "73",
+        "ny": "68",
+        "hogi": "1",
+        "ippt": "997I",
+        "asos_stn": "165",
+        "latitude": "34.839",
+        "plant_id": "KOEN_997I",
+        "smp_zone": "land",
+        "longitude": "127.6745",
+        "vpp_group": "VPP_CENTRAL_20MW",
+        "plant_name": "여수태양광 #1",
+        "capacity_kw": "1800.0",
+        "region_code": "46",
+        "region_name": "전남",
+        "facility_name": "여수태양광",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "997J:2",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_representative",
+        "latitude": 37.2424686,
+        "resource": "997J:2",
+        "scope_id": "KOEN_997J",
+        "longitude": 126.4384467,
+        "provenance": {
+          "accuracy": "site_representative_not_unit_location",
+          "attribution": "© OpenStreetMap contributors",
+          "review_note": "",
+          "reviewed_at": "2026-11-23",
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://nominatim.openstreetmap.org/search?q=Yeongheung+Power+Station&format=jsonv2",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 37.2415,
+            "longitude": 126.4375,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": true
+        }
+      },
+      "previous_registered": {
+        "nx": "51",
+        "ny": "120",
+        "hogi": "2",
+        "ippt": "997J",
+        "asos_stn": "112",
+        "latitude": "37.2415",
+        "plant_id": "KOEN_997J",
+        "smp_zone": "land",
+        "longitude": "126.4375",
+        "vpp_group": "VPP_CENTRAL_20MW",
+        "plant_name": "영흥태양광 #2",
+        "capacity_kw": "1000.0",
+        "region_code": "28",
+        "region_name": "인천",
+        "facility_name": "영흥태양광",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "C003:1",
+      "outcome": "unresolved",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_candidate",
+        "latitude": 35.27342945026819,
+        "resource": "C003:1",
+        "scope_id": "KOEN_C003",
+        "longitude": 126.72924782249653,
+        "provenance": {
+          "accuracy": "candidate_host_site_exact_resource_identity_unverified",
+          "raw_map_xy": [
+            438415,
+            493659
+          ],
+          "review_note": "Official inventory identifies Topsun rooftop project in Jangseong. Hourly dataset 15167614 lists units 1/3 with the same module/inverter metadata. Shared host factory point only; exact unit locations unconfirmed.",
+          "reviewed_at": "2026-11-23",
+          "map_data_url": "https://t1.kakaocdn.net/roughmap/2nodm.json",
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://www.topsun.kr/menu.es?mid=a10104000000",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 34.5812,
+            "longitude": 126.4895,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": false
+        }
+      },
+      "previous_registered": {
+        "nx": "54",
+        "ny": "61",
+        "hogi": "1",
+        "ippt": "C003",
+        "asos_stn": "165",
+        "latitude": "34.5812",
+        "plant_id": "KOEN_C003",
+        "smp_zone": "land",
+        "longitude": "126.4895",
+        "vpp_group": "VPP_CENTRAL_20MW",
+        "plant_name": "탑선태양광 #1",
+        "capacity_kw": "3000.0",
+        "region_code": "46",
+        "region_name": "전남",
+        "facility_name": "탑선태양광",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "C004:3",
+      "outcome": "unresolved",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_candidate",
+        "latitude": 35.27342945026819,
+        "resource": "C004:3",
+        "scope_id": "KOEN_C004",
+        "longitude": 126.72924782249653,
+        "provenance": {
+          "accuracy": "candidate_host_site_exact_resource_identity_unverified",
+          "raw_map_xy": [
+            438415,
+            493659
+          ],
+          "review_note": "Official inventory identifies Topsun rooftop project in Jangseong. Hourly dataset 15167614 lists units 1/3 with the same module/inverter metadata. Shared host factory point only; exact unit locations unconfirmed.",
+          "reviewed_at": "2026-11-23",
+          "map_data_url": "https://t1.kakaocdn.net/roughmap/2nodm.json",
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://www.topsun.kr/menu.es?mid=a10104000000",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 34.5825,
+            "longitude": 126.491,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": false
+        }
+      },
+      "previous_registered": {
+        "nx": "54",
+        "ny": "61",
+        "hogi": "3",
+        "ippt": "C004",
+        "asos_stn": "165",
+        "latitude": "34.5825",
+        "plant_id": "KOEN_C004",
+        "smp_zone": "land",
+        "longitude": "126.491",
+        "vpp_group": "VPP_SOUTH_20MW",
+        "plant_name": "탑선태양광 #3",
+        "capacity_kw": "9000.0",
+        "region_code": "46",
+        "region_name": "전남",
+        "facility_name": "탑선태양광",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "C005:1",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "provider_coordinates",
+        "latitude": 35.15671422,
+        "resource": "C005:1",
+        "scope_id": "KOEN_C005",
+        "longitude": 128.0980014,
+        "provenance": {
+          "accuracy": "official_permit_point_not_surveyed_unit",
+          "review_note": "Permit name/address match operator inventory; surveyed unit accuracy unspecified.",
+          "reviewed_at": "2026-11-23",
+          "evidence_file": "national_search_경상대.json",
+          "permit_record": {
+            "CAPA": "905",
+            "FREQ": "60",
+            "CRTR_YMD": "2026-01-28",
+            "INSTL_YR": "2013",
+            "LATITUDE": "35.15671422",
+            "DETLS_USG": "발전사업용",
+            "LONGITUDE": "128.09800140",
+            "PRMSN_YMD": "2013-10-04",
+            "SPLY_VOLT": "22900",
+            "INSTL_AREA": "",
+            "PRMSN_INST": "경상남도 진주시청",
+            "LCTN_LOTNO_ADDR": "",
+            "LCTN_ROAD_NM_ADDR": "경상남도 진주시 진주대로 501",
+            "OPRTNG_STTS_SE_NM": "정상가동",
+            "SOLAR_GEN_FCLT_NM": "경상대가좌캠퍼스 태양광발전소",
+            "INSTL_DTL_PSTN_SE_NM": "옥상"
+          },
+          "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+          "coordinate_source": "https://www.data.go.kr/data/15107742/standard.do",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 35.1542,
+            "longitude": 128.0981,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          }
+        }
+      },
+      "previous_registered": {
+        "nx": "80",
+        "ny": "75",
+        "hogi": "1",
+        "ippt": "C005",
+        "asos_stn": "155",
+        "latitude": "35.1542",
+        "plant_id": "KOEN_C005",
+        "smp_zone": "land",
+        "longitude": "128.0981",
+        "vpp_group": "VPP_SOUTH_20MW",
+        "plant_name": "경상대태양광 #1",
+        "capacity_kw": "1000.0",
+        "region_code": "48",
+        "region_name": "경남",
+        "facility_name": "경상대태양광",
+        "generation_source": "koen_solar"
+      }
+    },
+    {
+      "resource": "K001:1",
+      "outcome": "replaced_with_sourced_point",
+      "reviewed_at": "2026-11-23",
+      "reviewed_location": {
+        "source": "koen",
+        "status": "site_representative",
+        "latitude": 34.63840409398,
+        "resource": "K001:1",
+        "scope_id": "KOEN_K001",
+        "longitude": 127.221096617738,
+        "provenance": {
+          "accuracy": "joint_project_parcel_representative_not_array_location",
+          "review_note": "Official environmental project record names KOEN63.243MW and KRC20.077MW jointly at Hakgok-ri1618. Shared project parcel point, not the KRC generator coordinate or exact KOEN array centroid.",
+          "reviewed_at": "2026-11-23",
+          "evidence_file": "arcgis_전남_고흥군_두원면_학곡리_1618.json",
+          "geocode_query": "전남 고흥군 두원면 학곡리 1618",
+          "identity_source": "https://www.konetic.or.kr/user/P/PB/PB001_R01.do?cntnsId=PB000001&cntnsSn=7038&q=foot",
+          "coordinate_source": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+          "previous_location": {
+            "status": "legacy_unverified",
+            "latitude": 34.6485,
+            "longitude": 127.2483,
+            "provenance": {
+              "accuracy": "legacy_coordinates_require_source_verification",
+              "review_note": "Official hourly dataset 15167614 has no coordinates. Inventory 15043277 supplies addresses only; exact resource coordinate remains unverified.",
+              "reviewed_at": "2026-11-23",
+              "review_result": "unresolved_no_confirmed_coordinate_for_exact_resource",
+              "coordinate_source": "koen_plants_meta.csv / KOEN_PLANT_MASTER"
+            }
+          },
+          "weather_join_eligible": true
+        }
+      },
+      "previous_registered": {
+        "nx": "67",
+        "ny": "62",
+        "hogi": "1",
+        "ippt": "K001",
+        "asos_stn": "165",
+        "latitude": "34.6485",
+        "plant_id": "KOEN_K001",
+        "smp_zone": "land",
+        "longitude": "127.2483",
+        "vpp_group": "VPP_GOHEUNG_63MW",
+        "plant_name": "고흥만 수상태양광 #1",
+        "capacity_kw": "63000.0",
+        "region_code": "46",
+        "region_name": "전남",
+        "facility_name": "고흥만 수상태양광",
+        "generation_source": "koen_solar"
+      }
+    }
+  ],
+  "unresolved": [
+    [
+      "iwest",
+      "고흥태양광|qcap=0.995",
+      "고흥태양광",
+      "missing"
+    ],
+    [
+      "koen",
+      "C003:1",
+      "탑선태양광",
+      "site_candidate"
+    ],
+    [
+      "koen",
+      "C004:3",
+      "탑선태양광",
+      "site_candidate"
+    ],
+    [
+      "komipo",
+      "8911:001",
+      "괴산중부1호태양광",
+      "missing"
+    ],
+    [
+      "kospo",
+      "997V:1",
+      "한국남부발전(주)_영월철도부지 태양광발전실적",
+      "missing"
+    ]
+  ],
+  "weather_points": 62,
+  "weather_resource_joins": 114,
+  "validation": {
+    "targeted_pytest": "22 passed",
+    "docker_build": "api, web, location-sync, ewp-collector, open-meteo-collector passed",
+    "deployed": true,
+    "web_status": 200
+  }
+}

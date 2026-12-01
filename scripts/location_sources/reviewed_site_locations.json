@@ -1,0 +1,386 @@
+[
+  {
+    "source": "iwest",
+    "resource": "군산복합2단계 태양광|qcap=0.686",
+    "latitude": 35.983097,
+    "longitude": 126.73001,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.iwest.co.kr/sites/iwest/style/js/script.js",
+      "identity_source": "https://www.iwest.co.kr/iwest/555/subview.do",
+      "site_name": "gs",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "한국서부발전 공식 사업소 안내 지도",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "군산태양광|qcap=0.265",
+    "latitude": 35.983097,
+    "longitude": 126.73001,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.iwest.co.kr/sites/iwest/style/js/script.js",
+      "identity_source": "https://www.iwest.co.kr/iwest/555/subview.do",
+      "site_name": "gs",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "한국서부발전 공식 사업소 안내 지도",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "서인천태양광|qcap=1.099",
+    "latitude": 37.536078,
+    "longitude": 126.604889,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.iwest.co.kr/sites/iwest/style/js/script.js",
+      "identity_source": "https://www.iwest.co.kr/iwest/555/subview.do",
+      "site_name": "si",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "한국서부발전 공식 사업소 안내 지도",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "석정태양광발전소|qcap=0.198",
+    "latitude": 37.006652,
+    "longitude": 126.798112,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.iwest.co.kr/sites/iwest/style/js/script.js",
+      "identity_source": "https://www.iwest.co.kr/iwest/555/subview.do",
+      "site_name": "pt",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "한국서부발전 공식 사업소 안내 지도",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "태안#9,10 수상태양광|qcap=1.836",
+    "latitude": 36.903887,
+    "longitude": 126.233816,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.iwest.co.kr/sites/iwest/style/js/script.js",
+      "identity_source": "https://www.iwest.co.kr/iwest/555/subview.do",
+      "site_name": "ta",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "한국서부발전 공식 사업소 안내 지도",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "태안발전부지태양광1호기|qcap=1.884",
+    "latitude": 36.903887,
+    "longitude": 126.233816,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.iwest.co.kr/sites/iwest/style/js/script.js",
+      "identity_source": "https://www.iwest.co.kr/iwest/555/subview.do",
+      "site_name": "ta",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "한국서부발전 공식 사업소 안내 지도",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "태안부지 태양광 2단계(건축물)|qcap=1.721",
+    "latitude": 36.903887,
+    "longitude": 126.233816,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.iwest.co.kr/sites/iwest/style/js/script.js",
+      "identity_source": "https://www.iwest.co.kr/iwest/555/subview.do",
+      "site_name": "ta",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "한국서부발전 공식 사업소 안내 지도",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "태안부지 태양광 2단계(대지)|qcap=8.267",
+    "latitude": 36.903887,
+    "longitude": 126.233816,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.iwest.co.kr/sites/iwest/style/js/script.js",
+      "identity_source": "https://www.iwest.co.kr/iwest/555/subview.do",
+      "site_name": "ta",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "한국서부발전 공식 사업소 안내 지도",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "태안저탄장태양광1호기|qcap=2.81",
+    "latitude": 36.903887,
+    "longitude": 126.233816,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.iwest.co.kr/sites/iwest/style/js/script.js",
+      "identity_source": "https://www.iwest.co.kr/iwest/555/subview.do",
+      "site_name": "ta",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "한국서부발전 공식 사업소 안내 지도",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "태안제2태양광|qcap=0.555",
+    "latitude": 36.903887,
+    "longitude": 126.233816,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.iwest.co.kr/sites/iwest/style/js/script.js",
+      "identity_source": "https://www.iwest.co.kr/iwest/555/subview.do",
+      "site_name": "ta",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "한국서부발전 공식 사업소 안내 지도",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "태안태양광|qcap=0.12",
+    "latitude": 36.903887,
+    "longitude": 126.233816,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.iwest.co.kr/sites/iwest/style/js/script.js",
+      "identity_source": "https://www.iwest.co.kr/iwest/555/subview.do",
+      "site_name": "ta",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "한국서부발전 공식 사업소 안내 지도",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "평택2복합태양광|qcap=0.455",
+    "latitude": 37.006652,
+    "longitude": 126.798112,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.iwest.co.kr/sites/iwest/style/js/script.js",
+      "identity_source": "https://www.iwest.co.kr/iwest/555/subview.do",
+      "site_name": "pt",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "한국서부발전 공식 사업소 안내 지도",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "평택발전본부태양광|qcap=2.22",
+    "latitude": 37.006652,
+    "longitude": 126.798112,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.iwest.co.kr/sites/iwest/style/js/script.js",
+      "identity_source": "https://www.iwest.co.kr/iwest/555/subview.do",
+      "site_name": "pt",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "한국서부발전 공식 사업소 안내 지도",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "85E1:001",
+    "latitude": 36.4018933,
+    "longitude": 126.492652,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.openstreetmap.org/way/113679449",
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "site_name": "보령화력발전소",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "© OpenStreetMap contributors, ODbL",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "85E1:002",
+    "latitude": 36.4018933,
+    "longitude": 126.492652,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.openstreetmap.org/way/113679449",
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "site_name": "보령화력발전소",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "© OpenStreetMap contributors, ODbL",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "85E1:003",
+    "latitude": 36.4018933,
+    "longitude": 126.492652,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.openstreetmap.org/way/113679449",
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "site_name": "보령화력발전소",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "© OpenStreetMap contributors, ODbL",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "85E1:004",
+    "latitude": 36.4018933,
+    "longitude": 126.492652,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.openstreetmap.org/way/113679449",
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "site_name": "보령화력발전소",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "© OpenStreetMap contributors, ODbL",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "85E3:001",
+    "latitude": 36.4018933,
+    "longitude": 126.492652,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.openstreetmap.org/way/113679449",
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "site_name": "보령화력발전소",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "© OpenStreetMap contributors, ODbL",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "881A:002",
+    "latitude": 33.5344762,
+    "longitude": 126.5946879,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.openstreetmap.org/way/766674626",
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "site_name": "제주화력발전소",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "© OpenStreetMap contributors, ODbL",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "88G1:001",
+    "latitude": 37.5480431,
+    "longitude": 126.6677025,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.openstreetmap.org/relation/8810136",
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "site_name": "인천아시아드주경기장",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "© OpenStreetMap contributors, ODbL",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "88G1:002",
+    "latitude": 37.5480431,
+    "longitude": 126.6677025,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.openstreetmap.org/relation/8810136",
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "site_name": "인천아시아드주경기장",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "© OpenStreetMap contributors, ODbL",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "8901:001",
+    "latitude": 36.4689987,
+    "longitude": 127.2475997,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.openstreetmap.org/way/814635247",
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "site_name": "세종천연가스발전소",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "© OpenStreetMap contributors, ODbL",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "A801:001",
+    "latitude": 36.3853987,
+    "longitude": 126.4892349,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.openstreetmap.org/way/814246611",
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "site_name": "신보령화력발전소",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "© OpenStreetMap contributors, ODbL",
+      "weather_join_eligible": true
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "A801:002",
+    "latitude": 36.3853987,
+    "longitude": 126.4892349,
+    "status": "site_representative",
+    "provenance": {
+      "coordinate_source": "https://www.openstreetmap.org/way/814246611",
+      "identity_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "site_name": "신보령화력발전소",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "attribution": "© OpenStreetMap contributors, ODbL",
+      "weather_join_eligible": true
+    }
+  }
+]

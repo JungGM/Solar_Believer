@@ -1,5 +1,8 @@
 # Docker 실행과 업데이트
 
+**2026-12-01 기관별 분리:** 실제 컨테이너 이름·최신 우선 정책·과거 누락 복구는
+[현재 수집기 구성](COLLECTOR_SERVICES.md)을 따른다. KMA 수집은 제거했다.
+
 2026-11-23 KST 기준 작업 브랜치는 `codex/open-meteo-collection`이다.
 현재 `main`에는 이 Compose 구성이 없으므로 아래 브랜치를 선택한다.
 
@@ -34,14 +37,15 @@ python scripts/smoke.py
 
 | 서비스 | 역할 | 실행 조건·저장 위치 |
 |---|---|---|
-| `db` | PostgreSQL 17 | 기본, `postgres_data` 볼륨 |
-| `migrate` | Alembic 스키마 적용 | DB healthy 후 1회 실행, 정상 종료 코드 0 |
-| `api` | FastAPI | migration 성공 후, `/app/data`는 호스트 `data/` 읽기 전용 |
-| `worker` | 작업 스케줄러 | migration 성공 후, 기본 파이프라인 미설정 |
-| `web` | React production build·Nginx | API healthy 후, `/api/`를 API로 프록시 |
-| `collector` | 발전량·SMP 수집 | `collector` 프로필, 명시적 선택 실행 |
-| `open-meteo-collector` | 과거 예보·내일 예보 수집 | `collector` 프로필, 명시적 선택 실행 |
-| `kma-collector` | 보존된 기상청 Hub 경로 | `kma` 프로필, 명시적 선택 실행 |
+| `db-postgres` | PostgreSQL 17 | 기본, `postgres_data` 볼륨 |
+| `setup-database` | Alembic 스키마 적용 | DB healthy 후 1회 실행, 정상 종료 코드 0 |
+| `web-backend` | FastAPI | migration 성공 후, `/app/data`는 호스트 `data/` 읽기 전용 |
+| `job-scheduler` | 작업 스케줄러 | migration 성공 후, 기본 파이프라인 미설정 |
+| `web-frontend` | React production build·Nginx | API healthy 후, `/api/`를 API로 프록시 |
+| `collect-koen`, `collect-kospo`, `collect-komipo`, `collect-iwest`, `collect-ewp` | 발전사별 최신 발전량·미수집 범위 복구 | `collector` 프로필, 각 기관별 독립 프로세스 |
+| `collect-kpx-smp` | 전력거래소 SMP | `collector` 프로필 |
+| `collect-noaa-gfs`, `collect-jma` | 모델별 최신 예보·미수집 범위 복구 | Open-Meteo 경유, 공통 호출 한도 |
+| `sync-locations` | 발전소 좌표 동기화 | `collector` 프로필 |
 | `tests` | pytest·Ruff | `test` 프로필, 실제 PostgreSQL 테스트 포함 |
 
 수집기는 같은 Python runtime 설정을 사용하고 migration 성공 후 실행한다.
@@ -78,12 +82,10 @@ docker compose ps -a
 
 ```powershell
 # 발전량·SMP
-docker compose --profile collector up -d --build collector
+docker compose --profile collector up -d --build collect-koen collect-kospo collect-komipo collect-iwest collect-ewp collect-kpx-smp
 # Open-Meteo 기상
-docker compose --profile collector up -d --build open-meteo-collector
-# 기존 기상청 경로가 필요한 경우에만
-docker compose --profile kma up -d --build kma-collector
-docker compose logs --tail 30 collector open-meteo-collector
+docker compose --profile collector up -d --build collect-noaa-gfs collect-jma
+docker compose logs --tail 30 collect-noaa-gfs collect-jma collect-koen
 ```
 
 프로필 이름만 주고 서비스 이름을 생략하면 그 프로필의 모든 수집기가 실행된다.
@@ -96,8 +98,8 @@ PC 절전·종료 또는 Docker 중지 동안은 수집할 수 없다.
 docker compose --profile test build tests
 docker compose run --rm tests python -m ruff check backend scripts
 docker compose run --rm tests
-docker compose run --rm migrate alembic -c backend/alembic.ini check
-docker compose logs --tail 80 api web worker migrate
+docker compose run --rm setup-database alembic -c backend/alembic.ini check
+docker compose logs --tail 80 web-backend web-frontend job-scheduler setup-database
 ```
 
 테스트 이미지는 환경파일 생성 검사에 필요한 `.env.example`도 포함한다.

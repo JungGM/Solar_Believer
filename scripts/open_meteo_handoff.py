@@ -27,7 +27,7 @@ def export(output):
         # An active collector makes a continuation snapshot ambiguous.
         if not conn.execute("SELECT pg_try_advisory_lock(hashtextextended('public:open_meteo_collector',0))").fetchone()[0]:
             raise ValueError('Stop the Open-Meteo collector before exporting')
-        command = ['docker', 'compose', 'exec', '-T', 'db', 'pg_dump', '-U', config.postgres_user,
+        command = ['docker', 'compose', 'exec', '-T', 'db-postgres', 'pg_dump', '-U', config.postgres_user,
                    '-d', config.postgres_db, '-Fc', '-Z6', '--no-owner', '--no-acl',
                    '--table=public.open_meteo_*']
         archive = output / 'open_meteo.dump'
@@ -59,7 +59,7 @@ def restore(manifest_path):
         if not conn.execute("SELECT to_regclass('public.observations')").fetchone()[0]:
             raise ValueError('Run the project database migrations before restoring')
         config = get_settings()
-        command = ['docker', 'compose', 'exec', '-T', 'db', 'pg_restore', '-U', config.postgres_user,
+        command = ['docker', 'compose', 'exec', '-T', 'db-postgres', 'pg_restore', '-U', config.postgres_user,
                    '-d', config.postgres_db, '--no-owner', '--no-acl', '--exit-on-error', '--single-transaction']
         with archive.open('rb') as stream:
             subprocess.run(command, cwd=ROOT, stdin=stream, check=True)

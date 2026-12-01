@@ -1,0 +1,27 @@
+{
+  "reviewed_date_kst": "2026-11-23",
+  "sources": {
+    "kospo_15147894.csv": {
+      "sha256": "dee152ef2439a025f2300f4b6770d260a053ee5b6eefee2015fa530f23f9d987",
+      "bytes": 817
+    },
+    "iwest_map.js": {
+      "sha256": "b4507b66ce1dc0cd4a941a21b393576aac5b29f7f6b66d41f95b1ab252b2c6b2",
+      "bytes": 5582
+    },
+    "komipo_solar.html": {
+      "sha256": "3b601bed435d6e337dcdec24796701e3a9ad986eee67ddc681f1eb1dba0d9d56",
+      "bytes": 327440
+    },
+    "komipo.html": {
+      "sha256": "2febc378db81eeb161e7dc67c68ac6a58c997d875634119785c14c5b208db522",
+      "bytes": 249925
+    },
+    "osm_geocodes.json": {
+      "sha256": "334180248e6ad78fa52412ba21162eb268cbc153a22dd1093d45c921bc8dc8d4",
+      "bytes": 13018
+    }
+  },
+  "coordinate_policy": "Provider points and site representative points are distinct. Unknown points are not fabricated.",
+  "osm_attribution": "© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright"
+}

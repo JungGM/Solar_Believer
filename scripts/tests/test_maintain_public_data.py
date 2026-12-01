@@ -228,7 +228,52 @@ def test_scheduler_runs_next_cycle_and_obeys_stop_file(tmp_path, monkeypatch):
     )
     assert maintenance.main() == 0
     status = json.loads(
-        (tmp_path / "data/continuous_collection/collector_status.json").read_text(encoding="utf-8")
+        (tmp_path / "data/continuous_collection/koen_collector_status.json").read_text(encoding="utf-8")
     )
     assert len(count) == 2 and status["cycles_completed"] == 2
     assert status["state"] == "stopped"
+
+
+def test_delayed_generation_stays_in_refresh_window_across_midnight(tmp_path):
+    args = SimpleNamespace(history_output=tmp_path / "archive", history_start=date(2022, 1, 1),
+                           history_end=date(2026, 10, 31), lookback_days=2)
+    job = Download(tmp_path / "live", "koen", "key", 0)
+    row = dict(dgenYmd="2026-11-05", ippt="A", hogi="1", qhorGen01=1)
+    job.save_records([row], "r", {"fetched_at_utc": "2026-11-06T00:00:00+00:00"}, date.min, date.max)
+    assert maintenance.generation_refresh_start(job, args, datetime(2026, 11, 23, tzinfo=KST)) == date(2026, 11, 4)
+    assert maintenance.generation_refresh_start(job, args, datetime(2026, 11, 24, tzinfo=KST)) == date(2026, 11, 4)
+    job.close()
+
+
+def test_empty_live_generation_resumes_from_archive_tail(tmp_path):
+    args = SimpleNamespace(history_output=tmp_path / "archive", history_start=date(2022, 1, 1),
+                           history_end=date(2026, 10, 31), lookback_days=2)
+    archive = Download(args.history_output, "koen", "key", 0)
+    row = dict(dgenYmd="2026-10-31", ippt="A", hogi="1", qhorGen01=1)
+    archive.save_records([row], "r", {"fetched_at_utc": "2026-11-01T00:00:00+00:00"}, date.min, date.max)
+    archive.close()
+    job = Download(tmp_path / "live", "koen", "key", 0)
+    assert maintenance.generation_refresh_start(job, args, datetime(2026, 11, 23, tzinfo=KST)) == date(2026, 10, 30)
+    job.close()
+
+
+def test_western_reserves_quota_for_delayed_live_tail(tmp_path):
+    (tmp_path / "iwest_status.json").write_text(json.dumps({"requested_start_kst": "2026-11-19"}))
+    args = SimpleNamespace(output=tmp_path, lookback_days=2, interval_minutes=60)
+    assert maintenance.reserve_live_calls("iwest", args, datetime(2026, 11, 23, tzinfo=KST)) == 24 * 3
+
+
+def test_empty_latest_month_is_reported_even_when_previous_month_has_rows():
+    class Job:
+        source = "koen"
+
+        def pages(self, params, *args):
+            rows = [{"day": "2026-10-31"}] if params["startD"] == "20261030" else []
+            yield rows, "r", {}
+
+        def save_records(self, rows, *args):
+            return len(rows)
+
+    stored, errors = maintenance.fetch_generation_range(Job(), date(2026, 10, 30), date(2026, 11, 23))
+    assert stored == 1
+    assert errors == [{"start": "2026-11-01", "end": "2026-11-23", "code": "NO_DATA_YET"}]

@@ -11,3 +11,11 @@ Natural Earth 1:50m Admin 0 countries의 대한민국(KOR) geometry만 추출했
 
 지도와 발전소 좌표는 경위도에서 같은 Mercator 투영으로 표시합니다. 런타임 지도 키·외부 타일 요청은 없습니다.
 데모 발전소는 가상 지점이며 실제 사업자의 위치나 자산을 뜻하지 않습니다.
+
+2026-11-23: 울릉도·독도를 같은 경위도 투영의 위치 표식과 이름으로 추가했다.
+독도까지 포함하여 전체 지도의 투영 범위를 조정한다. 표식은 정밀 해안선 도형이 아니다.
+
+- 울릉도 대표 위치: 한국공항공사 울릉공항 입지환경의 130°54′14″ E, 37°29′17″ N.
+  https://www.airport.co.kr/nUlleungdo/cms/frCon/index.do?MENU_ID=130
+- 독도 동도 위치: 해양수산부 안내의 131°52′10.4″ E, 37°14′26.8″ N.
+  https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=27&docSeq=20937&menuSeq=929

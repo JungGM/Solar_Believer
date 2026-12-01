@@ -39,6 +39,7 @@ from scripts.collect_public_history import (
 from scripts.collection_queue import enqueue, load_queue, run_queue, task_identity
 from scripts.generation_roster import all_komipo_resources
 from scripts.collection_status import write_collection_summary
+from scripts.postgres_store import open_store, store_exists
 
 PROCESS_STARTED_AT = time.time()
 SOURCE_POLL_INTERVALS = {"koen": 5, "kospo": 5, "komipo": 40, "iwest": 60, "smp": 40}
@@ -203,8 +204,12 @@ def fetch_generation_range(job, start, end, resources=None, store_start=None):
     for left, right in months(start, end):
         params, page_key, size_key, size = month_params(job.source, left, right)
         try:
+            month_rows = 0
             for rows, rid, metadata in job.pages(params, page_key, size_key, size):
+                month_rows += len(rows)
                 stored += job.save_records(rows, rid, metadata, start, end)
+            if not month_rows:
+                failures.append({"start": str(left), "end": str(right), "code": "NO_DATA_YET"})
         except APIError as exc:
             if exc.code in CONTROL_ERRORS:
                 raise
@@ -217,6 +222,17 @@ def export_live(job):
     if bounds[0] is not None:
         return job.export(date.fromisoformat(bounds[0]), date.fromisoformat(bounds[1]))
     return None
+
+
+def generation_refresh_start(job, args, current):
+    """Keep unpublished tail dates in the live window until the provider supplies them."""
+    latest = job.db.execute("SELECT max(day) FROM records").fetchone()[0]
+    archive = args.history_output / job.source
+    if latest is None and store_exists(archive):
+        with open_store(archive) as archived:
+            latest = archived.execute("SELECT max(day) FROM records").fetchone()[0]
+    anchor = min(current.date(), date.fromisoformat(latest) if latest else args.history_end)
+    return max(args.history_start, anchor - timedelta(days=args.lookback_days - 1))
 
 
 def live_source(source, args, key, current):
@@ -234,6 +250,8 @@ def live_source(source, args, key, current):
     dump(path, status)
     try:
         first = current.date() - timedelta(days=args.lookback_days - 1)
+        if source in {"koen", "kospo", "iwest"}:
+            first = generation_refresh_start(job, args, current)
         status.update(
             requested_start_kst=str(first),
             requested_end_kst=str(current.date()),
@@ -334,6 +352,12 @@ def live_source(source, args, key, current):
                 datetime.now(KST).date() + timedelta(days=1), datetime.min.time(), KST
             ) + timedelta(seconds=20)
         status.update(poll_interval_minutes=poll_minutes, next_poll_at_utc=selected.isoformat())
+        latest = job.db.execute("SELECT max(day) FROM records").fetchone()[0]
+        status.update(
+            latest_live_stored_date=latest,
+            refresh_policy="last_stored_day_through_today",
+            publication_lag_days=(current.date() - date.fromisoformat(latest)).days if latest else None,
+        )
         status.update(stored_records=job.count(), api_calls=job.calls_this_cycle, finished_at_utc=now())
         # Export append-only live storage; fixed historical exports remain intact.
         export_live(job)
@@ -396,8 +420,14 @@ def reserve_live_calls(source, args, current):
         # Keep two calls when the window crosses a month boundary. The global
         # hard quota still applies if a response grows or needs a retry.
         first = current.date() - timedelta(days=args.lookback_days - 1)
+        status_path = args.output / "iwest_status.json" if hasattr(args, "output") else None
+        if status_path is not None and status_path.exists():
+            previous = json.loads(status_path.read_text(encoding="utf-8"))
+            if previous.get("requested_start_kst"):
+                first = min(first, date.fromisoformat(previous["requested_start_kst"]))
+        refresh_days = (current.date() - first).days + 1
         per_cycle = max(
-            math.ceil(args.lookback_days * getattr(args, "iwest_resources_per_day", 50) / 100),
+            math.ceil(refresh_days * getattr(args, "iwest_resources_per_day", 50) / 100),
             1 + int(first.month != current.month),
         )
     return (
@@ -422,6 +452,7 @@ def _collect_queue(source, args, key, current, *, history):
     )
     path = args.output / f"{source}_{phase}_queue.json"
     queue = load_queue(path)
+    queue["repair_missing"] = getattr(args, "recover_missing", False)
     completed = completed_ranges(job)
     for identity, task in queue["tasks"].items():
         if task["state"] == "complete" and task["received"] == 0 and identity not in completed:
@@ -534,6 +565,37 @@ def backfill_source(source, args, key, current):
     return _collect_queue(source, args, key, current, history=True)
 
 
+def recover_existing_gaps(source, args, key):
+    """Absorb the old finite repair plan into its provider's latest-first worker."""
+    if source == "smp":
+        return
+    from scripts.repair_generation_gaps import execute_task
+    path = args.output / f"{source}_missing_recovery_status.json"
+    if path.exists():
+        recovery = json.loads(path.read_text(encoding="utf-8"))
+    else:
+        previous = ROOT / "data/generation_gap_repair_20261127/plan.json"
+        plan = json.loads(previous.read_text(encoding="utf-8")) if previous.exists() else {"tasks": []}
+        tasks = [task for task in plan["tasks"] if task["source"] == source and task["state"] != "requested"]
+        for task in tasks:
+            task["state"] = "pending"
+            task.pop("next_retry_at", None)
+        recovery = {"source": source, "tasks": tasks, "database": "PostgreSQL"}
+    selected = next((task for task in recovery["tasks"] if task["state"] == "pending"
+                     and task.get("next_retry_at", 0) <= time.time()), None)
+    if selected:
+        repair_args = argparse.Namespace(output=args.output / "recovery" / source, calls_per_task=10)
+        execute_task(selected, repair_args, key)
+        if selected["state"] == "provider_error":
+            selected["recovery_errors"] = selected.get("recovery_errors", 0) + 1
+            selected["state"] = "pending" if selected["recovery_errors"] < 3 else "unresolved"
+            selected["next_retry_at"] = time.time() + 3600
+    recovery.update(updated_at_utc=now(), state="waiting" if any(
+        task["state"] == "pending" for task in recovery["tasks"]
+    ) else "unresolved" if any(task["state"] == "unresolved" for task in recovery["tasks"]) else "requests_finished")
+    dump(path, recovery)
+
+
 def bridge_and_gaps(source, args, key, current):
     """Collect new intervals once; existing gaps and failed requests are skipped."""
     return _collect_queue(source, args, key, current, history=False)
@@ -559,26 +621,22 @@ def run_cycle(args, key):
                 results[source] = {"source": source, "state": "error", "error": type(exc).__name__}
     args.force_first_poll = False
     maintenance_due = getattr(args, "next_maintenance_at_utc", None)
-    maintenance_sources = args.sources if maintenance_due is None or current >= maintenance_due else []
+    maintenance_sources = args.sources if getattr(args, "recover_missing", False) and (
+        maintenance_due is None or current >= maintenance_due
+    ) else []
     for source in maintenance_sources:
         if stop_requested(args.output / "STOP"):
             break
         try:
-            # A long cycle or suspended PC may resume on a new KST day.
-            # Reserve live-call quota using the current clock for each phase.
-            # A low-quota source must not spend every spare call rechecking the
-            # same recent provider gap before downloading its missing archive.
-            phases = (
-                (backfill_source, bridge_and_gaps)
-                if source == "iwest"
-                else (bridge_and_gaps, backfill_source)
-            )
+            # Latest-date recovery consumes spare quota before older archive work.
+            phases = (bridge_and_gaps, backfill_source)
             for phase in phases:
                 phase(source, args, key, datetime.now(KST))
+            recover_existing_gaps(source, args, key)
         except Exception as exc:
             emit(source=source, phase="maintenance_error", error=type(exc).__name__)
     if maintenance_sources:
-        args.next_maintenance_at_utc = datetime.now(KST) + timedelta(hours=1)
+        args.next_maintenance_at_utc = datetime.now(KST) + timedelta(minutes=5)
     write_collection_summary(args.history_output, args.output, args.history_start, datetime.now(KST).date())
     return results
 
@@ -612,6 +670,7 @@ def main():
     )
     parser.add_argument("--iwest-daily-limit", type=int, default=100)
     parser.add_argument("--once", action="store_true")
+    parser.add_argument("--recover-missing", action="store_true", help="Drain existing missing archives after latest polling; no separate historical collector")
     args = parser.parse_args()
     if (
         not math.isfinite(args.interval_minutes)
@@ -626,6 +685,8 @@ def main():
     args.sources = list(dict.fromkeys(args.sources.split(",")))
     if any(s not in ENDPOINTS for s in args.sources):
         parser.error("Unknown source")
+    if "forecast" in args.sources:
+        parser.error("KMA collection was removed; use collect-jma or collect-noaa-gfs")
     args.output.mkdir(parents=True, exist_ok=True)
     args.ledger = ROOT / "data/public_api_usage"
     args.force_first_poll = True
@@ -634,7 +695,11 @@ def main():
     if not key:
         parser.error("DATA_GO_KR_API_KEY is missing")
     LIMITS["iwest"] = args.iwest_daily_limit - 10
-    lock = Singleton(args.output / "collector.lock")
+    # Keep the existing storage paths while isolating process locks/status by provider.
+    locks = [Singleton(args.output / f"{source}_collector.lock") for source in sorted(args.sources)]
+    status_path = args.output / (
+        f"{args.sources[0]}_collector_status.json" if len(args.sources) == 1 else "collector_status.json"
+    )
     ledger = UsageLedger(args.ledger)
     ledger.seed(args.history_output)
     ledger.seed(args.output / "live")
@@ -653,7 +718,8 @@ def main():
         "collection_target_end_kst": str(datetime.now(KST).date()),
         "output": str(args.output),
         "cycles_completed": 0,
-        "policy": "skip_errors_and_gaps",
+        "policy": "latest_generation_first",
+        "recover_missing": args.recover_missing,
         "database": "PostgreSQL",
         "service_database_auto_ingest": True,
         "resource_count_limit": None,
@@ -667,7 +733,7 @@ def main():
                 next_run_at_utc=None,
                 collection_target_end_kst=str(datetime.now(KST).date()),
             )
-            dump(args.output / "collector_status.json", status)
+            dump(status_path, status)
             try:
                 results = run_cycle(args, key)
             except Exception as exc:
@@ -682,15 +748,16 @@ def main():
                 args.interval_minutes,
             )
             status["next_run_at_utc"] = next_run.isoformat()
-            dump(args.output / "collector_status.json", status)
+            dump(status_path, status)
             if args.once:
                 break
             while datetime.now(timezone.utc) < next_run and not stop_requested(args.output / "STOP"):
                 time.sleep(min(5, max(0, (next_run - datetime.now(timezone.utc)).total_seconds())))
         status.update(state="one_cycle_complete" if args.once else "stopped", updated_at_utc=now())
-        dump(args.output / "collector_status.json", status)
+        dump(status_path, status)
     finally:
-        lock.close()
+        for lock in locks:
+            lock.close()
     return 0
 
 

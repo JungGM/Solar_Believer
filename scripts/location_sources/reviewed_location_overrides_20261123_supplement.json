@@ -1,0 +1,1038 @@
+[
+  {
+    "source": "iwest",
+    "resource": "경기도선부태양광|qcap=0.08",
+    "latitude": 37.34171981,
+    "longitude": 126.7994734,
+    "status": "provider_coordinates",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15083004/fileData.do",
+      "coordinate_source": "https://www.data.go.kr/data/15107742/standard.do",
+      "accuracy": "official_permit_point_not_surveyed_unit",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Official permit name, municipality, capacity and facility type match.",
+      "weather_join_eligible": true,
+      "permit_record": {
+        "SOLAR_GEN_FCLT_NM": "안산 선부 태양광발전소구:안산 선부1배수지 태양광발전소",
+        "LCTN_ROAD_NM_ADDR": "",
+        "LCTN_LOTNO_ADDR": "경기도 안산시 단원구 선부동 1145-16 배수지상부",
+        "LATITUDE": "37.341719810",
+        "LONGITUDE": "126.799473400",
+        "INSTL_DTL_PSTN_SE_NM": "기타",
+        "OPRTNG_STTS_SE_NM": "정상가동",
+        "CAPA": "80.5",
+        "SPLY_VOLT": "380",
+        "FREQ": "60",
+        "INSTL_YR": "2012",
+        "DETLS_USG": "발전사업용",
+        "PRMSN_YMD": "2012-08-13",
+        "PRMSN_INST": "경기도 안산시",
+        "INSTL_AREA": "",
+        "CRTR_YMD": "2026-06-08"
+      },
+      "evidence_file": "national_search_선부.json"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "경기도안산공단태양광|qcap=0.21",
+    "latitude": 37.32240837,
+    "longitude": 126.77119007,
+    "status": "provider_coordinates",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15083004/fileData.do",
+      "coordinate_source": "https://www.data.go.kr/data/15107742/standard.do",
+      "accuracy": "official_permit_point_not_surveyed_unit",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Official permit name, municipality, capacity and facility type match.",
+      "weather_join_eligible": true,
+      "permit_record": {
+        "SOLAR_GEN_FCLT_NM": "안산 공단 태양광발전소구:안산 공단배수지 태양광발전소",
+        "LCTN_ROAD_NM_ADDR": "",
+        "LCTN_LOTNO_ADDR": "경기도 안산시 단원구 신길동 산11-12외 2필지 배수지상부",
+        "LATITUDE": "37.322408370",
+        "LONGITUDE": "126.771190070",
+        "INSTL_DTL_PSTN_SE_NM": "기타",
+        "OPRTNG_STTS_SE_NM": "정상가동",
+        "CAPA": "210",
+        "SPLY_VOLT": "380",
+        "FREQ": "60",
+        "INSTL_YR": "2012",
+        "DETLS_USG": "발전사업용",
+        "PRMSN_YMD": "2012-08-13",
+        "PRMSN_INST": "경기도 안산시",
+        "INSTL_AREA": "",
+        "CRTR_YMD": "2026-06-08"
+      },
+      "evidence_file": "national_search_공단.json"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "경기도안산목내태양광|qcap=0.18",
+    "latitude": 37.3196443,
+    "longitude": 126.77924542,
+    "status": "provider_coordinates",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15083004/fileData.do",
+      "coordinate_source": "https://www.data.go.kr/data/15107742/standard.do",
+      "accuracy": "official_permit_point_not_surveyed_unit",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Official permit name, municipality, capacity and facility type match.",
+      "weather_join_eligible": true,
+      "permit_record": {
+        "SOLAR_GEN_FCLT_NM": "안산 목내 태양광발전소구:안산 목내배수지 태양광발전소",
+        "LCTN_ROAD_NM_ADDR": "",
+        "LCTN_LOTNO_ADDR": "경기도 안산시 단원구 목내동 471-1 배수지상부",
+        "LATITUDE": "37.319644300",
+        "LONGITUDE": "126.779245420",
+        "INSTL_DTL_PSTN_SE_NM": "기타",
+        "OPRTNG_STTS_SE_NM": "정상가동",
+        "CAPA": "180",
+        "SPLY_VOLT": "380",
+        "FREQ": "60",
+        "INSTL_YR": "2012",
+        "DETLS_USG": "발전사업용",
+        "PRMSN_YMD": "2012-08-13",
+        "PRMSN_INST": "경기도 안산시",
+        "INSTL_AREA": "",
+        "CRTR_YMD": "2026-06-08"
+      },
+      "evidence_file": "national_search_목내.json"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "경기도안산성곡태양광|qcap=0.17",
+    "latitude": 37.31919708,
+    "longitude": 126.76133657,
+    "status": "provider_coordinates",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15083004/fileData.do",
+      "coordinate_source": "https://www.data.go.kr/data/15107742/standard.do",
+      "accuracy": "official_permit_point_not_surveyed_unit",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Official permit name, municipality, capacity and facility type match.",
+      "weather_join_eligible": true,
+      "permit_record": {
+        "SOLAR_GEN_FCLT_NM": "안산 성곡 태양광발전소구:안산 성곡배수지 태양광발전소",
+        "LCTN_ROAD_NM_ADDR": "",
+        "LCTN_LOTNO_ADDR": "경기도 안산시 단원구 성곡동 639-1 배수지상부",
+        "LATITUDE": "37.319197080",
+        "LONGITUDE": "126.761336570",
+        "INSTL_DTL_PSTN_SE_NM": "기타",
+        "OPRTNG_STTS_SE_NM": "정상가동",
+        "CAPA": "170",
+        "SPLY_VOLT": "380",
+        "FREQ": "60",
+        "INSTL_YR": "2012",
+        "DETLS_USG": "발전사업용",
+        "PRMSN_YMD": "2012-08-13",
+        "PRMSN_INST": "경기도 안산시",
+        "INSTL_AREA": "",
+        "CRTR_YMD": "2026-06-08"
+      },
+      "evidence_file": "national_search_성곡.json"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "경기도안산와동태양광|qcap=0.21",
+    "latitude": 37.33467364,
+    "longitude": 126.82736793,
+    "status": "provider_coordinates",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15083004/fileData.do",
+      "coordinate_source": "https://www.data.go.kr/data/15107742/standard.do",
+      "accuracy": "official_permit_point_not_surveyed_unit",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Official permit name, municipality, capacity and facility type match.",
+      "weather_join_eligible": true,
+      "permit_record": {
+        "SOLAR_GEN_FCLT_NM": "안산 와동 태양광발전소구:안산 와동배수지 태양광발전소",
+        "LCTN_ROAD_NM_ADDR": "",
+        "LCTN_LOTNO_ADDR": "경기도 안산시 단원구 와동 884 배수지상부",
+        "LATITUDE": "37.334673640",
+        "LONGITUDE": "126.827367930",
+        "INSTL_DTL_PSTN_SE_NM": "기타",
+        "OPRTNG_STTS_SE_NM": "정상가동",
+        "CAPA": "210",
+        "SPLY_VOLT": "380",
+        "FREQ": "60",
+        "INSTL_YR": "2012",
+        "DETLS_USG": "발전사업용",
+        "PRMSN_YMD": "2012-08-13",
+        "PRMSN_INST": "경기도 안산시",
+        "INSTL_AREA": "",
+        "CRTR_YMD": "2026-06-08"
+      },
+      "evidence_file": "national_search_와동.json"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "경기도안산초지태양광|qcap=0.16",
+    "latitude": 37.30871304,
+    "longitude": 126.79672645,
+    "status": "provider_coordinates",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15083004/fileData.do",
+      "coordinate_source": "https://www.data.go.kr/data/15107742/standard.do",
+      "accuracy": "official_permit_point_not_surveyed_unit",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Official permit name, municipality, capacity and facility type match.",
+      "weather_join_eligible": true,
+      "permit_record": {
+        "SOLAR_GEN_FCLT_NM": "안산 초지 태양광발전소구:안산 초지배수지 태양광발전소",
+        "LCTN_ROAD_NM_ADDR": "",
+        "LCTN_LOTNO_ADDR": "경기도 안산시 단원구 초지동 636-1 배수지상부",
+        "LATITUDE": "37.308713040",
+        "LONGITUDE": "126.796726450",
+        "INSTL_DTL_PSTN_SE_NM": "기타",
+        "OPRTNG_STTS_SE_NM": "정상가동",
+        "CAPA": "160",
+        "SPLY_VOLT": "380",
+        "FREQ": "60",
+        "INSTL_YR": "2012",
+        "DETLS_USG": "발전사업용",
+        "PRMSN_YMD": "2012-08-13",
+        "PRMSN_INST": "경기도 안산시",
+        "INSTL_AREA": "",
+        "CRTR_YMD": "2026-06-08"
+      },
+      "evidence_file": "national_search_초지.json"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "경기도안산연성정수장태양광|qcap=1.49",
+    "latitude": 37.38191372,
+    "longitude": 126.8142966,
+    "status": "provider_coordinates",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15083004/fileData.do",
+      "coordinate_source": "https://www.data.go.kr/data/15107742/standard.do",
+      "accuracy": "official_permit_point_not_surveyed_unit",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Official permit name, municipality, capacity and facility type match.",
+      "weather_join_eligible": true,
+      "permit_record": {
+        "SOLAR_GEN_FCLT_NM": "안산 연성정수장 태양광발전소",
+        "LCTN_ROAD_NM_ADDR": "경기도 시흥시 시흥대로412번길 87",
+        "LCTN_LOTNO_ADDR": "경기도 시흥시 광석동 146-1(여과지동 옥상, 송수펌프동 옥상, 침전지 상부)",
+        "LATITUDE": "37.38191372",
+        "LONGITUDE": "126.8142966",
+        "INSTL_DTL_PSTN_SE_NM": "",
+        "OPRTNG_STTS_SE_NM": "정상가동",
+        "CAPA": "1490",
+        "SPLY_VOLT": "22900",
+        "FREQ": "60",
+        "INSTL_YR": "2013",
+        "DETLS_USG": "발전사업용",
+        "PRMSN_YMD": "",
+        "PRMSN_INST": "경기도",
+        "INSTL_AREA": "",
+        "CRTR_YMD": "2026-05-12"
+      },
+      "evidence_file": "national_search_연성.json"
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "9978:1",
+    "latitude": 36.73574892652,
+    "longitude": 128.391311722059,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Exact official inventory address geocoded; host site point, not a surveyed array coordinate.",
+      "weather_join_eligible": true,
+      "geocode_query": "경북 예천군 용문면 선리 산42-6",
+      "geocode_result": {
+        "address": "경북 예천군 용문면 선리 산42-6",
+        "location": {
+          "x": 128.391311722059,
+          "y": 36.73574892652
+        },
+        "score": 100,
+        "attributes": {
+          "Score": 100,
+          "Match_addr": "경북 예천군 용문면 선리 산42-6",
+          "LongLabel": "경북 예천군 용문면 선리 산42-6",
+          "Addr_type": "PointAddress",
+          "PlaceName": ""
+        },
+        "extent": {
+          "xmin": 128.389461722059,
+          "ymin": 36.73389892652,
+          "xmax": 128.393161722058,
+          "ymax": 36.73759892652
+        }
+      },
+      "evidence_file": "arcgis_address_0.json",
+      "attribution": "Esri World Geocoding Service"
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "85S5:1",
+    "latitude": 36.133248200863,
+    "longitude": 128.448172151916,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Exact official inventory address geocoded; host site point, not a surveyed array coordinate.",
+      "weather_join_eligible": true,
+      "geocode_query": "경상북도 구미시 첨단기업로 8",
+      "geocode_result": {
+        "address": "경상북도 구미시 금전동 첨단기업로 8",
+        "location": {
+          "x": 128.448172151916,
+          "y": 36.133248200863
+        },
+        "score": 100,
+        "attributes": {
+          "Score": 100,
+          "Match_addr": "경상북도 구미시 금전동 첨단기업로 8",
+          "LongLabel": "경상북도 구미시 금전동 첨단기업로 8",
+          "Addr_type": "StreetAddress",
+          "PlaceName": ""
+        },
+        "extent": {
+          "xmin": 128.448162151916,
+          "ymin": 36.133238200863,
+          "xmax": 128.448182151916,
+          "ymax": 36.133258200863
+        }
+      },
+      "evidence_file": "arcgis_address_1.json",
+      "attribution": "Esri World Geocoding Service"
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "85G1:1",
+    "latitude": 34.9161256,
+    "longitude": 127.6867421,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://www.data.go.kr/data/15138606/fileData.do",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Official host parcel matches. Coordinate from another permitted array on that property; no unit-level identity claim.",
+      "weather_join_eligible": true,
+      "parcel_coordinate_record": {
+        "태양광발전시설명": "SOLVIC 7호",
+        "주소": "전라남도 광양시 도이동 775(건물)",
+        "위도": "34.9161256",
+        "경도": "127.6867421",
+        "가동상태구분명": "",
+        "설비용량": "997.65",
+        "공급전압": "380",
+        "주파수": "60",
+        "허가일자": "2022-06-07",
+        "허가기관": "전라남도 광양시",
+        "데이터기준일자": "2024-09-30"
+      }
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "C003:1",
+    "latitude": 35.27342945026819,
+    "longitude": 126.72924782249653,
+    "status": "site_candidate",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://www.topsun.kr/menu.es?mid=a10104000000",
+      "accuracy": "candidate_host_site_exact_resource_identity_unverified",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Official inventory identifies Topsun rooftop project in Jangseong. Hourly dataset 15167614 lists units 1/3 with the same module/inverter metadata. Shared host factory point only; exact unit locations unconfirmed.",
+      "weather_join_eligible": false,
+      "raw_map_xy": [
+        438415,
+        493659
+      ],
+      "map_data_url": "https://t1.kakaocdn.net/roughmap/2nodm.json"
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "C004:3",
+    "latitude": 35.27342945026819,
+    "longitude": 126.72924782249653,
+    "status": "site_candidate",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15043277/fileData.do",
+      "coordinate_source": "https://www.topsun.kr/menu.es?mid=a10104000000",
+      "accuracy": "candidate_host_site_exact_resource_identity_unverified",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Official inventory identifies Topsun rooftop project in Jangseong. Hourly dataset 15167614 lists units 1/3 with the same module/inverter metadata. Shared host factory point only; exact unit locations unconfirmed.",
+      "weather_join_eligible": false,
+      "raw_map_xy": [
+        438415,
+        493659
+      ],
+      "map_data_url": "https://t1.kakaocdn.net/roughmap/2nodm.json"
+    }
+  },
+  {
+    "source": "kospo",
+    "resource": "997J:1",
+    "latitude": 35.066893941288,
+    "longitude": 127.753206401948,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.kospo.co.kr/kospo/194/subview.do",
+      "coordinate_source": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Provider identifies Hadong public-health-centre solar. Official HIRA/municipal address: Guncheong-ro 31; host site point.",
+      "weather_join_eligible": true,
+      "official_address_source": "https://www.hadong.go.kr/health.web",
+      "geocode_query": "경남 하동군 하동읍 군청로 31",
+      "geocode_result": {
+        "address": "경남 하동군 하동읍 읍내리 군청로 31",
+        "location": {
+          "x": 127.753206401948,
+          "y": 35.066893941288
+        },
+        "score": 100,
+        "attributes": {
+          "Score": 100,
+          "Match_addr": "경남 하동군 하동읍 읍내리 군청로 31",
+          "LongLabel": "경남 하동군 하동읍 읍내리 군청로 31",
+          "Addr_type": "PointAddress",
+          "PlaceName": ""
+        },
+        "extent": {
+          "xmin": 127.752246401948,
+          "ymin": 35.065933941288,
+          "xmax": 127.754166401948,
+          "ymax": 35.067853941288
+        }
+      },
+      "evidence_file": "arcgis_경남_하동군_하동읍_군청로_31.json",
+      "attribution": "Esri World Geocoding Service"
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "881E:001",
+    "latitude": 33.412414381007,
+    "longitude": 126.804083439896,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://record.council.jeju.kr/CLRecords/Files/FileAppendix/a11/A034906.pdf",
+      "coordinate_source": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Council environmental assessment inventory: projects at Seongeup-ri 325, 15,354m2 (2018) and 14,505m2 (2021). Operator inventory and permit commissioning date 2021-11 agree. Shared parcel point; unit positions unconfirmed.",
+      "weather_join_eligible": true,
+      "operator_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "official_permit_source": "https://www.data.go.kr/data/3082724/fileData.do",
+      "evidence_pages": [
+        180,
+        210
+      ],
+      "geocode_query": "제주특별자치도 서귀포시 표선면 성읍리 325",
+      "geocode_result": {
+        "address": "제주특별자치도 서귀포시 표선면 성읍리 325",
+        "location": {
+          "x": 126.804083439896,
+          "y": 33.412414381007
+        },
+        "score": 100,
+        "attributes": {
+          "Score": 100,
+          "Match_addr": "제주특별자치도 서귀포시 표선면 성읍리 325",
+          "LongLabel": "제주특별자치도 서귀포시 표선면 성읍리 325",
+          "Addr_type": "PointAddress",
+          "PlaceName": ""
+        },
+        "extent": {
+          "xmin": 126.801393439896,
+          "ymin": 33.409724381007,
+          "xmax": 126.806773439896,
+          "ymax": 33.415104381007
+        }
+      },
+      "evidence_file": "arcgis_제주특별자치도_서귀포시_표선면_성읍리_325.json",
+      "attribution": "Esri World Geocoding Service"
+    }
+  },
+  {
+    "source": "komipo",
+    "resource": "881E:002",
+    "latitude": 33.412414381007,
+    "longitude": 126.804083439896,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://record.council.jeju.kr/CLRecords/Files/FileAppendix/a11/A034906.pdf",
+      "coordinate_source": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Council environmental assessment inventory: projects at Seongeup-ri 325, 15,354m2 (2018) and 14,505m2 (2021). Operator inventory and permit commissioning date 2021-11 agree. Shared parcel point; unit positions unconfirmed.",
+      "weather_join_eligible": true,
+      "operator_source": "https://www.komipo.co.kr/kor/content/40/main.do?mnCd=FN021303",
+      "official_permit_source": "https://www.data.go.kr/data/3082724/fileData.do",
+      "evidence_pages": [
+        180,
+        210
+      ],
+      "geocode_query": "제주특별자치도 서귀포시 표선면 성읍리 325",
+      "geocode_result": {
+        "address": "제주특별자치도 서귀포시 표선면 성읍리 325",
+        "location": {
+          "x": 126.804083439896,
+          "y": 33.412414381007
+        },
+        "score": 100,
+        "attributes": {
+          "Score": 100,
+          "Match_addr": "제주특별자치도 서귀포시 표선면 성읍리 325",
+          "LongLabel": "제주특별자치도 서귀포시 표선면 성읍리 325",
+          "Addr_type": "PointAddress",
+          "PlaceName": ""
+        },
+        "extent": {
+          "xmin": 126.801393439896,
+          "ymin": 33.409724381007,
+          "xmax": 126.806773439896,
+          "ymax": 33.415104381007
+        }
+      },
+      "evidence_file": "arcgis_제주특별자치도_서귀포시_표선면_성읍리_325.json",
+      "attribution": "Esri World Geocoding Service"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "만도평택공장태양광|qcap=3.555",
+    "latitude": 36.951747302409,
+    "longitude": 126.856620035533,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://kind.krx.co.kr/external/2025/03/26/002602/20250326005498/11011.htm",
+      "coordinate_source": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Factory host address agrees with the provider plant name; not a rooftop array centroid.",
+      "weather_join_eligible": true,
+      "operator_source": "https://www.iwest.co.kr/iwest/686/subview.do",
+      "geocode_query": "경기도 평택시 포승읍 하만호길 32",
+      "geocode_result": {
+        "address": "경기도 평택시 포승읍 만호리 하만호길 32",
+        "location": {
+          "x": 126.856620035533,
+          "y": 36.951747302409
+        },
+        "score": 100,
+        "attributes": {
+          "Score": 100,
+          "Match_addr": "경기도 평택시 포승읍 만호리 하만호길 32",
+          "LongLabel": "경기도 평택시 포승읍 만호리 하만호길 32",
+          "Addr_type": "PointAddress",
+          "PlaceName": ""
+        },
+        "extent": {
+          "xmin": 126.856360035533,
+          "ymin": 36.951487302409,
+          "xmax": 126.856880035533,
+          "ymax": 36.952007302409
+        }
+      },
+      "evidence_file": "arcgis_address_4.json",
+      "attribution": "Esri World Geocoding Service"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "세종시폐기물매립장태양광|qcap=1.628",
+    "latitude": 36.530691406937,
+    "longitude": 127.236347825842,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.sjfmc.or.kr/download/viewer/1673259510984/index.html",
+      "coordinate_source": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Municipal recycling centre within landfill parcel; site representative, not exact panel point.",
+      "weather_join_eligible": true,
+      "operator_source": "https://www.iwest.co.kr/iwest/686/subview.do",
+      "geocode_query": "세종특별자치시 정안세종로 1482-56",
+      "geocode_result": {
+        "address": "세종특별자치시 고운동 정안세종로 1482-56",
+        "location": {
+          "x": 127.236347825842,
+          "y": 36.530691406937
+        },
+        "score": 100,
+        "attributes": {
+          "Loc_name": "World",
+          "Status": "M",
+          "Score": 100,
+          "Match_addr": "세종특별자치시 고운동 정안세종로 1482-56",
+          "LongLabel": "세종특별자치시 고운동 정안세종로 1482-56",
+          "ShortLabel": "정안세종로 1482-56",
+          "Addr_type": "PointAddress",
+          "Type": "",
+          "PlaceName": "",
+          "Place_addr": "세종특별자치시 고운동 정안세종로 1482-56",
+          "Phone": "",
+          "URL": "",
+          "Rank": 20,
+          "AddBldg": "",
+          "AddNum": "1482-56",
+          "AddNumFrom": "",
+          "AddNumTo": "",
+          "AddRange": "",
+          "Side": "",
+          "StPreDir": "",
+          "StPreType": "",
+          "StName": "정안세종로",
+          "StType": "",
+          "StDir": "",
+          "BldgComp": "",
+          "BldgType": "",
+          "BldgName": "",
+          "LevelType": "",
+          "LevelName": "",
+          "UnitType": "",
+          "UnitName": "",
+          "RoomType": "",
+          "RoomName": "",
+          "WingType": "",
+          "WingName": "",
+          "SubAddr": "",
+          "StAddr": "정안세종로 1482-56",
+          "Block": "",
+          "Sector": "",
+          "Nbrhd": "고운동",
+          "District": "",
+          "City": "세종특별자치시",
+          "MetroArea": "",
+          "Subregion": "",
+          "Region": "세종특별자치시",
+          "RegionAbbr": "",
+          "Territory": "",
+          "Zone": "",
+          "Postal": "30062",
+          "PostalExt": "",
+          "Country": "KOR",
+          "CntryName": "대한민국",
+          "LangCode": "KOR",
+          "Distance": 0,
+          "X": 127.236347825842,
+          "Y": 36.530691406937,
+          "DisplayX": 127.236347825842,
+          "DisplayY": 36.530691406937,
+          "Xmin": 127.235367825842,
+          "Xmax": 127.237327825842,
+          "Ymin": 36.529711406937,
+          "Ymax": 36.531671406937,
+          "ExInfo": "",
+          "MatchID": "AQEksAQAQu4BAJUBBAAAAAAMD+ygleyViOyEuOyiheuhnBUHMTQ4Mi01NmYDS09S",
+          "PotentialID": "",
+          "MatchNarrative": "",
+          "StrucType": "",
+          "StrucDet": ""
+        },
+        "extent": {
+          "xmin": 127.235367825842,
+          "ymin": 36.529711406937,
+          "xmax": 127.237327825842,
+          "ymax": 36.531671406937
+        }
+      },
+      "evidence_file": "arcgis_세종특별자치시_정안세종로_1482-56.json",
+      "attribution": "Esri World Geocoding Service"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "세종시자전거도로태양광|qcap=0.55",
+    "latitude": 36.443951407654,
+    "longitude": 127.285805832262,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15107742/standard.do",
+      "coordinate_source": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Permit aggregate is 1875.5kW at Gamseong-ri 74 and 4 other parcels. Three feed capacity identities total approx1876kW; common facility proxy only, segment boundaries unknown.",
+      "weather_join_eligible": true,
+      "operator_source": "https://www.iwest.co.kr/iwest/686/subview.do",
+      "geocode_query": "세종특별자치시 금남면 감성리 74",
+      "geocode_result": {
+        "address": "세종특별자치시 금남면 감성리 74",
+        "location": {
+          "x": 127.285805832262,
+          "y": 36.443951407654
+        },
+        "score": 100,
+        "attributes": {
+          "Score": 100,
+          "Match_addr": "세종특별자치시 금남면 감성리 74",
+          "LongLabel": "세종특별자치시 금남면 감성리 74",
+          "Addr_type": "PointAddress",
+          "PlaceName": ""
+        },
+        "extent": {
+          "xmin": 127.282395832262,
+          "ymin": 36.440541407654,
+          "xmax": 127.289215832262,
+          "ymax": 36.447361407654
+        }
+      },
+      "evidence_file": "arcgis_세종특별자치시_금남면_감성리_74.json",
+      "attribution": "Esri World Geocoding Service"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "세종시자전거도로태양광|qcap=0.638",
+    "latitude": 36.443951407654,
+    "longitude": 127.285805832262,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15107742/standard.do",
+      "coordinate_source": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Permit aggregate is 1875.5kW at Gamseong-ri 74 and 4 other parcels. Three feed capacity identities total approx1876kW; common facility proxy only, segment boundaries unknown.",
+      "weather_join_eligible": true,
+      "operator_source": "https://www.iwest.co.kr/iwest/686/subview.do",
+      "geocode_query": "세종특별자치시 금남면 감성리 74",
+      "geocode_result": {
+        "address": "세종특별자치시 금남면 감성리 74",
+        "location": {
+          "x": 127.285805832262,
+          "y": 36.443951407654
+        },
+        "score": 100,
+        "attributes": {
+          "Score": 100,
+          "Match_addr": "세종특별자치시 금남면 감성리 74",
+          "LongLabel": "세종특별자치시 금남면 감성리 74",
+          "Addr_type": "PointAddress",
+          "PlaceName": ""
+        },
+        "extent": {
+          "xmin": 127.282395832262,
+          "ymin": 36.440541407654,
+          "xmax": 127.289215832262,
+          "ymax": 36.447361407654
+        }
+      },
+      "evidence_file": "arcgis_세종특별자치시_금남면_감성리_74.json",
+      "attribution": "Esri World Geocoding Service"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "세종시자전거도로태양광|qcap=0.688",
+    "latitude": 36.443951407654,
+    "longitude": 127.285805832262,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15107742/standard.do",
+      "coordinate_source": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Permit aggregate is 1875.5kW at Gamseong-ri 74 and 4 other parcels. Three feed capacity identities total approx1876kW; common facility proxy only, segment boundaries unknown.",
+      "weather_join_eligible": true,
+      "operator_source": "https://www.iwest.co.kr/iwest/686/subview.do",
+      "geocode_query": "세종특별자치시 금남면 감성리 74",
+      "geocode_result": {
+        "address": "세종특별자치시 금남면 감성리 74",
+        "location": {
+          "x": 127.285805832262,
+          "y": 36.443951407654
+        },
+        "score": 100,
+        "attributes": {
+          "Score": 100,
+          "Match_addr": "세종특별자치시 금남면 감성리 74",
+          "LongLabel": "세종특별자치시 금남면 감성리 74",
+          "Addr_type": "PointAddress",
+          "PlaceName": ""
+        },
+        "extent": {
+          "xmin": 127.282395832262,
+          "ymin": 36.440541407654,
+          "xmax": 127.289215832262,
+          "ymax": 36.447361407654
+        }
+      },
+      "evidence_file": "arcgis_세종특별자치시_금남면_감성리_74.json",
+      "attribution": "Esri World Geocoding Service"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "이원호수상태양광|qcap=43.024",
+    "latitude": 36.898051824839,
+    "longitude": 126.253265415436,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.kpx.or.kr/boardDownload.es?bid=0040&list_no=72316OOO202404221533487301&seq=1",
+      "coordinate_source": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "KPX project parcel point; floating installation spans the parcel, not surveyed module coordinate.",
+      "weather_join_eligible": true,
+      "operator_source": "https://www.iwest.co.kr/iwest/686/subview.do",
+      "geocode_query": "충남 태안군 이원면 포지리 1249",
+      "geocode_result": {
+        "address": "충남 태안군 이원면 포지리 1249",
+        "location": {
+          "x": 126.253265415436,
+          "y": 36.898051824839
+        },
+        "score": 100,
+        "attributes": {
+          "Score": 100,
+          "Match_addr": "충남 태안군 이원면 포지리 1249",
+          "LongLabel": "충남 태안군 이원면 포지리 1249",
+          "Addr_type": "PointAddress",
+          "PlaceName": ""
+        },
+        "extent": {
+          "xmin": 126.228105415436,
+          "ymin": 36.872891824839,
+          "xmax": 126.278425415436,
+          "ymax": 36.923211824839
+        }
+      },
+      "evidence_file": "arcgis_충남_태안군_이원면_포지리_1249.json",
+      "attribution": "Esri World Geocoding Service"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "새빛태양광|qcap=0.128",
+    "latitude": 36.747432251808505,
+    "longitude": 126.309909185539,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.data.go.kr/data/15107742/standard.do",
+      "coordinate_source": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "128.64kW Saebit permit matches128kW feed. Representative midpoint of two adjacent roof-property geocodes.",
+      "weather_join_eligible": true,
+      "permit_record": {
+        "SOLAR_GEN_FCLT_NM": "새빛태양광발전소",
+        "LCTN_ROAD_NM_ADDR": "",
+        "LCTN_LOTNO_ADDR": "충청남도 태안군 태안읍 동문리932, 평천리1499(옥상)",
+        "LATITUDE": "",
+        "LONGITUDE": "",
+        "INSTL_DTL_PSTN_SE_NM": "옥상",
+        "OPRTNG_STTS_SE_NM": "정상가동",
+        "CAPA": "128.64",
+        "SPLY_VOLT": "380",
+        "FREQ": "60",
+        "INSTL_YR": "2017",
+        "DETLS_USG": "발전사업용",
+        "PRMSN_YMD": "2017-07-13",
+        "PRMSN_INST": "충청남도 태안군",
+        "INSTL_AREA": "",
+        "CRTR_YMD": "2026-01-13"
+      },
+      "component_geocodes": [
+        {
+          "geocode_query": "충청남도 태안군 태안읍 평천리 1499",
+          "geocode_result": {
+            "address": "충청남도 태안군 태안읍 평천리 1499",
+            "location": {
+              "x": 126.310499397251,
+              "y": 36.747306690899
+            },
+            "score": 100,
+            "attributes": {
+              "Score": 100,
+              "Match_addr": "충청남도 태안군 태안읍 평천리 1499",
+              "LongLabel": "충청남도 태안군 태안읍 평천리 1499",
+              "Addr_type": "PointAddress",
+              "PlaceName": ""
+            },
+            "extent": {
+              "xmin": 126.307919397251,
+              "ymin": 36.744726690899,
+              "xmax": 126.313079397251,
+              "ymax": 36.749886690899
+            }
+          },
+          "evidence_file": "arcgis_충청남도_태안군_태안읍_평천리_1499.json",
+          "attribution": "Esri World Geocoding Service"
+        },
+        {
+          "geocode_query": "충청남도 태안군 태안읍 동문리 932",
+          "geocode_result": {
+            "address": "충청남도 태안군 태안읍 동문리 932",
+            "location": {
+              "x": 126.309318973827,
+              "y": 36.747557812718
+            },
+            "score": 100,
+            "attributes": {
+              "Score": 100,
+              "Match_addr": "충청남도 태안군 태안읍 동문리 932",
+              "LongLabel": "충청남도 태안군 태안읍 동문리 932",
+              "Addr_type": "PointAddress",
+              "PlaceName": ""
+            },
+            "extent": {
+              "xmin": 126.307318973827,
+              "ymin": 36.745557812718,
+              "xmax": 126.311318973827,
+              "ymax": 36.749557812718
+            }
+          },
+          "evidence_file": "arcgis_충청남도_태안군_태안읍_동문리_932.json",
+          "attribution": "Esri World Geocoding Service"
+        }
+      ]
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "삼랑진태양광|qcap=2",
+    "latitude": 35.413328225451,
+    "longitude": 128.879098253734,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://educenter.kcen.kr/board/view/experience/309",
+      "coordinate_source": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Climate education centre lists Samrangjin solar host site at286 (village spelling typo in source). Official permit150... national lists Antae-ri399-1 nearby; shared facility proxy, individual phase location not established.",
+      "weather_join_eligible": true,
+      "official_permit_source": "https://www.data.go.kr/data/15107742/standard.do",
+      "permit_evidence_file": "national_search_삼랑진.json",
+      "geocode_query": "경남 밀양시 삼랑진읍 안태리 286",
+      "geocode_result": {
+        "address": "경남 밀양시 삼랑진읍 안태리 286",
+        "location": {
+          "x": 128.879098253734,
+          "y": 35.413328225451
+        },
+        "score": 100,
+        "attributes": {
+          "Score": 100,
+          "Match_addr": "경남 밀양시 삼랑진읍 안태리 286",
+          "LongLabel": "경남 밀양시 삼랑진읍 안태리 286",
+          "Addr_type": "PointAddress",
+          "PlaceName": ""
+        },
+        "extent": {
+          "xmin": 128.877068253734,
+          "ymin": 35.411298225451,
+          "xmax": 128.881128253734,
+          "ymax": 35.415358225451
+        }
+      },
+      "evidence_file": "arcgis_경남_밀양시_삼랑진읍_안태리_286.json",
+      "attribution": "Esri World Geocoding Service"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "삼랑진태양광|qcap=1",
+    "latitude": 35.413328225451,
+    "longitude": 128.879098253734,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://educenter.kcen.kr/board/view/experience/309",
+      "coordinate_source": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Climate education centre lists Samrangjin solar host site at286 (village spelling typo in source). Official permit150... national lists Antae-ri399-1 nearby; shared facility proxy, individual phase location not established.",
+      "weather_join_eligible": true,
+      "official_permit_source": "https://www.data.go.kr/data/15107742/standard.do",
+      "permit_evidence_file": "national_search_삼랑진.json",
+      "geocode_query": "경남 밀양시 삼랑진읍 안태리 286",
+      "geocode_result": {
+        "address": "경남 밀양시 삼랑진읍 안태리 286",
+        "location": {
+          "x": 128.879098253734,
+          "y": 35.413328225451
+        },
+        "score": 100,
+        "attributes": {
+          "Score": 100,
+          "Match_addr": "경남 밀양시 삼랑진읍 안태리 286",
+          "LongLabel": "경남 밀양시 삼랑진읍 안태리 286",
+          "Addr_type": "PointAddress",
+          "PlaceName": ""
+        },
+        "extent": {
+          "xmin": 128.877068253734,
+          "ymin": 35.411298225451,
+          "xmax": 128.881128253734,
+          "ymax": 35.415358225451
+        }
+      },
+      "evidence_file": "arcgis_경남_밀양시_삼랑진읍_안태리_286.json",
+      "attribution": "Esri World Geocoding Service"
+    }
+  },
+  {
+    "source": "iwest",
+    "resource": "아산폐기물매립장태양광|qcap=1.045",
+    "latitude": 36.8991715,
+    "longitude": 126.9457866,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://clik.nanet.go.kr/clikr-collection/policyinfo/89/537/2020/CLIKC1360570489567735_attach_3.pdf",
+      "coordinate_source": "https://www.data.go.kr/data/15107742/standard.do",
+      "accuracy": "site_representative_not_unit_location",
+      "reviewed_at": "2026-11-23",
+      "review_note": "Provincial energy plan p324(PDF336) identifies Guseong-ri landfill1MW project and93kW resident share. Permit community-array point represents the shared site, not a separate 1.045MW measured point.",
+      "weather_join_eligible": true,
+      "parcel_coordinate_record": {
+        "SOLAR_GEN_FCLT_NM": "아산시주민",
+        "LCTN_ROAD_NM_ADDR": "",
+        "LCTN_LOTNO_ADDR": "충청남도 아산시 영인면 구성리 282-1",
+        "LATITUDE": "36.89917150",
+        "LONGITUDE": "126.94578660",
+        "INSTL_DTL_PSTN_SE_NM": "",
+        "OPRTNG_STTS_SE_NM": "정상가동",
+        "CAPA": "93.075",
+        "SPLY_VOLT": "380",
+        "FREQ": "60",
+        "INSTL_YR": "2018",
+        "DETLS_USG": "",
+        "PRMSN_YMD": "",
+        "PRMSN_INST": "",
+        "INSTL_AREA": "",
+        "CRTR_YMD": "2026-09-23"
+      }
+    }
+  },
+  {
+    "source": "koen",
+    "resource": "K001:1",
+    "latitude": 34.63840409398,
+    "longitude": 127.221096617738,
+    "status": "site_representative",
+    "provenance": {
+      "identity_source": "https://www.konetic.or.kr/user/P/PB/PB001_R01.do?cntnsId=PB000001&cntnsSn=7038&q=foot",
+      "coordinate_source": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+      "geocode_query": "전남 고흥군 두원면 학곡리 1618",
+      "evidence_file": "arcgis_전남_고흥군_두원면_학곡리_1618.json",
+      "accuracy": "joint_project_parcel_representative_not_array_location",
+      "reviewed_at": "2026-11-23",
+      "weather_join_eligible": true,
+      "review_note": "Official environmental project record names KOEN63.243MW and KRC20.077MW jointly at Hakgok-ri1618. Shared project parcel point, not the KRC generator coordinate or exact KOEN array centroid."
+    }
+  }
+]

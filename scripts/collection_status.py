@@ -9,7 +9,7 @@ from pathlib import Path
 from scripts.collect_public_history import KST, ROOT, dump, now
 from scripts.postgres_store import open_store, store_exists
 
-SOURCES = ("koen", "kospo", "komipo", "iwest", "smp")
+SOURCES = ("koen", "kospo", "komipo", "iwest", "ewp", "smp")
 
 
 def combined_source_status(history_output, output, source, start, target_end):
