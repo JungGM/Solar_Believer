@@ -170,3 +170,14 @@ def test_forward_history_warmup_is_frozen_and_does_not_add_evaluation_rows(tmp_p
     path.write_bytes(path.read_bytes()+b"changed")
     with pytest.raises(ValueError,match="history changed"):
         forward.forward_history_context(tmp_path,actual,actual,first)
+
+
+def test_constrained_lad_can_cancel_opposite_errors_without_negative_weights():
+    from scripts.evaluate_solar_wape_blend import simplex_lad
+    y = np.arange(1.,21.)
+    P = np.column_stack([y*.5,y*1.5])
+    weights = simplex_lad(P,y)
+    assert np.allclose(weights,[.5,.5]) and np.isclose(weights.sum(),1.)
+    assert (weights>=0).all() and np.allclose(P@weights,y)
+    assert np.allclose(simplex_lad(P*1000,y*1000),weights)
+    assert np.allclose(simplex_lad([[0.,1.],[0.,1.]],[0.,1.],[.9,.1]),[1.,0.])
