@@ -63,7 +63,9 @@ def bundles_for(family):
                      "Ver4":"scripts.solar_research_models.ResearchHistoryModel",
                      "Ver5":"scripts.solar_history_models.HistoryModel"}[family])
     if family == "Ver5":
-        schema.update(past_generation_required=True,minimum_generation_lag_hours=96,
+        schema.update(past_generation_required=True,current_target_generation_labels_required=False,
+            past_generation_columns=["scope_id","target_start","generation_raw","available_at"],
+            minimum_generation_lag_hours=96,
             historical_release_assumption_hours_after_interval_end=24,
             historical_availability_verified=False,sequential_fixed_lead_evaluation=True,
             live_history_policy="recorded before forecast origin; arrival within 48h of observation start")
