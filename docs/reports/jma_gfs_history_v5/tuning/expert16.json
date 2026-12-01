@@ -1,0 +1,174 @@
+{
+  "spec": {
+    "name": "GFS발전소개별_LightGBM",
+    "family": "local_lightgbm",
+    "topic": "multi_revision",
+    "loss": "regression_l1",
+    "nwp_mode": "jma_gfs",
+    "warm_jma_index": 11
+  },
+  "params": {
+    "iterations": 600,
+    "depth": 5,
+    "leaves": 8,
+    "min_leaf": 27,
+    "learning_rate": 0.024660936183856248,
+    "l2": 1.609293101278373,
+    "feature_fraction": 0.8382476499017001,
+    "half_life": 365
+  },
+  "selection_macro_wape": 40.39751636398471,
+  "completed_trials": 9,
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 41.07186406891068,
+      "params": {
+        "iterations": 500,
+        "depth": 6,
+        "leaves": 33,
+        "min_leaf": 10,
+        "learning_rate": 0.03764969818936528,
+        "l2": 0.10431064661604776,
+        "feature_fraction": 0.838487328795748,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 41.46244704701988,
+      "params": {
+        "iterations": 700,
+        "depth": 6,
+        "leaves": 25,
+        "min_leaf": 27,
+        "learning_rate": 0.10287630032118616,
+        "l2": 0.5871442575542307,
+        "feature_fraction": 0.9767224857647121,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 40.57119396426432,
+      "params": {
+        "iterations": 450,
+        "depth": 5,
+        "leaves": 24,
+        "min_leaf": 23,
+        "learning_rate": 0.03793824887540649,
+        "l2": 2.493699969966044,
+        "feature_fraction": 0.9701214444795634,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "value": 42.81383800363857,
+      "params": {
+        "iterations": 300,
+        "depth": 7,
+        "leaves": 32,
+        "min_leaf": 22,
+        "learning_rate": 0.07930966469407673,
+        "l2": 0.181988399618673,
+        "feature_fraction": 0.7191919648715421,
+        "half_life": 90
+      }
+    },
+    {
+      "number": 4,
+      "state": "COMPLETE",
+      "value": 40.47891165862619,
+      "params": {
+        "iterations": 650,
+        "depth": 6,
+        "leaves": 17,
+        "min_leaf": 40,
+        "learning_rate": 0.040786892361051055,
+        "l2": 2.104356179030945,
+        "feature_fraction": 0.8367710163769275,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 5,
+      "state": "COMPLETE",
+      "value": 40.718614763756875,
+      "params": {
+        "iterations": 750,
+        "depth": 5,
+        "leaves": 33,
+        "min_leaf": 38,
+        "learning_rate": 0.061429536212564334,
+        "l2": 6.8550955748286135,
+        "feature_fraction": 0.9103401801976961,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 6,
+      "state": "COMPLETE",
+      "value": 40.8352802901373,
+      "params": {
+        "iterations": 650,
+        "depth": 3,
+        "leaves": 9,
+        "min_leaf": 38,
+        "learning_rate": 0.02824892576822047,
+        "l2": 2.435602851889277,
+        "feature_fraction": 0.7128911862938896,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 7,
+      "state": "COMPLETE",
+      "value": 40.4493449420951,
+      "params": {
+        "iterations": 500,
+        "depth": 7,
+        "leaves": 9,
+        "min_leaf": 28,
+        "learning_rate": 0.022576427165834835,
+        "l2": 0.14007860980002695,
+        "feature_fraction": 0.8410976951009916,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 8,
+      "state": "PRUNED",
+      "value": 36.426185036367194,
+      "params": {
+        "iterations": 300,
+        "depth": 3,
+        "leaves": 22,
+        "min_leaf": 6,
+        "learning_rate": 0.021712611302909964,
+        "l2": 0.5151003798561674,
+        "feature_fraction": 0.7499923001231693,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 9,
+      "state": "COMPLETE",
+      "value": 40.39751636398471,
+      "params": {
+        "iterations": 600,
+        "depth": 5,
+        "leaves": 8,
+        "min_leaf": 27,
+        "learning_rate": 0.024660936183856248,
+        "l2": 1.609293101278373,
+        "feature_fraction": 0.8382476499017001,
+        "half_life": 365
+      }
+    }
+  ]
+}

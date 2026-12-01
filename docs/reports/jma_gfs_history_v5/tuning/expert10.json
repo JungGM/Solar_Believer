@@ -1,0 +1,131 @@
+{
+  "spec": {
+    "name": "JMA_온도일사_MLP",
+    "family": "mlp",
+    "topic": "thermal",
+    "nwp_mode": "jma",
+    "reuse_jma_index": 10
+  },
+  "params": {
+    "alpha": 0.002408531816841912,
+    "width": 192,
+    "learning_rate": 0.0020737570770056717,
+    "iterations": 120,
+    "half_life": 365
+  },
+  "selection_macro_wape": 52.23973821404634,
+  "completed_trials": 10,
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 52.23973821404634,
+      "params": {
+        "alpha": 0.002408531816841912,
+        "width": 192,
+        "learning_rate": 0.0020737570770056717,
+        "iterations": 120
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 59.38532572398774,
+      "params": {
+        "alpha": 9.146403819724472e-06,
+        "width": 128,
+        "learning_rate": 0.0005041796643990979,
+        "iterations": 120
+      }
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 57.73630313825869,
+      "params": {
+        "alpha": 0.0033366768833511607,
+        "width": 128,
+        "learning_rate": 0.0007708827428859573,
+        "iterations": 80
+      }
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "value": 58.311452205324294,
+      "params": {
+        "alpha": 0.003743222609509485,
+        "width": 128,
+        "learning_rate": 0.0003525223668125869,
+        "iterations": 120
+      }
+    },
+    {
+      "number": 4,
+      "state": "COMPLETE",
+      "value": 58.82703810450464,
+      "params": {
+        "alpha": 0.00021701211971231183,
+        "width": 128,
+        "learning_rate": 0.001047257411238499,
+        "iterations": 120
+      }
+    },
+    {
+      "number": 5,
+      "state": "COMPLETE",
+      "value": 53.26056633943601,
+      "params": {
+        "alpha": 0.00128343183809084,
+        "width": 192,
+        "learning_rate": 0.002939626848109955,
+        "iterations": 80
+      }
+    },
+    {
+      "number": 6,
+      "state": "COMPLETE",
+      "value": 53.79413456751735,
+      "params": {
+        "alpha": 2.9650007944504895e-06,
+        "width": 192,
+        "learning_rate": 0.00278918441408477,
+        "iterations": 80
+      }
+    },
+    {
+      "number": 7,
+      "state": "COMPLETE",
+      "value": 53.582346722859924,
+      "params": {
+        "alpha": 6.09656738684686e-05,
+        "width": 192,
+        "learning_rate": 0.0011659694631542441,
+        "iterations": 200
+      }
+    },
+    {
+      "number": 8,
+      "state": "COMPLETE",
+      "value": 55.94303100613784,
+      "params": {
+        "alpha": 0.0046194240178928855,
+        "width": 192,
+        "learning_rate": 0.0015655278151578984,
+        "iterations": 160
+      }
+    },
+    {
+      "number": 9,
+      "state": "COMPLETE",
+      "value": 57.23792110448804,
+      "params": {
+        "alpha": 7.565960446122427e-05,
+        "width": 192,
+        "learning_rate": 0.0027968697508997118,
+        "iterations": 160
+      }
+    }
+  ],
+  "reused_jma_search": "C:\\Users\\jgm20\\Solar_Believer\\artifacts\\jma_macro_v2\\tuning\\expert10.json"
+}

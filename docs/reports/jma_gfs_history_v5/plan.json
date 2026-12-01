@@ -1,0 +1,545 @@
+{
+  "final_training_start": "2022-01-01",
+  "final_training_end": "2026-10-31",
+  "final_training_rows": 2110450,
+  "final_training_reserves_no_holdout_rows": true,
+  "primary_metric": "equal arithmetic mean of per-plant WAPE percentages",
+  "strict_target_less_than_pct": 10,
+  "hpo_temporary_folds": [
+    [
+      "2024-01-01 00:00:00+09:00",
+      "2024-04-01 00:00:00+09:00"
+    ],
+    [
+      "2024-04-01 00:00:00+09:00",
+      "2024-07-01 00:00:00+09:00"
+    ],
+    [
+      "2024-07-01 00:00:00+09:00",
+      "2024-10-01 00:00:00+09:00"
+    ],
+    [
+      "2024-10-01 00:00:00+09:00",
+      "2024-12-30 00:00:00+09:00"
+    ]
+  ],
+  "model_comparison_temporary_folds": [
+    [
+      "2024-01-01 00:00:00+09:00",
+      "2024-04-01 00:00:00+09:00"
+    ],
+    [
+      "2024-04-01 00:00:00+09:00",
+      "2024-07-01 00:00:00+09:00"
+    ],
+    [
+      "2024-07-01 00:00:00+09:00",
+      "2024-10-01 00:00:00+09:00"
+    ],
+    [
+      "2024-10-01 00:00:00+09:00",
+      "2025-01-01 00:00:00+09:00"
+    ],
+    [
+      "2025-01-01 00:00:00+09:00",
+      "2025-04-01 00:00:00+09:00"
+    ],
+    [
+      "2025-04-01 00:00:00+09:00",
+      "2025-07-01 00:00:00+09:00"
+    ],
+    [
+      "2025-07-01 00:00:00+09:00",
+      "2025-10-01 00:00:00+09:00"
+    ],
+    [
+      "2025-10-01 00:00:00+09:00",
+      "2026-01-01 00:00:00+09:00"
+    ],
+    [
+      "2026-01-01 00:00:00+09:00",
+      "2026-04-01 00:00:00+09:00"
+    ],
+    [
+      "2026-04-01 00:00:00+09:00",
+      "2026-07-01 00:00:00+09:00"
+    ],
+    [
+      "2026-07-01 00:00:00+09:00",
+      "2026-10-01 00:00:00+09:00"
+    ],
+    [
+      "2026-10-01 00:00:00+09:00",
+      "2026-11-01 00:00:00+09:00"
+    ]
+  ],
+  "note": "past-only chronological cross-validation; final models then refit using the entire historical range",
+  "source_quality_exclusions": [
+    "KOEN_84S1",
+    "KOEN_855A",
+    "KOEN_855B",
+    "KOEN_85S4",
+    "KOEN_85S6",
+    "KOEN_987A",
+    "KOEN_987B",
+    "KOEN_987C",
+    "KOEN_997I",
+    "ewp:9684b74914d9e636fe8d7f68",
+    "iwest:08308fd3277dcb96c76f652c",
+    "iwest:1ed34cdc542bc0073e80c42f",
+    "iwest:48127e60afdb2a2654b6b552",
+    "iwest:82736b561181197dc21ddc47",
+    "iwest:9bc0cb1045ae03eb09abc3a1",
+    "iwest:cbe0363c3b6d55977b8cd404",
+    "iwest:cf70f7a2556878685e4920b4",
+    "iwest:d87c91ffb775f376020260c8",
+    "iwest:e0ff2d9ec48263e31fc7e55c",
+    "iwest:f0a455a0da5e2afe9362f610",
+    "komipo:8e77b501030a26dfd914ee4d",
+    "komipo:8f2bc168697d6f323234dc01",
+    "komipo:acb3f156359006766d5cdeca",
+    "komipo:ecdb3595d721edeaca6864c9",
+    "komipo:f64b670d7cffa38cb224b2d3",
+    "kospo:d0de2550a57ad82127d50acc"
+  ],
+  "hpo_trials": 12,
+  "tuning_sample_rows": 80000,
+  "cv_sample_rows": 300000,
+  "final_fit_sample_limit": null,
+  "specs": [
+    {
+      "name": "JMA_운량태양_LightGBM",
+      "family": "lightgbm",
+      "topic": "radiation",
+      "loss": "regression_l1",
+      "nwp_mode": "jma",
+      "reuse_jma_index": 0
+    },
+    {
+      "name": "JMA_예보변화_LightGBM",
+      "family": "lightgbm",
+      "topic": "revision",
+      "loss": "huber",
+      "nwp_mode": "jma",
+      "reuse_jma_index": 1
+    },
+    {
+      "name": "JMA_태양물리잔차_LightGBM",
+      "family": "lightgbm",
+      "topic": "physics",
+      "loss": "regression_l1",
+      "residual": true,
+      "nwp_mode": "jma",
+      "reuse_jma_index": 2
+    },
+    {
+      "name": "JMA_전체기상_XGBoost",
+      "family": "xgboost",
+      "topic": "revision",
+      "loss": "reg:absoluteerror",
+      "nwp_mode": "jma",
+      "reuse_jma_index": 3
+    },
+    {
+      "name": "JMA_운량변화_XGBoost",
+      "family": "xgboost",
+      "topic": "cloud",
+      "loss": "reg:pseudohubererror",
+      "nwp_mode": "jma",
+      "reuse_jma_index": 4
+    },
+    {
+      "name": "JMA_온습도_CatBoost",
+      "family": "catboost",
+      "topic": "thermal",
+      "loss": "MAE",
+      "nwp_mode": "jma",
+      "reuse_jma_index": 5
+    },
+    {
+      "name": "JMA_발전소기상_CatBoost",
+      "family": "catboost",
+      "topic": "revision",
+      "loss": "MAE",
+      "nwp_mode": "jma",
+      "reuse_jma_index": 6
+    },
+    {
+      "name": "JMA_태양물리_HistGBR",
+      "family": "hist",
+      "topic": "physics",
+      "loss": "absolute_error",
+      "residual": true,
+      "nwp_mode": "jma",
+      "reuse_jma_index": 7
+    },
+    {
+      "name": "JMA_구름레짐_ExtraTrees",
+      "family": "extra",
+      "topic": "cloud",
+      "nwp_mode": "jma",
+      "reuse_jma_index": 8
+    },
+    {
+      "name": "JMA_태양주기_Ridge",
+      "family": "ridge",
+      "topic": "physics",
+      "nwp_mode": "jma",
+      "reuse_jma_index": 9
+    },
+    {
+      "name": "JMA_온도일사_MLP",
+      "family": "mlp",
+      "topic": "thermal",
+      "nwp_mode": "jma",
+      "reuse_jma_index": 10
+    },
+    {
+      "name": "JMA_발전소개별_LightGBM",
+      "family": "local_lightgbm",
+      "topic": "revision",
+      "loss": "regression_l1",
+      "nwp_mode": "jma",
+      "reuse_jma_index": 11
+    },
+    {
+      "name": "GFS일사구름_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_radiation",
+      "loss": "regression_l1",
+      "nwp_mode": "jma_gfs",
+      "warm_jma_index": 0
+    },
+    {
+      "name": "JMA_GFS예보차이_XGBoost",
+      "family": "xgboost",
+      "topic": "multi_revision",
+      "loss": "reg:absoluteerror",
+      "nwp_mode": "jma_gfs",
+      "warm_jma_index": 3
+    },
+    {
+      "name": "GFS온습도풍속_CatBoost",
+      "family": "catboost",
+      "topic": "multi_thermal",
+      "loss": "MAE",
+      "nwp_mode": "jma_gfs",
+      "warm_jma_index": 5
+    },
+    {
+      "name": "GFS일사물리_HistGBR",
+      "family": "hist",
+      "topic": "multi_physics",
+      "loss": "absolute_error",
+      "residual": true,
+      "nwp_mode": "jma_gfs",
+      "warm_jma_index": 7
+    },
+    {
+      "name": "GFS발전소개별_LightGBM",
+      "family": "local_lightgbm",
+      "topic": "multi_revision",
+      "loss": "regression_l1",
+      "nwp_mode": "jma_gfs",
+      "warm_jma_index": 11
+    },
+    {
+      "name": "GFS온도일사_MLP",
+      "family": "mlp",
+      "topic": "multi_thermal",
+      "nwp_mode": "jma_gfs",
+      "warm_jma_index": 10
+    },
+    {
+      "name": "GFS일사선형_Ridge",
+      "family": "ridge",
+      "topic": "multi_physics",
+      "nwp_mode": "jma_gfs",
+      "warm_jma_index": 9
+    },
+    {
+      "name": "공통기상패턴_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "loss": "regression_l1",
+      "nwp_mode": "jma_gfs",
+      "warm_jma_index": 0,
+      "expert_kind": "shared"
+    },
+    {
+      "name": "인근지역공유_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "loss": "regression_l1",
+      "nwp_mode": "jma_gfs",
+      "warm_jma_index": 0,
+      "expert_kind": "regional"
+    },
+    {
+      "name": "운량상태전문_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "loss": "regression_l1",
+      "nwp_mode": "jma_gfs",
+      "warm_jma_index": 0,
+      "expert_kind": "regime"
+    },
+    {
+      "name": "일사온도교호항_Ridge",
+      "family": "ridge",
+      "topic": "multi_physics",
+      "nwp_mode": "jma_gfs",
+      "warm_jma_index": 9,
+      "expert_kind": "polynomial"
+    },
+    {
+      "name": "예보변화_ANN_GRU",
+      "family": "gru",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "gru"
+    },
+    {
+      "name": "개별청천응답_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "local": true,
+      "response": "clear_ratio"
+    },
+    {
+      "name": "개별예보교호항_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "local": true
+    },
+    {
+      "name": "개별과소경향_Q40_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "local": true,
+      "quantile": 0.4
+    },
+    {
+      "name": "개별과대경향_Q60_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "local": true,
+      "quantile": 0.6
+    },
+    {
+      "name": "개별평균응답_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "local": true,
+      "objective": "regression"
+    },
+    {
+      "name": "공통청천응답_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "response": "clear_ratio",
+      "shared": true
+    },
+    {
+      "name": "공통예보교호항_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "shared": true
+    },
+    {
+      "name": "기상과소경향_Q35_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "quantile": 0.35
+    },
+    {
+      "name": "기상과대경향_Q65_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "quantile": 0.65
+    },
+    {
+      "name": "일사효율응답_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "response": "radiation_ratio"
+    },
+    {
+      "name": "양기상로그응답_XGBoost",
+      "family": "xgboost",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "response": "log"
+    },
+    {
+      "name": "양기상범주반응_CatBoost",
+      "family": "catboost",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1"
+    },
+    {
+      "name": "GFS단독교호항_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "weather": "gfs"
+    },
+    {
+      "name": "JMA단독교호항_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "weather": "jma"
+    },
+    {
+      "name": "48시간예보전문_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "weather": "lead2"
+    },
+    {
+      "name": "양기상배깅_RandomForest",
+      "family": "forest",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1"
+    },
+    {
+      "name": "과거발전상태_공유_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "shared": true,
+      "history_features": true
+    },
+    {
+      "name": "과거발전상태_개별_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "local": true,
+      "history_features": true
+    },
+    {
+      "name": "청천발전이력_개별_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "local": true,
+      "response": "clear_ratio",
+      "history_features": true
+    },
+    {
+      "name": "가동이력_Q40_개별_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "local": true,
+      "quantile": 0.4,
+      "history_features": true
+    },
+    {
+      "name": "가동이력_Q60_개별_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "local": true,
+      "quantile": 0.6,
+      "history_features": true
+    },
+    {
+      "name": "예보발전이력_XGBoost",
+      "family": "xgboost",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "history_features": true
+    },
+    {
+      "name": "예보발전이력_CatBoost",
+      "family": "catboost",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "history_features": true
+    },
+    {
+      "name": "규모변화이력_LightGBM",
+      "family": "lightgbm",
+      "topic": "multi_revision",
+      "nwp_mode": "jma_gfs",
+      "expert_kind": "research",
+      "loss": "regression_l1",
+      "history_features": true
+    }
+  ],
+  "family": "Ver5",
+  "forecast_models": [
+    "jma_gsm",
+    "gfs_global"
+  ],
+  "reused_control_experts": 40,
+  "new_history_experts": 8,
+  "minimum_generation_lag_hours": 96,
+  "forecast_origin_margin_hours": 48,
+  "historical_release_assumption": "generation interval end + 24h; availability not verified for retrospectively imported archives",
+  "input_regime": "JMA/GFS plus own past generation; weather-only controls retain original inputs",
+  "sequential_validation": "Within each validation quarter only generation at least 96h older than that target can enter features; no validation-label parameter refit",
+  "hpo_validation_maximum_rows": 40000,
+  "requested_macro_wape_target_less_than_pct": 10.0,
+  "development_disclosure": "2026 and November outcomes already observed; retrospective re-evaluation, not a fresh blind test"
+}

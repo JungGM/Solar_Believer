@@ -1,0 +1,262 @@
+{
+  "spec": {
+    "name": "JMA_운량변화_XGBoost",
+    "family": "xgboost",
+    "topic": "cloud",
+    "loss": "reg:pseudohubererror",
+    "nwp_mode": "jma",
+    "reuse_jma_index": 4
+  },
+  "params": {
+    "iterations": 550,
+    "depth": 8,
+    "learning_rate": 0.06400528014059323,
+    "l2": 5.197589888067455,
+    "half_life": 90
+  },
+  "selection_macro_wape": 51.22492922283226,
+  "completed_trials": 20,
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 51.65516192162161,
+      "params": {
+        "iterations": 600,
+        "depth": 7,
+        "learning_rate": 0.1038800438384531,
+        "l2": 5.735958551568942,
+        "half_life": 90
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 53.857793497071206,
+      "params": {
+        "iterations": 950,
+        "depth": 3,
+        "learning_rate": 0.05343782348973275,
+        "l2": 0.978172426015976,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 51.91418962012554,
+      "params": {
+        "iterations": 1100,
+        "depth": 6,
+        "learning_rate": 0.03259396793023682,
+        "l2": 2.805621075709554,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "value": 51.51571353043295,
+      "params": {
+        "iterations": 900,
+        "depth": 8,
+        "learning_rate": 0.032647001295745846,
+        "l2": 0.14171056987700664,
+        "half_life": 90
+      }
+    },
+    {
+      "number": 4,
+      "state": "COMPLETE",
+      "value": 59.59583990306412,
+      "params": {
+        "iterations": 250,
+        "depth": 3,
+        "learning_rate": 0.024517752183120065,
+        "l2": 0.13941190761584357,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 5,
+      "state": "COMPLETE",
+      "value": 52.679445328771216,
+      "params": {
+        "iterations": 1000,
+        "depth": 7,
+        "learning_rate": 0.015023759154862303,
+        "l2": 0.21592491731655514,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 6,
+      "state": "COMPLETE",
+      "value": 55.904339919601675,
+      "params": {
+        "iterations": 350,
+        "depth": 4,
+        "learning_rate": 0.015056453402230895,
+        "l2": 2.0301320490506343,
+        "half_life": 90
+      }
+    },
+    {
+      "number": 7,
+      "state": "COMPLETE",
+      "value": 52.09843453110621,
+      "params": {
+        "iterations": 450,
+        "depth": 7,
+        "learning_rate": 0.03765125708505559,
+        "l2": 0.15353442510726428,
+        "half_life": 90
+      }
+    },
+    {
+      "number": 8,
+      "state": "COMPLETE",
+      "value": 52.29033838139355,
+      "params": {
+        "iterations": 850,
+        "depth": 8,
+        "learning_rate": 0.11118631078911743,
+        "l2": 0.19299650816841246,
+        "half_life": 90
+      }
+    },
+    {
+      "number": 9,
+      "state": "COMPLETE",
+      "value": 53.97679669339806,
+      "params": {
+        "iterations": 800,
+        "depth": 4,
+        "learning_rate": 0.017911894873493615,
+        "l2": 0.4485097856337075,
+        "half_life": 90
+      }
+    },
+    {
+      "number": 10,
+      "state": "COMPLETE",
+      "value": 51.87688858992938,
+      "params": {
+        "iterations": 1100,
+        "depth": 8,
+        "learning_rate": 0.01709078213315632,
+        "l2": 8.832654130274943,
+        "half_life": 90
+      }
+    },
+    {
+      "number": 11,
+      "state": "COMPLETE",
+      "value": 51.91531635766171,
+      "params": {
+        "iterations": 400,
+        "depth": 7,
+        "learning_rate": 0.06171220110307003,
+        "l2": 0.9010040516579622,
+        "half_life": 90
+      }
+    },
+    {
+      "number": 12,
+      "state": "COMPLETE",
+      "value": 52.125334796357805,
+      "params": {
+        "iterations": 600,
+        "depth": 8,
+        "learning_rate": 0.11758154543721043,
+        "l2": 7.102437216087849,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 13,
+      "state": "COMPLETE",
+      "value": 52.04021592759179,
+      "params": {
+        "iterations": 400,
+        "depth": 6,
+        "learning_rate": 0.05103846158503146,
+        "l2": 15.521802023563616,
+        "half_life": 90
+      }
+    },
+    {
+      "number": 14,
+      "state": "COMPLETE",
+      "value": 51.22492922283226,
+      "params": {
+        "iterations": 550,
+        "depth": 8,
+        "learning_rate": 0.06400528014059323,
+        "l2": 5.197589888067455,
+        "half_life": 90
+      }
+    },
+    {
+      "number": 15,
+      "state": "COMPLETE",
+      "value": 52.051924393226855,
+      "params": {
+        "iterations": 800,
+        "depth": 7,
+        "learning_rate": 0.05492244933669076,
+        "l2": 0.5501349963315662,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 16,
+      "state": "COMPLETE",
+      "value": 51.29003775455156,
+      "params": {
+        "iterations": 1000,
+        "depth": 8,
+        "learning_rate": 0.030792519380340628,
+        "l2": 14.659161136604114,
+        "half_life": 90
+      }
+    },
+    {
+      "number": 17,
+      "state": "COMPLETE",
+      "value": 51.44120848831713,
+      "params": {
+        "iterations": 1200,
+        "depth": 8,
+        "learning_rate": 0.04424957913427948,
+        "l2": 24.193063808218657,
+        "half_life": 90
+      }
+    },
+    {
+      "number": 18,
+      "state": "COMPLETE",
+      "value": 51.88524344856984,
+      "params": {
+        "iterations": 700,
+        "depth": 8,
+        "learning_rate": 0.04020751832574833,
+        "l2": 24.620203422163314,
+        "half_life": 90
+      }
+    },
+    {
+      "number": 19,
+      "state": "COMPLETE",
+      "value": 51.439721287176276,
+      "params": {
+        "iterations": 1100,
+        "depth": 7,
+        "learning_rate": 0.02746285158716011,
+        "l2": 23.262553604686058,
+        "half_life": 90
+      }
+    }
+  ],
+  "reused_jma_search": "C:\\Users\\jgm20\\Solar_Believer\\artifacts\\jma_macro_v2\\tuning\\expert4.json"
+}

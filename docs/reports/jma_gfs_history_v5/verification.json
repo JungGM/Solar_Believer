@@ -1,0 +1,21 @@
+{
+  "all_final_experts_fitted_every_retained_row": true,
+  "all_cv_predictions_verified_finite": true,
+  "all_final_plants_have_meta_unit_scales": true,
+  "retained_rows": 2110450,
+  "final_artifact_inference_verified": true,
+  "final_versions": [
+    "Ver5_1",
+    "Ver5_2"
+  ],
+  "post_training_november_matched_rows": 20351,
+  "november_used_for_model_selection": false,
+  "acceptance": {
+    "Ver5_1": false,
+    "Ver5_2": false
+  },
+  "wape_6pct_diagnostic": {
+    "Ver5_1": false,
+    "Ver5_2": false
+  }
+}

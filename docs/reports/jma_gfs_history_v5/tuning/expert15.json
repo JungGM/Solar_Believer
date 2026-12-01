@@ -1,0 +1,262 @@
+{
+  "spec": {
+    "name": "GFS일사물리_HistGBR",
+    "family": "hist",
+    "topic": "multi_physics",
+    "loss": "absolute_error",
+    "residual": true,
+    "nwp_mode": "jma_gfs",
+    "warm_jma_index": 7
+  },
+  "params": {
+    "iterations": 600,
+    "depth": 8,
+    "learning_rate": 0.02905248901969007,
+    "l2": 1.3567800153631908,
+    "half_life": 180
+  },
+  "selection_macro_wape": 41.09300261099945,
+  "completed_trials": 19,
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 41.386133120084935,
+      "params": {
+        "iterations": 950,
+        "depth": 7,
+        "learning_rate": 0.04225072517318328,
+        "l2": 0.20925383341287468,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 42.05973206484569,
+      "params": {
+        "iterations": 1150,
+        "depth": 5,
+        "learning_rate": 0.08332210980108246,
+        "l2": 1.377089177808101,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 43.24433046120935,
+      "params": {
+        "iterations": 1150,
+        "depth": 4,
+        "learning_rate": 0.07397580162257644,
+        "l2": 16.719903762654603,
+        "half_life": 90
+      }
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "value": 42.52103407752541,
+      "params": {
+        "iterations": 250,
+        "depth": 8,
+        "learning_rate": 0.015679943262988594,
+        "l2": 0.10375159137260578,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 4,
+      "state": "COMPLETE",
+      "value": 42.51206860943577,
+      "params": {
+        "iterations": 450,
+        "depth": 5,
+        "learning_rate": 0.025449244369769867,
+        "l2": 0.860416256733034,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 5,
+      "state": "COMPLETE",
+      "value": 41.11711480551849,
+      "params": {
+        "iterations": 1100,
+        "depth": 8,
+        "learning_rate": 0.024734237720156,
+        "l2": 0.5642931620203807,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 6,
+      "state": "COMPLETE",
+      "value": 42.9022491159368,
+      "params": {
+        "iterations": 300,
+        "depth": 6,
+        "learning_rate": 0.016191383640070323,
+        "l2": 23.793309445057194,
+        "half_life": 90
+      }
+    },
+    {
+      "number": 7,
+      "state": "COMPLETE",
+      "value": 41.69060231980134,
+      "params": {
+        "iterations": 1050,
+        "depth": 6,
+        "learning_rate": 0.015758575709006895,
+        "l2": 7.605972476316116,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 8,
+      "state": "PRUNED",
+      "value": 39.07860624512464,
+      "params": {
+        "iterations": 1200,
+        "depth": 3,
+        "learning_rate": 0.015443377562384973,
+        "l2": 0.3386723642538105,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 9,
+      "state": "COMPLETE",
+      "value": 41.19998576603857,
+      "params": {
+        "iterations": 900,
+        "depth": 8,
+        "learning_rate": 0.03257883885864216,
+        "l2": 26.190415329599016,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 10,
+      "state": "COMPLETE",
+      "value": 41.093511744276334,
+      "params": {
+        "iterations": 500,
+        "depth": 8,
+        "learning_rate": 0.03776072443995951,
+        "l2": 0.2818471126326444,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 11,
+      "state": "COMPLETE",
+      "value": 41.15370161096018,
+      "params": {
+        "iterations": 400,
+        "depth": 8,
+        "learning_rate": 0.05112745543526319,
+        "l2": 0.2992467439832188,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 12,
+      "state": "COMPLETE",
+      "value": 41.16548897291335,
+      "params": {
+        "iterations": 1150,
+        "depth": 7,
+        "learning_rate": 0.03506418869337872,
+        "l2": 2.573645630747392,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 13,
+      "state": "COMPLETE",
+      "value": 41.36743589140212,
+      "params": {
+        "iterations": 800,
+        "depth": 8,
+        "learning_rate": 0.019941980216531933,
+        "l2": 0.31711310604309023,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 14,
+      "state": "COMPLETE",
+      "value": 41.46172141742145,
+      "params": {
+        "iterations": 750,
+        "depth": 8,
+        "learning_rate": 0.055635319094974475,
+        "l2": 0.9050977718420817,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 15,
+      "state": "COMPLETE",
+      "value": 41.99646154299051,
+      "params": {
+        "iterations": 250,
+        "depth": 8,
+        "learning_rate": 0.025945897546379163,
+        "l2": 1.0714113963396488,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 16,
+      "state": "COMPLETE",
+      "value": 41.09300261099945,
+      "params": {
+        "iterations": 600,
+        "depth": 8,
+        "learning_rate": 0.02905248901969007,
+        "l2": 1.3567800153631908,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 17,
+      "state": "COMPLETE",
+      "value": 41.42953643462719,
+      "params": {
+        "iterations": 650,
+        "depth": 7,
+        "learning_rate": 0.026586262705918993,
+        "l2": 3.2900455486622904,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 18,
+      "state": "COMPLETE",
+      "value": 41.135935467386226,
+      "params": {
+        "iterations": 550,
+        "depth": 8,
+        "learning_rate": 0.04681695383687871,
+        "l2": 1.3086640172936121,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 19,
+      "state": "COMPLETE",
+      "value": 41.296550525836565,
+      "params": {
+        "iterations": 250,
+        "depth": 8,
+        "learning_rate": 0.05733842749635881,
+        "l2": 5.524060146229761,
+        "half_life": 180
+      }
+    }
+  ]
+}

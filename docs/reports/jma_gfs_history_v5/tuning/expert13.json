@@ -1,0 +1,261 @@
+{
+  "spec": {
+    "name": "JMA_GFS예보차이_XGBoost",
+    "family": "xgboost",
+    "topic": "multi_revision",
+    "loss": "reg:absoluteerror",
+    "nwp_mode": "jma_gfs",
+    "warm_jma_index": 3
+  },
+  "params": {
+    "iterations": 1100,
+    "depth": 7,
+    "learning_rate": 0.08813868967571559,
+    "l2": 4.693754446667911,
+    "half_life": 10000
+  },
+  "selection_macro_wape": 39.35731903579188,
+  "completed_trials": 18,
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 39.71703797050809,
+      "params": {
+        "iterations": 650,
+        "depth": 8,
+        "learning_rate": 0.059526441123602995,
+        "l2": 4.397161841541875,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 39.713947837117736,
+      "params": {
+        "iterations": 1000,
+        "depth": 8,
+        "learning_rate": 0.028010841652499594,
+        "l2": 1.1460841728839615,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 41.232216686989055,
+      "params": {
+        "iterations": 600,
+        "depth": 8,
+        "learning_rate": 0.01943724009615362,
+        "l2": 0.36098334326842874,
+        "half_life": 90
+      }
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "value": 41.929996443085884,
+      "params": {
+        "iterations": 1000,
+        "depth": 3,
+        "learning_rate": 0.041198571871826475,
+        "l2": 6.131464675835094,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 4,
+      "state": "COMPLETE",
+      "value": 40.086535385316225,
+      "params": {
+        "iterations": 750,
+        "depth": 6,
+        "learning_rate": 0.059067229697050694,
+        "l2": 0.35523829686506014,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 5,
+      "state": "COMPLETE",
+      "value": 40.979823872089,
+      "params": {
+        "iterations": 950,
+        "depth": 5,
+        "learning_rate": 0.019812532781284694,
+        "l2": 0.2660191452419429,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 6,
+      "state": "PRUNED",
+      "value": 36.94492503718676,
+      "params": {
+        "iterations": 250,
+        "depth": 3,
+        "learning_rate": 0.08711375931641244,
+        "l2": 1.7760948064195294,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 7,
+      "state": "PRUNED",
+      "value": 36.95948289897944,
+      "params": {
+        "iterations": 500,
+        "depth": 4,
+        "learning_rate": 0.020928876952093625,
+        "l2": 29.74968525869771,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 8,
+      "state": "COMPLETE",
+      "value": 39.88062888679112,
+      "params": {
+        "iterations": 1000,
+        "depth": 7,
+        "learning_rate": 0.030151936121318102,
+        "l2": 2.68593428161744,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 9,
+      "state": "COMPLETE",
+      "value": 40.016712887464934,
+      "params": {
+        "iterations": 1200,
+        "depth": 8,
+        "learning_rate": 0.028034599944490774,
+        "l2": 0.2713790114604602,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 10,
+      "state": "COMPLETE",
+      "value": 40.93757225803711,
+      "params": {
+        "iterations": 250,
+        "depth": 8,
+        "learning_rate": 0.038931718340886115,
+        "l2": 4.427081078085531,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 11,
+      "state": "COMPLETE",
+      "value": 39.62354831503077,
+      "params": {
+        "iterations": 600,
+        "depth": 8,
+        "learning_rate": 0.07789264775241315,
+        "l2": 4.396856626845346,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 12,
+      "state": "COMPLETE",
+      "value": 40.485472123689526,
+      "params": {
+        "iterations": 300,
+        "depth": 8,
+        "learning_rate": 0.08009342505082266,
+        "l2": 15.65367152724052,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 13,
+      "state": "COMPLETE",
+      "value": 40.46404469568748,
+      "params": {
+        "iterations": 450,
+        "depth": 8,
+        "learning_rate": 0.039025810078243794,
+        "l2": 0.7631271873634288,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 14,
+      "state": "COMPLETE",
+      "value": 39.623795150851635,
+      "params": {
+        "iterations": 900,
+        "depth": 8,
+        "learning_rate": 0.04229434762868195,
+        "l2": 1.4623550888047523,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 15,
+      "state": "COMPLETE",
+      "value": 39.772940678052265,
+      "params": {
+        "iterations": 650,
+        "depth": 7,
+        "learning_rate": 0.09495845255364992,
+        "l2": 0.9094650020970035,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 16,
+      "state": "COMPLETE",
+      "value": 39.55017633506501,
+      "params": {
+        "iterations": 1150,
+        "depth": 7,
+        "learning_rate": 0.07754098617487286,
+        "l2": 3.1015377083148614,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 17,
+      "state": "COMPLETE",
+      "value": 39.35731903579188,
+      "params": {
+        "iterations": 1100,
+        "depth": 7,
+        "learning_rate": 0.08813868967571559,
+        "l2": 4.693754446667911,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 18,
+      "state": "COMPLETE",
+      "value": 40.2800667007846,
+      "params": {
+        "iterations": 1100,
+        "depth": 5,
+        "learning_rate": 0.0722259564203129,
+        "l2": 1.6631181362387693,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 19,
+      "state": "COMPLETE",
+      "value": 39.43530768813157,
+      "params": {
+        "iterations": 1200,
+        "depth": 8,
+        "learning_rate": 0.07115215818631805,
+        "l2": 15.233371917946709,
+        "half_life": 10000
+      }
+    }
+  ]
+}

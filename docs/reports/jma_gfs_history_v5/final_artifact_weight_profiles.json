@@ -1,0 +1,32 @@
+{
+  "Ver5_1": {
+    "rows": 2112,
+    "plants": 88,
+    "actual_generation_used": true,
+    "current_target_generation_used": false,
+    "minimum_generation_lag_hours": 96,
+    "forecast_date": "2026-11-03",
+    "daylight_mean_weights": {
+      "예보발전이력_XGBoost": 0.5478177754492026,
+      "가동이력_Q60_개별_LightGBM": 0.08139070477836402,
+      "청천발전이력_개별_LightGBM": 0.15246185996591605,
+      "과거발전상태_공유_LightGBM": 0.05263860764354682,
+      "과거발전상태_개별_LightGBM": 0.16569105216297014
+    }
+  },
+  "Ver5_2": {
+    "rows": 2112,
+    "plants": 88,
+    "actual_generation_used": true,
+    "current_target_generation_used": false,
+    "minimum_generation_lag_hours": 96,
+    "forecast_date": "2026-11-03",
+    "daylight_mean_weights": {
+      "예보발전이력_XGBoost": 0.8008748347704086,
+      "가동이력_Q60_개별_LightGBM": 0.03946103546269823,
+      "청천발전이력_개별_LightGBM": 0.037528820102384765,
+      "과거발전상태_공유_LightGBM": 0.0696806978668881,
+      "과거발전상태_개별_LightGBM": 0.05245461179762027
+    }
+  }
+}
