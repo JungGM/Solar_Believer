@@ -1,0 +1,151 @@
+{
+  "final_training_start": "2022-01-01",
+  "final_training_end": "2026-10-31",
+  "final_training_rows": 2110450,
+  "final_training_reserves_no_holdout_rows": true,
+  "primary_metric": "equal arithmetic mean of per-plant WAPE percentages",
+  "strict_target_less_than_pct": 6,
+  "hpo_temporary_folds": [
+    [
+      "2023-01-01 00:00:00+09:00",
+      "2023-04-01 00:00:00+09:00"
+    ],
+    [
+      "2023-04-01 00:00:00+09:00",
+      "2023-07-01 00:00:00+09:00"
+    ],
+    [
+      "2023-07-01 00:00:00+09:00",
+      "2023-10-01 00:00:00+09:00"
+    ],
+    [
+      "2023-10-01 00:00:00+09:00",
+      "2024-01-01 00:00:00+09:00"
+    ]
+  ],
+  "model_comparison_temporary_folds": [
+    [
+      "2024-01-01 00:00:00+09:00",
+      "2024-04-01 00:00:00+09:00"
+    ],
+    [
+      "2024-04-01 00:00:00+09:00",
+      "2024-07-01 00:00:00+09:00"
+    ],
+    [
+      "2024-07-01 00:00:00+09:00",
+      "2024-10-01 00:00:00+09:00"
+    ],
+    [
+      "2024-10-01 00:00:00+09:00",
+      "2025-01-01 00:00:00+09:00"
+    ],
+    [
+      "2025-01-01 00:00:00+09:00",
+      "2025-04-01 00:00:00+09:00"
+    ],
+    [
+      "2025-04-01 00:00:00+09:00",
+      "2025-07-01 00:00:00+09:00"
+    ],
+    [
+      "2025-07-01 00:00:00+09:00",
+      "2025-10-01 00:00:00+09:00"
+    ],
+    [
+      "2025-10-01 00:00:00+09:00",
+      "2026-01-01 00:00:00+09:00"
+    ],
+    [
+      "2026-01-01 00:00:00+09:00",
+      "2026-04-01 00:00:00+09:00"
+    ],
+    [
+      "2026-04-01 00:00:00+09:00",
+      "2026-07-01 00:00:00+09:00"
+    ],
+    [
+      "2026-07-01 00:00:00+09:00",
+      "2026-10-01 00:00:00+09:00"
+    ],
+    [
+      "2026-10-01 00:00:00+09:00",
+      "2026-11-01 00:00:00+09:00"
+    ]
+  ],
+  "note": "past-only chronological cross-validation; final models then refit using the entire historical range",
+  "source_quality_exclusions": [
+    "KOEN_84S1",
+    "KOEN_855A",
+    "KOEN_855B",
+    "KOEN_85S4",
+    "KOEN_85S6",
+    "KOEN_987A",
+    "KOEN_987B",
+    "KOEN_987C",
+    "KOEN_997I",
+    "ewp:9684b74914d9e636fe8d7f68",
+    "iwest:08308fd3277dcb96c76f652c",
+    "iwest:1ed34cdc542bc0073e80c42f",
+    "iwest:48127e60afdb2a2654b6b552",
+    "iwest:82736b561181197dc21ddc47",
+    "iwest:9bc0cb1045ae03eb09abc3a1",
+    "iwest:cbe0363c3b6d55977b8cd404",
+    "iwest:cf70f7a2556878685e4920b4",
+    "iwest:d87c91ffb775f376020260c8",
+    "iwest:e0ff2d9ec48263e31fc7e55c",
+    "iwest:f0a455a0da5e2afe9362f610",
+    "komipo:8e77b501030a26dfd914ee4d",
+    "komipo:8f2bc168697d6f323234dc01",
+    "komipo:acb3f156359006766d5cdeca",
+    "komipo:ecdb3595d721edeaca6864c9",
+    "komipo:f64b670d7cffa38cb224b2d3",
+    "kospo:d0de2550a57ad82127d50acc"
+  ],
+  "hpo_trials": 0,
+  "tuning_sample_rows": 0,
+  "cv_sample_rows": 300000,
+  "final_fit_sample_limit": null,
+  "specs": [
+    {
+      "name": "일사구름_LightGBM",
+      "family": "lightgbm",
+      "topic": "radiation"
+    },
+    {
+      "name": "예보변화_XGBoost",
+      "family": "xgboost",
+      "topic": "revision"
+    },
+    {
+      "name": "온습도_CatBoost",
+      "family": "catboost",
+      "topic": "thermal"
+    },
+    {
+      "name": "태양물리_HistGBR",
+      "family": "hist",
+      "topic": "physics"
+    },
+    {
+      "name": "구름레짐_ExtraTrees",
+      "family": "extra",
+      "topic": "cloud"
+    },
+    {
+      "name": "풍속강수_RandomForest",
+      "family": "forest",
+      "topic": "weather"
+    },
+    {
+      "name": "태양주기_Ridge",
+      "family": "ridge",
+      "topic": "physics"
+    },
+    {
+      "name": "온도일사_MLP",
+      "family": "mlp",
+      "topic": "thermal"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "models": [
+    {
+      "id": "Ver1_1",
+      "revision": 2,
+      "scopes": [
+        {
+          "id": "cv",
+          "label": "과거순 교차검증"
+        }
+      ],
+      "cv_wape": 31.585955202713887
+    },
+    {
+      "id": "Ver1_2",
+      "revision": 2,
+      "scopes": [
+        {
+          "id": "cv",
+          "label": "과거순 교차검증"
+        }
+      ],
+      "cv_wape": 31.411230950955872
+    },
+    {
+      "id": "Ver2_1",
+      "revision": 2,
+      "scopes": [
+        {
+          "id": "cv",
+          "label": "과거순 교차검증"
+        },
+        {
+          "id": "november",
+          "label": "11월 전방 평가"
+        }
+      ],
+      "cv_wape": 31.45910997405221
+    },
+    {
+      "id": "Ver2_2",
+      "revision": 2,
+      "scopes": [
+        {
+          "id": "cv",
+          "label": "과거순 교차검증"
+        },
+        {
+          "id": "november",
+          "label": "11월 전방 평가"
+        }
+      ],
+      "cv_wape": 30.976682858536748
+    },
+    {
+      "id": "Ver3_1",
+      "revision": 2,
+      "scopes": [
+        {
+          "id": "cv",
+          "label": "과거순 교차검증"
+        },
+        {
+          "id": "november",
+          "label": "11월 전방 평가"
+        }
+      ],
+      "cv_wape": 28.649589734189703
+    },
+    {
+      "id": "Ver3_2",
+      "revision": 2,
+      "scopes": [
+        {
+          "id": "cv",
+          "label": "과거순 교차검증"
+        },
+        {
+          "id": "november",
+          "label": "11월 전방 평가"
+        }
+      ],
+      "cv_wape": 28.504750032876334
+    },
+    {
+      "id": "Ver4_1",
+      "revision": 2,
+      "scopes": [
+        {
+          "id": "cv",
+          "label": "과거순 교차검증"
+        },
+        {
+          "id": "november",
+          "label": "11월 전방 평가"
+        }
+      ],
+      "cv_wape": 27.609809292057513
+    },
+    {
+      "id": "Ver4_2",
+      "revision": 2,
+      "scopes": [
+        {
+          "id": "cv",
+          "label": "과거순 교차검증"
+        },
+        {
+          "id": "november",
+          "label": "11월 전방 평가"
+        }
+      ],
+      "cv_wape": 27.434944052576974
+    }
+  ],
+  "original_binary_unchanged": true,
+  "model_version_activation_unchanged": true
+}

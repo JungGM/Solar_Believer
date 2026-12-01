@@ -1,0 +1,9 @@
+{
+  "http_api_verified": true,
+  "preview_verified": true,
+  "common_rows": 239680,
+  "all_models_default_scope_cv": true,
+  "old_final_binaries_preserved": true,
+  "served_frontend_bundle_verified": true,
+  "cv_preview_data_sha256": "26f94ad9eddf3018d534daa265d8a5aa6d7952b7f1455eb3d4bedf16f4e76797"
+}
