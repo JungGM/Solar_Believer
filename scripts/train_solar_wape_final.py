@@ -37,6 +37,8 @@ def signature():
         read(Path("docs/reports/ver5_error_audit/direct_wape_blend.json"))["selection"],
         read(Path("docs/reports/ver5_error_audit/rolling_wape_blend_initial_90.json"))["selection"],
         read(Path("docs/reports/ver5_error_audit/rolling_wape_blend.json"))["selection"]]
+    columns=read(Path("docs/reports/ver5_error_audit/rolling_wape_blend_initial_90.json"))["expert_indices"]
+    evidence.append({i:read(SOURCE/"cv"/f"expert{i}_fold11.json")["cache_signature"] for i in columns})
     return hashlib.sha256((code+json.dumps(evidence,sort_keys=True)).encode()).hexdigest()
 
 
@@ -162,6 +164,8 @@ def assemble():
         model=joblib.load(source)
         if model.training_rows!=len(f):
             raise ValueError("Base expert was not fitted on every retained historical row")
+        if model.params!=read(SOURCE/"tuning"/f"expert{i}.json")["params"]:
+            raise ValueError("Final base expert parameters differ from its frozen CV teacher")
         experts[plan["specs"][i]["name"]]=model
         destination=OUTPUT/"full"/source.name
         destination.parent.mkdir(exist_ok=True)
