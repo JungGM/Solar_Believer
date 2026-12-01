@@ -1,0 +1,62 @@
+{
+  "Ver6_1": {
+    "rows": 2112,
+    "plants": 88,
+    "actual_generation_used": true,
+    "current_target_generation_used": false,
+    "minimum_generation_lag_hours": 96,
+    "forecast_date": "2026-11-03",
+    "daylight_mean_weights": {
+      "JMA_GFS예보차이_XGBoost": 0.15303880184697896,
+      "GFS발전소개별_LightGBM": 0.01792271383786564,
+      "개별청천응답_LightGBM": 0.04133921636936298,
+      "개별예보교호항_LightGBM": 0.03313272488815953,
+      "개별과대경향_Q60_LightGBM": 0.03993030913088854,
+      "과거발전상태_공유_LightGBM": 0.02261211943791083,
+      "과거발전상태_개별_LightGBM": 0.16952831513905192,
+      "청천발전이력_개별_LightGBM": 0.15196206542152582,
+      "가동이력_Q60_개별_LightGBM": 0.07971229416887897,
+      "예보발전이력_XGBoost": 0.29082143975937713
+    }
+  },
+  "Ver6_2": {
+    "rows": 2112,
+    "plants": 88,
+    "actual_generation_used": true,
+    "current_target_generation_used": false,
+    "minimum_generation_lag_hours": 96,
+    "forecast_date": "2026-11-03",
+    "daylight_mean_weights": {
+      "JMA_GFS예보차이_XGBoost": 0.12169519678276551,
+      "GFS발전소개별_LightGBM": 0.08423670118072904,
+      "개별청천응답_LightGBM": 0.13443825939614232,
+      "개별예보교호항_LightGBM": 0.16787383645440385,
+      "개별과대경향_Q60_LightGBM": 0.016822107551877973,
+      "과거발전상태_공유_LightGBM": 0.00512989307597432,
+      "과거발전상태_개별_LightGBM": 0.017649278643809406,
+      "청천발전이력_개별_LightGBM": 0.29408357675923935,
+      "가동이력_Q60_개별_LightGBM": 0.07771226520685476,
+      "예보발전이력_XGBoost": 0.08035888494820222
+    }
+  },
+  "Ver6_3": {
+    "rows": 2112,
+    "plants": 88,
+    "actual_generation_used": true,
+    "current_target_generation_used": false,
+    "minimum_generation_lag_hours": 96,
+    "forecast_date": "2026-11-03",
+    "daylight_mean_weights": {
+      "JMA_GFS예보차이_XGBoost": 0.17343392782058525,
+      "GFS발전소개별_LightGBM": 0.019289230334576603,
+      "개별청천응답_LightGBM": 0.2610698797277344,
+      "개별예보교호항_LightGBM": 0.1178933196771975,
+      "개별과대경향_Q60_LightGBM": 0.19776386365784454,
+      "과거발전상태_공유_LightGBM": 0.0019017191642227837,
+      "과거발전상태_개별_LightGBM": 0.04217430057640035,
+      "청천발전이력_개별_LightGBM": 0.1311726938676349,
+      "가동이력_Q60_개별_LightGBM": 0.016783006401132682,
+      "예보발전이력_XGBoost": 0.03851805877266927
+    }
+  }
+}

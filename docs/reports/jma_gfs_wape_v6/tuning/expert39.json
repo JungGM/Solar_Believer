@@ -1,0 +1,108 @@
+{
+  "spec": {
+    "name": "양기상배깅_RandomForest",
+    "family": "forest",
+    "topic": "multi_revision",
+    "nwp_mode": "jma_gfs",
+    "expert_kind": "research",
+    "loss": "regression_l1"
+  },
+  "params": {
+    "half_life": 365,
+    "trees": 80,
+    "depth": 17,
+    "min_leaf": 11
+  },
+  "selection_macro_wape": 46.20549309009944,
+  "completed_trials": 8,
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 48.25382370251579,
+      "params": {
+        "half_life": 10000,
+        "trees": 80,
+        "depth": 16,
+        "min_leaf": 57
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 47.218636867623204,
+      "params": {
+        "half_life": 180,
+        "trees": 80,
+        "depth": 11,
+        "min_leaf": 38
+      }
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 48.45770544607497,
+      "params": {
+        "half_life": 365,
+        "trees": 80,
+        "depth": 8,
+        "min_leaf": 39
+      }
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "value": 47.56403575649862,
+      "params": {
+        "half_life": 180,
+        "trees": 120,
+        "depth": 13,
+        "min_leaf": 55
+      }
+    },
+    {
+      "number": 4,
+      "state": "COMPLETE",
+      "value": 47.74789653864049,
+      "params": {
+        "half_life": 90,
+        "trees": 80,
+        "depth": 11,
+        "min_leaf": 42
+      }
+    },
+    {
+      "number": 5,
+      "state": "COMPLETE",
+      "value": 48.27813298959808,
+      "params": {
+        "half_life": 180,
+        "trees": 80,
+        "depth": 8,
+        "min_leaf": 16
+      }
+    },
+    {
+      "number": 6,
+      "state": "COMPLETE",
+      "value": 46.20549309009944,
+      "params": {
+        "half_life": 365,
+        "trees": 80,
+        "depth": 17,
+        "min_leaf": 11
+      }
+    },
+    {
+      "number": 7,
+      "state": "COMPLETE",
+      "value": 47.05493966102742,
+      "params": {
+        "half_life": 365,
+        "trees": 80,
+        "depth": 14,
+        "min_leaf": 28
+      }
+    }
+  ]
+}

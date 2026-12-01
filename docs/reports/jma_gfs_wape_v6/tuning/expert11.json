@@ -1,0 +1,175 @@
+{
+  "spec": {
+    "name": "JMA_발전소개별_LightGBM",
+    "family": "local_lightgbm",
+    "topic": "revision",
+    "loss": "regression_l1",
+    "nwp_mode": "jma",
+    "reuse_jma_index": 11
+  },
+  "params": {
+    "iterations": 500,
+    "depth": 6,
+    "leaves": 33,
+    "min_leaf": 10,
+    "learning_rate": 0.03764969818936528,
+    "l2": 0.10431064661604776,
+    "feature_fraction": 0.838487328795748,
+    "half_life": 10000
+  },
+  "selection_macro_wape": 48.40229101961612,
+  "completed_trials": 10,
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 48.968619203772334,
+      "params": {
+        "iterations": 550,
+        "depth": 5,
+        "leaves": 31,
+        "min_leaf": 24,
+        "learning_rate": 0.04121148208481262,
+        "l2": 1.1778636663788549,
+        "feature_fraction": 0.7361082416353633,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 48.486533249748184,
+      "params": {
+        "iterations": 350,
+        "depth": 7,
+        "leaves": 33,
+        "min_leaf": 19,
+        "learning_rate": 0.031588115985021335,
+        "l2": 0.33446024921849743,
+        "feature_fraction": 0.7679704741819948,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 50.09718963622788,
+      "params": {
+        "iterations": 250,
+        "depth": 4,
+        "leaves": 20,
+        "min_leaf": 40,
+        "learning_rate": 0.09893234750102872,
+        "l2": 0.4470587282741695,
+        "feature_fraction": 0.7227562450603252,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "value": 49.221628766991884,
+      "params": {
+        "iterations": 800,
+        "depth": 6,
+        "leaves": 26,
+        "min_leaf": 35,
+        "learning_rate": 0.027069343760356114,
+        "l2": 1.1756250081390907,
+        "feature_fraction": 0.7905474341207513,
+        "half_life": 365
+      }
+    },
+    {
+      "number": 4,
+      "state": "COMPLETE",
+      "value": 48.613935821025954,
+      "params": {
+        "iterations": 400,
+        "depth": 4,
+        "leaves": 33,
+        "min_leaf": 21,
+        "learning_rate": 0.07042169403921161,
+        "l2": 0.11537378149134409,
+        "feature_fraction": 0.9944916477281586,
+        "half_life": 180
+      }
+    },
+    {
+      "number": 5,
+      "state": "COMPLETE",
+      "value": 48.9972885350028,
+      "params": {
+        "iterations": 350,
+        "depth": 7,
+        "leaves": 26,
+        "min_leaf": 13,
+        "learning_rate": 0.04591890971316752,
+        "l2": 11.641514013570768,
+        "feature_fraction": 0.9172233188891118,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 6,
+      "state": "COMPLETE",
+      "value": 49.735081525135556,
+      "params": {
+        "iterations": 200,
+        "depth": 3,
+        "leaves": 11,
+        "min_leaf": 26,
+        "learning_rate": 0.03217927486023074,
+        "l2": 11.131221158000479,
+        "feature_fraction": 0.8821269094057973,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 7,
+      "state": "COMPLETE",
+      "value": 49.566176657970296,
+      "params": {
+        "iterations": 750,
+        "depth": 4,
+        "leaves": 23,
+        "min_leaf": 31,
+        "learning_rate": 0.09829212280704606,
+        "l2": 0.1669622019961259,
+        "feature_fraction": 0.7788378309838526,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 8,
+      "state": "COMPLETE",
+      "value": 48.40229101961612,
+      "params": {
+        "iterations": 500,
+        "depth": 6,
+        "leaves": 33,
+        "min_leaf": 10,
+        "learning_rate": 0.03764969818936528,
+        "l2": 0.10431064661604776,
+        "feature_fraction": 0.838487328795748,
+        "half_life": 10000
+      }
+    },
+    {
+      "number": 9,
+      "state": "COMPLETE",
+      "value": 49.259149812635755,
+      "params": {
+        "iterations": 350,
+        "depth": 5,
+        "leaves": 32,
+        "min_leaf": 17,
+        "learning_rate": 0.07747262759930709,
+        "l2": 0.5576942951783272,
+        "feature_fraction": 0.800404717611454,
+        "half_life": 10000
+      }
+    }
+  ],
+  "reused_jma_search": "C:\\Users\\jgm20\\Solar_Believer\\artifacts\\jma_macro_v2\\tuning\\expert11.json"
+}

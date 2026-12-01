@@ -1,0 +1,207 @@
+{
+  "spec": {
+    "name": "청천발전이력_개별_LightGBM",
+    "family": "lightgbm",
+    "topic": "multi_revision",
+    "nwp_mode": "jma_gfs",
+    "expert_kind": "research",
+    "loss": "regression_l1",
+    "local": true,
+    "response": "clear_ratio",
+    "history_features": true
+  },
+  "params": {
+    "half_life": 10000,
+    "iterations": 650,
+    "depth": 6,
+    "learning_rate": 0.032139065781321995,
+    "l2": 14.936975486478643,
+    "leaves": 20,
+    "min_leaf": 18,
+    "feature_fraction": 0.7955157253807109
+  },
+  "selection_macro_wape": 38.79088589243397,
+  "completed_trials": 12,
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 40.61777714523581,
+      "params": {
+        "half_life": 90,
+        "iterations": 550,
+        "depth": 5,
+        "learning_rate": 0.03130006423054888,
+        "l2": 17.447499558843532,
+        "leaves": 16,
+        "min_leaf": 21,
+        "feature_fraction": 0.6539786626999101
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 39.790336222791524,
+      "params": {
+        "half_life": 10000,
+        "iterations": 550,
+        "depth": 4,
+        "learning_rate": 0.06806639274497787,
+        "l2": 0.7621925197443034,
+        "leaves": 28,
+        "min_leaf": 47,
+        "feature_fraction": 0.731511760222738
+      }
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 39.586321180775286,
+      "params": {
+        "half_life": 365,
+        "iterations": 650,
+        "depth": 3,
+        "learning_rate": 0.03372965257147676,
+        "l2": 1.4351400565600616,
+        "leaves": 42,
+        "min_leaf": 29,
+        "feature_fraction": 0.6623146639883555
+      }
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "value": 40.202706853951554,
+      "params": {
+        "half_life": 10000,
+        "iterations": 550,
+        "depth": 3,
+        "learning_rate": 0.04869868647066879,
+        "l2": 2.0737905020307608,
+        "leaves": 12,
+        "min_leaf": 36,
+        "feature_fraction": 0.9107509764571187
+      }
+    },
+    {
+      "number": 4,
+      "state": "COMPLETE",
+      "value": 39.446512132137684,
+      "params": {
+        "half_life": 10000,
+        "iterations": 300,
+        "depth": 7,
+        "learning_rate": 0.028531756280371415,
+        "l2": 21.448113616857317,
+        "leaves": 36,
+        "min_leaf": 18,
+        "feature_fraction": 0.9848012767702492
+      }
+    },
+    {
+      "number": 5,
+      "state": "COMPLETE",
+      "value": 39.22387874876782,
+      "params": {
+        "half_life": 10000,
+        "iterations": 400,
+        "depth": 6,
+        "learning_rate": 0.04402359531844911,
+        "l2": 8.587430374011896,
+        "leaves": 21,
+        "min_leaf": 18,
+        "feature_fraction": 0.9509801589228306
+      }
+    },
+    {
+      "number": 6,
+      "state": "COMPLETE",
+      "value": 39.59971329965995,
+      "params": {
+        "half_life": 10000,
+        "iterations": 450,
+        "depth": 7,
+        "learning_rate": 0.05323964238757387,
+        "l2": 7.875399952103073,
+        "leaves": 30,
+        "min_leaf": 64,
+        "feature_fraction": 0.9062411614837009
+      }
+    },
+    {
+      "number": 7,
+      "state": "COMPLETE",
+      "value": 39.74044722982092,
+      "params": {
+        "half_life": 10000,
+        "iterations": 750,
+        "depth": 5,
+        "learning_rate": 0.031486402445585406,
+        "l2": 14.618633851563054,
+        "leaves": 24,
+        "min_leaf": 66,
+        "feature_fraction": 0.8033766432553767
+      }
+    },
+    {
+      "number": 8,
+      "state": "COMPLETE",
+      "value": 39.98841019400467,
+      "params": {
+        "half_life": 10000,
+        "iterations": 400,
+        "depth": 5,
+        "learning_rate": 0.03613186043008239,
+        "l2": 3.4166631742267524,
+        "leaves": 12,
+        "min_leaf": 65,
+        "feature_fraction": 0.9633061397800883
+      }
+    },
+    {
+      "number": 9,
+      "state": "COMPLETE",
+      "value": 39.4172940993054,
+      "params": {
+        "half_life": 10000,
+        "iterations": 300,
+        "depth": 4,
+        "learning_rate": 0.06114055713358016,
+        "l2": 13.446497352154937,
+        "leaves": 38,
+        "min_leaf": 26,
+        "feature_fraction": 0.701926762803561
+      }
+    },
+    {
+      "number": 10,
+      "state": "COMPLETE",
+      "value": 38.88244758351198,
+      "params": {
+        "half_life": 10000,
+        "iterations": 700,
+        "depth": 5,
+        "learning_rate": 0.026161846338711752,
+        "l2": 19.57184643550424,
+        "leaves": 32,
+        "min_leaf": 12,
+        "feature_fraction": 0.8221820378590383
+      }
+    },
+    {
+      "number": 11,
+      "state": "COMPLETE",
+      "value": 38.79088589243397,
+      "params": {
+        "half_life": 10000,
+        "iterations": 650,
+        "depth": 6,
+        "learning_rate": 0.032139065781321995,
+        "l2": 14.936975486478643,
+        "leaves": 20,
+        "min_leaf": 18,
+        "feature_fraction": 0.7955157253807109
+      }
+    }
+  ]
+}
