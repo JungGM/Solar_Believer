@@ -117,3 +117,26 @@ def test_weather_controls_keep_original_input_schema(tmp_path):
     assert list(run.training_features({"nwp_mode":"jma"},X))==["jma"]
     assert list(run.training_features({},X))==["jma","gfs"]
     assert run.training_features({"history_features":True},X) is X
+
+
+@pytest.mark.parametrize("number",range(40,48))
+def test_each_history_candidate_can_fit_reload_and_predict(number,tmp_path):
+    import joblib
+    from scripts.solar_history_models import LocalHistoryExpert,add_history
+    frame = sample_forecasts()
+    weather = multi_features(frame)
+    history = frame[["scope_id","target_start"]].copy()
+    y = weather.clear_ghi.to_numpy()*np.where(frame.scope_id=="a",.1,10.)
+    history["generation_raw"] = y
+    X = add_history(frame,weather,history)
+    spec = HISTORY_SPECS[number]
+    cls = LocalHistoryExpert if spec.get("local") else HistoryExpert
+    params = dict(half_life=180,iterations=10,depth=3,leaves=8,min_leaf=5,
+                  learning_rate=.08,l2=1,feature_fraction=.9)
+    model = cls(spec,params,2).fit(X,y,frame.scope_id,frame.target_start)
+    joblib.dump(model,tmp_path/"candidate.joblib")
+    model = joblib.load(tmp_path/"candidate.joblib")
+    pred = model.predict(X,frame.scope_id)
+    assert np.isfinite(pred).all() and (pred>=0).all()
+    subset = np.arange(200,len(frame),7)
+    assert np.allclose(pred[subset],model.predict(X.iloc[subset],frame.scope_id.iloc[subset]))

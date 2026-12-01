@@ -417,6 +417,13 @@ def main():
         "실제 DB 바이너리·구조 저장은 별도 등록 단계이며 db_registration.json을 확인한다. 기본 모델 활성화는 변경하지 않는다.",
         "다른 PC의 복원·입력 계약: [DB 모델 저장 안내](../../MODEL_DATABASE_STORAGE.md).",
         "과거 historical_fixed_lead 조회와 실제 운영 예보의 입수시각을 구분해 연결한다."]
+    if args.family=="Ver5":
+        handoff += ["", "## Ver5 웹 실행 연결 조건", "",
+            "예보 수집기의 계열 판정에 Ver5_를 추가해 JMA와 GFS를 모두 공급한다. 발전 이력과 당시 입수 시각도 실행 입력으로 동결·해시 기록해야 재실행을 검증할 수 있다.",
+            "기본 model.predict(frame)는 DB에서 예측 원점 전에 수집된 자체 발전 이력을 조회한다. 과거 일괄 수입 자료만으로 운영 가용성을 충족했다고 보지 않는다.",
+            "명시적 history를 전달하면 generation_raw는 그 이력 프레임에만 포함한다. 목표 예보 프레임에는 현재 실측을 넣지 않는다.",
+            "수동 고정 비중 추론은 JMA 전용 feature_frame 경로를 그대로 사용하면 안 된다. solar_history_models.add_history로 같은 이력 특성을 구성하고 별도 성능을 평가한다.",
+            "기존 예측 실험의 Ver3_/Ver4_ 판정과 예보 전용 입력 동결만으로는 이 계열의 연결 완료를 주장하지 않는다."]
     (dest / "WEB_HANDOFF.md").write_text("\n".join(handoff)+"\n", encoding="utf-8")
     save_json(out / "experiment_complete.json", dict(family=args.family, versions=list(versions),
         verified=True, minimum_observed_training_days=90, report_directory=str(dest.resolve()),
