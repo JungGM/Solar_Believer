@@ -83,6 +83,18 @@ def display_definition(manifest):
                 "배포 파일은 학습 종료 시점에 동결된 표이며 이후 월에도 같은 검증 조건을 유지하려면 표를 재학습해야 합니다.")
         else:
             definition["evaluation_metadata"]["validation_note"] += " 장기 OOF 오차로 학습한 가중치표를 사용하는 고정 메타 모델입니다."
+    if manifest.get("feature_schema", {}).get("meta_weight_method") == "conditional_error_lad":
+        definition["gate"]["kind"] = "conditional_error_lad_tables"
+        definition["gate"]["mode"] = architecture.get("mode")
+        definition["gate"]["shrink"] = architecture.get("shrink")
+        definition["combination_description"] = (
+            "기상·태양·발전 이력에서 직접 예측하는 전문가를 과거 OOF 오차로 결합합니다. "
+            "발전소·기상 조건별 비중은 표본이 부족하면 발전소 공통·전체 공통 비중으로 축소됩니다. "
+            "비중은 비음수·합 1이며 가산 보정은 없습니다.")
+        definition["evaluation_metadata"]["validation_note"] += (
+            " 전문가와 결합 설정은 2025년 검증으로 선택했습니다. 2026년 교차검증은 분기 시작 "
+            "96시간 이전의 OOF·실측으로 결합 표를 갱신합니다. 최종 파일은 11월용 동결 표이며 "
+            "이후 분기에도 같은 검증 조건을 유지하려면 표를 다시 적합해야 합니다.")
     json.dumps(definition, allow_nan=False)
     return definition
 

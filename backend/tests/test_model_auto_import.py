@@ -85,6 +85,19 @@ def test_publisher_can_import_only_its_requested_versions(factory):
         assert session.get(ModelAnalysisVariant,"Ver1_1").definition["user_edit"]
 
 
+def test_direct_conditional_model_catalog_describes_actual_weight_method():
+    from backend.app.model_auto_import import display_definition
+    data = manifest("Ver8_1")
+    data["feature_schema"] = dict(past_generation_required=True, meta_weight_method="conditional_error_lad")
+    data["architecture"].update(mode="plant_cloud_sun", shrink=500.)
+    definition = display_definition(data)
+    assert definition["gate"]["kind"] == "conditional_error_lad_tables"
+    assert definition["gate"]["mode"] == "plant_cloud_sun"
+    assert "직접 예측" in definition["combination_description"]
+    assert "오차·부호 게이트" not in definition["combination_description"]
+    assert "분기 시작" in definition["evaluation_metadata"]["validation_note"]
+
+
 @pytest.fixture
 def client_and_factory(factory):
     seed({"default_model": "Ver1_1", "models": [{"id": "Ver1_1", "family": "Ver1", "user_edit": True}]}, factory)
