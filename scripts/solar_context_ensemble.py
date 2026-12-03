@@ -6,6 +6,14 @@ from scripts.evaluate_solar_wape_blend import simplex_lad, refine_full_lad
 from scripts.solar_macro_models import plant_balanced_indices
 
 
+def align_model_features(X, names):
+    """Absent one-hot categories are zero; absent weather remains missing."""
+    out = X.reindex(columns=names)
+    plant_columns = [c for c in names if c.startswith("plant_")]
+    out[plant_columns] = out[plant_columns].fillna(0.)
+    return out
+
+
 def conditions(X):
     cloud = X.gfs1_cloud_cover.fillna(X.jma1_cloud_cover).to_numpy()
     cloud = np.where(np.isfinite(cloud), np.digitize(cloud, [30, 70]), 3)
@@ -119,7 +127,7 @@ class PhysicalEnsembleModel:
         known = set().union(*(set(e.scales) for e in self.experts))
         if set(frame.scope_id)-known:
             raise ValueError("Plant not fitted in final experts")
-        X = add_history(frame, multi_features(frame), history).reindex(columns=self.feature_names)
+        X = align_model_features(add_history(frame, multi_features(frame), history), self.feature_names)
         plants = frame.scope_id.to_numpy()
         P = np.column_stack([e.predict(X, plants) for e in self.experts])
         weights = self.tables.weights(plants, X, self.mode, self.shrink)

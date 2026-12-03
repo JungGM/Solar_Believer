@@ -1,0 +1,20 @@
+{
+  "source_plants": 114,
+  "excluded_plants": 26,
+  "excluded_reasons": {
+    "solar_night_energy_over_10pct_time_contract_unresolved": 22,
+    "23h_energy_concentration_90pct": 4
+  },
+  "retained_plants": 88,
+  "retained_rows": 2110450,
+  "requested_start": "2022-01-01",
+  "requested_end_inclusive": "2026-10-31",
+  "observed_first": "2021-12-31 15:00:00+00:00",
+  "observed_last": "2026-10-31 14:00:00+00:00",
+  "cached_base_boundary_checks": 120,
+  "minimum_base_embargo_hours": 49.0,
+  "residual_label_embargo_hours": 96,
+  "original_cohort_unchanged": true,
+  "feature_count": 196,
+  "snapshot_sha256": "9c5396a31804ee8c570cf3d5036ac1bd4dac015b0a2edceaba5445a7062ad721"
+}

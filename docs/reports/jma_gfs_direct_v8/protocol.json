@@ -1,0 +1,179 @@
+{
+  "configurations": [
+    {
+      "name": "전체입력_직접예측_LightGBM_L31_raw",
+      "family": "lightgbm",
+      "topic": "all",
+      "leaves": 31,
+      "response": "raw"
+    },
+    {
+      "name": "전체입력_직접예측_LightGBM_L31_clear_ratio",
+      "family": "lightgbm",
+      "topic": "all",
+      "leaves": 31,
+      "response": "clear_ratio"
+    },
+    {
+      "name": "전체입력_직접예측_LightGBM_L63_raw",
+      "family": "lightgbm",
+      "topic": "all",
+      "leaves": 63,
+      "response": "raw"
+    },
+    {
+      "name": "전체입력_직접예측_LightGBM_L63_clear_ratio",
+      "family": "lightgbm",
+      "topic": "all",
+      "leaves": 63,
+      "response": "clear_ratio"
+    },
+    {
+      "name": "전체입력_직접예측_LightGBM_L127_raw",
+      "family": "lightgbm",
+      "topic": "all",
+      "leaves": 127,
+      "response": "raw"
+    },
+    {
+      "name": "전체입력_직접예측_LightGBM_L127_clear_ratio",
+      "family": "lightgbm",
+      "topic": "all",
+      "leaves": 127,
+      "response": "clear_ratio"
+    },
+    {
+      "name": "일사구름물리_직접예측_LightGBM",
+      "family": "lightgbm",
+      "topic": "radiation",
+      "leaves": 63
+    },
+    {
+      "name": "온도바람효율_직접예측_LightGBM",
+      "family": "lightgbm",
+      "topic": "thermal",
+      "leaves": 63
+    },
+    {
+      "name": "발전상태이력_직접예측_LightGBM",
+      "family": "lightgbm",
+      "topic": "history",
+      "leaves": 63
+    },
+    {
+      "name": "예보차이변동_직접예측_LightGBM",
+      "family": "lightgbm",
+      "topic": "disagreement",
+      "leaves": 63
+    },
+    {
+      "name": "전체입력_직접예측_Q35_LightGBM",
+      "family": "lightgbm",
+      "topic": "all",
+      "leaves": 63,
+      "quantile": 0.35
+    },
+    {
+      "name": "전체입력_직접예측_Q65_LightGBM",
+      "family": "lightgbm",
+      "topic": "all",
+      "leaves": 63,
+      "quantile": 0.65
+    },
+    {
+      "name": "일사물리_직접예측_Q35_LightGBM",
+      "family": "lightgbm",
+      "topic": "radiation",
+      "leaves": 63,
+      "quantile": 0.35
+    },
+    {
+      "name": "일사물리_직접예측_Q65_LightGBM",
+      "family": "lightgbm",
+      "topic": "radiation",
+      "leaves": 63,
+      "quantile": 0.65
+    },
+    {
+      "name": "발전이력_직접예측_Q35_LightGBM",
+      "family": "lightgbm",
+      "topic": "history",
+      "leaves": 63,
+      "quantile": 0.35
+    },
+    {
+      "name": "발전이력_직접예측_Q65_LightGBM",
+      "family": "lightgbm",
+      "topic": "history",
+      "leaves": 63,
+      "quantile": 0.65
+    },
+    {
+      "name": "전체입력_직접예측_xgboost",
+      "family": "xgboost",
+      "topic": "all"
+    },
+    {
+      "name": "전체입력_직접예측_catboost",
+      "family": "catboost",
+      "topic": "all"
+    },
+    {
+      "name": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "family": "lightgbm",
+      "topic": "all",
+      "leaves": 15,
+      "local": true,
+      "min_leaf": 20,
+      "response": "raw",
+      "iterations": 400
+    },
+    {
+      "name": "발전소개별_직접예측_clear_ratio_QNone_LightGBM",
+      "family": "lightgbm",
+      "topic": "all",
+      "leaves": 15,
+      "local": true,
+      "min_leaf": 20,
+      "response": "clear_ratio",
+      "iterations": 400
+    },
+    {
+      "name": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "family": "lightgbm",
+      "topic": "all",
+      "leaves": 15,
+      "local": true,
+      "min_leaf": 20,
+      "response": "raw",
+      "iterations": 400,
+      "quantile": 0.35
+    },
+    {
+      "name": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "family": "lightgbm",
+      "topic": "all",
+      "leaves": 15,
+      "local": true,
+      "min_leaf": 20,
+      "response": "raw",
+      "iterations": 400,
+      "quantile": 0.65
+    }
+  ],
+  "final_training_range": [
+    "2022-01-01",
+    "2026-10-31"
+  ],
+  "old_model_predictions_used_as_inputs": false,
+  "final_training_row_limit": null,
+  "tuning_maximum_global_rows": 150000,
+  "tuning_local_rows": "all supplied own-plant rows",
+  "selection_year": 2025,
+  "comparison_year": 2026,
+  "source_signature": "1c60dff73a0958a130dac0e983f058073200509031dce03a73eccb92e413e837",
+  "minimum_label_embargo_hours": 96,
+  "unchanged_primary_score": "equal-plant WAPE percent",
+  "original_evaluation_population_unchanged": true,
+  "fresh_blind_test": false
+}

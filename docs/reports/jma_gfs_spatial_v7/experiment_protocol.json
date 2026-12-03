@@ -1,0 +1,206 @@
+{
+  "family": "Ver7",
+  "configurations": [
+    {
+      "name": "전체입력_오차보정_LightGBM_L15",
+      "family": "lightgbm",
+      "topic": "all",
+      "sharing": "global",
+      "leaves": 15
+    },
+    {
+      "name": "전체입력_오차보정_LightGBM_L31",
+      "family": "lightgbm",
+      "topic": "all",
+      "sharing": "global",
+      "leaves": 31
+    },
+    {
+      "name": "일사물리_오차보정_LightGBM_L15",
+      "family": "lightgbm",
+      "topic": "radiation",
+      "sharing": "global",
+      "leaves": 15
+    },
+    {
+      "name": "일사물리_오차보정_LightGBM_L31",
+      "family": "lightgbm",
+      "topic": "radiation",
+      "sharing": "global",
+      "leaves": 31
+    },
+    {
+      "name": "온도바람효율_오차보정_LightGBM_L15",
+      "family": "lightgbm",
+      "topic": "thermal",
+      "sharing": "global",
+      "leaves": 15
+    },
+    {
+      "name": "온도바람효율_오차보정_LightGBM_L31",
+      "family": "lightgbm",
+      "topic": "thermal",
+      "sharing": "global",
+      "leaves": 31
+    },
+    {
+      "name": "발전상태_오차보정_LightGBM_L15",
+      "family": "lightgbm",
+      "topic": "history",
+      "sharing": "global",
+      "leaves": 15
+    },
+    {
+      "name": "발전상태_오차보정_LightGBM_L31",
+      "family": "lightgbm",
+      "topic": "history",
+      "sharing": "global",
+      "leaves": 31
+    },
+    {
+      "name": "예보불일치_오차보정_LightGBM_L15",
+      "family": "lightgbm",
+      "topic": "disagreement",
+      "sharing": "global",
+      "leaves": 15
+    },
+    {
+      "name": "예보불일치_오차보정_LightGBM_L31",
+      "family": "lightgbm",
+      "topic": "disagreement",
+      "sharing": "global",
+      "leaves": 31
+    },
+    {
+      "name": "전체입력_오차보정_XGBoost",
+      "family": "xgboost",
+      "topic": "all",
+      "sharing": "global",
+      "maximum_rows": 220000
+    },
+    {
+      "name": "전체입력_오차보정_CatBoost",
+      "family": "catboost",
+      "topic": "all",
+      "sharing": "global",
+      "maximum_rows": 220000
+    },
+    {
+      "name": "전체입력_오차보정_ExtraTrees",
+      "family": "extra",
+      "topic": "all",
+      "sharing": "global",
+      "maximum_rows": 100000
+    },
+    {
+      "name": "전체입력_오차보정_Ridge",
+      "family": "ridge",
+      "topic": "all",
+      "sharing": "global",
+      "maximum_rows": 220000
+    },
+    {
+      "name": "전체입력_오차보정_MLP",
+      "family": "mlp",
+      "topic": "all",
+      "sharing": "global",
+      "maximum_rows": 100000
+    },
+    {
+      "name": "발전소개별_전체입력_오차보정_LightGBM",
+      "topic": "all",
+      "family": "lightgbm",
+      "sharing": "local",
+      "leaves": 15,
+      "min_leaf": 40
+    },
+    {
+      "name": "발전소개별_발전상태_오차보정_LightGBM",
+      "topic": "history",
+      "family": "lightgbm",
+      "sharing": "local",
+      "leaves": 15,
+      "min_leaf": 40
+    },
+    {
+      "name": "지역50km_거리만_오차공유_LightGBM",
+      "family": "lightgbm",
+      "topic": "all",
+      "sharing": "region",
+      "leaves": 15,
+      "max_km": 50.0,
+      "correlation": -2.0,
+      "min_leaf": 70
+    },
+    {
+      "name": "지역50km_오차상관0.3_오차공유_LightGBM",
+      "family": "lightgbm",
+      "topic": "all",
+      "sharing": "region",
+      "leaves": 15,
+      "max_km": 50.0,
+      "correlation": 0.3,
+      "min_leaf": 70
+    },
+    {
+      "name": "지역50km_오차상관0.6_오차공유_LightGBM",
+      "family": "lightgbm",
+      "topic": "all",
+      "sharing": "region",
+      "leaves": 15,
+      "max_km": 50.0,
+      "correlation": 0.6,
+      "min_leaf": 70
+    },
+    {
+      "name": "지역150km_거리만_오차공유_LightGBM",
+      "family": "lightgbm",
+      "topic": "all",
+      "sharing": "region",
+      "leaves": 15,
+      "max_km": 150.0,
+      "correlation": -2.0,
+      "min_leaf": 70
+    },
+    {
+      "name": "지역150km_오차상관0.3_오차공유_LightGBM",
+      "family": "lightgbm",
+      "topic": "all",
+      "sharing": "region",
+      "leaves": 15,
+      "max_km": 150.0,
+      "correlation": 0.3,
+      "min_leaf": 70
+    },
+    {
+      "name": "지역150km_오차상관0.6_오차공유_LightGBM",
+      "family": "lightgbm",
+      "topic": "all",
+      "sharing": "region",
+      "leaves": 15,
+      "max_km": 150.0,
+      "correlation": 0.6,
+      "min_leaf": 70
+    }
+  ],
+  "correction_strengths": [
+    0.0,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "rolling_training_days": [
+    365,
+    730
+  ],
+  "settings_selection_year": 2025,
+  "retrospective_comparison_year": 2026,
+  "unchanged_target_less_than_wape_pct": 10.0,
+  "source_signature": "304cc5148ce77cd2ab1db25cb4dfc725e0cd73be7bda09f806292c9cd5ee992e",
+  "fresh_blind_test": false,
+  "spatial_membership_uses_only_past_OOF_errors": true,
+  "full_base_training": "Reuse 10 frozen base experts fitted on all 2022-01-01 through 2026-10-31 retained rows",
+  "final_residual_training": "OOF rows only; never in-sample fitted-base residuals",
+  "hyperparameter_validation": "four chronological 2025 quarters; 96h residual-label embargo",
+  "deletion_policy": "Reject non-improving models from final pool; preserve audit records and existing versions"
+}

@@ -28,3 +28,12 @@ def test_condition_keys_depend_on_forecasts_not_generation():
     assert all(key.endswith("|2") for key in keys)
     frame["generation_raw"] = 99999
     np.testing.assert_array_equal(keys, condition_keys(frame.scope_id, X, "plant_cloud_history"))
+
+
+def test_partial_plant_batch_preserves_one_hot_and_weather_missingness():
+    import pandas as pd
+    from scripts.solar_context_ensemble import align_model_features
+    batch = pd.DataFrame(dict(plant_a=[1.], temperature=[np.nan]))
+    aligned = align_model_features(batch, ["plant_a", "plant_b", "temperature", "radiation"])
+    assert aligned.plant_b.iloc[0] == 0.
+    assert np.isnan(aligned.temperature.iloc[0]) and np.isnan(aligned.radiation.iloc[0])
