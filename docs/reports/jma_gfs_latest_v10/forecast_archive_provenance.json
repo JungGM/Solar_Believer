@@ -1,0 +1,23 @@
+{
+  "sources": [
+    {
+      "path": "artifacts\\jma_macro_v2\\snapshot\\weather_lead1.csv",
+      "sha256": "0a5aa02a486359fd3db35f4bed3222effa0087f08bdf429ccd57e9e1c0250eb0"
+    },
+    {
+      "path": "artifacts\\jma_macro_v2\\snapshot\\weather_lead2.csv",
+      "sha256": "f9ded3d39958270314c709b93a3b79295a4765d4123a5e67253dd5d94b2200cb"
+    },
+    {
+      "path": "artifacts\\jma_gfs_macro_v3\\snapshot\\gfs_lead1.csv",
+      "sha256": "ea9de20e3e81e57be065ca2238c33dbe452bb9c6fa1ea6c52000df197e1fbdde"
+    },
+    {
+      "path": "artifacts\\jma_gfs_macro_v3\\snapshot\\gfs_lead2.csv",
+      "sha256": "2d72a5d389c9eb86da71789c7122af43a97d9004187dfb9511fb34e9f87b57c7"
+    }
+  ],
+  "rows": 2202772,
+  "latest_generation_only_weather_unchanged": true,
+  "historical_issuance_verified": false
+}

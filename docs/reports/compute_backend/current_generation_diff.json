@@ -1,0 +1,46 @@
+{
+  "db_snapshot_at": "2026-12-03 15:05:34.843599+00:00",
+  "db_transaction_snapshot": "231086:231086:",
+  "rows": 2266858,
+  "invalid_values": 0,
+  "duplicate_keys": 0,
+  "sources": {
+    "iwest_generation": 784128,
+    "kospo_solar": 554256,
+    "koen_solar": 493704,
+    "komipo_solar": 286800,
+    "ewp_solar": 147970
+  },
+  "added_rows": 156408,
+  "removed_rows": 0,
+  "materially_changed_common_rows": 0,
+  "added_by_source": {
+    "iwest_generation": 156408
+  },
+  "added_by_plant": {
+    "iwest:dd53ec6ed49cea8c0be62ad3": 7560,
+    "iwest:2ed46dada9db618064ec246b": 7296,
+    "iwest:08d2859688b1fc1bc0be612b": 7296,
+    "iwest:48c448ace6ba05ac940ad259": 7296,
+    "iwest:50b2ac0ae8aa6e1d8c278760": 7296,
+    "iwest:5144c5695c4ce8cb8aab4ecb": 7296,
+    "iwest:32ea77744092176b407f7af7": 7296,
+    "iwest:da17cdad81c06b4484b0f6a4": 7296,
+    "iwest:584d176e22a283b849eab0eb": 7296,
+    "iwest:70fd9e1abae244295a7e75a5": 7296,
+    "iwest:70abb5dc091c96217ad8170e": 7296,
+    "iwest:977cc9ee7b06c067a75e7947": 7296,
+    "iwest:819f891a96f8e98b31a9285f": 7296,
+    "iwest:aaef7aece021a44afd2ee07d": 7296,
+    "iwest:7a48f8d7c2f166a1f6363c93": 7296,
+    "iwest:e9471d6f6c95337596d68bb0": 7296,
+    "iwest:e775958877ffbc9c609f16c5": 7296,
+    "iwest:d21213a813837bc43c5a1e5e": 7296,
+    "iwest:b13603958a98edce4eb1ec8b": 7296,
+    "iwest:fda6f6360f59d5fb79ed8e15": 7296,
+    "iwest:789c1e9a390f7df1bc1594cf": 5088,
+    "iwest:6a7cbc1f6448be74ae894b34": 5088,
+    "iwest:3e7b3a9f0369267fee69b14d": 48
+  },
+  "sha256": "d77255dcfdf63a6b21950a4ce91b4ded680dba3a2c230e608f2b6bb4ed2ffdf4"
+}

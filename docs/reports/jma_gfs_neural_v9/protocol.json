@@ -1,0 +1,58 @@
+{
+  "specifications": [
+    {
+      "name": "전체기상_발전이력융합_GRU64",
+      "architecture": "gru",
+      "width": 64
+    },
+    {
+      "name": "전체기상_발전이력융합_TCN64",
+      "architecture": "tcn",
+      "width": 64
+    },
+    {
+      "name": "전체기상_발전이력융합_TRANSFORMER64",
+      "architecture": "transformer",
+      "width": 64
+    },
+    {
+      "name": "전체기상_발전이력융합_GRU128",
+      "architecture": "gru",
+      "width": 128
+    },
+    {
+      "name": "전체기상_발전이력융합_TCN128",
+      "architecture": "tcn",
+      "width": 128
+    },
+    {
+      "name": "전체기상_발전이력융합_TRANSFORMER128",
+      "architecture": "transformer",
+      "width": 128
+    }
+  ],
+  "device": "AMD Radeon RX 5500",
+  "backend": "DirectML",
+  "pytorch_version": "2.4.1+cpu",
+  "core_source_signature": "8737f973e957c9713c8d371e4791131dd7bff45c9b27c45bbd683d7a45194ecf",
+  "sequence": "power -240/-168/-120/-96h plus GFS forecast -3/-1/0h; irregular 7-step fusion",
+  "not_a_24_hour_trajectory_reproduction": true,
+  "old_model_predictions_as_inputs": false,
+  "selection_year": 2025,
+  "chronological_cv_year": 2026,
+  "original_score_population_unchanged": true,
+  "label_embargo_hours": 96,
+  "final_training_range": [
+    "2022-01-01",
+    "2026-10-31"
+  ],
+  "tuning_rows_limit": 100000,
+  "final_fitting_rows_limit": null,
+  "tuning_epochs": 20,
+  "full_epochs": 6,
+  "maximum_selection_wape_for_full_training_pct": 35.0,
+  "relative_admission_to_best": 1.15,
+  "maximum_selected_neural_experts": 3,
+  "historical_input_availability_verified": false,
+  "fresh_blind_test": false
+}
