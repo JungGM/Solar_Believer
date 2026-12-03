@@ -113,8 +113,8 @@ def main():
     REPORT.mkdir(parents=True, exist_ok=True)
     index = next(i for i in range(torch_directml.device_count()) if "RX 5500" in torch_directml.device_name(i))
     device = torch_directml.device(index)
-    specifications = [dict(name=f"전체기상_발전이력융합_{architecture.upper()}64", architecture=architecture, width=64)
-        for architecture in ("gru", "tcn", "transformer")]
+    specifications = [dict(name=f"전체기상_발전이력융합_{architecture.upper()}{width}", architecture=architecture, width=width)
+        for width in (64, 128) for architecture in ("gru", "tcn", "transformer")]
     digest = hashlib.sha256(Path(__file__).read_bytes()+Path("scripts/solar_neural_models.py").read_bytes()+
         (SOURCE/"snapshot/snapshot.json").read_bytes()).hexdigest()
     save(REPORT/"protocol.json", dict(specifications=specifications, device=torch_directml.device_name(index).strip("\0"),
@@ -125,6 +125,7 @@ def main():
         label_embargo_hours=96, final_training_range=["2022-01-01", "2026-10-31"],
         tuning_rows_limit=100000, final_fitting_rows_limit=None, tuning_epochs=20, full_epochs=6,
         maximum_selection_wape_for_full_training_pct=35.,
+        relative_admission_to_best=1.15, maximum_selected_neural_experts=3,
         historical_input_availability_verified=False, fresh_blind_test=False))
     plan = json.loads((SOURCE/"plan.json").read_text(encoding="utf8"))
     f = pd.read_parquet(SOURCE/"snapshot/dataset.parquet", columns=["scope_id", "target_start", "generation_raw"])
@@ -189,10 +190,15 @@ def main():
         values = np.concatenate([v[1] for v in chunks])
         score = metric(indices, values)
         candidates.append(dict(spec=spec, selection=score))
-        save(REPORT/"selection_progress.json", dict(candidates=candidates))
+        save(REPORT/"selection_progress.json", dict(candidates=candidates, total=len(specifications)))
         print(json.dumps(dict(stage="candidate", name=spec["name"], selection_wape_pct=score["macro_plant_wape_pct"])), flush=True)
     candidates.sort(key=lambda v:v["selection"]["macro_plant_wape_pct"])
-    selected = [item for item in candidates if item["selection"]["macro_plant_wape_pct"] <= 35.][:2]
+    admission = min(35., candidates[0]["selection"]["macro_plant_wape_pct"]*1.15)
+    selected = []
+    for item in candidates:
+        if item["selection"]["macro_plant_wape_pct"] <= admission and item["spec"]["architecture"] not in {
+                entry["spec"]["architecture"] for entry in selected}:
+            selected.append(item)
     save(REPORT/"selection.json", dict(selected=selected, candidates=candidates, selection_uses_only_2025=True))
     if not selected:
         save(OUT/"experts_complete.json", dict(full_experts=0, selected=[], actual_gpu_training=True,
