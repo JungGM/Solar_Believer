@@ -1,6 +1,79 @@
 {
   "configurations": [
     {
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "family": "lightgbm",
+      "topic": "all",
+      "leaves": 255,
+      "response": "raw",
+      "iterations": 600,
+      "tuning_rows": 150000
+    },
+    {
+      "name": "전체입력_직접예측_LightGBM_L511_raw_I600_N150000",
+      "family": "lightgbm",
+      "topic": "all",
+      "leaves": 511,
+      "response": "raw",
+      "iterations": 600,
+      "tuning_rows": 150000
+    },
+    {
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "family": "lightgbm",
+      "topic": "all",
+      "leaves": 255,
+      "response": "raw",
+      "iterations": 1000,
+      "tuning_rows": 150000
+    },
+    {
+      "name": "전체입력_직접예측_LightGBM_L255_clear_ratio_I600_N150000",
+      "family": "lightgbm",
+      "topic": "all",
+      "leaves": 255,
+      "response": "clear_ratio",
+      "iterations": 600,
+      "tuning_rows": 150000
+    },
+    {
+      "name": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "family": "lightgbm",
+      "topic": "all",
+      "leaves": 511,
+      "response": "raw",
+      "iterations": 600,
+      "tuning_rows": 500000
+    },
+    {
+      "name": "radiation_기본일사이력보강_직접예측_LightGBM",
+      "family": "lightgbm",
+      "topic": "radiation",
+      "leaves": 63,
+      "balanced_topic": true
+    },
+    {
+      "name": "thermal_기본일사이력보강_직접예측_LightGBM",
+      "family": "lightgbm",
+      "topic": "thermal",
+      "leaves": 63,
+      "balanced_topic": true
+    },
+    {
+      "name": "history_기본일사이력보강_직접예측_LightGBM",
+      "family": "lightgbm",
+      "topic": "history",
+      "leaves": 63,
+      "balanced_topic": true
+    },
+    {
+      "name": "disagreement_기본일사이력보강_직접예측_LightGBM",
+      "family": "lightgbm",
+      "topic": "disagreement",
+      "leaves": 63,
+      "balanced_topic": true
+    },
+    {
       "name": "전체입력_직접예측_LightGBM_L31_raw",
       "family": "lightgbm",
       "topic": "all",

@@ -1,0 +1,20 @@
+{
+  "pruned": [
+    {
+      "name": "전체입력_직접예측_LightGBM_L1023_raw_I600_N150000",
+      "family": "lightgbm",
+      "topic": "all",
+      "leaves": 1023,
+      "response": "raw",
+      "iterations": 600,
+      "tuning_rows": 150000
+    }
+  ],
+  "reason": "2025-only validation worsened from 255 to 511 leaves at the same sample budget; prune the still-larger 1023-leaf small-sample sibling",
+  "observed_2025_scores": {
+    "전체입력_직접예측_LightGBM_L255_raw_I600_N150000": 27.04903664194268,
+    "전체입력_직접예측_LightGBM_L511_raw_I600_N150000": 27.237895265522702
+  },
+  "larger_sample_511_leaf_candidate_retained": true,
+  "comparison_2026_not_used": true
+}
