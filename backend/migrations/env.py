@@ -6,6 +6,7 @@ from backend.app.db import Base
 from backend.app import models  # noqa: F401 -- register tables
 from backend.app import model_analysis  # noqa: F401 -- register model variants
 from backend.app import web_assets  # noqa: F401 -- register web storage
+from backend.app import prediction_lab  # noqa: F401 -- frozen model comparison runs
 from backend.app import model_artifacts  # noqa: F401 -- register trained model bytes
 
 

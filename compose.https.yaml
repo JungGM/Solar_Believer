@@ -1,0 +1,26 @@
+name: solar-believer-https
+
+services:
+  https-tunnel:
+    image: cloudflare/cloudflared@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6
+    container_name: solar-https-tunnel
+    command:
+      - tunnel
+      - --no-autoupdate
+      - --protocol
+      - http2
+      - --url
+      - http://solar-web-frontend:80
+    restart: unless-stopped
+    networks:
+      - solar-web
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+networks:
+  solar-web:
+    external: true
+    name: solar-believer_default

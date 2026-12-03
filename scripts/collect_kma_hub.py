@@ -99,6 +99,7 @@ def validate(raw, kind, params):
 
 class Archive:
     def __init__(self, output, key, daily_calls=18000, daily_bytes=4_800_000_000, delay=0.7):
+        self.history_bounds = None
         self.output, self.key = Path(output), key
         self.output.mkdir(parents=True, exist_ok=True)
         self.db = open_store(self.output, "kma")
@@ -136,7 +137,7 @@ class Archive:
             stored = self.db.execute("SELECT value FROM settings WHERE key=?", (queue_key,)).fetchone()
             left = date.fromisoformat(stored[0]) + timedelta(days=1) if stored else start
             pending = self.db.execute(
-                "SELECT count(*) FROM tasks WHERE kind=? AND state='pending'", (kind,)
+                "SELECT count(*) FROM tasks WHERE kind=? AND state='pending' AND day>=? AND day<=?", (kind,str(start),str(end))
             ).fetchone()[0]
             if pending >= (len(FORECAST_HOURS_KST) * len(VARIABLES) if kind == "forecast" else 24) * 3:
                 continue
@@ -194,6 +195,12 @@ class Archive:
         return cur.lastrowid
 
     def next_task(self, kind):
+        if self.history_bounds:
+            return self.db.execute(
+                "SELECT * FROM tasks WHERE kind=? AND state IN ('pending','retry') "
+                "AND due<=? AND day>=? AND day<=? ORDER BY day,priority,id LIMIT 1",
+                (kind,time.time(),*self.history_bounds),
+            ).fetchone()
         return self.db.execute(
             "SELECT * FROM tasks WHERE kind=? AND state IN ('pending','retry') "
             "AND due<=? ORDER BY priority,day,id LIMIT 1",
@@ -318,6 +325,8 @@ class Archive:
             "state": state,
             "history_start": str(args.start),
             "history_end": str(args.end),
+            "live_enabled": not args.no_live,
+            "collection_policy": "history_only" if args.no_live else "history_and_live",
             "issue_hour_kst": args.issue_hour,
             "forecast_target": "next calendar day 06..21 KST",
             "target_hours_kst": list(FORECAST_HOURS_KST),
@@ -380,6 +389,8 @@ def run(args, stop_event=None):
         raise ValueError("KMA_APIHUB_KEY is missing")
     lock = Singleton(args.output / "collector.lock")
     archive = Archive(args.output, key, args.daily_calls, args.daily_bytes, args.delay)
+    if args.no_live:
+        archive.history_bounds = (str(args.start),str(args.end))
     started, last_seed, last_report, calls = now(), 0.0, 0.0, 0
 
     def stopped():

@@ -17,8 +17,8 @@ function validDate(value) {
   const year = Number(value.slice(0, 4));
   const parsed = new Date(`${value}T00:00:00Z`);
   return (
-    year >= 2000 &&
-    year <= 2100 &&
+    year >= 2022 &&
+    value <= today() &&
     !Number.isNaN(parsed.getTime()) &&
     parsed.toISOString().slice(0, 10) === value
   );
@@ -213,8 +213,8 @@ export default function Dashboard() {
                 value={f.date.slice(0, 4)}
                 onChange={(e) => set("date", `${e.target.value}-01-01`)}
               >
-                {Array.from({ length: 101 }, (_, i) => (
-                  <option key={i}>{2000 + i}</option>
+                {Array.from({ length: Number(today().slice(0,4))-2022+1 }, (_, i) => (
+                  <option key={i}>{2022 + i}</option>
                 ))}
               </select>
             ) : (
@@ -222,8 +222,8 @@ export default function Dashboard() {
                 id="dashboard-date"
                 aria-label="조회 기간"
                 type={f.period === "day" ? "date" : "month"}
-                min={f.period === "day" ? "2000-01-01" : "2000-01"}
-                max={f.period === "day" ? "2100-12-31" : "2100-12"}
+                min={f.period === "day" ? "2022-01-01" : "2022-01"}
+                max={f.period === "day" ? today() : today().slice(0,7)}
                 value={f.period === "day" ? f.date : f.date.slice(0, 7)}
                 onChange={(e) => {
                   if (e.target.value)
@@ -307,22 +307,22 @@ export default function Dashboard() {
         <section className="kpis" aria-label="선택 조건 요약">
           <Metric
             title="예측 발전량"
-            value={s.predicted_kwh == null ? null : s.predicted_kwh / 1000}
-            unit="MWh"
+            value={s.predicted_kwh == null ? null : s.predicted_kwh}
+            unit="kWh"
             note={`값이 있는 전체 발전소 구간 · ${coverage(s.predicted_hours)}`}
             accent="gold"
           />
           <Metric
             title="실제 발전량"
-            value={s.actual_kwh == null ? null : s.actual_kwh / 1000}
-            unit="MWh"
+            value={s.actual_kwh == null ? null : s.actual_kwh}
+            unit="kWh"
             note={`값이 있는 전체 발전소 구간 · ${coverage(s.actual_hours)}`}
             accent="green"
           />
           <Metric
             title="시간별 평균 절대오차"
-            value={s.mae_kwh == null ? null : s.mae_kwh / 1000}
-            unit="MWh"
+            value={s.mae_kwh == null ? null : s.mae_kwh}
+            unit="kWh"
             note={`실측·예측 일치 구간 · ${coverage(s.paired_hours)}`}
             accent="neutral"
           />
@@ -514,16 +514,16 @@ export default function Dashboard() {
                           {num(
                             plant.predicted_kwh == null
                               ? null
-                              : plant.predicted_kwh / 1000,
+                              : plant.predicted_kwh,
                           )}{" "}
                           /{" "}
                           {num(
                             plant.actual_kwh == null
                               ? null
-                              : plant.actual_kwh / 1000,
+                              : plant.actual_kwh,
                           )}
                           <span className="cell-subtitle">
-                            MWh · 알려진 구간 합계
+                            kWh · 알려진 구간 합계
                           </span>
                         </td>
                         <td>

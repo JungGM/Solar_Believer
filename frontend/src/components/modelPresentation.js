@@ -1,4 +1,5 @@
 export const algorithms = {
+  local_lightgbm: ["발전소별 LightGBM", "발전소별로 기록된 입력과 학습 설정을 적용한 개별 학습기입니다."],
   lightgbm: ["LightGBM", "잎 중심 부스팅으로 일사량과 구름의 비선형 상호작용을 학습합니다."],
   xgboost: ["XGBoost", "24·48시간 예보와 두 예보의 차이로 예보 변화에 따른 발전량을 학습합니다."],
   catboost: ["CatBoost", "기온·습도 계열 특성과 발전소 범주를 함께 학습합니다."],
@@ -27,20 +28,29 @@ const derived = {
   pv_temperature_proxy: ["태양광 온도 근사", "기온 + 0.03 × 운량 보정 일사 근사"],
 };
 export function featureInfo(name) {
+  if (name.startsWith("prediction_") || name.startsWith("expert_")) return { name, label: "개별 모델 예측", formula: "과거순 OOF에서 생성한 개별 예측 → 스태킹 입력" };
+  if (name === "disagreement") return { name, label: "개별 모델 간 예측 불일치", formula: "같은 표본의 개별 예측 표준편차" };
+  if (name === "ensemble_mean") return { name, label: "개별 예측 평균", formula: "개별 모델 예측의 산술평균" };
   if (name.startsWith("plant_")) return { name, label: "발전소 원핫 인코딩", formula: "발전소별 범주를 이진 변수로 구분" };
-  if (name.startsWith("revision_")) return { name, label: `${variables[name.slice(9)] || name.slice(9)} 예보 변화`, formula: "24h 전 예보 − 48h 전 예보" };
-  const forecast = name.match(/^jma([12])_(.+)$/);
-  const key = forecast ? forecast[2] : name;
-  return { name, label: `${forecast ? `${forecast[1] === "1" ? "24" : "48"}h · ` : ""}${derived[key]?.[0] || variables[key] || key}`,
-    formula: derived[key]?.[1] || (name === "clear_ghi" ? "태양 위치로 계산한 Haurwitz 맑은하늘 근사" : /^(hour|year_day)_/.test(name) ? "시간·연중일을 sin/cos로 변환한 주기 특성" : "") };
+  if (name.startsWith("revision_")) { const key = name.slice(9).replace(/^gfs_/, ""); return { name, label: `${name.startsWith("revision_gfs_") ? "GFS" : "JMA"} ${variables[key] || key} 예보 변화`, formula: "24h 전 예보 − 48h 전 예보" }; }
+  if (name.startsWith("nwp_spread_")) return { name, label: `${variables[name.slice(11)] || name.slice(11)} 모델 간 예보 차이`, formula: "JMA 24h 예보 − GFS 24h 예보" };
+  if (name === "nwp_radiation_proxy_spread") return { name, label: "GFS 일사·JMA 물리 근사 차이", formula: "GFS 단파 일사량 − JMA 운량 보정 일사 근사" };
+  const forecast = name.match(/^(jma|gfs)([12])_(.+)$/);
+  const key = forecast ? forecast[3] : name;
+  const trend = key.match(/^radiation_trend_([13])h$/), past = key.match(/^past([13])h_shortwave_radiation$/);
+  if (trend || past) return { name, label: `${forecast?.[1].toUpperCase()} ${trend?.[1] || past?.[1]}시간 ${trend ? "일사 변화" : "이전 일사 예보"}`, formula: trend ? `동일 예보의 현재 시각 일사량 − ${trend[1]}시간 전 시각 일사량` : `동일 예보의 ${past[1]}시간 전 시각 단파 일사량` };
+  if (["diffuse_fraction", "direct_fraction", "radiation_available"].includes(key)) return { name, label: ({diffuse_fraction:"산란 일사 비율",direct_fraction:"직달 일사 비율",radiation_available:"일사 예보 확보 여부"})[key], formula: key === "radiation_available" ? "일사 예보가 있으면 1, 결측이면 0" : `${key === "diffuse_fraction" ? "산란" : "직달"} 일사량 / max(단파 일사량, 20)` };
+  return { name, label: `${forecast ? `${forecast[1].toUpperCase()} ${forecast[2] === "1" ? "24" : "48"}h · ` : ""}${derived[key]?.[0] || variables[key] || key}`,
+    formula: key === "pv_temperature_proxy" && forecast?.[1] === "gfs" ? "기온 + 0.03 × GFS 단파 일사량" : derived[key]?.[1] || (name === "clear_ghi" ? "태양 위치로 계산한 Haurwitz 맑은하늘 근사" : /^(hour|year_day)_/.test(name) ? "시간·연중일을 sin/cos로 변환한 주기 특성" : "") };
 }
 export function featureGroups(expert) {
   const groups = [
+    { id: "cross", label: "JMA·GFS 예보 차이", test: (s) => s.startsWith("nwp_") },
     { id: "revision", label: "24·48h 예보 차이", test: (s) => s.startsWith("revision_") },
     { id: "derived", label: "기상 결합·물리 근사", test: (s) => /cloud_clear_proxy|cloud_temperature|dew_spread|wind_[uv]$|radiation_clear_ratio|pv_temperature_proxy/.test(s) },
     { id: "solar", label: "태양 위치·맑은하늘", test: (s) => s.startsWith("solar_") || s === "clear_ghi" },
     { id: "period", label: "시간·계절 주기", test: (s) => /^(hour_|year_day_|year$)/.test(s) },
-    { id: "weather", label: "JMA 기상예보", test: (s) => /^jma[12]_/.test(s) },
+    { id: "weather", label: "기상예보 입력", test: (s) => /^(jma|gfs)[12]_/.test(s) },
     { id: "plant", label: "발전소·위치", test: (s) => s.startsWith("plant_") || ["latitude", "longitude", "plant_category"].includes(s) },
     { id: "other", label: "추가 특성", test: () => true },
   ].map((group) => ({ ...group, features: [] }));
@@ -58,6 +68,6 @@ export function featureSummary(expert) {
     weather: ["wind_u", "wind_v", "pressure_msl", "precipitation", "snow_depth"],
   }[expert.topic] || [];
   const labels = priorities.map((token) => expert.feature_columns.find((f) => f === token || f.endsWith(`_${token}`)))
-    .filter(Boolean).map((name) => featureInfo(name).label.replace(/^(24|48)h · /, ""));
+    .filter(Boolean).map((name) => featureInfo(name).label.replace(/^(JMA |GFS )?(24|48)h · /, ""));
   return [...new Set(labels)].slice(0, 3).join(" · ") || featureGroups(expert).map((g) => g.label).join(" · ");
 }

@@ -4,6 +4,14 @@
 기준일은 **2026-12-01 KST**, 이 PC의 실제 실행 원본은 **`C:/Users/jgm20/Solar_Believer`**입니다.
 OneDrive 작업 폴더의 동명 저장소는 이전 복사본으로 실행 구성이 다릅니다.
 
+## 다른 컴퓨터에서 접속
+
+**웹사이트: [Solar Believer HTTPS](https://dave-told-creativity-accepts.trycloudflare.com)** — 2026-12-03 KST 연결 확인.
+
+DB와 서버는 기존 PC에 그대로 있으며, 서버 PC·인터넷·Docker·웹·터널이 실행 중이면 다른 컴퓨터의 브라우저에서 접속할 수 있습니다.
+현재는 임시 HTTPS 주소로, 터널 재시작 시 주소가 바뀔 수 있습니다.
+현재 주소 확인·시작·중지는 [HTTPS 접속 안내](docs/HTTPS_ACCESS.md)를 확인하세요.
+
 ## 필요한 문서 바로 찾기
 
 | 알고 싶은 내용 | 문서 |

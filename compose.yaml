@@ -28,6 +28,7 @@ x-collector: &collector
 services:
   db-postgres:
     container_name: solar-db-postgres
+    restart: unless-stopped
     networks:
       default:
         aliases: [db]

@@ -37,15 +37,36 @@ export function useResource(url, revision) {
   });
   useEffect(() => {
     if (!url) return;
-    const controller = new AbortController();
+    let controller;
+    let active = true;
+    let busy = false;
     set({ url, loading: true, data: null, error: "" });
-    getJson(url, controller.signal)
-      .then((data) => set({ url, data, loading: false, error: "" }))
-      .catch((err) => {
-        if (err.name !== "AbortError")
-          set({ url, data: null, loading: false, error: err.message });
-      });
-    return () => controller.abort();
+    async function refresh() {
+      if (busy || document.hidden) return;
+      busy = true;
+      controller = new AbortController();
+      try {
+        const data = await getJson(url, controller.signal);
+        if (active) set({ url, data, loading: false, error: "" });
+      } catch (err) {
+        if (active && err.name !== "AbortError")
+          set((previous) => ({ ...previous, loading: false, error: err.message }));
+      } finally {
+        busy = false;
+      }
+    }
+    refresh();
+    const timer = window.setInterval(refresh, 60000);
+    const focus = () => refresh();
+    document.addEventListener("visibilitychange", focus);
+    window.addEventListener("focus", focus);
+    return () => {
+      active = false;
+      controller?.abort();
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", focus);
+      window.removeEventListener("focus", focus);
+    };
   }, [url, revision]);
   return state.url === url && url
     ? state
@@ -136,15 +157,16 @@ export function PlantTable({ plants = [], forecastOnly = false }) {
             <tr key={p.id}>
               <td>
                 <strong>{p.name}</strong>
+
               </td>
               <td>{fmt(p.capacity_kw / 1000)} MW</td>
               <td>
-                {fmt(p.predicted_kwh == null ? null : p.predicted_kwh / 1000)}{" "}
-                MWh
+                {fmt(p.predicted_kwh == null ? null : p.predicted_kwh)}{" "}
+                kWh
               </td>
               {!forecastOnly && (
                 <td>
-                  {fmt(p.actual_kwh == null ? null : p.actual_kwh / 1000)} MWh
+                  {fmt(p.actual_kwh == null ? null : p.actual_kwh)} kWh
                 </td>
               )}
               <td>

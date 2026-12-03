@@ -50,10 +50,7 @@ export default function EnergyChart({
 }) {
   const data = series.map((r) => ({
     ...r,
-    predicted_mwh: r.predicted_kwh === null ? null : r.predicted_kwh / 1000,
-    actual_mwh: r.actual_kwh === null ? null : r.actual_kwh / 1000,
-    error_mwh:
-      r.individual_absolute_error_kwh === null ? null : r.individual_absolute_error_kwh / 1000,
+    error_kwh: r.individual_absolute_error_kwh,
   }));
   const axis = (
     <>
@@ -120,8 +117,8 @@ export default function EnergyChart({
   if (kind === "error")
     return (
       <Frame
-        hasData={data.some((r) => r.error_mwh !== null)}
-        caption="발전기별 절대오차 합 · MWh"
+        hasData={data.some((r) => r.error_kwh !== null)}
+        caption="발전기별 절대오차 합 · kWh"
       >
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
@@ -129,9 +126,9 @@ export default function EnergyChart({
             margin={{ top: 12, right: 16, left: 0, bottom: 0 }}
           >
             {axis}
-            <Tooltip formatter={(v) => [`${fmt(v)} MWh`, "절대오차"]} />
+            <Tooltip formatter={(v) => [`${fmt(v)} kWh`, "절대오차"]} />
             <Bar
-              dataKey="error_mwh"
+              dataKey="error_kwh"
               name="절대오차"
               fill="#c7ae77"
               radius={[3, 3, 0, 0]}
@@ -174,12 +171,12 @@ export default function EnergyChart({
   return (
     <Frame
       hasData={data.some(
-        (r) => r.predicted_mwh !== null || r.actual_mwh !== null,
+        (r) => r.predicted_kwh !== null || r.actual_kwh !== null,
       )}
       caption={
         period === "day"
-          ? "시간별 발전량 · MWh"
-          : "모든 참여 발전소의 값이 있는 구간만 일·월 합계 표시 · MWh"
+          ? "시간별 발전량 · kWh"
+          : "모든 참여 발전소의 값이 있는 구간만 일·월 합계 표시 · kWh"
       }
     >
       <ResponsiveContainer width="100%" height="100%">
@@ -188,12 +185,12 @@ export default function EnergyChart({
           margin={{ top: 12, right: 16, left: 0, bottom: 0 }}
         >
           {axis}
-          <Tooltip formatter={(v, name) => [`${fmt(v)} MWh`, name]} />
+          <Tooltip formatter={(v, name) => [`${fmt(v)} kWh`, name]} />
           <Legend iconType="plainline" wrapperStyle={{ fontSize: 11 }} />
-          {data.some((r) => r.actual_mwh !== null) && (
+          {data.some((r) => r.actual_kwh !== null) && (
             <Line
               name="실제 발전량"
-              dataKey="actual_mwh"
+              dataKey="actual_kwh"
               stroke="#377659"
               strokeWidth={2.5}
               dot={false}
@@ -203,7 +200,7 @@ export default function EnergyChart({
           )}
           <Line
             name="예측 발전량"
-            dataKey="predicted_mwh"
+            dataKey="predicted_kwh"
             stroke="#c9a053"
             strokeWidth={2.2}
             strokeDasharray="5 4"

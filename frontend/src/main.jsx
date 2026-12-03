@@ -30,6 +30,7 @@ function App() {
     const query = new URLSearchParams(window.location.search);
     query.set("page", next);
     query.set("demo", String(nextDemo));
+    if (next === "forecast" && view !== "forecast") query.delete("run");
     window.history.pushState({}, "", `${window.location.pathname}?${query}`);
     setView(next);
     setDemo(nextDemo);
@@ -53,7 +54,7 @@ function App() {
             Believer<span className="brand-small">ENERGY WORKSPACE</span>
           </span>
         </a>
-        <div className="nav-caption">발전부터 정산까지</div>
+        <div className="nav-caption">예측부터 성능 비교까지</div>
         <nav aria-label="주 메뉴">
           {pages.map((info) => (
             <button
@@ -97,7 +98,7 @@ function App() {
         />
         <footer>
           <span>SOLAR BELIEVER · ENERGY WORKSPACE</span>
-          <span>한국 표준시 KST · 발전량 kWh / MWh · 가격 원/kWh</span>
+          <span>한국 표준시 KST · 예측 실험과 실측 비교</span>
         </footer>
       </main>
     </div>

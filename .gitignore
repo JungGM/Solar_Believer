@@ -39,6 +39,7 @@ artifacts/
 *.pt
 *.onnx
 *.log
+tmp/
 
 # Reassembled database archives are local; verified split backup parts are versioned explicitly.
 transfer/**/postgres.dump

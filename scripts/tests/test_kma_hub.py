@@ -21,6 +21,19 @@ def test_forecast_only_does_not_enqueue_observations(tmp_path):
     archive.close()
 
 
+def test_history_only_skips_queued_live_and_prioritizes_oldest_day(tmp_path):
+    archive = Archive(tmp_path,'secret')
+    archive.seed_day('forecast',date(2026,11,25),priority=0,issue_hour=8)
+    archive.seed_day('forecast',date(2022,1,2),priority=1,issue_hour=8)
+    archive.seed_day('forecast',date(2022,1,1),priority=100,issue_hour=8)
+    archive.history_bounds = ('2022-01-01','2026-11-23')
+    assert str(archive.next_task('forecast')['day']) == '2022-01-01'
+    archive.db.execute("UPDATE tasks SET state='ok' WHERE day<=?",('2026-11-23',))
+    archive.db.commit()
+    assert archive.next_task('forecast') is None
+    archive.close()
+
+
 class Response:
     status_code = 200
 

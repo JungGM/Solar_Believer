@@ -9,7 +9,10 @@ from .config import get_settings
 from .db import get_session
 from .dashboard import router as dashboard_router
 from .workspace import router as workspace_router
+from .collection import router as collection_router
+from .weather_map import router as weather_map_router
 from .model_analysis import router as model_analysis_router
+from .prediction_lab import router as prediction_lab_router
 from .models import JobRun, ModelVersion, Observation, Plant, Prediction, Settlement, TrainingRun
 from .schemas import (
     JobRunRead,
@@ -23,7 +26,10 @@ from .schemas import (
 app = FastAPI(title="Solar Believer API", version="0.1.0")
 app.include_router(dashboard_router)
 app.include_router(workspace_router)
+app.include_router(collection_router)
+app.include_router(weather_map_router)
 app.include_router(model_analysis_router)
+app.include_router(prediction_lab_router)
 DB = Annotated[Session, Depends(get_session)]
 Limit = Annotated[int, Query(ge=1, le=500)]
 Offset = Annotated[int, Query(ge=0)]

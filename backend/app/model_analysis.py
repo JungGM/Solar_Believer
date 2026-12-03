@@ -151,7 +151,22 @@ def list_models(session: DB):
         raise HTTPException(503, "모델 목록이 준비되지 않았습니다.")
     rows = session.scalars(select(ModelAnalysisVariant)).all()
     rows.sort(key=lambda row: (int(row.family.removeprefix("Ver")), int(row.id.rsplit("_", 1)[1])))
-    return {**catalog.definition, "models": [model_payload(row) for row in rows]}
+    from .model_artifacts import ModelArtifactBlob
+    manifests = {m["sha256"]: m for m in session.scalars(select(ModelArtifactBlob.manifest)) if "sha256" in m}
+    payloads = []
+    for row in rows:
+        payload = model_payload(row)
+        manifest = manifests.get(row.definition.get("source_artifact", {}).get("sha256"), {})
+        architecture = manifest.get("architecture", {})
+        payload["structure_metadata"] = {
+            "experts": [{k: item[k] for k in ("name", "spec", "training_rows", "training_start", "training_end") if k in item}
+                        for item in architecture.get("experts", [])],
+            "stacking": {k: architecture[k] for k in ("temperature", "correction", "correction_strength",
+                "cancellation_strength", "anchor_strength", "anchor_expert", "error_gate_template",
+                "signed_error_gate_template", "residual_model_params", "weight_tables") if k in architecture},
+        }
+        payloads.append(payload)
+    return {**catalog.definition, "models": payloads}
 
 
 @router.post("/preview")
