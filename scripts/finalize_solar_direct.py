@@ -18,6 +18,9 @@ from scripts.solar_dataset import save_json
 from scripts.solar_validation import macro_wape
 from scripts.train_solar_direct import SOURCE, OUT, REPORT, load
 
+VERSIONS = ("Ver8_1", "Ver8_2")
+CONTROL_ROOT = None
+
 
 def read(path):
     return json.loads(Path(path).read_text(encoding="utf8"))
@@ -49,6 +52,15 @@ def prepare():
     from scripts.solar_validation import past_unit_scales
     old_P[~np.isfinite(past_unit_scales(f, indices, {}))] = 0.
     old_names = [plan["specs"][i]["name"] for i in old_columns]
+    if CONTROL_ROOT is not None:
+        previous = np.load(CONTROL_ROOT/"selected_oof.npz")
+        if not np.array_equal(previous["indices"], indices):
+            raise ValueError("Direct and neural OOF target rows differ")
+        previous_selection = read(Path("docs/reports")/CONTROL_ROOT.name/"selection.json")
+        previous_names = [item["spec"]["name"] for item in previous_selection["selected"]]
+        old_P = np.column_stack([previous["predictions"], old_P])
+        old_names = previous_names+old_names
+        old_columns = old_names  # Named control positions, not original source indices.
     frame, X = f.iloc[indices].reset_index(drop=True), full_X.iloc[indices].reset_index(drop=True)
     del f, full_X
     y, plants, times = frame.generation_raw.to_numpy(), frame.scope_id.to_numpy(), frame.target_start
@@ -66,8 +78,8 @@ def prepare():
     table = frame.iloc[cv_rows][["scope_id", "target_start", "generation_raw"]].copy()
     table["evaluation_eligible"] = eligible[cv_rows]
     results, choices = {}, {}
-    for version, P, names in [("Ver8_1", new_P, new_names),
-                             ("Ver8_2", np.column_stack([new_P, old_P]), new_names+old_names)]:
+    for version, P, names in [(VERSIONS[0], new_P, new_names),
+                             (VERSIONS[1], np.column_stack([new_P, old_P]), new_names+old_names)]:
         def metric(rows, predictions):
             use = eligible[rows]
             return macro_wape(plants[rows][use], y[rows][use], predictions[use], times.iloc[rows[use]])
@@ -126,21 +138,25 @@ def prepare():
 def assemble():
     meta = read(OUT/"meta_complete.json")
     complete = read(OUT/"experts_complete.json")
-    if not complete["verified_full_rows"]:
+    if not complete.get("verified_full_rows", complete.get("full_rows_verified", False)):
         raise ValueError("Final raw experts have not fitted all normal rows")
-    new = [joblib.load(OUT/f"full_expert{i}.joblib") for i in range(complete["full_expert_count"])]
-    old = joblib.load("artifacts/jma_gfs_wape_v6/Ver6_2.joblib")
-    if any(e.training_rows != 2110450 for e in [*new, *old.experts.values()]):
+    count = complete.get("full_expert_count", complete.get("full_experts"))
+    new = [joblib.load(OUT/f"full_expert{i}.joblib") for i in range(count)]
+    old_path = CONTROL_ROOT/"Ver8_2.joblib" if CONTROL_ROOT is not None else Path("artifacts/jma_gfs_wape_v6/Ver6_2.joblib")
+    old = joblib.load(old_path)
+    controls = list(old.experts.values()) if isinstance(old.experts, dict) else old.experts
+    if any(e.training_rows != 2110450 for e in [*new, *controls]):
         raise ValueError("An expert did not use the full retained historical dataset")
-    if len(meta["old_columns"]) != len(old.experts):
+    if len(meta["old_columns"]) != len(controls):
         raise ValueError("Old expert columns misaligned")
-    versions = ["Ver8_1", "Ver8_2"]
-    architecture = read("docs/reports/jma_gfs_wape_v6/fitted_architecture.json")
-    old_arch = next(record for record in architecture if record["version"] == "Ver6_2")
+    versions = list(VERSIONS)
+    architecture_path = Path("docs/reports")/CONTROL_ROOT.name/"fitted_architecture.json" if CONTROL_ROOT is not None else Path("docs/reports/jma_gfs_wape_v6/fitted_architecture.json")
+    architecture = read(architecture_path)
+    old_arch = next(record for record in architecture if record["version"] == ("Ver8_2" if CONTROL_ROOT is not None else "Ver6_2"))
     records, hashes = [], {}
     for version in versions:
         choice = meta["choices"][version]
-        experts = new if version == "Ver8_1" else [*new, *old.experts.values()]
+        experts = new if version == VERSIONS[0] else [*new, *controls]
         tables = joblib.load(OUT/f"{version}_tables.joblib")
         model = PhysicalEnsembleModel(version, experts, choice["names"], meta["feature_names"],
             meta["excluded"], tables, choice["best"]["mode"], choice["best"]["shrink"])
@@ -149,18 +165,31 @@ def assemble():
         hashes[version] = hashlib.sha256(path.read_bytes()).hexdigest()
         descriptions = []
         for i, expert in enumerate(new):
-            estimator = next(iter(expert.models.values())).model if hasattr(expert, "models") else expert.model
-            item = dict(name=expert.spec["name"], spec=expert.spec, params=json_params(estimator.get_params()),
+            if hasattr(expert, "weights_numpy"):
+                parameters = dict(architecture=expert.spec["architecture"], width=expert.spec["width"],
+                    epochs=expert.epochs, static_tensor_features=expert.static_count, sequence_steps=7,
+                    sequence_channels=15, plant_embedding=12, optimizer="AdamW basic GPU tensor operations",
+                    parameter_count=sum(v.size for v in expert.weights_numpy.values()))
+                spec = dict(expert.spec, family=expert.spec["architecture"], topic="all_weather_history_sequence")
+            else:
+                estimator = next(iter(expert.models.values())).model if hasattr(expert, "models") else expert.model
+                parameters, spec = json_params(estimator.get_params()), expert.spec
+            item = dict(name=expert.spec["name"], spec=spec, params=parameters,
                 training_rows=expert.training_rows, fitted_rows=expert.fitted_rows,
                 training_start=expert.training_start, training_end=expert.training_end,
                 per_plant_model_count=len(expert.models) if hasattr(expert, "models") else 1,
                 old_model_predictions_used_as_inputs=False)
             if hasattr(expert, "columns"):
                 item["input_features"] = expert.columns
+                if hasattr(expert, "weights_numpy"):
+                    item["neural_parameter_shapes"] = {name:list(value.shape) for name,value in expert.weights_numpy.items()}
+                    item["preprocessing"] = dict(static_columns=expert.columns,
+                        mean=expert.mean.tolist(), std=expert.std.tolist(), own_plant_p99=expert.scales,
+                        static_missing_indicators=True, irregular_sequence_missing_indicators=True)
             else:
                 item["input_features_by_plant"] = {p:m.columns for p,m in expert.models.items()}
             descriptions.append(item)
-        if version == "Ver8_2":
+        if version == VERSIONS[1]:
             descriptions.extend(old_arch["experts"])
         records.append(dict(version=version, sha256=hashes[version], experts=descriptions,
             meta_weight_method="conditional_error_lad", mode=model.mode, shrink=model.shrink,
@@ -190,7 +219,7 @@ def verify():
     last = pd.Timestamp("2026-11-29", tz="Asia/Seoul")
     forward = score_forward(OUT, REPORT, frame, actual,
         (previous["db_snapshot_at"], previous["db_transaction_snapshot"]), first, last,
-        ("Ver8_1", "Ver8_2"), SOURCE/"forward_validation/actual.parquet")
+        tuple(VERSIONS), SOURCE/"forward_validation/actual.parquet")
     old = pd.read_parquet("artifacts/jma_gfs_wape_v6/forward_validation/matched_predictions.parquet")
     new = pd.read_parquet(OUT/"forward_validation/matched_predictions.parquet")
     keys = ["scope_id", "target_start", "generation_raw", "evaluation_eligible"]
@@ -201,7 +230,7 @@ def verify():
     history = pd.concat([warmup, actual], ignore_index=True)
     sample = frame.loc[frame.target_start < first+pd.Timedelta(days=1)].reset_index(drop=True)
     profiles = {}
-    for version in ("Ver8_1", "Ver8_2"):
+    for version in VERSIONS:
         model = joblib.load(OUT/f"{version}.joblib")
         values, weights = predict_with_frozen_training_history(model, sample, OUT, extra_history=history)
         chosen = np.arange(0, len(sample), 7)

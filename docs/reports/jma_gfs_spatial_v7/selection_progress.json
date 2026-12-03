@@ -1,0 +1,966 @@
+{
+  "status": "selection",
+  "candidates": [
+    {
+      "spec": {
+        "name": "전체입력_오차보정_LightGBM_L15",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "global",
+        "leaves": 15
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 28.13422592937648
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_LightGBM_L15",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "global",
+        "leaves": 15
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 28.06532528262819
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_LightGBM_L15",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "global",
+        "leaves": 15
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 28.00354018745145
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "global",
+        "leaves": 31
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 27.73675687248447
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "global",
+        "leaves": 31
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 27.34647552127196
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "global",
+        "leaves": 31
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 26.973465823541016
+    },
+    {
+      "spec": {
+        "name": "일사물리_오차보정_LightGBM_L15",
+        "family": "lightgbm",
+        "topic": "radiation",
+        "sharing": "global",
+        "leaves": 15
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 28.18078175865272
+    },
+    {
+      "spec": {
+        "name": "일사물리_오차보정_LightGBM_L15",
+        "family": "lightgbm",
+        "topic": "radiation",
+        "sharing": "global",
+        "leaves": 15
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 28.160011327086597
+    },
+    {
+      "spec": {
+        "name": "일사물리_오차보정_LightGBM_L15",
+        "family": "lightgbm",
+        "topic": "radiation",
+        "sharing": "global",
+        "leaves": 15
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 28.18247354984398
+    },
+    {
+      "spec": {
+        "name": "일사물리_오차보정_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "radiation",
+        "sharing": "global",
+        "leaves": 31
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 27.831086455320136
+    },
+    {
+      "spec": {
+        "name": "일사물리_오차보정_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "radiation",
+        "sharing": "global",
+        "leaves": 31
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 27.51350366946878
+    },
+    {
+      "spec": {
+        "name": "일사물리_오차보정_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "radiation",
+        "sharing": "global",
+        "leaves": 31
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 27.199222225272013
+    },
+    {
+      "spec": {
+        "name": "온도바람효율_오차보정_LightGBM_L15",
+        "family": "lightgbm",
+        "topic": "thermal",
+        "sharing": "global",
+        "leaves": 15
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 28.00731986810031
+    },
+    {
+      "spec": {
+        "name": "온도바람효율_오차보정_LightGBM_L15",
+        "family": "lightgbm",
+        "topic": "thermal",
+        "sharing": "global",
+        "leaves": 15
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 27.803994187558132
+    },
+    {
+      "spec": {
+        "name": "온도바람효율_오차보정_LightGBM_L15",
+        "family": "lightgbm",
+        "topic": "thermal",
+        "sharing": "global",
+        "leaves": 15
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 27.61420368780466
+    },
+    {
+      "spec": {
+        "name": "온도바람효율_오차보정_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "thermal",
+        "sharing": "global",
+        "leaves": 31
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 27.839575036345643
+    },
+    {
+      "spec": {
+        "name": "온도바람효율_오차보정_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "thermal",
+        "sharing": "global",
+        "leaves": 31
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 27.51307018549418
+    },
+    {
+      "spec": {
+        "name": "온도바람효율_오차보정_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "thermal",
+        "sharing": "global",
+        "leaves": 31
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 27.242964819329327
+    },
+    {
+      "spec": {
+        "name": "발전상태_오차보정_LightGBM_L15",
+        "family": "lightgbm",
+        "topic": "history",
+        "sharing": "global",
+        "leaves": 15
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 28.08104408983446
+    },
+    {
+      "spec": {
+        "name": "발전상태_오차보정_LightGBM_L15",
+        "family": "lightgbm",
+        "topic": "history",
+        "sharing": "global",
+        "leaves": 15
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 27.96524037236671
+    },
+    {
+      "spec": {
+        "name": "발전상태_오차보정_LightGBM_L15",
+        "family": "lightgbm",
+        "topic": "history",
+        "sharing": "global",
+        "leaves": 15
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 27.83475089454335
+    },
+    {
+      "spec": {
+        "name": "발전상태_오차보정_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "history",
+        "sharing": "global",
+        "leaves": 31
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 27.71854959186728
+    },
+    {
+      "spec": {
+        "name": "발전상태_오차보정_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "history",
+        "sharing": "global",
+        "leaves": 31
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 27.30096367296882
+    },
+    {
+      "spec": {
+        "name": "발전상태_오차보정_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "history",
+        "sharing": "global",
+        "leaves": 31
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 26.81859066470972
+    },
+    {
+      "spec": {
+        "name": "예보불일치_오차보정_LightGBM_L15",
+        "family": "lightgbm",
+        "topic": "disagreement",
+        "sharing": "global",
+        "leaves": 15
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 28.04593848765699
+    },
+    {
+      "spec": {
+        "name": "예보불일치_오차보정_LightGBM_L15",
+        "family": "lightgbm",
+        "topic": "disagreement",
+        "sharing": "global",
+        "leaves": 15
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 27.884934436797398
+    },
+    {
+      "spec": {
+        "name": "예보불일치_오차보정_LightGBM_L15",
+        "family": "lightgbm",
+        "topic": "disagreement",
+        "sharing": "global",
+        "leaves": 15
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 27.767549388263472
+    },
+    {
+      "spec": {
+        "name": "예보불일치_오차보정_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "disagreement",
+        "sharing": "global",
+        "leaves": 31
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 27.817945241766882
+    },
+    {
+      "spec": {
+        "name": "예보불일치_오차보정_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "disagreement",
+        "sharing": "global",
+        "leaves": 31
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 27.48325830334178
+    },
+    {
+      "spec": {
+        "name": "예보불일치_오차보정_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "disagreement",
+        "sharing": "global",
+        "leaves": 31
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 27.228884294518725
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_XGBoost",
+        "family": "xgboost",
+        "topic": "all",
+        "sharing": "global",
+        "maximum_rows": 220000
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 27.796101803167836
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_XGBoost",
+        "family": "xgboost",
+        "topic": "all",
+        "sharing": "global",
+        "maximum_rows": 220000
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 27.39034251847506
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_XGBoost",
+        "family": "xgboost",
+        "topic": "all",
+        "sharing": "global",
+        "maximum_rows": 220000
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 26.88106525612011
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_CatBoost",
+        "family": "catboost",
+        "topic": "all",
+        "sharing": "global",
+        "maximum_rows": 220000
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 28.391598082404183
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_CatBoost",
+        "family": "catboost",
+        "topic": "all",
+        "sharing": "global",
+        "maximum_rows": 220000
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 28.37704425821542
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_CatBoost",
+        "family": "catboost",
+        "topic": "all",
+        "sharing": "global",
+        "maximum_rows": 220000
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 28.539356831663767
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_ExtraTrees",
+        "family": "extra",
+        "topic": "all",
+        "sharing": "global",
+        "maximum_rows": 100000
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 28.03447627694403
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_ExtraTrees",
+        "family": "extra",
+        "topic": "all",
+        "sharing": "global",
+        "maximum_rows": 100000
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 27.89149297486728
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_ExtraTrees",
+        "family": "extra",
+        "topic": "all",
+        "sharing": "global",
+        "maximum_rows": 100000
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 27.89872398439414
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_Ridge",
+        "family": "ridge",
+        "topic": "all",
+        "sharing": "global",
+        "maximum_rows": 220000
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 28.34038425080434
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_Ridge",
+        "family": "ridge",
+        "topic": "all",
+        "sharing": "global",
+        "maximum_rows": 220000
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 28.768243946286475
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_Ridge",
+        "family": "ridge",
+        "topic": "all",
+        "sharing": "global",
+        "maximum_rows": 220000
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 30.372975038910084
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_MLP",
+        "family": "mlp",
+        "topic": "all",
+        "sharing": "global",
+        "maximum_rows": 100000
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 28.931016103153233
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_MLP",
+        "family": "mlp",
+        "topic": "all",
+        "sharing": "global",
+        "maximum_rows": 100000
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 30.38550415406411
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_MLP",
+        "family": "mlp",
+        "topic": "all",
+        "sharing": "global",
+        "maximum_rows": 100000
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 35.03094661771775
+    },
+    {
+      "spec": {
+        "name": "발전소개별_전체입력_오차보정_LightGBM",
+        "topic": "all",
+        "family": "lightgbm",
+        "sharing": "local",
+        "leaves": 15,
+        "min_leaf": 40
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 27.797776517517228
+    },
+    {
+      "spec": {
+        "name": "발전소개별_전체입력_오차보정_LightGBM",
+        "topic": "all",
+        "family": "lightgbm",
+        "sharing": "local",
+        "leaves": 15,
+        "min_leaf": 40
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 27.528267685808935
+    },
+    {
+      "spec": {
+        "name": "발전소개별_전체입력_오차보정_LightGBM",
+        "topic": "all",
+        "family": "lightgbm",
+        "sharing": "local",
+        "leaves": 15,
+        "min_leaf": 40
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 27.69094137264699
+    },
+    {
+      "spec": {
+        "name": "발전소개별_발전상태_오차보정_LightGBM",
+        "topic": "history",
+        "family": "lightgbm",
+        "sharing": "local",
+        "leaves": 15,
+        "min_leaf": 40
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 27.785204638218318
+    },
+    {
+      "spec": {
+        "name": "발전소개별_발전상태_오차보정_LightGBM",
+        "topic": "history",
+        "family": "lightgbm",
+        "sharing": "local",
+        "leaves": 15,
+        "min_leaf": 40
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 27.502218490674167
+    },
+    {
+      "spec": {
+        "name": "발전소개별_발전상태_오차보정_LightGBM",
+        "topic": "history",
+        "family": "lightgbm",
+        "sharing": "local",
+        "leaves": 15,
+        "min_leaf": 40
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 27.61221639387035
+    },
+    {
+      "spec": {
+        "name": "지역50km_거리만_오차공유_LightGBM",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "region",
+        "leaves": 15,
+        "max_km": 50.0,
+        "correlation": -2.0,
+        "min_leaf": 70
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 27.69567690743201
+    },
+    {
+      "spec": {
+        "name": "지역50km_거리만_오차공유_LightGBM",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "region",
+        "leaves": 15,
+        "max_km": 50.0,
+        "correlation": -2.0,
+        "min_leaf": 70
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 27.311100210617965
+    },
+    {
+      "spec": {
+        "name": "지역50km_거리만_오차공유_LightGBM",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "region",
+        "leaves": 15,
+        "max_km": 50.0,
+        "correlation": -2.0,
+        "min_leaf": 70
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 27.208449335726588
+    },
+    {
+      "spec": {
+        "name": "지역50km_오차상관0.3_오차공유_LightGBM",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "region",
+        "leaves": 15,
+        "max_km": 50.0,
+        "correlation": 0.3,
+        "min_leaf": 70
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 27.78116536526177
+    },
+    {
+      "spec": {
+        "name": "지역50km_오차상관0.3_오차공유_LightGBM",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "region",
+        "leaves": 15,
+        "max_km": 50.0,
+        "correlation": 0.3,
+        "min_leaf": 70
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 27.496089926289677
+    },
+    {
+      "spec": {
+        "name": "지역50km_오차상관0.3_오차공유_LightGBM",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "region",
+        "leaves": 15,
+        "max_km": 50.0,
+        "correlation": 0.3,
+        "min_leaf": 70
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 27.646001872510137
+    },
+    {
+      "spec": {
+        "name": "지역50km_오차상관0.6_오차공유_LightGBM",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "region",
+        "leaves": 15,
+        "max_km": 50.0,
+        "correlation": 0.6,
+        "min_leaf": 70
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 27.806160942718837
+    },
+    {
+      "spec": {
+        "name": "지역50km_오차상관0.6_오차공유_LightGBM",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "region",
+        "leaves": 15,
+        "max_km": 50.0,
+        "correlation": 0.6,
+        "min_leaf": 70
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 27.544350714042164
+    },
+    {
+      "spec": {
+        "name": "지역50km_오차상관0.6_오차공유_LightGBM",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "region",
+        "leaves": 15,
+        "max_km": 50.0,
+        "correlation": 0.6,
+        "min_leaf": 70
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 27.67975931386962
+    },
+    {
+      "spec": {
+        "name": "지역150km_거리만_오차공유_LightGBM",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "region",
+        "leaves": 15,
+        "max_km": 150.0,
+        "correlation": -2.0,
+        "min_leaf": 70
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 27.939173152789962
+    },
+    {
+      "spec": {
+        "name": "지역150km_거리만_오차공유_LightGBM",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "region",
+        "leaves": 15,
+        "max_km": 150.0,
+        "correlation": -2.0,
+        "min_leaf": 70
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 27.7490495577741
+    },
+    {
+      "spec": {
+        "name": "지역150km_거리만_오차공유_LightGBM",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "region",
+        "leaves": 15,
+        "max_km": 150.0,
+        "correlation": -2.0,
+        "min_leaf": 70
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 27.824551166708094
+    },
+    {
+      "spec": {
+        "name": "지역150km_오차상관0.3_오차공유_LightGBM",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "region",
+        "leaves": 15,
+        "max_km": 150.0,
+        "correlation": 0.3,
+        "min_leaf": 70
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 27.718812541633312
+    },
+    {
+      "spec": {
+        "name": "지역150km_오차상관0.3_오차공유_LightGBM",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "region",
+        "leaves": 15,
+        "max_km": 150.0,
+        "correlation": 0.3,
+        "min_leaf": 70
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 27.39423418966944
+    },
+    {
+      "spec": {
+        "name": "지역150km_오차상관0.3_오차공유_LightGBM",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "region",
+        "leaves": 15,
+        "max_km": 150.0,
+        "correlation": 0.3,
+        "min_leaf": 70
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 27.550857759430937
+    },
+    {
+      "spec": {
+        "name": "지역150km_오차상관0.6_오차공유_LightGBM",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "region",
+        "leaves": 15,
+        "max_km": 150.0,
+        "correlation": 0.6,
+        "min_leaf": 70
+      },
+      "days": 365,
+      "strength": 0.25,
+      "selection_wape_pct": 27.800646787597486
+    },
+    {
+      "spec": {
+        "name": "지역150km_오차상관0.6_오차공유_LightGBM",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "region",
+        "leaves": 15,
+        "max_km": 150.0,
+        "correlation": 0.6,
+        "min_leaf": 70
+      },
+      "days": 365,
+      "strength": 0.5,
+      "selection_wape_pct": 27.535338379936427
+    },
+    {
+      "spec": {
+        "name": "지역150km_오차상관0.6_오차공유_LightGBM",
+        "family": "lightgbm",
+        "topic": "all",
+        "sharing": "region",
+        "leaves": 15,
+        "max_km": 150.0,
+        "correlation": 0.6,
+        "min_leaf": 70
+      },
+      "days": 365,
+      "strength": 1.0,
+      "selection_wape_pct": 27.670839162101213
+    },
+    {
+      "spec": {
+        "name": "발전상태_오차보정_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "history",
+        "sharing": "global",
+        "leaves": 31
+      },
+      "days": 730,
+      "strength": 0.25,
+      "selection_wape_pct": 27.75939768814523
+    },
+    {
+      "spec": {
+        "name": "발전상태_오차보정_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "history",
+        "sharing": "global",
+        "leaves": 31
+      },
+      "days": 730,
+      "strength": 0.5,
+      "selection_wape_pct": 27.376933963867792
+    },
+    {
+      "spec": {
+        "name": "발전상태_오차보정_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "history",
+        "sharing": "global",
+        "leaves": 31
+      },
+      "days": 730,
+      "strength": 1.0,
+      "selection_wape_pct": 26.940987335306065
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_XGBoost",
+        "family": "xgboost",
+        "topic": "all",
+        "sharing": "global",
+        "maximum_rows": 220000
+      },
+      "days": 730,
+      "strength": 0.25,
+      "selection_wape_pct": 27.755897740988924
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_XGBoost",
+        "family": "xgboost",
+        "topic": "all",
+        "sharing": "global",
+        "maximum_rows": 220000
+      },
+      "days": 730,
+      "strength": 0.5,
+      "selection_wape_pct": 27.313641328536587
+    },
+    {
+      "spec": {
+        "name": "전체입력_오차보정_XGBoost",
+        "family": "xgboost",
+        "topic": "all",
+        "sharing": "global",
+        "maximum_rows": 220000
+      },
+      "days": 730,
+      "strength": 1.0,
+      "selection_wape_pct": 26.7424568998557
+    }
+  ],
+  "baseline_selection_wape_pct": 28.293923375040524
+}
