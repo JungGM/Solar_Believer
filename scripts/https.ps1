@@ -22,6 +22,7 @@ if ($Action -eq 'Start') {
 }
 
 $attempts = if ($Action -eq 'Start') { 30 } else { 1 }
+$connectionError = $null
 for ($attempt = 0; $attempt -lt $attempts; $attempt++) {
     $startedAt = & docker inspect --format '{{.State.StartedAt}}' solar-https-tunnel 2>$null
     if ($LASTEXITCODE -ne 0) { throw 'HTTPS tunnel not found. Run this script with -Action Start.' }
@@ -30,9 +31,17 @@ for ($attempt = 0; $attempt -lt $attempts; $attempt++) {
     $tunnelLogs = (& docker logs --since $startedAt solar-https-tunnel 2>&1 | Out-String)
     $urls = [regex]::Matches($tunnelLogs, 'https://[a-z0-9-]+\.trycloudflare\.com')
     if ($urls.Count -gt 0) {
-        Write-Output $urls[$urls.Count - 1].Value
-        return
+        $address = $urls[$urls.Count - 1].Value
+        try {
+            $readiness = Invoke-RestMethod -Uri "$address/health/ready" -TimeoutSec 10
+            if ($readiness.status -ne 'ready') { throw 'API/database is not ready.' }
+            Write-Output $address
+            return
+        } catch {
+            $connectionError = $_.Exception.Message
+        }
     }
     if ($Action -eq 'Start') { Start-Sleep -Seconds 2 }
 }
+if ($connectionError) { throw "The HTTPS address exists, but API/database readiness failed: $connectionError" }
 throw 'HTTPS address is not ready yet. Check docker logs solar-https-tunnel and try -Action Status again.'

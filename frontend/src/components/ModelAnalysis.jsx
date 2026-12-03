@@ -3,6 +3,7 @@ import catalog from "../modelCatalog.json";
 import { Panel, Stat } from "./WorkspaceShared";
 import { algorithms, featureGroups, featureSummary } from "./modelPresentation";
 import { TrainingPath, StackingDetails } from "./ModelTrainingDetails";
+import { requestJson } from "../api";
 
 const number = (v, digits = 6) => v == null ? "—" : Number(v).toLocaleString("ko-KR", { maximumFractionDigits: digits });
 const title = (expert) => expert.name.replace("_", " · ");
@@ -43,9 +44,7 @@ function ExpertDetails({ expert, stage, scope, model }) {
 }
 
 async function request(path, options = {}) {
-  const response = await fetch(`/api/v1/model-analysis/${path}`, { ...options, headers: { "Content-Type": "application/json" }, signal: options.signal || AbortSignal.timeout(30000) });
-  if (!response.ok) { let message = `요청 실패 (HTTP ${response.status})`; try { const body = await response.json(); if (typeof body.detail === "string") message = body.detail; } catch {} throw new Error(message); }
-  return response.status === 204 ? null : response.json();
+  return requestJson(`model-analysis/${path}`, options);
 }
 
 export default function ModelAnalysis({ revision }) {
@@ -55,7 +54,8 @@ export default function ModelAnalysis({ revision }) {
   const [editing, setEditing] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
-    const refresh = () => { if (busy || editing || document.hidden) return; request("models", { signal: controller.signal }).then((data) => { setStored(data); }).catch((e) => { if (e.name !== "AbortError") setError(e.message); }); };
+    let fetching = false;
+    const refresh = () => { if (fetching || busy || editing || document.hidden) return; fetching = true; request("models", { signal: controller.signal }).then((data) => { setStored(data); setError(""); }).catch((e) => { if (e.name !== "AbortError") setError(e.message); }).finally(() => { fetching = false; }); };
     refresh(); const timer = setInterval(refresh, 15000);
     document.addEventListener("visibilitychange", refresh);
     return () => { controller.abort(); clearInterval(timer); document.removeEventListener("visibilitychange", refresh); };

@@ -1,15 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from "recharts";
 import { Panel, Stat, fmt, day } from "./WorkspaceShared";
+import { requestJson } from "../api";
 
 const statuses = { queued: "실행 대기", running: "예측 중", completed: "저장 완료", partial: "일부 완료", failed: "실행 실패" };
 const colors = ["#4f7956", "#bb8849", "#6788b2", "#9676ac", "#bc6b69", "#4c9997", "#9c9a48", "#847769"];
 const timeLabel = (v) => v ? new Date(v).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", hour12: false }) : "—";
 
 async function api(path, options = {}) {
-  const response = await fetch(`/api/v1/prediction-lab/${path}`, { ...options, headers: { "Content-Type": "application/json" }, signal: options.signal || AbortSignal.timeout(20000) });
-  if (!response.ok) { let message = `조회 실패 (HTTP ${response.status})`; try { const d = await response.json(); if (typeof d.detail === "string") message = d.detail; } catch {} throw new Error(message); }
-  return response.json();
+  return requestJson(`prediction-lab/${path}`, options);
 }
 function useLab(path, revision = 0, interval = 5000) {
   const [state, setState] = useState({ path: null, data: null, error: "" });

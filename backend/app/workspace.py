@@ -3,7 +3,7 @@
 from datetime import date, datetime, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import and_, func, select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from .dashboard import KST, UTC, aware, period_bounds
@@ -34,13 +34,12 @@ def plants(session: Session = Depends(get_session)):
         .group_by(Observation.scope_id, Observation.source)
         .subquery()
     )
+    history_rows = session.execute(select(history)).mappings().all()
+    histories = {(r.plant_id, r.source): r for r in history_rows}
     rows = session.execute(
-        select(Plant, history.c.first_seen, history.c.last_seen,
-               history.c.last_collected, history.c.stored_rows)
-        .outerjoin(history, and_(history.c.plant_id == Plant.id,
-                                 history.c.source == Plant.generation_source))
+        select(Plant)
         .where(~Plant.is_demo).order_by(Plant.name, Plant.id)
-    ).all()
+    ).scalars().all()
     memberships = session.execute(
         select(VppMembership, VppPortfolio.name)
         .join(VppPortfolio, VppMembership.portfolio_id == VppPortfolio.id)
@@ -54,7 +53,12 @@ def plants(session: Session = Depends(get_session)):
             "valid_to": aware(member.valid_to) if member.valid_to else None,
         })
     items = []
-    for plant, first, last, collected, count in rows:
+    for plant in rows:
+        stats = histories.get((plant.id, plant.generation_source))
+        first, last, collected, count = (
+            (stats.first_seen, stats.last_seen, stats.last_collected, stats.stored_rows)
+            if stats else (None, None, None, 0)
+        )
         status = "no_data" if last is None else "stale" if aware(last) < now - timedelta(days=7) else "recent"
         items.append({
             "id": plant.id, "name": plant.name, "capacity_kw": float(plant.capacity_kw),
@@ -71,8 +75,6 @@ def plants(session: Session = Depends(get_session)):
     if has_table(session, "collector_resource_registry"):
         from scripts.postgres_ingest import SERVICE_SOURCES, numeric
 
-        histories = {(r.plant_id, r.source): r for r in
-                     session.execute(select(history)).mappings()}
         known_items = {(p["id"], p["source"]): p for p in items}
         coordinates = {}
         location_links = {}
