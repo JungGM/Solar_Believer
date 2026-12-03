@@ -49,8 +49,12 @@ def main():
     if args.module:
         report = Path("docs/reports/jma_gfs_direct_v8")
         cache = Path("artifacts/jma_gfs_direct_v8")
-        manifest.update(cpu_cv_files_completed_before_gpu_switch=sorted(p.name for p in cache.glob("*_fold*.npz")),
-            switch_time=datetime.now(timezone.utc).isoformat(),
+        previous_path = report/"gpu_execution.json"
+        previous = json.loads(previous_path.read_text(encoding="utf8")) if previous_path.exists() else None
+        initial_cpu = previous["cpu_cv_files_completed_before_gpu_switch"] if previous else sorted(p.name for p in cache.glob("*_fold*.npz"))
+        manifest.update(cpu_cv_files_completed_before_gpu_switch=initial_cpu,
+            switch_time=previous["switch_time"] if previous else datetime.now(timezone.utc).isoformat(),
+            latest_resume_time=datetime.now(timezone.utc).isoformat(),
             runtime_factory_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             cached_cpu_results_are_not_relabelled_as_gpu=True)
         report.mkdir(parents=True, exist_ok=True)
