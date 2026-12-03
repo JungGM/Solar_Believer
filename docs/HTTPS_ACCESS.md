@@ -9,6 +9,20 @@ Cloudflare Tunnel이 이 PC의 `solar-web-frontend`로 웹 요청을 전달하�
 
 ## 접속 조건과 주소 수명
 
+### 서버 IP로 직접 접속
+
+웹 프록시는 기본적으로 `0.0.0.0:3000`에서 요청을 받는다. 같은 네트워크의
+다른 PC에서 `http://<서버의 LAN IP>:3000`으로 접속한다. Windows 방화벽과
+네트워크 정책에서 해당 포트의 접속을 허용해야 한다. 인터넷의 다른 네트워크에서는
+위 HTTPS 터널 주소를 사용한다. LAN IP는 `Get-NetIPAddress -AddressFamily IPv4`로 확인한다.
+
+`.env`의 `WEB_BIND_ADDRESS`와 `WEB_PORT`로 웹 주소와 포트를 바꿀 수 있다.
+로컬 및 HTTPS 터널로만 접속하려면 `WEB_BIND_ADDRESS=127.0.0.1`로 설정한다.
+변경 후 `docker compose up -d --no-deps --no-build web-frontend`를 실행한다.
+API와 PostgreSQL의 호스트 포트는 계속 `127.0.0.1`에서만 수신한다.
+
+### HTTPS 터널 접속
+
 - 서버 PC의 전원·인터넷·Docker Desktop과 DB·웹·터널 컨테이너가 실행 중이어야 한다. 절전 중에는 접속할 수 없다.
 - DB·웹·터널에는 `restart: unless-stopped`를 적용한다. 직접 중지한 컨테이너는 다시 시작해야 한다.
 - 현재 주소는 Cloudflare Quick Tunnel의 임시 주소다. 터널 프로세스가 다시 시작되면 새 주소가 발급될 수 있다. README에 기록된 이전 주소가 계속 유효하다고 가정하지 않는다.
