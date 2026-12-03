@@ -234,7 +234,9 @@ def main():
     parser.add_argument("--wait", action="store_true")
     args = parser.parse_args()
     if args.wait:
-        while not (OUT/"selected_oof.npz").exists():
+        # The following JSON is created AFTER the compressed OOF archive is
+        # closed. Existence of a large archive alone does not mean it is ready.
+        while not (REPORT/"individual_evaluation.json").exists():
             time.sleep(15)
     with threadpool_limits(limits=3):
         prepare()
