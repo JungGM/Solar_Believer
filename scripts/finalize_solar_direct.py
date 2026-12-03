@@ -23,6 +23,19 @@ def read(path):
     return json.loads(Path(path).read_text(encoding="utf8"))
 
 
+def json_params(params):
+    """Record actual estimator parameters without illegal JSON NaN literals."""
+    if isinstance(params, dict):
+        return {str(k):json_params(v) for k,v in params.items()}
+    if isinstance(params, (list, tuple)):
+        return [json_params(v) for v in params]
+    if isinstance(params, (float, np.floating)) and not np.isfinite(params):
+        return str(params)
+    if isinstance(params, np.integer):
+        return int(params)
+    return params
+
+
 def prepare():
     f, full_X, eligible, cohort, plan = load()
     raw = np.load(OUT/"selected_oof.npz")
@@ -136,7 +149,8 @@ def assemble():
         hashes[version] = hashlib.sha256(path.read_bytes()).hexdigest()
         descriptions = []
         for i, expert in enumerate(new):
-            item = dict(name=expert.spec["name"], spec=expert.spec, params=expert.spec,
+            estimator = next(iter(expert.models.values())).model if hasattr(expert, "models") else expert.model
+            item = dict(name=expert.spec["name"], spec=expert.spec, params=json_params(estimator.get_params()),
                 training_rows=expert.training_rows, fitted_rows=expert.fitted_rows,
                 training_start=expert.training_start, training_end=expert.training_end,
                 per_plant_model_count=len(expert.models) if hasattr(expert, "models") else 1,
