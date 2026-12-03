@@ -83,6 +83,7 @@ def publish():
     profiles = read(REPORT/"final_artifact_weight_profiles.json")
     snapshot = read(SOURCE/"snapshot/snapshot.json")
     source_paths = ["scripts/solar_context_ensemble.py", "scripts/solar_physical_experts.py",
+        "scripts/solar_balanced_physical.py",
         "scripts/solar_spatial_residual.py", "scripts/solar_history_models.py",
         "scripts/solar_macro_models.py", "scripts/solar_research_models.py",
         "scripts/solar_multinwp_models.py", "scripts/solar_multinwp_data.py", "scripts/solar_dataset.py"]
