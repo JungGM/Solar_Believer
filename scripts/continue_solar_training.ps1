@@ -1,3 +1,4 @@
+param([int]$AdoptDlPid=0,[switch]$SkipParallelLocals=$true)
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $repo
@@ -14,6 +15,8 @@ $cpu = Join-Path $repo '.venv/Scripts/python.exe'
 $dl = Join-Path $repo 'artifacts/amd_dml/env/Scripts/python.exe'
 $expectedRows = (Get-Content (Join-Path $runRoot 'data_ready.json') -Raw | ConvertFrom-Json).rows
 $state = [ordered]@{ status='running'; phase='starting'; supervisor_pid=$PID; run_id=$runId; logs=$logs; children=@{} }
+$previousPath=Join-Path $runRoot 'durable_state.json'
+$previous=if (Test-Path -LiteralPath $previousPath) { Get-Content -LiteralPath $previousPath -Raw -Encoding utf8 | ConvertFrom-Json } else { $null }
 
 function Save-State {
     $state.updated_at = [DateTimeOffset]::Now.ToString('o')
@@ -63,22 +66,29 @@ try {
     }
     $local = $null
     if (-not (Ready 'architectures/experts_complete.json')) {
-        $neural = Start-Worker 'dl_variety' $dl @('-u','-m','scripts.train_solar_variety','--kind','dl')
+        if ($AdoptDlPid -gt 0) {
+            $owned=Get-CimInstance Win32_Process -Filter "ProcessId = $AdoptDlPid"
+            if ($owned.CommandLine -notlike '*scripts.train_solar_variety --kind dl*') { throw 'Cannot adopt an unverified DL worker' }
+            $neural=Get-Process -Id $AdoptDlPid
+            $state.children['dl_variety']=@{pid=$AdoptDlPid;stdout=$previous.children.dl_variety.stdout;stderr=$previous.children.dl_variety.stderr;state='adopted';adopted=$true}
+            Save-State
+        } else {
+            $neural = Start-Worker 'dl_variety' $dl @('-u','-m','scripts.train_solar_variety','--kind','dl')
+        }
         Start-Sleep -Seconds 15
-        if (-not (Ready 'strong_control/locals_complete.json') -and
+        if (-not $SkipParallelLocals -and -not (Ready 'strong_control/locals_complete.json') -and
             ((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory -ge 9MB)) {
             $local = Start-Worker 'local_controls' $cpu @('-u','-m','scripts.train_solar_strong_control','--local-only')
         }
         Wait-Worker 'dl_variety' $neural
     }
-    if ($null -ne $local) {
-        Wait-Worker 'local_controls' $local
-    } elseif (-not (Ready 'strong_control/locals_complete.json')) {
-        Run-Worker 'local_controls' $cpu @('-u','-m','scripts.train_solar_strong_control','--local-only')
+    if ($null -eq $local -and -not (Ready 'strong_control/locals_complete.json')) {
+        $local=Start-Worker 'local_controls' $cpu @('-u','-m','scripts.train_solar_strong_control','--local-only')
     }
     if (-not (Ready 'trees/experts_complete.json')) {
         Run-Worker 'gpu_trees' $cpu @('-u','-m','scripts.run_amd_gpu','--report-root','jma_gfs_latest_v10','scripts.train_solar_compact_final')
     }
+    if ($null -ne $local) { Wait-Worker 'local_controls' $local }
     if (-not (Ready 'strong_control/experts_complete.json')) {
         Run-Worker 'strong_controls' $cpu @('-u','-m','scripts.run_amd_gpu','--report-root','jma_gfs_latest_v10','scripts.train_solar_strong_control')
     }

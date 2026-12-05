@@ -11,6 +11,8 @@ import sys
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--shell")
+    parser.add_argument("--adopt-dl-pid",type=int,default=0)
+    parser.add_argument("--skip-parallel-locals",action="store_true")
     args=parser.parse_args()
     if os.name!="nt":
         raise RuntimeError("Windows training supervisor launcher")
@@ -31,7 +33,7 @@ def main():
         if check.returncode==0:
             print(json.dumps(dict(already_running=True,supervisor_pid=pid)))
             return
-        children=[int(v["pid"]) for v in state.get("children",{}).values() if v.get("pid")]
+        children=[int(v["pid"]) for v in state.get("children",{}).values() if v.get("pid") and int(v["pid"])!=args.adopt_dl_pid]
         if children:
             ids=",".join(map(str,children))
             orphan=subprocess.run([shell,"-NoProfile","-NonInteractive","-Command",
@@ -44,6 +46,10 @@ def main():
                 raise RuntimeError("Previous owned training workers are still alive; inspect durable_state before resuming: "+orphan.stdout.strip())
     command=[shell,"-NoProfile","-NonInteractive","-ExecutionPolicy","Bypass","-WindowStyle","Hidden",
              "-File",str(root/"scripts/continue_solar_training.ps1")]
+    if args.adopt_dl_pid:
+        command += ["-AdoptDlPid",str(args.adopt_dl_pid)]
+    if args.skip_parallel_locals:
+        command += ["-SkipParallelLocals"]
     startup=subprocess.STARTUPINFO()
     startup.dwFlags|=subprocess.STARTF_USESHOWWINDOW
     startup.wShowWindow=0

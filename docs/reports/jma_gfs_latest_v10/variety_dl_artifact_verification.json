@@ -23,6 +23,18 @@
       "training_device": "AMD RX 5500 / DirectML",
       "batch_invariance_verified": true,
       "sample_rows": 1024
+    },
+    {
+      "name": "전체기상_24시간문맥_RESNET_W128",
+      "sha256": "1b1f692d131dac8703b90329852d58f3cbd33eaa108632d5dc33b370e9146f0a",
+      "fitted_rows": 2298010,
+      "fitted_plants": 84,
+      "excluded_sources_present": false,
+      "reloaded_cpu_inference_verified": true,
+      "actual_training_epochs": 8,
+      "training_device": "AMD RX 5500 / DirectML",
+      "batch_invariance_verified": true,
+      "sample_rows": 1024
     }
   ],
   "verification_scope": "completed individual models; final stacking and its verification are separate"
