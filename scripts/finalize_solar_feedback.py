@@ -146,6 +146,8 @@ def run():
             descriptions.append(dict(name=expert.spec["name"],spec=spec,params=params,input_features=expert.columns,
                 training_rows=expert.training_rows,fitted_rows=expert.fitted_rows,training_start=expert.training_start,
                 training_end=expert.training_end,per_plant_model_count=1,
+                training_device=getattr(expert,"training_device",
+                    "AMD OpenCL GPU" if params.get("device_type")=="gpu" else "CPU"),
                 preprocessing=dict(own_training_positive_p99=expert.scales,
                     static_mean=expert.mean.tolist(),static_std=expert.std.tolist(),static_missing_indicators=True,
                     weather_context_hours=24,power_context_lags=[119,96],
@@ -221,9 +223,14 @@ def verify():
     november.to_parquet(ROOT/"forward_validation/matched_predictions.parquet",index=False)
     use=november.evaluation_eligible
     evaluation=read(REPORT/"evaluation.json")
+    previous=read("artifacts/jma_gfs_wape_v6/evaluation.json")["forward_evaluation"]
     evaluation["forward_evaluation"]=dict(models={version:macro_wape(november.scope_id[use],november.generation_raw[use],
         november[version][use],november.target_start[use]) for version in versions},scored_rows=int(use.sum()),
-        paired_november_targets_identical=True,fresh_blind_test=False,used_to_select_model=False)
+        paired_november_targets_identical=True,fresh_blind_test=False,used_to_select_model=False,
+        start="2026-11-03T00:00:00+09:00",end_exclusive="2026-11-29T00:00:00+09:00",
+        db_snapshot_at=previous["db_snapshot_at"],db_transaction_snapshot=previous["db_transaction_snapshot"],
+        frozen_forecast_sha256=hashlib.file_digest((BASE/"forward_validation/forecasts.parquet").open("rb"),"sha256").hexdigest(),
+        frozen_actual_sha256=hashlib.file_digest((BASE/"forward_validation/actual.parquet").open("rb"),"sha256").hexdigest())
     save_json(REPORT/"evaluation.json",evaluation)
     save_json(REPORT/"final_artifact_weight_profiles.json",profiles)
     save_json(REPORT/"verification.json",dict(final_artifact_inference_verified=True,

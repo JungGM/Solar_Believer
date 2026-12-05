@@ -37,7 +37,7 @@ def reports():
         observed_scores_are_development_re_evaluations=True))
     lines=["# 마지막 최종 모델 비교", "",
         f"새 학습 범위: 2022-01-01~2026-10-31, 정상 88개 발전소 {result['final_training_rows']:,}행 전량.","",
-        "| 모델 | 공통 2026 WAPE | 공통 11월 WAPE | 최종 학습 행 |",
+        "| 모델 | 공통 2026년 1~10월 WAPE | 공통 11월 3~28일 WAPE | 최종 학습 행 |",
         "|---|---:|---:|---:|"]
     lines += [f"| {v['version']} | {v['cv_wape_pct']:.3f}% | {v['november_wape_pct']:.3f}% | {v['training_rows']:,} |" for v in comparisons]
     lines += ["", "Ver10_1: 새 딥러닝 전문가만 결합. Ver10_2: 새 머신러닝 전문가만 결합. Ver10_3: 두 종류를 결합. 실제 채택 계열은 구조 JSON을 따른다.",
@@ -111,6 +111,10 @@ def publish():
             presentation_notes=(REPORT/"PRESENTATION_NOTES.md").read_text(encoding="utf8"),
             results=(REPORT/"RESULTS.md").read_text(encoding="utf8"),
             training_compute=dict(neural=read(REPORT/"patch_gpu_verification.json"),trees=read(REPORT/"gpu_execution.json")),
+            additional_neural_device_verification=read(REPORT/"variety_gpu_verification.json"),
+            inference_environment=read(REPORT/"cpu_environment.json"),
+            neural_training_environment=read(REPORT/"directml_environment.json"),
+            requirements_inference=Path("requirements-models.txt").read_text(encoding="utf8"),
             input_normalizers_stored_in_model=True)
         json.dumps(manifest,allow_nan=False)
         bundles.append(dict(version=version,sha256=digest,content=content,manifest=manifest,
