@@ -194,7 +194,8 @@ def finalize():
         engine.verify()
     import scripts.publish_solar_feedback as publisher
     publisher.ROOT,publisher.REPORT,publisher.MODEL_FAMILY=ROOT,REPORT,"Ver11"
-    publisher.ADDITIONAL_SOURCE_PATHS=("scripts/train_solar_v11.py","scripts/solar_v11_experts.py","scripts/solar_v11_features.py")
+    publisher.ADDITIONAL_SOURCE_PATHS=("scripts/train_solar_v11.py","scripts/finalize_solar_v11.py",
+        "scripts/solar_v11_experts.py","scripts/solar_v11_features.py")
     if not (REPORT/"db_registration.json").exists():
         publisher.publish()
 
@@ -242,7 +243,9 @@ def main():
         ver10_db_registration=read(SOURCE_REPORT/"db_registration.json")))
     if not (ROOT/"physics/experts_complete.json").exists():
         train()
-    finalize()
+    # A fresh process drops the OpenCL training factory and isolated package
+    # path, verifying the actual deployment-side CPU package versions.
+    subprocess.run([str(Path(".venv/Scripts/python.exe").resolve()),"-u","-m","scripts.finalize_solar_v11"],check=True)
     git_checkpoint(REPORT,"Record new Ver11 physics experts, final stacks and verified DB bytes")
 
 

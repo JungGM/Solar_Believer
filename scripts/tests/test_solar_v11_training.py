@@ -2,12 +2,14 @@ import json
 
 import numpy as np
 import pandas as pd
+import pytest
 
 import scripts.train_solar_v11 as trainer
 from scripts.tests.test_solar_spatial_residual import sample
 
 
-def test_new_specialists_complete_temporal_folds_and_resume_without_refitting(tmp_path, monkeypatch):
+@pytest.mark.parametrize("refine",[False,True])
+def test_new_specialists_complete_temporal_folds_and_resume_without_refitting(tmp_path, monkeypatch,refine):
     times = list(pd.date_range("2024-10-01", periods=48, freq="h", tz="UTC"))
     for year in (2025, 2026):
         for month in (1, 4, 7, 10):
@@ -38,7 +40,7 @@ def test_new_specialists_complete_temporal_folds_and_resume_without_refitting(tm
     specs += [s for s in originals if "quantile" in s]
     specs = [dict(s, iterations=3, leaves=3, min_leaf=3) for s in specs]
     monkeypatch.setattr(trainer, "configurations", lambda: specs)
-    monkeypatch.setattr(trainer, "REFINEMENT_AXES", ())
+    monkeypatch.setattr(trainer, "REFINEMENT_AXES", (("learning_rate",(.02,)),) if refine else ())
     trainer.train()
     completion = json.loads((root/"physics/experts_complete.json").read_text(encoding="utf8"))
     assert completion["full_training_rows"] == len(frame)

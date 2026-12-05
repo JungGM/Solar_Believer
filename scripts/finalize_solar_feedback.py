@@ -134,6 +134,7 @@ def run():
             prediction[rows]=table.predict(P[rows],plants[rows],design.iloc[rows],best["mode"],best["shrink"])
             prediction[rows]=apply_history_ceiling(prediction[rows],design.iloc[rows],best["ceiling_ratio"])
         metrics[version]=macro_wape(plants[current][keep],y[current][keep],prediction[current][keep],times.iloc[current[keep]])
+        metrics[version]["passes_target_10pct"]=metrics[version]["macro_plant_wape_pct"]<10.
         pairs=frame.iloc[current][keys].copy()
         pairs[version]=prediction[current]
         output=output.merge(pairs,on=keys,validate="one_to_one",how="left")
@@ -199,6 +200,7 @@ def run():
         primary_metric="arithmetic mean per-plant WAPE percent",paired_cv_targets_identical=True,
         fresh_blind_test=False,selection_uses_only_2025=True,meta_selection_period="2025-04-01 through 2025-12-31",
         meta_refresh="quarterly, past OOF only, 365 days, 96h embargo",target_less_than_pct=10.)
+    evaluation["target_reached"]=any(v["passes_target_10pct"] for v in metrics.values())
     save_json(REPORT/"evaluation.json",evaluation)
     save_json(ROOT/"assembled.json",dict(versions=list(pools),artifact_sha256={v["version"]:v["sha256"] for v in architectures}))
 
