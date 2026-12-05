@@ -11,6 +11,30 @@
       "training_device": "CPU",
       "batch_invariance_verified": true,
       "sample_rows": 1024
+    },
+    {
+      "name": "물리기상_새학습_catboost_depth7",
+      "sha256": "00407d26c4f1b63e11262c4427bc02e4085968e62f9c75246f4bb5a928cd8b96",
+      "fitted_rows": 2050474,
+      "fitted_plants": 76,
+      "excluded_sources_present": false,
+      "reloaded_cpu_inference_verified": true,
+      "actual_training_epochs": null,
+      "training_device": "CPU",
+      "batch_invariance_verified": true,
+      "sample_rows": 1024
+    },
+    {
+      "name": "물리기상_새학습_random_forest_depth16",
+      "sha256": "6cd12f785783dc48e8d4943ad45363bc3bd3027c789e973d2ba4b503da48fe14",
+      "fitted_rows": 2050474,
+      "fitted_plants": 76,
+      "excluded_sources_present": false,
+      "reloaded_cpu_inference_verified": true,
+      "actual_training_epochs": null,
+      "training_device": "CPU",
+      "batch_invariance_verified": true,
+      "sample_rows": 1024
     }
   ],
   "verification_scope": "completed individual models; final stacking and its verification are separate"

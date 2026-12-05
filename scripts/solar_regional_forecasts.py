@@ -104,6 +104,8 @@ class FrozenRegionalForecasts:
         times=known_target_end_hours(X)-self.first_hour
         valid_time=(times>=0)&(times<self.values.shape[1])
         points,inverse=np.unique(X[["latitude","longitude"]].to_numpy(),axis=0,return_inverse=True)
+        if not np.isfinite(points).all():
+            raise ValueError("Missing plant coordinates for regional forecasts")
         result=np.full((len(X),len(self.channels)*4+2),np.nan,dtype="float32")
         lat,lon=np.radians(self.coordinates).T
         for i,point in enumerate(points):

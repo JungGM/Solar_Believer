@@ -78,6 +78,9 @@ def test_no_neighbors_no_time_coverage_and_source_ablation_are_explicit():
     X['latitude']=45.
     with pytest.raises(ValueError,match='does not match'):
         context.features(X,75.)
+    X['latitude']=np.nan
+    with pytest.raises(ValueError,match='Missing plant coordinates'):
+        context.features(X,75.)
 
 
 def test_regional_expert_fits_and_reloads_without_live_database(tmp_path):
