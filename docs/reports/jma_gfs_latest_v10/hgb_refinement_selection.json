@@ -1,0 +1,77 @@
+{
+  "selected": [
+    {
+      "index": 1,
+      "spec": {
+        "name": "기상물리_HistGB_squared_error_L63_R10.0",
+        "family": "hist_gradient_boosting",
+        "topic": "all",
+        "features": "compact",
+        "response": "raw",
+        "loss": "squared_error",
+        "leaves": 63,
+        "reg_lambda": 10.0
+      },
+      "selection_wape_pct": 29.793195900495125
+    }
+  ],
+  "candidates": [
+    {
+      "index": 0,
+      "spec": {
+        "name": "기상물리_HistGB_squared_error_L31_R10.0",
+        "family": "hist_gradient_boosting",
+        "topic": "all",
+        "features": "compact",
+        "response": "raw",
+        "loss": "squared_error",
+        "leaves": 31,
+        "reg_lambda": 10.0
+      },
+      "selection_wape_pct": 29.999201441238867
+    },
+    {
+      "index": 1,
+      "spec": {
+        "name": "기상물리_HistGB_squared_error_L63_R10.0",
+        "family": "hist_gradient_boosting",
+        "topic": "all",
+        "features": "compact",
+        "response": "raw",
+        "loss": "squared_error",
+        "leaves": 63,
+        "reg_lambda": 10.0
+      },
+      "selection_wape_pct": 29.793195900495125
+    },
+    {
+      "index": 2,
+      "spec": {
+        "name": "기상물리_HistGB_absolute_error_L31_R0.0",
+        "family": "hist_gradient_boosting",
+        "topic": "all",
+        "features": "compact",
+        "response": "raw",
+        "loss": "absolute_error",
+        "leaves": 31,
+        "reg_lambda": 0.0
+      },
+      "selection_wape_pct": 100.0
+    },
+    {
+      "index": 3,
+      "spec": {
+        "name": "기상물리_HistGB_absolute_error_L63_R0.0",
+        "family": "hist_gradient_boosting",
+        "topic": "all",
+        "features": "compact",
+        "response": "raw",
+        "loss": "absolute_error",
+        "leaves": 63,
+        "reg_lambda": 0.0
+      },
+      "selection_wape_pct": 100.0
+    }
+  ],
+  "decision_uses_only_2025": true
+}

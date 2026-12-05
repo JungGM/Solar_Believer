@@ -72,12 +72,15 @@ class BoundedMatrices:
             values = frame.to_numpy(dtype="float64" if categorical else "float32")
             storage[start:stop] = values
             for j in range(len(names)):
-                finite = np.isfinite(values[:, j])
+                # Match pandas' original nunique decision BEFORE the final
+                # float32 estimator cast (some scale ratios are float64).
+                raw_column = frame[names[j]].to_numpy()
+                finite = np.isfinite(raw_column)
                 has_value[j] |= finite.any()
                 has_missing[j] |= (~finite).any()
                 if finite.any():
-                    minimum[j] = min(minimum[j], values[finite, j].min())
-                    maximum[j] = max(maximum[j], values[finite, j].max())
+                    minimum[j] = min(minimum[j], raw_column[finite].min())
+                    maximum[j] = max(maximum[j], raw_column[finite].max())
             del frame, values
         keep = has_value if categorical else has_value & ((minimum != maximum) | has_missing)
         expert.columns = [name for name, retained in zip(names, keep) if retained]

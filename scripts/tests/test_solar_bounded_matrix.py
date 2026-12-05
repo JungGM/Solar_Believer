@@ -10,7 +10,8 @@ from scripts.tests.test_solar_spatial_residual import sample
 
 
 @pytest.mark.parametrize("family,features", [("xgboost", "full"), ("lightgbm", "compact"), ("catboost", "full")])
-def test_disk_matrix_matches_original_global_schema_and_values(tmp_path, family, features):
+@pytest.mark.parametrize("near_scale",[False,True])
+def test_disk_matrix_matches_original_global_schema_and_values(tmp_path, family, features,near_scale):
     frame, X, _, _ = sample(100)
     for name in ("jma1_cloud_cover_low", "jma1_cloud_cover_high", "gfs1_relative_humidity_2m", "gfs1_precipitation"):
         X[name] = .1
@@ -25,6 +26,9 @@ def test_disk_matrix_matches_original_global_schema_and_values(tmp_path, family,
     spec = dict(family=family, features=features, topic="all")
     old, new = cls(spec), cls(spec)
     old.scales = new.scales = {p: 13.123456789 for p in set(plants)}
+    if near_scale:
+        X["history_raw_p99"]=13.
+        old.scales=new.scales={p:13.+(i+1)*1e-9 for i,p in enumerate(sorted(set(plants)))}
     expected = old.matrix(static_frame(X) if family == "catboost" else X, plants, True)
     bounded = BoundedMatrices(tmp_path, batch_rows=17, threshold=1)
     try:

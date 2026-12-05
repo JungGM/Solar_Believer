@@ -1,0 +1,17 @@
+{
+  "models": [
+    {
+      "name": "전체기상_24시간문맥_GRU_W128",
+      "sha256": "37f353e11ef10f28e050cb215e2235d5a46c4bb863e8505adba7840bc5b180c8",
+      "fitted_rows": 2298010,
+      "fitted_plants": 84,
+      "excluded_sources_present": false,
+      "reloaded_cpu_inference_verified": true,
+      "actual_training_epochs": 8,
+      "training_device": "AMD RX 5500 / DirectML",
+      "batch_invariance_verified": true,
+      "sample_rows": 1024
+    }
+  ],
+  "verification_scope": "completed individual models; final stacking and its verification are separate"
+}

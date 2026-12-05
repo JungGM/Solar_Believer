@@ -1,6 +1,8 @@
 """Fresh all-input control using the strongest preexisting 2025 tree setting."""
 import gc
+import argparse
 import hashlib
+import time
 from pathlib import Path
 
 import joblib
@@ -12,15 +14,20 @@ from scripts.solar_compact_expert import CompactPhysicalExpert
 from scripts.solar_physical_experts import LocalPhysicalDirectExpert
 from scripts.solar_patch_transformer import static_frame
 from scripts.solar_dataset import save_json
-from scripts.solar_final_data import ROOT,REPORT,load
+from scripts.solar_final_data import ROOT,REPORT,read
+from scripts.train_solar_variety import load_numeric
 from scripts.solar_validation import macro_wape
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--local-only",action="store_true")
+    args=parser.parse_args()
     output=ROOT/"strong_control"
     output.mkdir(parents=True,exist_ok=True)
-    f,X,scoring,_=load()
-    X=static_frame(X)
+    # Both estimator matrices discard existing plant dummy columns and rebuild
+    # their fitted indicator set, so the numeric loader preserves their inputs.
+    f,X,scoring=load_numeric()
     y,plants,times=f.generation_raw.to_numpy(),f.scope_id.to_numpy(),f.target_start
     specs=[dict(name="전체입력_새학습_대용량_LightGBM_L511",family="lightgbm",topic="all",features="full",
         leaves=511,iterations=600,response="raw")]
@@ -42,7 +49,16 @@ def main():
         return cls(spec,threads=4,maximum_rows=0 if full or spec.get("local") else 500000)
     columns=[]
     metrics={}
+    if args.local_only:
+        save_json(output/"locals_started.json",dict(source_signature=signature))
     for i,spec in enumerate(specs):
+        if args.local_only and not spec.get("local"):
+            continue
+        if not args.local_only and spec.get("local") and (output/"locals_started.json").exists():
+            started=read(output/"locals_started.json")
+            while started.get("source_signature")==signature and not (
+                (output/"locals_complete.json").exists() and read(output/"locals_complete.json").get("source_signature")==signature):
+                time.sleep(15)
         indices,predictions=[],[]
         for year in (2025,2026):
             for quarter in (1,2,3,4):
@@ -73,7 +89,6 @@ def main():
         save_json(REPORT/"strong_control_evaluation.json",dict(models=metrics))
         receipt=output/f"full_expert{i}.json"
         if receipt.exists():
-            from scripts.solar_final_data import read
             if read(receipt).get("source_signature")==signature:
                 continue
         expert=factory(spec,full=True).fit(X,y,plants,times)
@@ -85,6 +100,11 @@ def main():
             sha256=hashlib.file_digest(path.open("rb"),"sha256").hexdigest()))
         del expert
         gc.collect()
+    if args.local_only:
+        save_json(output/"locals_complete.json",dict(source_signature=signature,full_training_rows=len(f),
+            models=[dict(spec=s) for s in specs if s.get("local")],
+            expected_per_plant_models=3*f.scope_id.nunique()))
+        return
     np.savez_compressed(output/"selected_oof.npz",indices=indices,predictions=np.column_stack(columns))
     save_json(output/"experts_complete.json",dict(selected=[dict(spec=s) for s in specs],source_signature=signature,full_training_rows=len(f)))
 
