@@ -88,6 +88,9 @@ def run():
         (times<pd.Timestamp("2026-01-01",tz="Asia/Seoul"))&qualified)
     current=np.flatnonzero(times>=pd.Timestamp("2026-01-01",tz="Asia/Seoul"))
     keep=headline[current]
+    from scripts.solar_pool_diagnostics import raw_convex_pool_diagnostics
+    save_json(REPORT/"raw_pool_hindsight_diagnostic.json",raw_convex_pool_diagnostics(
+        all_P[current][keep],y[current][keep],plants[current][keep],names))
     cv=frame.iloc[current][["scope_id","target_start","generation_raw"]].reset_index(drop=True)
     cv["evaluation_eligible"]=keep
     # Additional fresh rows stay in auxiliary OOF; headline keys remain exact.

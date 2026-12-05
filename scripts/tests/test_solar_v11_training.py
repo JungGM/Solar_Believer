@@ -38,6 +38,7 @@ def test_new_specialists_complete_temporal_folds_and_resume_without_refitting(tm
     specs += [s for s in originals if "quantile" in s]
     specs = [dict(s, iterations=3, leaves=3, min_leaf=3) for s in specs]
     monkeypatch.setattr(trainer, "configurations", lambda: specs)
+    monkeypatch.setattr(trainer, "REFINEMENT_AXES", ())
     trainer.train()
     completion = json.loads((root/"physics/experts_complete.json").read_text(encoding="utf8"))
     assert completion["full_training_rows"] == len(frame)

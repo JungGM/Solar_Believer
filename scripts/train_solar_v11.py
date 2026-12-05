@@ -23,6 +23,7 @@ from scripts.solar_v11_experts import Ver11PhysicsExpert
 
 ROOT=Path("artifacts/jma_gfs_physics_v11")
 REPORT=Path("docs/reports/jma_gfs_physics_v11")
+REFINEMENT_AXES=(("learning_rate",(.01,.04,.08)),("reg_lambda",(0.,30.)))
 
 
 def configurations():
@@ -90,7 +91,8 @@ def train():
         maximum_search_fit_rows=200000,final_subsampling=False,minimum_label_lag_hours=96,
         new_features="hypothetical plane-of-array irradiation, wind cooling, cloud layers, causal rolling-scale target normalization",
         actual_plant_tilt_capacity_or_module_temperature_certified=False,
-        tuning="per theme and target normalization: two paired leaf-count/learning-rate capacities; retain top three plus qualified theme/quantile complements"))
+        tuning="32 initial theme/response/source trials; retain best three coupled settings for learning-rate then regularization neighbors; qualified theme/quantile complements",
+        refinement_axes=REFINEMENT_AXES))
     def identity(spec):
         return hashlib.sha256(json.dumps(spec,sort_keys=True).encode()).hexdigest()[:14]
     def fold(spec,year,q):
@@ -115,16 +117,36 @@ def train():
         gc.collect()
         return valid,prediction
     candidates=[]
-    for spec in specs:
+    seen={}
+    def evaluate(spec):
+        semantic={k:v for k,v in spec.items() if k!="name"}
+        key=json.dumps(semantic,sort_keys=True)
+        if key in seen:
+            return seen[key]
         chunks=[fold(spec,2025,q) for q in (1,2,3,4)]
         indices=np.concatenate([v[0] for v in chunks])
         prediction=np.concatenate([v[1] for v in chunks])
         use=eligible[indices]
         score=macro_wape(plants[indices][use],y[indices][use],prediction[use],times.iloc[indices[use]])
         candidates.append(dict(spec=spec,selection_wape_pct=score["macro_plant_wape_pct"]))
-        save_json(REPORT/"physics_search_progress.json",dict(candidates=candidates,total=len(specs)))
+        seen[key]=candidates[-1]
+        save_json(REPORT/"physics_search_progress.json",dict(candidates=candidates,initial_total=len(specs),
+            total_upper_bound=len(specs)+sum(3*len(values) for _,values in REFINEMENT_AXES)))
         print(dict(stage="v11_physics_candidate",**candidates[-1]),flush=True)
+        return candidates[-1]
+    for spec in specs:
+        evaluate(spec)
+    for axis,values in REFINEMENT_AXES:
+        seeds=sorted(candidates,key=lambda v:v["selection_wape_pct"])[:3]
+        for seed in seeds:
+            for value in values:
+                trial=dict(seed["spec"],**{axis:value})
+                identity_fields={k:v for k,v in trial.items() if k!="name"}
+                suffix=hashlib.sha256(json.dumps(identity_fields,sort_keys=True).encode()).hexdigest()[:8]
+                trial["name"]=seed["spec"]["name"].split("_LightGBM")[0]+"_LightGBM_세부"+suffix
+                evaluate(trial)
     candidates.sort(key=lambda v:v["selection_wape_pct"])
+    save_json(REPORT/"physics_search_progress.json",dict(candidates=candidates,total=len(candidates),tuning_finished=True))
     selected=candidates[:3]
     for theme in ("orientation","cooling","cloud_layers","all"):
         best=next(v for v in candidates if v["spec"]["engineering_theme"]==theme)
