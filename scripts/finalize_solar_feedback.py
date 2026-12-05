@@ -3,6 +3,8 @@ import argparse
 from datetime import datetime,timezone
 import gc
 import hashlib
+import subprocess
+import sys
 import time
 
 import joblib
@@ -177,7 +179,9 @@ def run():
                             imputation_missing_indicators=getattr(getattr(expert,"imputer",None),"add_indicator",False)),
                 neural_parameter_shapes={k:list(v.shape) for k,v in expert.weights_numpy.items()}
                     if isinstance(expert,PatchSolarExpert) else None,
-                sequence_features=read(REPORT/"weather_context_manifest.json") if isinstance(expert,PatchSolarExpert) else None))
+                sequence_features=read(REPORT/"weather_context_manifest.json") if isinstance(expert,PatchSolarExpert) else None,
+                regional_forecast_context=expert.regional_context.summary(expert.spec["regional_radius_km"])
+                    if hasattr(expert,"regional_context") and expert.spec.get("regional_radius_km") else None))
         architectures.append(dict(version=version,sha256=hashlib.file_digest(path.open("rb"),"sha256").hexdigest(),
             experts=descriptions,meta_weight_method="conditional_error_lad",mode=model.mode,shrink=model.shrink,
             output_equation="max(0, weighted expert sum); optional past-30-day p99 ceiling; solar night = 0",
@@ -283,6 +287,8 @@ def main():
                       ("patch","architectures","trees","strong_control","variety_ml","hgb_refined")):
             time.sleep(15)
     with threadpool_limits(limits=3):
+        for kind in ("ml","dl","hgb"):
+            subprocess.run([sys.executable,"-u","-m","scripts.verify_solar_variety_artifacts","--kind",kind],check=True)
         run()
         verify()
 

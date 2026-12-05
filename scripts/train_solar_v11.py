@@ -55,6 +55,11 @@ def configurations():
         specs.append(dict(name=f"요일운영_전체기상_{response}_LightGBM_L{leaves}",family="lightgbm",topic="all",
             engineering_theme="all",response=response,leaves=leaves,learning_rate=rate,
             iterations=600,reg_lambda=10.,min_leaf=50,calendar_features=True))
+    for radius in (75.,150.):
+        for response in ("raw","adaptive"):
+            specs.append(dict(name=f"인접지역_예보공간차이_{int(radius)}km_{response}_LightGBM_L63",
+                family="lightgbm",topic="all",engineering_theme="all",response=response,leaves=63,
+                learning_rate=.04,iterations=600,reg_lambda=10.,min_leaf=50,regional_radius_km=radius))
     return specs
 
 
@@ -73,12 +78,14 @@ def prepare():
         else:
             os.link(source,dest)
     for name in ("evaluation_cohort.json","weather_context_manifest.json","patch_gpu_verification.json",
-                 "variety_gpu_verification.json","cpu_environment.json","directml_environment.json"):
+                 "variety_gpu_verification.json","cpu_environment.json","directml_environment.json",
+                 "quality_cohort_revision.json"):
         shutil.copy2(SOURCE_REPORT/name,REPORT/name)
     save_json(REPORT/"source_contract.json",dict(parent_family="Ver10",input_snapshot=read(SOURCE/"snapshot/snapshot.json"),
         old_artifacts_preserved=True,new_individual_experts="Ver11PhysicsExpert, freshly fitted",
         old_experts="Verified Ver10 control pool; not labelled as newly trained",
-        primary_evaluation_population_unchanged=True,
+        primary_evaluation_population_unchanged_relative_to_corrected_ver10=True,
+        quality_cohort_revision=read(SOURCE/"data_ready.json").get("quality_cohort_revision"),
         primary_evaluation_is_development_re_evaluation=True,
         input_storage="hard links to immutable source snapshot; no additional DB backfill"))
 
@@ -92,15 +99,25 @@ def train():
     eligible,_=evaluation_cohort(f)
     paths=[Path(__file__),Path("scripts/solar_v11_experts.py"),Path("scripts/solar_v11_features.py"),
         Path("scripts/solar_physical_experts.py"),Path("scripts/solar_loss_reliability.py"),
-        Path("scripts/run_solar_bounded_matrix.py"),SOURCE/"snapshot/snapshot.json"]
+        Path("scripts/run_solar_bounded_matrix.py"),Path("scripts/solar_regional_forecasts.py"),
+        SOURCE_REPORT/"weather_context_manifest.json",SOURCE/"snapshot/snapshot.json"]
     signature=hashlib.sha256(b"".join(p.read_bytes() for p in paths)).hexdigest()
     specs=configurations()
+    regional_context=None
+    if any(s.get("regional_radius_km") for s in specs):
+        from scripts.solar_regional_forecasts import FrozenRegionalForecasts
+        regional_context=FrozenRegionalForecasts.from_frozen_root(SOURCE)
+    def new_expert(spec,maximum_rows):
+        expert=Ver11PhysicsExpert(spec,threads=4,maximum_rows=maximum_rows)
+        if spec.get("regional_radius_km"):
+            expert.regional_context=regional_context
+        return expert
     save_json(REPORT/"physics_protocol.json",dict(configurations=specs,source_signature=signature,
         selection_year=2025,common_evaluation_year=2026,full_training_rows=len(f),
         maximum_search_fit_rows=200000,final_subsampling=False,minimum_label_lag_hours=96,
-        new_features="hypothetical plane-of-array irradiation, wind cooling, cloud layers, causal rolling-scale target normalization",
+        new_features="hypothetical plane-of-array irradiation, wind cooling, cloud layers, causal rolling-scale target normalization, known weekday, same-valid-hour neighboring forecasts",
         actual_plant_tilt_capacity_or_module_temperature_certified=False,
-        tuning="37 initial theme/response/source/daylight/calendar trials; retain best three coupled settings for learning-rate then regularization neighbors; qualified theme/quantile complements",
+        tuning="41 initial theme/response/source/daylight/calendar/regional trials; retain best three coupled settings for learning-rate then regularization neighbors; qualified theme/quantile complements",
         refinement_axes=REFINEMENT_AXES))
     def identity(spec):
         return hashlib.sha256(json.dumps(spec,sort_keys=True).encode()).hexdigest()[:14]
@@ -114,7 +131,7 @@ def train():
             if str(cache["source"])==signature and np.array_equal(cache["indices"],valid):
                 return valid,cache["predictions"]
         rows=np.flatnonzero(times<a-pd.Timedelta(hours=96))
-        expert=Ver11PhysicsExpert(spec,threads=4,maximum_rows=200000).fit(X.iloc[rows],y[rows],plants[rows],times.iloc[rows])
+        expert=new_expert(spec,200000).fit(X.iloc[rows],y[rows],plants[rows],times.iloc[rows])
         prediction=expert.predict(X.iloc[valid],plants[valid])
         if not np.isfinite(prediction).all() or (prediction<0).any():
             raise ValueError("Invalid Ver11 individual prediction")
@@ -178,7 +195,7 @@ def train():
         receipt=path.with_suffix(".json")
         if receipt.exists() and read(receipt).get("source_signature")==signature:
             continue
-        expert=Ver11PhysicsExpert(candidate["spec"],threads=4,maximum_rows=0).fit(X,y,plants,times)
+        expert=new_expert(candidate["spec"],0).fit(X,y,plants,times)
         if expert.fitted_rows!=len(f):
             raise ValueError("Fresh Ver11 expert omitted normal training rows")
         joblib.dump(expert,path,compress=3)
@@ -204,7 +221,7 @@ def finalize():
     import scripts.publish_solar_feedback as publisher
     publisher.ROOT,publisher.REPORT,publisher.MODEL_FAMILY=ROOT,REPORT,"Ver11"
     publisher.ADDITIONAL_SOURCE_PATHS=("scripts/train_solar_v11.py","scripts/finalize_solar_v11.py",
-        "scripts/solar_v11_experts.py","scripts/solar_v11_features.py")
+        "scripts/solar_v11_experts.py","scripts/solar_v11_features.py","scripts/solar_regional_forecasts.py")
     if not (REPORT/"db_registration.json").exists():
         publisher.publish()
 

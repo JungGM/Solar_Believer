@@ -48,7 +48,8 @@ def load():
     else:
         X=enrich(f,X,f)
         X[[c for c in X if c.startswith(("patch_power_","context_"))]].to_parquet(ROOT/"power_context.parquet",index=False)
-    # Score ONLY the unchanged original benchmark population.
+    # Score ONLY the frozen retained benchmark; source-QC cohort changes are
+    # explicit in data_ready.json and compared on identical common target keys.
     benchmark=pd.read_parquet(ROOT/"benchmark_reference.parquet")
     keys=["scope_id","target_start"]
     joined=benchmark[keys+["generation_raw","evaluation_eligible"]].merge(

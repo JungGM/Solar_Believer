@@ -33,6 +33,8 @@ def test_new_specialists_complete_temporal_folds_and_resume_without_refitting(tm
     monkeypatch.setattr(trainer, "ROOT", root)
     monkeypatch.setattr(trainer, "REPORT", report)
     monkeypatch.setattr(trainer, "SOURCE", source)
+    (report/"weather_context_manifest.json").write_text('{"artifact_sha256":"fixture"}',encoding="utf8")
+    monkeypatch.setattr(trainer, "SOURCE_REPORT", report)
     monkeypatch.setattr(trainer, "load", lambda: (frame, X, (frame.target_start.dt.year == 2026).to_numpy(), None))
     monkeypatch.setattr(trainer, "evaluation_cohort", lambda f: (np.ones(len(f), dtype=bool), {}))
     originals = trainer.configurations()

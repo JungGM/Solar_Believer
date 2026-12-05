@@ -21,6 +21,94 @@
         "depth": 7
       },
       "selection_wape_pct": 24.884936051801333
+    },
+    {
+      "spec": {
+        "name": "물리기상_새학습_catboost_depth5",
+        "family": "catboost",
+        "topic": "all",
+        "response": "raw",
+        "features": "full",
+        "depth": 5
+      },
+      "selection_wape_pct": 25.541040746189335
+    },
+    {
+      "spec": {
+        "name": "물리기상_새학습_catboost_depth7",
+        "family": "catboost",
+        "topic": "all",
+        "response": "raw",
+        "features": "full",
+        "depth": 7
+      },
+      "selection_wape_pct": 25.096412460750702
+    },
+    {
+      "spec": {
+        "name": "물리기상_새학습_extra_trees_depth12",
+        "family": "extra_trees",
+        "topic": "all",
+        "response": "raw",
+        "features": "compact",
+        "depth": 12
+      },
+      "selection_wape_pct": 34.797794295972835
+    },
+    {
+      "spec": {
+        "name": "물리기상_새학습_extra_trees_depth18",
+        "family": "extra_trees",
+        "topic": "all",
+        "response": "raw",
+        "features": "compact",
+        "depth": 18
+      },
+      "selection_wape_pct": 34.14500485414234
+    },
+    {
+      "spec": {
+        "name": "물리기상_새학습_random_forest_depth10",
+        "family": "random_forest",
+        "topic": "all",
+        "response": "raw",
+        "features": "compact",
+        "depth": 10
+      },
+      "selection_wape_pct": 31.97011495994183
+    },
+    {
+      "spec": {
+        "name": "물리기상_새학습_random_forest_depth16",
+        "family": "random_forest",
+        "topic": "all",
+        "response": "raw",
+        "features": "compact",
+        "depth": 16
+      },
+      "selection_wape_pct": 31.352409902930276
+    },
+    {
+      "spec": {
+        "name": "물리기상_새학습_hist_gradient_boosting_leaves31",
+        "family": "hist_gradient_boosting",
+        "topic": "all",
+        "response": "raw",
+        "features": "compact",
+        "leaves": 31
+      },
+      "selection_wape_pct": 99.95736856654592
+    },
+    {
+      "spec": {
+        "name": "물리기상_새학습_hist_gradient_boosting_leaves63",
+        "family": "hist_gradient_boosting",
+        "topic": "all",
+        "response": "raw",
+        "features": "compact",
+        "leaves": 63
+      },
+      "selection_wape_pct": 99.95736856654592
     }
   ],
   "total": 10

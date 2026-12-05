@@ -52,3 +52,37 @@ def test_single_surviving_expert_can_be_fitted_with_full_row_refinement():
     tables=ContextErrorTables().fit(values,frame.generation_raw,frame.scope_id,X,np.arange(len(X)),full=True)
     weights=tables.weights(frame.scope_id,X,"plant_cloud",500.)
     np.testing.assert_allclose(weights,1.)
+
+
+def test_final_stack_refreshes_shared_regional_weather_once_without_mutating_fitted_experts(monkeypatch):
+    import pandas as pd
+    from types import SimpleNamespace
+    import scripts.solar_feedback_model as feedback
+    import scripts.solar_history_models as history_models
+    import scripts.solar_multinwp_data as weather_models
+    calls=[]
+    class Context:
+        source_bank_sha256="same-frozen-bank"
+        marker=1.
+        def for_frame(self,frame):
+            calls.append(len(frame))
+            return SimpleNamespace(marker=5.)
+    class Expert:
+        scales={"P":1.}
+        def __init__(self):
+            self.regional_context=Context()
+        def predict(self,X,plants):
+            return np.full(len(X),self.regional_context.marker)
+    X=pd.DataFrame(dict(solar_elevation=[30.,-10.],history_raw_p99=[np.nan,np.nan]))
+    monkeypatch.setattr(weather_models,"multi_features",lambda frame:X.copy())
+    monkeypatch.setattr(history_models,"add_history",lambda frame,weather,history:weather)
+    monkeypatch.setattr(feedback,"enrich",lambda frame,weather,history:weather)
+    tables=SimpleNamespace(weights=lambda plants,X,mode,shrink:np.full((len(X),2),.5))
+    experts=[Expert(),Expert()]
+    model=feedback.FeedbackFinalModel("test",experts,["a","b"],list(X),[],tables,"global",500.,bank=None)
+    frame=pd.DataFrame(dict(scope_id=["P","P"],target_start=pd.date_range("2027-01-01",periods=2,freq="h",tz="UTC")))
+    output,weights=model.predict(frame,history=pd.DataFrame(dict(nonempty=[1.])))
+    np.testing.assert_allclose(output.prediction_raw,[5.,0.])
+    np.testing.assert_allclose(weights.sum(axis=1),1.)
+    assert calls==[2]
+    assert all(e.regional_context.marker==1. for e in experts)

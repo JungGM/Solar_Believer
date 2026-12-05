@@ -53,6 +53,10 @@ class Ver11PhysicsExpert(PhysicalDirectExpert):
         additions=[extra[columns]]
         if self.spec.get("calendar_features",False):
             additions.append(known_calendar_features(X))
+        if self.spec.get("regional_radius_km"):
+            if not hasattr(self,"regional_context"):
+                raise ValueError("Regional expert requires its frozen forecast context")
+            additions.append(self.regional_context.features(X,self.spec["regional_radius_km"],regime))
         expanded=pd.concat([X,*additions],axis=1)
         # Existing physical construction strips plant indicators before adding
         # the fitted indicator set. All new features are target-free and local.

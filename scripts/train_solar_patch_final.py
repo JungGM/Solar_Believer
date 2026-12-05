@@ -109,8 +109,9 @@ def main():
     y,plants,times=f.generation_raw.to_numpy(),f.scope_id.to_numpy(),f.target_start
     from scripts.solar_evaluation_cohort import evaluation_cohort
     eligibility,cohort=evaluation_cohort(f)
-    save_json(REPORT/"evaluation_cohort.json",dict(**cohort,headline="original frozen 2026 benchmark only",
-        scored_rows=int(scoring.sum()),additional_rows_used_for_training_and_auxiliary_oof=True))
+    save_json(REPORT/"evaluation_cohort.json",dict(**cohort,headline="source-QC retained common 2026 benchmark only",
+        scored_rows=int(scoring.sum()),quality_cohort_revision=read(ROOT/"data_ready.json").get("quality_cohort_revision"),
+        additional_rows_used_for_training_and_auxiliary_oof=True))
     source=hashlib.sha256(Path(__file__).read_bytes()+Path("scripts/solar_patch_transformer.py").read_bytes()+
         Path("scripts/solar_loss_reliability.py").read_bytes()+
         (ROOT/"snapshot/snapshot.json").read_bytes()).hexdigest()

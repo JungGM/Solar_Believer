@@ -76,8 +76,23 @@ class FeedbackFinalModel(PhysicalEnsembleModel):
         X=enrich(frame,X,history)
         plants=frame.scope_id.to_numpy()
         bank=bank_for_frame(self.bank,frame) if any(isinstance(e,PatchSolarExpert) for e in self.experts) else self.bank
-        P=np.column_stack([expert.predict(X,plants,bank=bank) if isinstance(expert,PatchSolarExpert)
-            else expert.predict(static_frame(X),plants) for expert in self.experts])
+        regional_contexts={}
+        predictions=[]
+        for expert in self.experts:
+            if isinstance(expert,PatchSolarExpert):
+                predictions.append(expert.predict(X,plants,bank=bank))
+                continue
+            if hasattr(expert,"regional_context"):
+                from copy import copy
+                original=expert.regional_context
+                key=getattr(original,"source_bank_sha256",id(original))
+                if key not in regional_contexts:
+                    regional_contexts[key]=original.for_frame(frame)
+                if regional_contexts[key] is not original:
+                    expert=copy(expert)
+                    expert.regional_context=regional_contexts[key]
+            predictions.append(expert.predict(static_frame(X),plants))
+        P=np.column_stack(predictions)
         weights=self.tables.weights(plants,X,self.mode,self.shrink)
         before_ceiling=np.maximum((P*weights).sum(axis=1),0.)
         values=apply_history_ceiling(before_ceiling,X,getattr(self,"ceiling_ratio",None))

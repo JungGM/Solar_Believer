@@ -1,6 +1,7 @@
 """Verify completed individual ML artifacts without treating them as final stacks."""
 import hashlib
 import argparse
+import gc
 
 import joblib
 import numpy as np
@@ -50,6 +51,8 @@ def main():
             fitted_plants=len(model.scales),excluded_sources_present=False,reloaded_cpu_inference_verified=True,
             actual_training_epochs=getattr(model,"epochs",None),
             training_device=getattr(model,"training_device","CPU"),batch_invariance_verified=True,sample_rows=len(X)))
+        del model
+        gc.collect()
     output_name="hgb_refined_artifact_verification.json" if kind=="hgb" else f"variety_{kind}_artifact_verification.json"
     save_json(REPORT/output_name,dict(models=records,
         verification_scope="completed individual models; final stacking and its verification are separate"))
