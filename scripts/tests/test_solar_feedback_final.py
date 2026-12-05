@@ -43,3 +43,12 @@ def test_output_ceiling_uses_past_scale_only_and_preserves_unknown_scale():
     values=np.array([100.,50.,20.,5.])
     np.testing.assert_allclose(apply_history_ceiling(values,X,1.2),[12.,50.,20.,5.])
     np.testing.assert_array_equal(apply_history_ceiling(values,X,None),values)
+
+
+def test_single_surviving_expert_can_be_fitted_with_full_row_refinement():
+    from scripts.solar_context_ensemble import ContextErrorTables
+    frame,X,_,_=sample(100)
+    values=frame.generation_raw.to_numpy()[:,None]*1.1
+    tables=ContextErrorTables().fit(values,frame.generation_raw,frame.scope_id,X,np.arange(len(X)),full=True)
+    weights=tables.weights(frame.scope_id,X,"plant_cloud",500.)
+    np.testing.assert_allclose(weights,1.)
