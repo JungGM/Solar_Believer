@@ -89,6 +89,7 @@ def publish():
         "scripts/finalize_solar_feedback.py","scripts/publish_solar_feedback.py","scripts/solar_physical_experts.py",
         "scripts/train_solar_strong_control.py",
         "scripts/train_solar_variety.py","scripts/solar_architecture_models.py","scripts/solar_diverse_experts.py",
+        "scripts/train_solar_hgb_refined.py",
         "scripts/solar_context_ensemble.py","scripts/solar_neural_models.py","scripts/solar_history_models.py"]
     hashes={p:hashlib.file_digest(Path(p).open("rb"),"sha256").hexdigest() for p in paths}
     commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()

@@ -43,8 +43,9 @@ class DiverseSolarExpert(CompactPhysicalExpert):
                 allow_writing_files=False,random_seed=20261205)
         elif family=="hist_gradient_boosting":
             from sklearn.ensemble import HistGradientBoostingRegressor
-            model=HistGradientBoostingRegressor(loss="absolute_error",max_iter=300,learning_rate=.05,
-                max_leaf_nodes=self.spec["leaves"],l2_regularization=10.,early_stopping=False,random_state=20261205)
+            model=HistGradientBoostingRegressor(loss=self.spec.get("loss","absolute_error"),max_iter=300,learning_rate=.05,
+                max_leaf_nodes=self.spec["leaves"],l2_regularization=self.spec.get("reg_lambda",10.),
+                early_stopping=False,random_state=20261205)
         else:
             from sklearn.ensemble import ExtraTreesRegressor,RandomForestRegressor
             cls=ExtraTreesRegressor if family=="extra_trees" else RandomForestRegressor

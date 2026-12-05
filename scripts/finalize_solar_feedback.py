@@ -53,7 +53,7 @@ def run():
     f,X,scoring,benchmark=load()
     bundles=[]
     for folder,kind in (("patch","neural"),("architectures","neural"),("trees","tree"),
-                        ("strong_control","tree"),("variety_ml","tree")):
+                        ("strong_control","tree"),("variety_ml","tree"),("hgb_refined","tree")):
         result=np.load(ROOT/folder/"selected_oof.npz")
         selected=read(ROOT/folder/"experts_complete.json")["selected"]
         bundles.append(dict(indices=result["indices"],P=result["predictions"],kind=kind,
@@ -253,7 +253,7 @@ def main():
     args=parser.parse_args()
     if args.wait:
         while not all((ROOT/folder/"experts_complete.json").exists() for folder in
-                      ("patch","architectures","trees","strong_control","variety_ml")):
+                      ("patch","architectures","trees","strong_control","variety_ml","hgb_refined")):
             time.sleep(15)
     with threadpool_limits(limits=3):
         run()
