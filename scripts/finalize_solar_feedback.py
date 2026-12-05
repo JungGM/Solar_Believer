@@ -25,6 +25,32 @@ BUNDLE_ROOTS={}
 EXTRA_BUNDLES=()
 POOL_STYLE="original"
 
+ADMISSION_REPORTS={"architectures":"variety_dl_artifact_verification.json",
+    "architectures_stable":"stable_architecture_artifact_verification.json",
+    "variety_ml":"variety_ml_artifact_verification.json","hgb_refined":"hgb_refined_artifact_verification.json",
+    "patch":"patch_artifact_verification.json","trees":"tree_artifact_verification.json",
+    "strong_control":"strong_control_artifact_verification.json","physics":"physics_artifact_verification.json"}
+
+
+def admitted_columns(directory,selected):
+    if directory.name not in ADMISSION_REPORTS:
+        return list(range(len(selected))),[]
+    from pathlib import Path
+    verification=read(Path("docs/reports")/directory.parent.name/ADMISSION_REPORTS[directory.name])
+    records={v["sha256"]:v for v in verification["models"]}
+    retained=[];rejected=[]
+    for i,candidate in enumerate(selected):
+        path=directory/f"full_expert{i}.joblib"
+        digest=hashlib.file_digest(path.open("rb"),"sha256").hexdigest()
+        if digest not in records or "admitted_for_final" not in records[digest]:
+            raise ValueError("Full-data convergence admission is missing for "+str(path))
+        if records[digest]["admitted_for_final"]:
+            retained.append(i)
+        else:
+            rejected.append(dict(name=candidate["spec"]["name"],sha256=digest,
+                reason=records[digest]["rejection_reason"],artifact_preserved=str(path)))
+    return retained,rejected
+
 def greedy_members(P,y,plants,rows,names):
     """Forward selection with replacement on past OOF WAPE, not rank weights."""
     actual=np.asarray(y)[rows]
@@ -58,13 +84,20 @@ def greedy_members(P,y,plants,rows,names):
 def run():
     f,X,scoring,benchmark=load()
     bundles=[]
+    rejected=[]
     for folder,kind in (("patch","neural"),("architectures","neural"),("trees","tree"),
                         ("strong_control","tree"),("variety_ml","tree"),("hgb_refined","tree"))+EXTRA_BUNDLES:
         directory=BUNDLE_ROOTS.get(folder,ROOT/folder)
         result=np.load(directory/"selected_oof.npz")
         selected=read(directory/"experts_complete.json")["selected"]
-        bundles.append(dict(indices=result["indices"],P=result["predictions"],kind=kind,
-            specs=[v["spec"] for v in selected],paths=[directory/f"full_expert{i}.joblib" for i in range(len(selected))]))
+        keep,excluded=admitted_columns(directory,selected)
+        rejected.extend(excluded)
+        bundles.append(dict(indices=result["indices"],P=result["predictions"][:,keep],kind=kind,
+            specs=[selected[i]["spec"] for i in keep],paths=[directory/f"full_expert{i}.joblib" for i in keep]))
+    bundles.sort(key=lambda bundle:0 if bundle["kind"]=="neural" else 1)
+    save_json(REPORT/"full_fit_rejections.json",dict(models=rejected,
+        decision_uses_cv_error_scores=False,decision_uses_full_training_sample=True,
+        strict_historical_pool_selection=False,reason="full-training output convergence sanity"))
     if not all(np.array_equal(bundles[0]["indices"],v["indices"]) for v in bundles[1:]):
         raise ValueError("Neural/tree OOF keys differ")
     indices=bundles[0]["indices"]
@@ -203,7 +236,9 @@ def run():
         final_training_range=["2022-01-01","2026-10-31"],scored_rows=int(scoring.sum()),
         primary_metric="arithmetic mean per-plant WAPE percent",paired_cv_targets_identical=True,
         quality_cohort_revision=read(ROOT/"data_ready.json").get("quality_cohort_revision"),
-        fresh_blind_test=False,selection_uses_only_2025=True,meta_selection_period="2025-04-01 through 2025-12-31",
+        fresh_blind_test=False,hyperparameter_and_meta_scores_use_only_2025=True,
+        post_fit_admission_uses_training_convergence_through_2026_october=True,
+        strict_nested_temporal_validation=False,meta_selection_period="2025-04-01 through 2025-12-31",
         meta_refresh="quarterly, past OOF only, 365 days, 96h embargo",target_less_than_pct=10.)
     evaluation["target_reached"]=any(v["passes_target_10pct"] for v in metrics.values())
     save_json(REPORT/"evaluation.json",evaluation)
@@ -279,6 +314,7 @@ def verify():
 
 
 def main():
+    global EXTRA_BUNDLES
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--wait",action="store_true")
     args=parser.parse_args()
@@ -287,8 +323,13 @@ def main():
                       ("patch","architectures","trees","strong_control","variety_ml","hgb_refined")):
             time.sleep(15)
     with threadpool_limits(limits=3):
-        for kind in ("ml","dl","hgb"):
+        for kind in ("ml","dl","hgb","tree","strong","patch"):
             subprocess.run([sys.executable,"-u","-m","scripts.verify_solar_variety_artifacts","--kind",kind],check=True)
+        if not (ROOT/"architectures_stable/experts_complete.json").exists():
+            subprocess.run([str((ROOT.parent/"amd_dml/env/Scripts/python.exe").resolve()),"-u","-m",
+                "scripts.train_solar_stable_architectures"],check=True)
+        subprocess.run([sys.executable,"-u","-m","scripts.verify_solar_variety_artifacts","--kind","stable"],check=True)
+        EXTRA_BUNDLES=(("architectures_stable","neural"),)
         run()
         verify()
 

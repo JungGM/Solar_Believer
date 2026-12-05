@@ -210,18 +210,22 @@ def train():
 
 def finalize():
     import scripts.finalize_solar_feedback as engine
-    folders=("patch","architectures","trees","strong_control","variety_ml","hgb_refined")
+    folders=("patch","architectures","trees","strong_control","variety_ml","hgb_refined","architectures_stable")
     engine.ROOT,engine.REPORT,engine.MODEL_FAMILY=ROOT,REPORT,"Ver11"
     engine.BUNDLE_ROOTS={folder:SOURCE/folder for folder in folders}
-    engine.EXTRA_BUNDLES=(("physics","tree"),)
+    engine.EXTRA_BUNDLES=(("architectures_stable","neural"),("physics","tree"))
     engine.POOL_STYLE="new_physics"
     if not (ROOT/"experiment_complete.json").exists():
+        import sys
+        subprocess.run([sys.executable,"-u","-m","scripts.verify_solar_variety_artifacts",
+            "--kind","physics","--root-family","Ver11"],check=True)
         engine.run()
         engine.verify()
     import scripts.publish_solar_feedback as publisher
     publisher.ROOT,publisher.REPORT,publisher.MODEL_FAMILY=ROOT,REPORT,"Ver11"
     publisher.ADDITIONAL_SOURCE_PATHS=("scripts/train_solar_v11.py","scripts/finalize_solar_v11.py",
-        "scripts/solar_v11_experts.py","scripts/solar_v11_features.py","scripts/solar_regional_forecasts.py")
+        "scripts/solar_v11_experts.py","scripts/solar_v11_features.py","scripts/solar_regional_forecasts.py",
+        "scripts/solar_stable_architectures.py","scripts/train_solar_stable_architectures.py")
     if not (REPORT/"db_registration.json").exists():
         publisher.publish()
 

@@ -48,6 +48,8 @@ def reports():
     lines += ["", composition+" 실제 채택 계열은 구조 JSON을 따른다.",
         "주 평가 WAPE 10% 미만 목표: "+("달성" if any(v["macro_plant_wape_pct"]<10. for v in result["final_models"].values()) else "미달")+".",
         "후보 선택은 2025년 사계절 OOF, 결합 설정 선택은 2025년 4~12월 OOF로 했다. 결합 선택 구간에도 12월 겨울을 포함한다.",
+        "탐색 및 OOF 적합에는 각 과거 허용 기간의 발전소 균형 표본을 사용하며, 최종 배포 파일은 정상 전체 행에 적합했다. 두 학습 예산을 동일하다고 표시하지 않는다. 분기별 실제 fitted_rows와 전체 학습 행 수는 각 적합 영수증에 기록한다.",
+        "전량 적합 후 양수 주간 출력이 사실상 0으로 붕괴한 모델은 학습 기간 분산 표본으로 검사해 최종 풀에서 제외했다. 이 검사는 검증 정확도가 아니며 2026년까지의 전체 학습 결과를 본 뒤 풀을 점검하므로 엄격한 중첩 교차검증이라고 표시하지 않는다. full_fit_rejections.json에 근거를 보존한다.",
         f"2026년 정상 공통 평가 {result['scored_rows']:,}행에서 기존·새 예측을 같은 정답으로 재계산했다. 시간 계약 문제로 제외한 발전소와 이전 평가 대비 변경 수는 quality_cohort_revision.json에 기록했다. 기존 발표 점수는 원래 보고서에 보존하며 다른 모집단의 점수를 직접 비교하지 않는다.",
         "비중은 과거 365일 OOF를 이용해 분기마다 학습한 비음수·합 1 조건별 LAD 표다. 최종 파일은 11월 기준 동결 표이며 이후에는 재학습이 필요하다.",
         "최근 과거 30일 발전량 99% 분위수의 1.2배·1.5배 출력 제한과 제한 없음을 2025년 OOF로 비교했다. 실제 선택값은 fitted_architecture.json의 output_ceiling_ratio이며 인증 설비용량이 아니다.",
@@ -100,6 +102,8 @@ def publish():
         "scripts/run_solar_bounded_matrix.py","scripts/run_amd_gpu.py",
         "scripts/solar_pool_diagnostics.py",
         "scripts/verify_solar_variety_artifacts.py","scripts/solar_common_comparison.py",
+        "scripts/solar_artifact_sanity.py","scripts/solar_stable_architectures.py",
+        "scripts/train_solar_stable_architectures.py",
         "scripts/solar_generation_qc.py","scripts/solar_loss_reliability.py","scripts/prepare_solar_strict.py",
         "scripts/solar_context_ensemble.py","scripts/solar_neural_models.py","scripts/solar_history_models.py"]
     paths += list(ADDITIONAL_SOURCE_PATHS)

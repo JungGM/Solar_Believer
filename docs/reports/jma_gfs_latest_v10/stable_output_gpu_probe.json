@@ -1,0 +1,18 @@
+{
+  "adapter": "AMD Radeon RX 5500\u0000",
+  "device": "privateuseone:1",
+  "gradient_recovery_probe_only": true,
+  "actual_model_training_completed": false,
+  "results": [
+    {
+      "architecture": "resnet",
+      "head_bias_gradient": -1.0,
+      "training_prediction": -100.0
+    },
+    {
+      "architecture": "mlp",
+      "head_bias_gradient": -1.0,
+      "training_prediction": -100.0
+    }
+  ]
+}

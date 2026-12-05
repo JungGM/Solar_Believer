@@ -1,0 +1,65 @@
+{
+  "models": [
+    {
+      "name": "전체기상_24시간문맥_GRU_W128",
+      "sha256": "91a8900b57154f46b61fd7aa66e4d5d94e2e02de7331a323873c3038adb513be",
+      "fitted_rows": 2050474,
+      "fitted_plants": 76,
+      "excluded_sources_present": false,
+      "reloaded_cpu_inference_verified": true,
+      "actual_training_epochs": 8,
+      "training_device": "AMD RX 5500 / DirectML",
+      "batch_invariance_verified": true,
+      "sample_rows": 1024,
+      "full_training_loss": [
+        0.13646207584338688,
+        0.1254771803392982,
+        0.1210693698097739,
+        0.11774624126927782,
+        0.1146044909897111,
+        0.11180628904334883,
+        0.10487562315745703,
+        0.10289364960623544
+      ],
+      "admitted_for_final": true,
+      "rejection_reason": null,
+      "sanity_sample_rows": 8192,
+      "informative_positive_daylight_rows": 3504,
+      "meaningful_nonzero_fraction_on_positive_daylight": 0.9985730593607306,
+      "training_sample_macro_plant_wape_pct": 18.803977012861964,
+      "prediction_max": 32207466.0,
+      "scope": "training-sample convergence diagnostic only; not validation or target score"
+    },
+    {
+      "name": "전체기상_24시간문맥_RESNET_W256",
+      "sha256": "6ad04bf03d3ca988b533cc282db18391a4ada980e8c290293227c2e4ab8dee64",
+      "fitted_rows": 2050474,
+      "fitted_plants": 76,
+      "excluded_sources_present": false,
+      "reloaded_cpu_inference_verified": true,
+      "actual_training_epochs": 8,
+      "training_device": "AMD RX 5500 / DirectML",
+      "batch_invariance_verified": true,
+      "sample_rows": 1024,
+      "full_training_loss": [
+        0.507820671518367,
+        0.5090792637256198,
+        0.5078667093831528,
+        0.5078667084783599,
+        0.5078667086836433,
+        0.5079425827997921,
+        0.5078667092291177,
+        0.5078667094800678
+      ],
+      "admitted_for_final": false,
+      "rejection_reason": "full_fit_effectively_zero_on_positive_daylight",
+      "sanity_sample_rows": 8192,
+      "informative_positive_daylight_rows": 3504,
+      "meaningful_nonzero_fraction_on_positive_daylight": 0.0,
+      "training_sample_macro_plant_wape_pct": 100.0,
+      "prediction_max": 3.2054432274306687e-26,
+      "scope": "training-sample convergence diagnostic only; not validation or target score"
+    }
+  ],
+  "verification_scope": "completed individual models; final stacking and its verification are separate"
+}
