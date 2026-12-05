@@ -18,6 +18,10 @@ from scripts.solar_final_data import ROOT,REPORT,BASE,load,read,build_bank
 from scripts.solar_patch_transformer import PatchSolarExpert
 from scripts.solar_validation import macro_wape
 
+MODEL_FAMILY="Ver10"
+BUNDLE_ROOTS={}
+EXTRA_BUNDLES=()
+POOL_STYLE="original"
 
 def greedy_members(P,y,plants,rows,names):
     """Forward selection with replacement on past OOF WAPE, not rank weights."""
@@ -53,11 +57,12 @@ def run():
     f,X,scoring,benchmark=load()
     bundles=[]
     for folder,kind in (("patch","neural"),("architectures","neural"),("trees","tree"),
-                        ("strong_control","tree"),("variety_ml","tree"),("hgb_refined","tree")):
-        result=np.load(ROOT/folder/"selected_oof.npz")
-        selected=read(ROOT/folder/"experts_complete.json")["selected"]
+                        ("strong_control","tree"),("variety_ml","tree"),("hgb_refined","tree"))+EXTRA_BUNDLES:
+        directory=BUNDLE_ROOTS.get(folder,ROOT/folder)
+        result=np.load(directory/"selected_oof.npz")
+        selected=read(directory/"experts_complete.json")["selected"]
         bundles.append(dict(indices=result["indices"],P=result["predictions"],kind=kind,
-            specs=[v["spec"] for v in selected],paths=[ROOT/folder/f"full_expert{i}.joblib" for i in range(len(selected))]))
+            specs=[v["spec"] for v in selected],paths=[directory/f"full_expert{i}.joblib" for i in range(len(selected))]))
     if not all(np.array_equal(bundles[0]["indices"],v["indices"]) for v in bundles[1:]):
         raise ValueError("Neural/tree OOF keys differ")
     indices=bundles[0]["indices"]
@@ -73,9 +78,10 @@ def run():
     names=[s["name"] for s in specs]
     paths=[p for v in bundles for p in v["paths"]]
     neural_count=sum(v["P"].shape[1] for v in bundles if v["kind"]=="neural")
-    pools={"Ver10_1":np.arange(neural_count),
-        "Ver10_2":np.arange(neural_count,all_P.shape[1]),
-        "Ver10_3":np.arange(all_P.shape[1])}
+    first=np.arange(neural_count) if POOL_STYLE=="original" else np.arange(all_P.shape[1]-bundles[-1]["P"].shape[1],all_P.shape[1])
+    pools={f"{MODEL_FAMILY}_1":first,
+        f"{MODEL_FAMILY}_2":np.arange(neural_count,all_P.shape[1]),
+        f"{MODEL_FAMILY}_3":np.arange(all_P.shape[1])}
     past_selection=np.flatnonzero((times>=pd.Timestamp("2025-01-01",tz="Asia/Seoul"))&
         (times<pd.Timestamp("2026-01-01",tz="Asia/Seoul"))&qualified)
     meta_selection=np.flatnonzero((times>=pd.Timestamp("2025-04-01",tz="Asia/Seoul"))&

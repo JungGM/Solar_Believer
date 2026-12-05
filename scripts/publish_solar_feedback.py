@@ -16,11 +16,16 @@ from scripts.solar_dataset import save_json
 from scripts.solar_final_data import ROOT,REPORT,read
 from scripts.store_solar_final_models import legacy_definitions
 
+MODEL_FAMILY="Ver10"
+ADDITIONAL_SOURCE_PATHS=()
 
 def reports():
     result=read(REPORT/"evaluation.json")
     comparisons=[]
-    for folder in ("jma_gfs_wape_v6","jma_gfs_direct_v8","jma_gfs_neural_v9","jma_gfs_latest_v10"):
+    folders=("jma_gfs_wape_v6","jma_gfs_direct_v8","jma_gfs_neural_v9","jma_gfs_latest_v10")
+    if REPORT.name not in folders:
+        folders=folders+(REPORT.name,)
+    for folder in folders:
         path=Path("docs/reports")/folder/"evaluation.json"
         if not path.exists():
             continue
@@ -40,7 +45,12 @@ def reports():
         "| 모델 | 공통 2026년 1~10월 WAPE | 공통 11월 3~28일 WAPE | 최종 학습 행 |",
         "|---|---:|---:|---:|"]
     lines += [f"| {v['version']} | {v['cv_wape_pct']:.3f}% | {v['november_wape_pct']:.3f}% | {v['training_rows']:,} |" for v in comparisons]
-    lines += ["", "Ver10_1: 새 딥러닝 전문가만 결합. Ver10_2: 새 머신러닝 전문가만 결합. Ver10_3: 두 종류를 결합. 실제 채택 계열은 구조 JSON을 따른다.",
+    composition="Ver10_1: 새 딥러닝 전문가만 결합. Ver10_2: 새 머신러닝 전문가만 결합. Ver10_3: 두 종류를 결합." if MODEL_FAMILY=="Ver10" else (
+        f"{MODEL_FAMILY}_1: 이번에 새로 학습한 물리·과거규모 보정 전문가만 결합. "
+        f"{MODEL_FAMILY}_2: Ver10 머신러닝 대조군과 새 전문가를 결합. "
+        f"{MODEL_FAMILY}_3: Ver10 머신러닝·딥러닝 대조군과 새 전문가를 결합. "
+        "Ver10 대조군의 기존 적합을 새 딥러닝 학습이라고 표시하지 않는다.")
+    lines += ["", composition+" 실제 채택 계열은 구조 JSON을 따른다.",
         "후보 선택은 2025년 사계절 OOF, 결합 설정 선택은 2025년 4~12월 OOF로 했다. 결합 선택 구간에도 12월 겨울을 포함한다.",
         "2026년은 기존과 같은 239,680개 평가 행과 실제값·발전소 자격을 유지한다. 추가 실측은 분기 시작 96시간 이전 학습과 보조 OOF에만 반영했다.",
         "비중은 과거 365일 OOF를 이용해 분기마다 학습한 비음수·합 1 조건별 LAD 표다. 최종 파일은 11월 기준 동결 표이며 이후에는 재학습이 필요하다.",
@@ -51,6 +61,7 @@ def reports():
     (REPORT/"RESULTS.md").write_text("\n".join(lines)+"\n",encoding="utf8")
     (REPORT/"PRESENTATION_NOTES.md").write_text("\n".join([
         "# 발표 구조와 근거", "",
+        composition,
         "1. JMA/GFS 24/48시간 고정 리드 예보 + 최소 96시간 전 발전 이력 → 발전소별 원천 단위 예측.",
         "2. 딥러닝 후보는 패치 Transformer, GRU, TCN, MLP, ResNet이다. Transformer는 연속 24시간 예보와 119~96시간 전 실측을 4시간 패치로 토큰화한다. 실제 채택 계열·폭·층·입력은 fitted_architecture.json을 기준으로 설명한다.",
         "3. 머신러닝 후보는 LightGBM, XGBoost, CatBoost, ExtraTrees, RandomForest, HistGradientBoosting이다. 모델별로 기본/전체 입력과 복잡도 설정을 비교한다.",
@@ -93,6 +104,7 @@ def publish():
         "scripts/run_solar_bounded_matrix.py","scripts/run_amd_gpu.py",
         "scripts/solar_generation_qc.py","scripts/solar_loss_reliability.py","scripts/prepare_solar_strict.py",
         "scripts/solar_context_ensemble.py","scripts/solar_neural_models.py","scripts/solar_history_models.py"]
+    paths += list(ADDITIONAL_SOURCE_PATHS)
     hashes={p:hashlib.file_digest(Path(p).open("rb"),"sha256").hexdigest() for p in paths}
     commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
     schema=dict(past_generation_required=True,minimum_generation_lag_hours=96,
@@ -108,7 +120,7 @@ def publish():
             raise ValueError("Artifact changed after verification")
         metrics=dict(cv=result["final_models"][version],november=result["forward_evaluation"]["models"][version],
             inference_verified=True,fresh_blind_test=False,target_less_than_pct=10.)
-        manifest=dict(family="Ver10",version=version,sha256=digest,code_git_commit=commit,source_file_sha256=hashes,
+        manifest=dict(family=MODEL_FAMILY,version=version,sha256=digest,code_git_commit=commit,source_file_sha256=hashes,
             feature_schema=schema,metrics=metrics,architecture=architectures[version],final_weight_profile=profiles[version],
             verification=verification,input_snapshot_manifest=snapshot,evaluation_cohort=read(REPORT/"evaluation_cohort.json"),
             presentation_notes=(REPORT/"PRESENTATION_NOTES.md").read_text(encoding="utf8"),
@@ -125,7 +137,7 @@ def publish():
     with session_factory()() as session,session.begin():
         before=legacy_definitions(session)
         receipt=publish_models(session,bundles,dict(status="completed",cutoff_at=datetime.fromisoformat("2026-11-01T00:00:00+09:00"),
-            data_snapshot="Ver10:"+snapshot["sha256"],metrics=dict(final_training_rows=snapshot["rows"],inference_verified=True),
+            data_snapshot=MODEL_FAMILY+":"+snapshot["sha256"],metrics=dict(final_training_rows=snapshot["rows"],inference_verified=True),
             note="Fresh feedback-driven patch Transformer/tree final models; frozen paired retrospective benchmark; no automatic activation"))
         ids=sync_verified_models(session,versions=[v["version"] for v in bundles])
     with session_factory()() as session:
