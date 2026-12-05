@@ -1,0 +1,208 @@
+{
+  "Ver8_1": {
+    "best": {
+      "mode": "plant_cloud_sun",
+      "shrink": 500.0,
+      "wape_pct": 25.964519417893023
+    },
+    "candidates": [
+      {
+        "mode": "global",
+        "shrink": 0.0,
+        "wape_pct": 27.342528833894313
+      },
+      {
+        "mode": "plant",
+        "shrink": 100.0,
+        "wape_pct": 26.405268374434243
+      },
+      {
+        "mode": "plant",
+        "shrink": 500.0,
+        "wape_pct": 26.37358049563242
+      },
+      {
+        "mode": "plant",
+        "shrink": 2000.0,
+        "wape_pct": 26.327899628552725
+      },
+      {
+        "mode": "plant_cloud",
+        "shrink": 100.0,
+        "wape_pct": 26.228254816564395
+      },
+      {
+        "mode": "plant_cloud",
+        "shrink": 500.0,
+        "wape_pct": 26.162643253705745
+      },
+      {
+        "mode": "plant_cloud",
+        "shrink": 2000.0,
+        "wape_pct": 26.08443385083787
+      },
+      {
+        "mode": "plant_cloud_sun",
+        "shrink": 100.0,
+        "wape_pct": 25.97557898688839
+      },
+      {
+        "mode": "plant_cloud_sun",
+        "shrink": 500.0,
+        "wape_pct": 25.964519417893023
+      },
+      {
+        "mode": "plant_cloud_sun",
+        "shrink": 2000.0,
+        "wape_pct": 26.083774427505073
+      },
+      {
+        "mode": "plant_cloud_spread",
+        "shrink": 100.0,
+        "wape_pct": 26.19636677627482
+      },
+      {
+        "mode": "plant_cloud_spread",
+        "shrink": 500.0,
+        "wape_pct": 26.109784268141084
+      },
+      {
+        "mode": "plant_cloud_spread",
+        "shrink": 2000.0,
+        "wape_pct": 26.093141262179028
+      },
+      {
+        "mode": "plant_cloud_history",
+        "shrink": 100.0,
+        "wape_pct": 26.198322917388708
+      },
+      {
+        "mode": "plant_cloud_history",
+        "shrink": 500.0,
+        "wape_pct": 26.136323559514462
+      },
+      {
+        "mode": "plant_cloud_history",
+        "shrink": 2000.0,
+        "wape_pct": 26.07636618103223
+      }
+    ],
+    "names": [
+      "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "발전소개별_직접예측_raw_QNone_LightGBM",
+      "발전상태이력_직접예측_LightGBM"
+    ]
+  },
+  "Ver8_2": {
+    "best": {
+      "mode": "plant_cloud_sun",
+      "shrink": 500.0,
+      "wape_pct": 26.08602885332548
+    },
+    "candidates": [
+      {
+        "mode": "global",
+        "shrink": 0.0,
+        "wape_pct": 27.474919798258952
+      },
+      {
+        "mode": "plant",
+        "shrink": 100.0,
+        "wape_pct": 26.51104921505945
+      },
+      {
+        "mode": "plant",
+        "shrink": 500.0,
+        "wape_pct": 26.472907507105447
+      },
+      {
+        "mode": "plant",
+        "shrink": 2000.0,
+        "wape_pct": 26.41972802665924
+      },
+      {
+        "mode": "plant_cloud",
+        "shrink": 100.0,
+        "wape_pct": 26.594945641017162
+      },
+      {
+        "mode": "plant_cloud",
+        "shrink": 500.0,
+        "wape_pct": 26.484243051718533
+      },
+      {
+        "mode": "plant_cloud",
+        "shrink": 2000.0,
+        "wape_pct": 26.311326382623577
+      },
+      {
+        "mode": "plant_cloud_sun",
+        "shrink": 100.0,
+        "wape_pct": 26.135253042710133
+      },
+      {
+        "mode": "plant_cloud_sun",
+        "shrink": 500.0,
+        "wape_pct": 26.08602885332548
+      },
+      {
+        "mode": "plant_cloud_sun",
+        "shrink": 2000.0,
+        "wape_pct": 26.17632411614394
+      },
+      {
+        "mode": "plant_cloud_spread",
+        "shrink": 100.0,
+        "wape_pct": 26.377410696430328
+      },
+      {
+        "mode": "plant_cloud_spread",
+        "shrink": 500.0,
+        "wape_pct": 26.249007007770917
+      },
+      {
+        "mode": "plant_cloud_spread",
+        "shrink": 2000.0,
+        "wape_pct": 26.18616114657938
+      },
+      {
+        "mode": "plant_cloud_history",
+        "shrink": 100.0,
+        "wape_pct": 26.58487571328243
+      },
+      {
+        "mode": "plant_cloud_history",
+        "shrink": 500.0,
+        "wape_pct": 26.470569411809954
+      },
+      {
+        "mode": "plant_cloud_history",
+        "shrink": 2000.0,
+        "wape_pct": 26.30890203767559
+      }
+    ],
+    "names": [
+      "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "발전소개별_직접예측_raw_QNone_LightGBM",
+      "발전상태이력_직접예측_LightGBM",
+      "JMA_GFS예보차이_XGBoost",
+      "GFS발전소개별_LightGBM",
+      "개별청천응답_LightGBM",
+      "개별예보교호항_LightGBM",
+      "개별과대경향_Q60_LightGBM",
+      "과거발전상태_공유_LightGBM",
+      "과거발전상태_개별_LightGBM",
+      "청천발전이력_개별_LightGBM",
+      "가동이력_Q60_개별_LightGBM",
+      "예보발전이력_XGBoost"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "Ver9_1": {
+    "forecast_date": "2026-11-03",
+    "plants": 88,
+    "rows": 2112,
+    "daylight_mean_weights": {
+      "전체기상_발전이력융합_TRANSFORMER64": 0.5170569711916532,
+      "전체기상_발전이력융합_GRU128": 0.4829430288083476,
+      "전체기상_발전이력융합_TCN128": 3.144910637273229e-20
+    },
+    "note": "07-17 KST sample mean; conditional weights vary by input, not one permanent percentage"
+  },
+  "Ver9_2": {
+    "forecast_date": "2026-11-03",
+    "plants": 88,
+    "rows": 2112,
+    "daylight_mean_weights": {
+      "전체기상_발전이력융합_TRANSFORMER64": 0.031327202993556715,
+      "전체기상_발전이력융합_GRU128": 0.021473344341504066,
+      "전체기상_발전이력융합_TCN128": 0.010395219642356032,
+      "전체입력_직접예측_LightGBM_L511_raw_I600_N500000": 0.20019883500980876,
+      "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000": 0.0165520227164259,
+      "전체입력_직접예측_LightGBM_L255_raw_I600_N150000": 0.005699076348592308,
+      "발전소개별_직접예측_raw_Q0.35_LightGBM": 0.03866538347134727,
+      "발전소개별_직접예측_raw_Q0.65_LightGBM": 0.14147460198771364,
+      "발전소개별_직접예측_raw_QNone_LightGBM": 0.20301628511184855,
+      "발전상태이력_직접예측_LightGBM": 0.007624389482829628,
+      "JMA_GFS예보차이_XGBoost": 0.029860535713081445,
+      "GFS발전소개별_LightGBM": 0.010209335976356444,
+      "개별청천응답_LightGBM": 0.0907352466011719,
+      "개별예보교호항_LightGBM": 0.04926985841457926,
+      "개별과대경향_Q60_LightGBM": 0.013781630007151942,
+      "과거발전상태_공유_LightGBM": 0.004391286418709451,
+      "과거발전상태_개별_LightGBM": 0.007484600610160183,
+      "청천발전이력_개별_LightGBM": 0.08176847337849819,
+      "가동이력_Q60_개별_LightGBM": 0.004850924554825034,
+      "예보발전이력_XGBoost": 0.031221747219482846
+    },
+    "note": "07-17 KST sample mean; conditional weights vary by input, not one permanent percentage"
+  }
+}

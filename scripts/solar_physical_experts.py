@@ -86,9 +86,9 @@ class PhysicalDirectExpert:
             from lightgbm import LGBMRegressor
             objective = "quantile" if "quantile" in self.spec else "regression_l1"
             self.model = LGBMRegressor(objective=objective, alpha=self.spec.get("quantile", .5),
-                n_estimators=self.spec.get("iterations", 600), learning_rate=.04,
+                n_estimators=self.spec.get("iterations", 600), learning_rate=self.spec.get("learning_rate", .04),
                 num_leaves=self.spec.get("leaves", 31), min_child_samples=self.spec.get("min_leaf", 50),
-                reg_lambda=10., colsample_bytree=.9, verbosity=-1,
+                reg_lambda=self.spec.get("reg_lambda", 10.), colsample_bytree=self.spec.get("feature_fraction", .9), verbosity=-1,
                 n_jobs=self.threads, random_state=20261203)
         if not weight.sum():
             weight = np.ones(len(rows))  # Zero-only site: learn its actual zeros.

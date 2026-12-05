@@ -17,6 +17,7 @@ import sys
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("module", nargs="?")
+    parser.add_argument("--report-root", default="jma_gfs_direct_v8")
     args = parser.parse_args()
     root = Path("artifacts/amd_gpu").resolve()
     runtime = root/"runtime"
@@ -47,8 +48,8 @@ def main():
     (root/"gpu_verified.json").write_text(json.dumps(manifest, indent=2), encoding="utf8")
     print(json.dumps(dict(stage="gpu_verified", training_mae=error, gpu_params=model.booster_.params)), flush=True)
     if args.module:
-        report = Path("docs/reports/jma_gfs_direct_v8")
-        cache = Path("artifacts/jma_gfs_direct_v8")
+        report = Path("docs/reports")/args.report_root
+        cache = Path("artifacts")/args.report_root
         previous_path = report/"gpu_execution.json"
         previous = json.loads(previous_path.read_text(encoding="utf8")) if previous_path.exists() else None
         initial_cpu = previous["cpu_cv_files_completed_before_gpu_switch"] if previous else sorted(p.name for p in cache.glob("*_fold*.npz"))

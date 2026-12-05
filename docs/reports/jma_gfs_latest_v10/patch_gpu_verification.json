@@ -1,0 +1,10 @@
+{
+  "device_name": "AMD Radeon RX 5500\u0000",
+  "tensor_device": "privateuseone:1",
+  "first_loss": 0.048947952687740326,
+  "last_loss": 0.0004896633327007294,
+  "steps": 30,
+  "cpu_gpu_max_absolute_difference": 1.1920928955078125e-07,
+  "synthetic_device_check_only": true,
+  "not_solar_forecast_accuracy": true
+}

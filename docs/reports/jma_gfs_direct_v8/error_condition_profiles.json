@@ -1,0 +1,3577 @@
+{
+  "condition_profiles": [
+    {
+      "condition": "overall",
+      "name": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "rows": 239680,
+      "wape_pct": 29.33181540521201,
+      "mean_plant_bias_pct": -3.0795465320581186,
+      "overprediction_fraction": 0.278550567423231,
+      "underprediction_fraction": 0.26020110146862485
+    },
+    {
+      "condition": "overall",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "rows": 239680,
+      "wape_pct": 30.428749294294445,
+      "mean_plant_bias_pct": -3.9567926689385984,
+      "overprediction_fraction": 0.2789385847797063,
+      "underprediction_fraction": 0.26129005340453937
+    },
+    {
+      "condition": "overall",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "rows": 239680,
+      "wape_pct": 30.356808468314483,
+      "mean_plant_bias_pct": -3.7922292686667096,
+      "overprediction_fraction": 0.2785130173564753,
+      "underprediction_fraction": 0.2614611148197597
+    },
+    {
+      "condition": "overall",
+      "name": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "rows": 239680,
+      "wape_pct": 28.12772486875598,
+      "mean_plant_bias_pct": -6.014460548055569,
+      "overprediction_fraction": 0.21561665554072096,
+      "underprediction_fraction": 0.3103930240320427
+    },
+    {
+      "condition": "overall",
+      "name": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "rows": 239680,
+      "wape_pct": 28.38372997259513,
+      "mean_plant_bias_pct": 12.11018812434456,
+      "overprediction_fraction": 0.36206608811748997,
+      "underprediction_fraction": 0.18526785714285715
+    },
+    {
+      "condition": "overall",
+      "name": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "rows": 239680,
+      "wape_pct": 27.065556109785376,
+      "mean_plant_bias_pct": 3.425993289433501,
+      "overprediction_fraction": 0.2894859813084112,
+      "underprediction_fraction": 0.24863568090787716
+    },
+    {
+      "condition": "overall",
+      "name": "발전상태이력_직접예측_LightGBM",
+      "rows": 239680,
+      "wape_pct": 30.85906085874773,
+      "mean_plant_bias_pct": -4.200670458147705,
+      "overprediction_fraction": 0.26964285714285713,
+      "underprediction_fraction": 0.27159963284379174
+    },
+    {
+      "condition": "overall",
+      "name": "JMA_GFS예보차이_XGBoost",
+      "rows": 239680,
+      "wape_pct": 30.513026128856307,
+      "mean_plant_bias_pct": 3.0756108035951413,
+      "overprediction_fraction": 0.30557827102803736,
+      "underprediction_fraction": 0.24064168891855808
+    },
+    {
+      "condition": "overall",
+      "name": "GFS발전소개별_LightGBM",
+      "rows": 239680,
+      "wape_pct": 28.80357786989197,
+      "mean_plant_bias_pct": 1.6902490891816355,
+      "overprediction_fraction": 0.2729556074766355,
+      "underprediction_fraction": 0.26494492656875834
+    },
+    {
+      "condition": "overall",
+      "name": "개별청천응답_LightGBM",
+      "rows": 239680,
+      "wape_pct": 28.641293290072024,
+      "mean_plant_bias_pct": 2.615618833367727,
+      "overprediction_fraction": 0.28896028037383176,
+      "underprediction_fraction": 0.25035881174899866
+    },
+    {
+      "condition": "overall",
+      "name": "개별예보교호항_LightGBM",
+      "rows": 239680,
+      "wape_pct": 28.788739546652415,
+      "mean_plant_bias_pct": 1.188023551602482,
+      "overprediction_fraction": 0.2721712283044059,
+      "underprediction_fraction": 0.2648155874499332
+    },
+    {
+      "condition": "overall",
+      "name": "개별과대경향_Q60_LightGBM",
+      "rows": 239680,
+      "wape_pct": 28.99655288313496,
+      "mean_plant_bias_pct": 6.332802397077381,
+      "overprediction_fraction": 0.31440253671562085,
+      "underprediction_fraction": 0.23116655540720962
+    },
+    {
+      "condition": "overall",
+      "name": "과거발전상태_공유_LightGBM",
+      "rows": 239680,
+      "wape_pct": 32.974344465465286,
+      "mean_plant_bias_pct": -6.329122194811715,
+      "overprediction_fraction": 0.2672187917222964,
+      "underprediction_fraction": 0.26600467289719626
+    },
+    {
+      "condition": "overall",
+      "name": "과거발전상태_개별_LightGBM",
+      "rows": 239680,
+      "wape_pct": 28.098948026771307,
+      "mean_plant_bias_pct": 0.8943128700050885,
+      "overprediction_fraction": 0.27641438584779704,
+      "underprediction_fraction": 0.2610480640854473
+    },
+    {
+      "condition": "overall",
+      "name": "청천발전이력_개별_LightGBM",
+      "rows": 239680,
+      "wape_pct": 28.035908139125805,
+      "mean_plant_bias_pct": 3.5700827082532984,
+      "overprediction_fraction": 0.28977386515353803,
+      "underprediction_fraction": 0.25144776368491323
+    },
+    {
+      "condition": "overall",
+      "name": "가동이력_Q60_개별_LightGBM",
+      "rows": 239680,
+      "wape_pct": 28.790109554627467,
+      "mean_plant_bias_pct": 7.585335442561546,
+      "overprediction_fraction": 0.3186248331108144,
+      "underprediction_fraction": 0.22183744993324434
+    },
+    {
+      "condition": "overall",
+      "name": "예보발전이력_XGBoost",
+      "rows": 239680,
+      "wape_pct": 31.31246440822054,
+      "mean_plant_bias_pct": -4.9181470365089055,
+      "overprediction_fraction": 0.27462449933244326,
+      "underprediction_fraction": 0.268428738317757
+    },
+    {
+      "condition": "cloud=0",
+      "name": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "rows": 103950,
+      "wape_pct": 22.844001490038348,
+      "mean_plant_bias_pct": -1.474922835709271,
+      "overprediction_fraction": 0.2809331409331409,
+      "underprediction_fraction": 0.2616354016354016
+    },
+    {
+      "condition": "cloud=0",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "rows": 103950,
+      "wape_pct": 23.76357695860016,
+      "mean_plant_bias_pct": -2.177813874807223,
+      "overprediction_fraction": 0.2827032227032227,
+      "underprediction_fraction": 0.26161616161616164
+    },
+    {
+      "condition": "cloud=0",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "rows": 103950,
+      "wape_pct": 23.73888759806529,
+      "mean_plant_bias_pct": -1.991349965876705,
+      "overprediction_fraction": 0.28354016354016354,
+      "underprediction_fraction": 0.25997113997113996
+    },
+    {
+      "condition": "cloud=0",
+      "name": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "rows": 103950,
+      "wape_pct": 20.868672369799423,
+      "mean_plant_bias_pct": -1.3681539771411968,
+      "overprediction_fraction": 0.23146705146705146,
+      "underprediction_fraction": 0.29998075998075996
+    },
+    {
+      "condition": "cloud=0",
+      "name": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "rows": 103950,
+      "wape_pct": 20.379084214179727,
+      "mean_plant_bias_pct": 9.700751296608127,
+      "overprediction_fraction": 0.37224627224627227,
+      "underprediction_fraction": 0.1787974987974988
+    },
+    {
+      "condition": "cloud=0",
+      "name": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "rows": 103950,
+      "wape_pct": 19.905772007745565,
+      "mean_plant_bias_pct": 4.871963748424602,
+      "overprediction_fraction": 0.30504088504088506,
+      "underprediction_fraction": 0.2373160173160173
+    },
+    {
+      "condition": "cloud=0",
+      "name": "발전상태이력_직접예측_LightGBM",
+      "rows": 103950,
+      "wape_pct": 23.93526111621614,
+      "mean_plant_bias_pct": -2.500175595169828,
+      "overprediction_fraction": 0.2732178932178932,
+      "underprediction_fraction": 0.27365079365079364
+    },
+    {
+      "condition": "cloud=0",
+      "name": "JMA_GFS예보차이_XGBoost",
+      "rows": 103950,
+      "wape_pct": 24.516268007494876,
+      "mean_plant_bias_pct": 4.441853889083247,
+      "overprediction_fraction": 0.31644059644059647,
+      "underprediction_fraction": 0.23422799422799423
+    },
+    {
+      "condition": "cloud=0",
+      "name": "GFS발전소개별_LightGBM",
+      "rows": 103950,
+      "wape_pct": 21.548575480597105,
+      "mean_plant_bias_pct": 3.798419856022002,
+      "overprediction_fraction": 0.2876094276094276,
+      "underprediction_fraction": 0.25526695526695525
+    },
+    {
+      "condition": "cloud=0",
+      "name": "개별청천응답_LightGBM",
+      "rows": 103950,
+      "wape_pct": 21.591143304221887,
+      "mean_plant_bias_pct": 2.386926509702892,
+      "overprediction_fraction": 0.29014911014911016,
+      "underprediction_fraction": 0.25432419432419434
+    },
+    {
+      "condition": "cloud=0",
+      "name": "개별예보교호항_LightGBM",
+      "rows": 103950,
+      "wape_pct": 21.644928999100674,
+      "mean_plant_bias_pct": 3.0395261429333655,
+      "overprediction_fraction": 0.28154882154882155,
+      "underprediction_fraction": 0.2606349206349206
+    },
+    {
+      "condition": "cloud=0",
+      "name": "개별과대경향_Q60_LightGBM",
+      "rows": 103950,
+      "wape_pct": 21.474554631365137,
+      "mean_plant_bias_pct": 6.739946300847173,
+      "overprediction_fraction": 0.32405964405964405,
+      "underprediction_fraction": 0.22545454545454546
+    },
+    {
+      "condition": "cloud=0",
+      "name": "과거발전상태_공유_LightGBM",
+      "rows": 103950,
+      "wape_pct": 26.59641372529083,
+      "mean_plant_bias_pct": -5.623348665035984,
+      "overprediction_fraction": 0.26434824434824433,
+      "underprediction_fraction": 0.2732275132275132
+    },
+    {
+      "condition": "cloud=0",
+      "name": "과거발전상태_개별_LightGBM",
+      "rows": 103950,
+      "wape_pct": 21.140189083137855,
+      "mean_plant_bias_pct": 2.4614331545884767,
+      "overprediction_fraction": 0.2864069264069264,
+      "underprediction_fraction": 0.25602693602693605
+    },
+    {
+      "condition": "cloud=0",
+      "name": "청천발전이력_개별_LightGBM",
+      "rows": 103950,
+      "wape_pct": 20.741857470532292,
+      "mean_plant_bias_pct": 3.171271266488925,
+      "overprediction_fraction": 0.29113997113997114,
+      "underprediction_fraction": 0.25617123617123616
+    },
+    {
+      "condition": "cloud=0",
+      "name": "가동이력_Q60_개별_LightGBM",
+      "rows": 103950,
+      "wape_pct": 21.264797033306376,
+      "mean_plant_bias_pct": 7.193500710696286,
+      "overprediction_fraction": 0.32492544492544495,
+      "underprediction_fraction": 0.22006734006734008
+    },
+    {
+      "condition": "cloud=0",
+      "name": "예보발전이력_XGBoost",
+      "rows": 103950,
+      "wape_pct": 24.716066406868016,
+      "mean_plant_bias_pct": -3.653773280556277,
+      "overprediction_fraction": 0.26861952861952865,
+      "underprediction_fraction": 0.2766907166907167
+    },
+    {
+      "condition": "cloud=1",
+      "name": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "rows": 11384,
+      "wape_pct": 33.40833322893764,
+      "mean_plant_bias_pct": 1.1676933763034643,
+      "overprediction_fraction": 0.30665846802529867,
+      "underprediction_fraction": 0.27644061841180606
+    },
+    {
+      "condition": "cloud=1",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "rows": 11384,
+      "wape_pct": 34.06425833467588,
+      "mean_plant_bias_pct": 0.9405773391317903,
+      "overprediction_fraction": 0.31386156008432886,
+      "underprediction_fraction": 0.2714335910049192
+    },
+    {
+      "condition": "cloud=1",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "rows": 11384,
+      "wape_pct": 33.800507318927174,
+      "mean_plant_bias_pct": 1.6648699194064853,
+      "overprediction_fraction": 0.3149156711173577,
+      "underprediction_fraction": 0.2696767392832045
+    },
+    {
+      "condition": "cloud=1",
+      "name": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "rows": 11384,
+      "wape_pct": 31.787324708831864,
+      "mean_plant_bias_pct": -1.821990834844751,
+      "overprediction_fraction": 0.2466619817287421,
+      "underprediction_fraction": 0.3233485593815882
+    },
+    {
+      "condition": "cloud=1",
+      "name": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "rows": 11384,
+      "wape_pct": 33.44903831282778,
+      "mean_plant_bias_pct": 18.28781941423051,
+      "overprediction_fraction": 0.4000351370344343,
+      "underprediction_fraction": 0.1912333099086437
+    },
+    {
+      "condition": "cloud=1",
+      "name": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "rows": 11384,
+      "wape_pct": 31.076480817492545,
+      "mean_plant_bias_pct": 9.160367307951502,
+      "overprediction_fraction": 0.3292340126493324,
+      "underprediction_fraction": 0.2533380182712579
+    },
+    {
+      "condition": "cloud=1",
+      "name": "발전상태이력_직접예측_LightGBM",
+      "rows": 11384,
+      "wape_pct": 34.861722364063915,
+      "mean_plant_bias_pct": 2.0126102464366626,
+      "overprediction_fraction": 0.3159697821503865,
+      "underprediction_fraction": 0.27160927617709063
+    },
+    {
+      "condition": "cloud=1",
+      "name": "JMA_GFS예보차이_XGBoost",
+      "rows": 11384,
+      "wape_pct": 32.591481640856315,
+      "mean_plant_bias_pct": 9.9616194395889,
+      "overprediction_fraction": 0.3478566408995081,
+      "underprediction_fraction": 0.24367533380182713
+    },
+    {
+      "condition": "cloud=1",
+      "name": "GFS발전소개별_LightGBM",
+      "rows": 11384,
+      "wape_pct": 32.08257389290469,
+      "mean_plant_bias_pct": 8.314942146940943,
+      "overprediction_fraction": 0.3185172171468728,
+      "underprediction_fraction": 0.2645818692902319
+    },
+    {
+      "condition": "cloud=1",
+      "name": "개별청천응답_LightGBM",
+      "rows": 11384,
+      "wape_pct": 32.03316100490034,
+      "mean_plant_bias_pct": 7.404804191322872,
+      "overprediction_fraction": 0.3210646521433591,
+      "underprediction_fraction": 0.26256148981026
+    },
+    {
+      "condition": "cloud=1",
+      "name": "개별예보교호항_LightGBM",
+      "rows": 11384,
+      "wape_pct": 31.997967986372558,
+      "mean_plant_bias_pct": 6.2663185657068246,
+      "overprediction_fraction": 0.3053408292340126,
+      "underprediction_fraction": 0.27617709065354884
+    },
+    {
+      "condition": "cloud=1",
+      "name": "개별과대경향_Q60_LightGBM",
+      "rows": 11384,
+      "wape_pct": 32.77793477977515,
+      "mean_plant_bias_pct": 12.782908258595148,
+      "overprediction_fraction": 0.3542691496837667,
+      "underprediction_fraction": 0.23603302881236823
+    },
+    {
+      "condition": "cloud=1",
+      "name": "과거발전상태_공유_LightGBM",
+      "rows": 11384,
+      "wape_pct": 36.07139956273241,
+      "mean_plant_bias_pct": -0.6399090141498084,
+      "overprediction_fraction": 0.30876669009135627,
+      "underprediction_fraction": 0.26976458186929025
+    },
+    {
+      "condition": "cloud=1",
+      "name": "과거발전상태_개별_LightGBM",
+      "rows": 11384,
+      "wape_pct": 31.068242195841325,
+      "mean_plant_bias_pct": 6.537542267823375,
+      "overprediction_fraction": 0.3137737174982431,
+      "underprediction_fraction": 0.2704673225579761
+    },
+    {
+      "condition": "cloud=1",
+      "name": "청천발전이력_개별_LightGBM",
+      "rows": 11384,
+      "wape_pct": 31.33881231083077,
+      "mean_plant_bias_pct": 7.434274646077166,
+      "overprediction_fraction": 0.32211876317638793,
+      "underprediction_fraction": 0.2637912860154603
+    },
+    {
+      "condition": "cloud=1",
+      "name": "가동이력_Q60_개별_LightGBM",
+      "rows": 11384,
+      "wape_pct": 33.03333036402038,
+      "mean_plant_bias_pct": 13.96783174904918,
+      "overprediction_fraction": 0.3642832044975404,
+      "underprediction_fraction": 0.22189037245256502
+    },
+    {
+      "condition": "cloud=1",
+      "name": "예보발전이력_XGBoost",
+      "rows": 11384,
+      "wape_pct": 35.248706170605836,
+      "mean_plant_bias_pct": -1.06825498973387,
+      "overprediction_fraction": 0.3098208011243851,
+      "underprediction_fraction": 0.27617709065354884
+    },
+    {
+      "condition": "cloud=2",
+      "name": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "rows": 124346,
+      "wape_pct": 36.66978882066656,
+      "mean_plant_bias_pct": -4.565542318273076,
+      "overprediction_fraction": 0.2739854920946391,
+      "underprediction_fraction": 0.25751532015505124
+    },
+    {
+      "condition": "cloud=2",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "rows": 124346,
+      "wape_pct": 38.2162761660134,
+      "mean_plant_bias_pct": -6.109182107347429,
+      "overprediction_fraction": 0.272594212922008,
+      "underprediction_fraction": 0.26008878452061185
+    },
+    {
+      "condition": "cloud=2",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "rows": 124346,
+      "wape_pct": 38.281467458144206,
+      "mean_plant_bias_pct": -5.912351303481709,
+      "overprediction_fraction": 0.2709777556173902,
+      "underprediction_fraction": 0.2619545461856433
+    },
+    {
+      "condition": "cloud=2",
+      "name": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "rows": 124346,
+      "wape_pct": 39.28672929087133,
+      "mean_plant_bias_pct": -9.765318957908336,
+      "overprediction_fraction": 0.19952390909237128,
+      "underprediction_fraction": 0.3179113119843019
+    },
+    {
+      "condition": "cloud=2",
+      "name": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "rows": 124346,
+      "wape_pct": 42.209297098915364,
+      "mean_plant_bias_pct": 18.835709242532985,
+      "overprediction_fraction": 0.35007961655380954,
+      "underprediction_fraction": 0.19013076415807506
+    },
+    {
+      "condition": "cloud=2",
+      "name": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "rows": 124346,
+      "wape_pct": 38.90728547130934,
+      "mean_plant_bias_pct": 4.303571394145249,
+      "overprediction_fraction": 0.2728435172824216,
+      "underprediction_fraction": 0.2576681196017564
+    },
+    {
+      "condition": "cloud=2",
+      "name": "발전상태이력_직접예측_LightGBM",
+      "rows": 124346,
+      "wape_pct": 39.15853332424667,
+      "mean_plant_bias_pct": -5.725335112030375,
+      "overprediction_fraction": 0.26241294452575875,
+      "underprediction_fraction": 0.2698840332620269
+    },
+    {
+      "condition": "cloud=2",
+      "name": "JMA_GFS예보차이_XGBoost",
+      "rows": 124346,
+      "wape_pct": 39.50372355022092,
+      "mean_plant_bias_pct": 2.154747689466312,
+      "overprediction_fraction": 0.2926270245926688,
+      "underprediction_fraction": 0.24572563653032667
+    },
+    {
+      "condition": "cloud=2",
+      "name": "GFS발전소개별_LightGBM",
+      "rows": 124346,
+      "wape_pct": 41.50664011991332,
+      "mean_plant_bias_pct": 1.9903099551351244,
+      "overprediction_fraction": 0.25653418686568125,
+      "underprediction_fraction": 0.2730686954144082
+    },
+    {
+      "condition": "cloud=2",
+      "name": "개별청천응답_LightGBM",
+      "rows": 124346,
+      "wape_pct": 40.704147969734265,
+      "mean_plant_bias_pct": 6.08588171664865,
+      "overprediction_fraction": 0.28502726263812267,
+      "underprediction_fraction": 0.2459266884338861
+    },
+    {
+      "condition": "cloud=2",
+      "name": "개별예보교호항_LightGBM",
+      "rows": 124346,
+      "wape_pct": 41.05693083704002,
+      "mean_plant_bias_pct": 1.5821903865801168,
+      "overprediction_fraction": 0.26129509594196837,
+      "underprediction_fraction": 0.2672703585157544
+    },
+    {
+      "condition": "cloud=2",
+      "name": "개별과대경향_Q60_LightGBM",
+      "rows": 124346,
+      "wape_pct": 42.72452515643053,
+      "mean_plant_bias_pct": 9.638359136683237,
+      "overprediction_fraction": 0.30267961977064,
+      "underprediction_fraction": 0.23549611567722323
+    },
+    {
+      "condition": "cloud=2",
+      "name": "과거발전상태_공유_LightGBM",
+      "rows": 124346,
+      "wape_pct": 40.28360188421543,
+      "mean_plant_bias_pct": -6.591871531938073,
+      "overprediction_fraction": 0.2658147427339842,
+      "underprediction_fraction": 0.259622344104354
+    },
+    {
+      "condition": "cloud=2",
+      "name": "과거발전상태_개별_LightGBM",
+      "rows": 124346,
+      "wape_pct": 38.665296134869386,
+      "mean_plant_bias_pct": 0.8509925101039315,
+      "overprediction_fraction": 0.26464059961719716,
+      "underprediction_fraction": 0.2643832531806411
+    },
+    {
+      "condition": "cloud=2",
+      "name": "청천발전이력_개별_LightGBM",
+      "rows": 124346,
+      "wape_pct": 40.0557518460531,
+      "mean_plant_bias_pct": 6.821433449928111,
+      "overprediction_fraction": 0.2856706287295128,
+      "underprediction_fraction": 0.24636900262171682
+    },
+    {
+      "condition": "cloud=2",
+      "name": "가동이력_Q60_개별_LightGBM",
+      "rows": 124346,
+      "wape_pct": 41.99202561908538,
+      "mean_plant_bias_pct": 11.781230397818257,
+      "overprediction_fraction": 0.30917761729368054,
+      "underprediction_fraction": 0.2233123703215222
+    },
+    {
+      "condition": "cloud=2",
+      "name": "예보발전이력_XGBoost",
+      "rows": 124346,
+      "wape_pct": 38.88693266461989,
+      "mean_plant_bias_pct": -4.571315102469131,
+      "overprediction_fraction": 0.27642224116577935,
+      "underprediction_fraction": 0.2608125713734258
+    },
+    {
+      "condition": "sun=0",
+      "name": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "rows": 134156,
+      "wape_pct": 45.63232530462914,
+      "mean_plant_bias_pct": -1.7732333079585765,
+      "overprediction_fraction": 0.09895196636751245,
+      "underprediction_fraction": 0.07755150720057247
+    },
+    {
+      "condition": "sun=0",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "rows": 134156,
+      "wape_pct": 49.400236546023706,
+      "mean_plant_bias_pct": -3.9914002876990566,
+      "overprediction_fraction": 0.10428158263514117,
+      "underprediction_fraction": 0.07518858642177763
+    },
+    {
+      "condition": "sun=0",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "rows": 134156,
+      "wape_pct": 48.92923724657085,
+      "mean_plant_bias_pct": -3.8527595383613242,
+      "overprediction_fraction": 0.10313366528519037,
+      "underprediction_fraction": 0.07591162527207132
+    },
+    {
+      "condition": "sun=0",
+      "name": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "rows": 134156,
+      "wape_pct": 45.4926754720413,
+      "mean_plant_bias_pct": -15.247240870581967,
+      "overprediction_fraction": 0.06680282656012404,
+      "underprediction_fraction": 0.08836727391991413
+    },
+    {
+      "condition": "sun=0",
+      "name": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "rows": 134156,
+      "wape_pct": 44.43356875424497,
+      "mean_plant_bias_pct": 13.358044056897798,
+      "overprediction_fraction": 0.13473120844390113,
+      "underprediction_fraction": 0.05726169533975372
+    },
+    {
+      "condition": "sun=0",
+      "name": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "rows": 134156,
+      "wape_pct": 44.00293747807663,
+      "mean_plant_bias_pct": -0.9537510960088167,
+      "overprediction_fraction": 0.10213482811055785,
+      "underprediction_fraction": 0.0738170488088494
+    },
+    {
+      "condition": "sun=0",
+      "name": "발전상태이력_직접예측_LightGBM",
+      "rows": 134156,
+      "wape_pct": 47.53787812821644,
+      "mean_plant_bias_pct": -12.727584346036224,
+      "overprediction_fraction": 0.0966337696413131,
+      "underprediction_fraction": 0.08456572944929783
+    },
+    {
+      "condition": "sun=0",
+      "name": "JMA_GFS예보차이_XGBoost",
+      "rows": 134156,
+      "wape_pct": 105.97996465720483,
+      "mean_plant_bias_pct": 43.49457522580792,
+      "overprediction_fraction": 0.12003190315751812,
+      "underprediction_fraction": 0.06997823429440353
+    },
+    {
+      "condition": "sun=0",
+      "name": "GFS발전소개별_LightGBM",
+      "rows": 134156,
+      "wape_pct": 49.88757375657978,
+      "mean_plant_bias_pct": -3.2361457507156,
+      "overprediction_fraction": 0.10235099436476937,
+      "underprediction_fraction": 0.07310891797608754
+    },
+    {
+      "condition": "sun=0",
+      "name": "개별청천응답_LightGBM",
+      "rows": 134156,
+      "wape_pct": 49.06237154863533,
+      "mean_plant_bias_pct": 1.930486694340377,
+      "overprediction_fraction": 0.11480664301261219,
+      "underprediction_fraction": 0.0631950863174215
+    },
+    {
+      "condition": "sun=0",
+      "name": "개별예보교호항_LightGBM",
+      "rows": 134156,
+      "wape_pct": 52.301179707292526,
+      "mean_plant_bias_pct": 1.0136840320984621,
+      "overprediction_fraction": 0.10316348132025403,
+      "underprediction_fraction": 0.07093234741644056
+    },
+    {
+      "condition": "sun=0",
+      "name": "개별과대경향_Q60_LightGBM",
+      "rows": 134156,
+      "wape_pct": 51.23079311793441,
+      "mean_plant_bias_pct": 11.159936887137022,
+      "overprediction_fraction": 0.12458630251349176,
+      "underprediction_fraction": 0.06406720534303348
+    },
+    {
+      "condition": "sun=0",
+      "name": "과거발전상태_공유_LightGBM",
+      "rows": 134156,
+      "wape_pct": 51.44122017719546,
+      "mean_plant_bias_pct": -11.604176095496737,
+      "overprediction_fraction": 0.08578818688690779,
+      "underprediction_fraction": 0.08122633352216822
+    },
+    {
+      "condition": "sun=0",
+      "name": "과거발전상태_개별_LightGBM",
+      "rows": 134156,
+      "wape_pct": 50.871486003341744,
+      "mean_plant_bias_pct": -0.3563278171685931,
+      "overprediction_fraction": 0.10235099436476937,
+      "underprediction_fraction": 0.07268403947643043
+    },
+    {
+      "condition": "sun=0",
+      "name": "청천발전이력_개별_LightGBM",
+      "rows": 134156,
+      "wape_pct": 47.35393653442445,
+      "mean_plant_bias_pct": -4.173182339659045,
+      "overprediction_fraction": 0.10891052207877397,
+      "underprediction_fraction": 0.07250514326604848
+    },
+    {
+      "condition": "sun=0",
+      "name": "가동이력_Q60_개별_LightGBM",
+      "rows": 134156,
+      "wape_pct": 51.03143912792732,
+      "mean_plant_bias_pct": 12.677747091538038,
+      "overprediction_fraction": 0.11854110140433526,
+      "underprediction_fraction": 0.06120486597692239
+    },
+    {
+      "condition": "sun=0",
+      "name": "예보발전이력_XGBoost",
+      "rows": 134156,
+      "wape_pct": 47.19027293324772,
+      "mean_plant_bias_pct": -12.2583653133707,
+      "overprediction_fraction": 0.09896687438504427,
+      "underprediction_fraction": 0.0849682459226572
+    },
+    {
+      "condition": "sun=1",
+      "name": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "rows": 49352,
+      "wape_pct": 28.089967759320228,
+      "mean_plant_bias_pct": -2.108669824478528,
+      "overprediction_fraction": 0.5199991894958664,
+      "underprediction_fraction": 0.47854190306370564
+    },
+    {
+      "condition": "sun=1",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "rows": 49352,
+      "wape_pct": 29.439263042277528,
+      "mean_plant_bias_pct": -3.3791976545609366,
+      "overprediction_fraction": 0.5146498622142973,
+      "underprediction_fraction": 0.4829996757983466
+    },
+    {
+      "condition": "sun=1",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "rows": 49352,
+      "wape_pct": 29.337374340486434,
+      "mean_plant_bias_pct": -3.1602505745234377,
+      "overprediction_fraction": 0.5137380450640299,
+      "underprediction_fraction": 0.483911492948614
+    },
+    {
+      "condition": "sun=1",
+      "name": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "rows": 49352,
+      "wape_pct": 26.901092407432337,
+      "mean_plant_bias_pct": -6.287150638852902,
+      "overprediction_fraction": 0.4147957529583401,
+      "underprediction_fraction": 0.5802601718268763
+    },
+    {
+      "condition": "sun=1",
+      "name": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "rows": 49352,
+      "wape_pct": 27.51611983498069,
+      "mean_plant_bias_pct": 13.42960380438573,
+      "overprediction_fraction": 0.6756362457448533,
+      "underprediction_fraction": 0.3224388069379154
+    },
+    {
+      "condition": "sun=1",
+      "name": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "rows": 49352,
+      "wape_pct": 25.89741704925296,
+      "mean_plant_bias_pct": 3.638695709065509,
+      "overprediction_fraction": 0.5424096287891068,
+      "underprediction_fraction": 0.4545712433133409
+    },
+    {
+      "condition": "sun=1",
+      "name": "발전상태이력_직접예측_LightGBM",
+      "rows": 49352,
+      "wape_pct": 29.86789452229616,
+      "mean_plant_bias_pct": -3.8301917214374837,
+      "overprediction_fraction": 0.4967579834657157,
+      "underprediction_fraction": 0.5012765440103745
+    },
+    {
+      "condition": "sun=1",
+      "name": "JMA_GFS예보차이_XGBoost",
+      "rows": 49352,
+      "wape_pct": 32.35127533599705,
+      "mean_plant_bias_pct": 1.5358860237978726,
+      "overprediction_fraction": 0.554486140379316,
+      "underprediction_fraction": 0.44356864970011345
+    },
+    {
+      "condition": "sun=1",
+      "name": "GFS발전소개별_LightGBM",
+      "rows": 49352,
+      "wape_pct": 28.535862780130746,
+      "mean_plant_bias_pct": 0.7769238721749592,
+      "overprediction_fraction": 0.502998865294213,
+      "underprediction_fraction": 0.4944480466850381
+    },
+    {
+      "condition": "sun=1",
+      "name": "개별청천응답_LightGBM",
+      "rows": 49352,
+      "wape_pct": 27.75033785621987,
+      "mean_plant_bias_pct": 1.171222523466779,
+      "overprediction_fraction": 0.5286715837250769,
+      "underprediction_fraction": 0.4687955908575134
+    },
+    {
+      "condition": "sun=1",
+      "name": "개별예보교호항_LightGBM",
+      "rows": 49352,
+      "wape_pct": 28.0175288800681,
+      "mean_plant_bias_pct": 0.87995131358141,
+      "overprediction_fraction": 0.5059572053817475,
+      "underprediction_fraction": 0.4908413032906468
+    },
+    {
+      "condition": "sun=1",
+      "name": "개별과대경향_Q60_LightGBM",
+      "rows": 49352,
+      "wape_pct": 28.554899019988056,
+      "mean_plant_bias_pct": 7.146737390559761,
+      "overprediction_fraction": 0.5859337007618739,
+      "underprediction_fraction": 0.41272896741773385
+    },
+    {
+      "condition": "sun=1",
+      "name": "과거발전상태_공유_LightGBM",
+      "rows": 49352,
+      "wape_pct": 32.11896137294927,
+      "mean_plant_bias_pct": -5.583833193848045,
+      "overprediction_fraction": 0.5062611444318366,
+      "underprediction_fraction": 0.49124655535743234
+    },
+    {
+      "condition": "sun=1",
+      "name": "과거발전상태_개별_LightGBM",
+      "rows": 49352,
+      "wape_pct": 27.42389535459228,
+      "mean_plant_bias_pct": 0.5094537875008038,
+      "overprediction_fraction": 0.5109215431998703,
+      "underprediction_fraction": 0.48559328902577403
+    },
+    {
+      "condition": "sun=1",
+      "name": "청천발전이력_개별_LightGBM",
+      "rows": 49352,
+      "wape_pct": 26.54778061269359,
+      "mean_plant_bias_pct": 2.5181762046357674,
+      "overprediction_fraction": 0.5357837574971632,
+      "underprediction_fraction": 0.46166315448208783
+    },
+    {
+      "condition": "sun=1",
+      "name": "가동이력_Q60_개별_LightGBM",
+      "rows": 49352,
+      "wape_pct": 28.394206870285895,
+      "mean_plant_bias_pct": 9.206401281447993,
+      "overprediction_fraction": 0.6099043605122386,
+      "underprediction_fraction": 0.38821121737720865
+    },
+    {
+      "condition": "sun=1",
+      "name": "예보발전이력_XGBoost",
+      "rows": 49352,
+      "wape_pct": 29.69720840082991,
+      "mean_plant_bias_pct": -3.755650306690673,
+      "overprediction_fraction": 0.5074363754255147,
+      "underprediction_fraction": 0.49209758469768194
+    },
+    {
+      "condition": "sun=2",
+      "name": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "rows": 56172,
+      "wape_pct": 29.72601769871754,
+      "mean_plant_bias_pct": -2.5941432630828904,
+      "overprediction_fraction": 0.49535355693227945,
+      "underprediction_fraction": 0.5045930356761376
+    },
+    {
+      "condition": "sun=2",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "rows": 56172,
+      "wape_pct": 30.693593235729374,
+      "mean_plant_bias_pct": -3.000921930093799,
+      "overprediction_fraction": 0.48898027487004203,
+      "underprediction_fraction": 0.510966317738375
+    },
+    {
+      "condition": "sun=2",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "rows": 56172,
+      "wape_pct": 30.62191503679622,
+      "mean_plant_bias_pct": -2.8750463718601384,
+      "overprediction_fraction": 0.49070711386455884,
+      "underprediction_fraction": 0.5091682688884142
+    },
+    {
+      "condition": "sun=2",
+      "name": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "rows": 56172,
+      "wape_pct": 28.15872031471282,
+      "mean_plant_bias_pct": -5.268457748364372,
+      "overprediction_fraction": 0.39603361105176954,
+      "underprediction_fraction": 0.6035569322794275
+    },
+    {
+      "condition": "sun=2",
+      "name": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "rows": 56172,
+      "wape_pct": 28.45864617039136,
+      "mean_plant_bias_pct": 12.270290099737624,
+      "overprediction_fraction": 0.6295129245887631,
+      "underprediction_fraction": 0.3704692729473759
+    },
+    {
+      "condition": "sun=2",
+      "name": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "rows": 56172,
+      "wape_pct": 27.15436546609218,
+      "mean_plant_bias_pct": 4.00224423114416,
+      "overprediction_fraction": 0.5147226376130456,
+      "underprediction_fraction": 0.48522395499537135
+    },
+    {
+      "condition": "sun=2",
+      "name": "발전상태이력_직접예측_LightGBM",
+      "rows": 56172,
+      "wape_pct": 31.05438264824036,
+      "mean_plant_bias_pct": -2.850445884232713,
+      "overprediction_fraction": 0.48330128889838353,
+      "underprediction_fraction": 0.5165028839991455
+    },
+    {
+      "condition": "sun=2",
+      "name": "JMA_GFS예보차이_XGBoost",
+      "rows": 56172,
+      "wape_pct": 27.40416325205129,
+      "mean_plant_bias_pct": 6.00741030262807,
+      "overprediction_fraction": 0.5300327565335042,
+      "underprediction_fraction": 0.46994944100263475
+    },
+    {
+      "condition": "sun=2",
+      "name": "GFS발전소개별_LightGBM",
+      "rows": 56172,
+      "wape_pct": 28.377535005461656,
+      "mean_plant_bias_pct": 3.053915129341279,
+      "overprediction_fraction": 0.478298796553443,
+      "underprediction_fraction": 0.521469771416364
+    },
+    {
+      "condition": "sun=2",
+      "name": "개별청천응답_LightGBM",
+      "rows": 56172,
+      "wape_pct": 28.034963098344964,
+      "mean_plant_bias_pct": 5.154645968719919,
+      "overprediction_fraction": 0.4942854091006195,
+      "underprediction_fraction": 0.5054475539414655
+    },
+    {
+      "condition": "sun=2",
+      "name": "개별예보교호항_LightGBM",
+      "rows": 56172,
+      "wape_pct": 28.399556530206038,
+      "mean_plant_bias_pct": 2.602476832839531,
+      "overprediction_fraction": 0.47041230506302073,
+      "underprediction_fraction": 0.5292850530513423
+    },
+    {
+      "condition": "sun=2",
+      "name": "개별과대경향_Q60_LightGBM",
+      "rows": 56172,
+      "wape_pct": 28.612246267038948,
+      "mean_plant_bias_pct": 7.007437971308763,
+      "overprediction_fraction": 0.5291782382681763,
+      "underprediction_fraction": 0.4707327494125187
+    },
+    {
+      "condition": "sun=2",
+      "name": "과거발전상태_공유_LightGBM",
+      "rows": 56172,
+      "wape_pct": 33.1475620670487,
+      "mean_plant_bias_pct": -5.311758023931243,
+      "overprediction_fraction": 0.4905112867620879,
+      "underprediction_fraction": 0.5094175033824682
+    },
+    {
+      "condition": "sun=2",
+      "name": "과거발전상태_개별_LightGBM",
+      "rows": 56172,
+      "wape_pct": 27.665246656050748,
+      "mean_plant_bias_pct": 2.0401112892446154,
+      "overprediction_fraction": 0.48609627572456027,
+      "underprediction_fraction": 0.5136366873175248
+    },
+    {
+      "condition": "sun=2",
+      "name": "청천발전이력_개별_LightGBM",
+      "rows": 56172,
+      "wape_pct": 27.65751595324019,
+      "mean_plant_bias_pct": 5.943196559863035,
+      "overprediction_fraction": 0.5055899736523535,
+      "underprediction_fraction": 0.49412518692587054
+    },
+    {
+      "condition": "sun=2",
+      "name": "가동이력_Q60_개별_LightGBM",
+      "rows": 56172,
+      "wape_pct": 28.43148766938719,
+      "mean_plant_bias_pct": 7.532621314949208,
+      "overprediction_fraction": 0.5405718151392153,
+      "underprediction_fraction": 0.45930356761375773
+    },
+    {
+      "condition": "sun=2",
+      "name": "예보발전이력_XGBoost",
+      "rows": 56172,
+      "wape_pct": 32.25235674485269,
+      "mean_plant_bias_pct": -4.443084077613718,
+      "overprediction_fraction": 0.48960336110517694,
+      "underprediction_fraction": 0.510076194545325
+    },
+    {
+      "condition": "spread=0",
+      "name": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "rows": 119469,
+      "wape_pct": 25.715035133789698,
+      "mean_plant_bias_pct": -2.531620545808894,
+      "overprediction_fraction": 0.29025939783542176,
+      "underprediction_fraction": 0.24536909156350184
+    },
+    {
+      "condition": "spread=0",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "rows": 119469,
+      "wape_pct": 26.934716952133144,
+      "mean_plant_bias_pct": -3.6428245526395626,
+      "overprediction_fraction": 0.28720421197130636,
+      "underprediction_fraction": 0.24780486988256367
+    },
+    {
+      "condition": "spread=0",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "rows": 119469,
+      "wape_pct": 26.82162228640493,
+      "mean_plant_bias_pct": -3.297188430589688,
+      "overprediction_fraction": 0.2897404347571336,
+      "underprediction_fraction": 0.24617264729762534
+    },
+    {
+      "condition": "spread=0",
+      "name": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "rows": 119469,
+      "wape_pct": 23.642220214113955,
+      "mean_plant_bias_pct": -4.125180798692486,
+      "overprediction_fraction": 0.22946538432564095,
+      "underprediction_fraction": 0.2927453983878663
+    },
+    {
+      "condition": "spread=0",
+      "name": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "rows": 119469,
+      "wape_pct": 23.386824546302197,
+      "mean_plant_bias_pct": 10.99578337851346,
+      "overprediction_fraction": 0.37222208271601837,
+      "underprediction_fraction": 0.17027848228410716
+    },
+    {
+      "condition": "spread=0",
+      "name": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "rows": 119469,
+      "wape_pct": 22.539978816532493,
+      "mean_plant_bias_pct": 3.8908825787301793,
+      "overprediction_fraction": 0.3043467342992743,
+      "underprediction_fraction": 0.2296913843758632
+    },
+    {
+      "condition": "spread=0",
+      "name": "발전상태이력_직접예측_LightGBM",
+      "rows": 119469,
+      "wape_pct": 27.366046338907054,
+      "mean_plant_bias_pct": -4.599733786868801,
+      "overprediction_fraction": 0.2763478391884087,
+      "underprediction_fraction": 0.26178339150742036
+    },
+    {
+      "condition": "spread=0",
+      "name": "JMA_GFS예보차이_XGBoost",
+      "rows": 119469,
+      "wape_pct": 26.717332511165687,
+      "mean_plant_bias_pct": 1.7162333347277752,
+      "overprediction_fraction": 0.304489030627192,
+      "underprediction_fraction": 0.23646301551029975
+    },
+    {
+      "condition": "spread=0",
+      "name": "GFS발전소개별_LightGBM",
+      "rows": 119469,
+      "wape_pct": 24.312080210161994,
+      "mean_plant_bias_pct": 2.079844927499958,
+      "overprediction_fraction": 0.2821317663996518,
+      "underprediction_fraction": 0.251764055947568
+    },
+    {
+      "condition": "spread=0",
+      "name": "개별청천응답_LightGBM",
+      "rows": 119469,
+      "wape_pct": 24.7449332812393,
+      "mean_plant_bias_pct": 2.7539361091808217,
+      "overprediction_fraction": 0.29680502891963606,
+      "underprediction_fraction": 0.23769346022817633
+    },
+    {
+      "condition": "spread=0",
+      "name": "개별예보교호항_LightGBM",
+      "rows": 119469,
+      "wape_pct": 24.00164562678845,
+      "mean_plant_bias_pct": 2.2745918408378767,
+      "overprediction_fraction": 0.28302739622831025,
+      "underprediction_fraction": 0.24921946278951024
+    },
+    {
+      "condition": "spread=0",
+      "name": "개별과대경향_Q60_LightGBM",
+      "rows": 119469,
+      "wape_pct": 24.000460462323105,
+      "mean_plant_bias_pct": 6.577476701953868,
+      "overprediction_fraction": 0.32524755375871567,
+      "underprediction_fraction": 0.21557893679531928
+    },
+    {
+      "condition": "spread=0",
+      "name": "과거발전상태_공유_LightGBM",
+      "rows": 119469,
+      "wape_pct": 29.760094797160175,
+      "mean_plant_bias_pct": -6.428692790804845,
+      "overprediction_fraction": 0.27309176439076244,
+      "underprediction_fraction": 0.25640961253546946
+    },
+    {
+      "condition": "spread=0",
+      "name": "과거발전상태_개별_LightGBM",
+      "rows": 119469,
+      "wape_pct": 23.744639817151157,
+      "mean_plant_bias_pct": 1.6444035418001954,
+      "overprediction_fraction": 0.28664339703186603,
+      "underprediction_fraction": 0.24587968426955947
+    },
+    {
+      "condition": "spread=0",
+      "name": "청천발전이력_개별_LightGBM",
+      "rows": 119469,
+      "wape_pct": 23.619836848176586,
+      "mean_plant_bias_pct": 3.5818306571561602,
+      "overprediction_fraction": 0.2992408072386979,
+      "underprediction_fraction": 0.23690664523851376
+    },
+    {
+      "condition": "spread=0",
+      "name": "가동이력_Q60_개별_LightGBM",
+      "rows": 119469,
+      "wape_pct": 24.373571842862752,
+      "mean_plant_bias_pct": 7.3489151775363135,
+      "overprediction_fraction": 0.3268462948547322,
+      "underprediction_fraction": 0.20848086114389508
+    },
+    {
+      "condition": "spread=0",
+      "name": "예보발전이력_XGBoost",
+      "rows": 119469,
+      "wape_pct": 27.823716270110314,
+      "mean_plant_bias_pct": -5.1978136097101615,
+      "overprediction_fraction": 0.2781725803346475,
+      "underprediction_fraction": 0.2607705764675355
+    },
+    {
+      "condition": "spread=1",
+      "name": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "rows": 44203,
+      "wape_pct": 35.43618965396684,
+      "mean_plant_bias_pct": -1.342648637550372,
+      "overprediction_fraction": 0.293441621609393,
+      "underprediction_fraction": 0.26095513879148474
+    },
+    {
+      "condition": "spread=1",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "rows": 44203,
+      "wape_pct": 36.805575139033,
+      "mean_plant_bias_pct": -2.6531751968855453,
+      "overprediction_fraction": 0.29190326448431103,
+      "underprediction_fraction": 0.26326267447910773
+    },
+    {
+      "condition": "spread=1",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "rows": 44203,
+      "wape_pct": 36.76508486285284,
+      "mean_plant_bias_pct": -2.406820341291752,
+      "overprediction_fraction": 0.29323801551930867,
+      "underprediction_fraction": 0.2624030043209737
+    },
+    {
+      "condition": "spread=1",
+      "name": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "rows": 44203,
+      "wape_pct": 35.55762832452124,
+      "mean_plant_bias_pct": -3.067110605641282,
+      "overprediction_fraction": 0.22636472637603783,
+      "underprediction_fraction": 0.31411895120240707
+    },
+    {
+      "condition": "spread=1",
+      "name": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "rows": 44203,
+      "wape_pct": 39.253969187718724,
+      "mean_plant_bias_pct": 22.8642676606803,
+      "overprediction_fraction": 0.38583354070990655,
+      "underprediction_fraction": 0.17768024794697193
+    },
+    {
+      "condition": "spread=1",
+      "name": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "rows": 44203,
+      "wape_pct": 35.99468644319574,
+      "mean_plant_bias_pct": 10.251376564051833,
+      "overprediction_fraction": 0.3064724113747936,
+      "underprediction_fraction": 0.24704205596905188
+    },
+    {
+      "condition": "spread=1",
+      "name": "발전상태이력_직접예측_LightGBM",
+      "rows": 44203,
+      "wape_pct": 38.03529560100262,
+      "mean_plant_bias_pct": -1.3766344283374286,
+      "overprediction_fraction": 0.29074949664049954,
+      "underprediction_fraction": 0.2661131597402891
+    },
+    {
+      "condition": "spread=1",
+      "name": "JMA_GFS예보차이_XGBoost",
+      "rows": 44203,
+      "wape_pct": 36.35941422730183,
+      "mean_plant_bias_pct": 6.47586003760216,
+      "overprediction_fraction": 0.3144809175847793,
+      "underprediction_fraction": 0.24652172929439178
+    },
+    {
+      "condition": "spread=1",
+      "name": "GFS발전소개별_LightGBM",
+      "rows": 44203,
+      "wape_pct": 37.70631030067171,
+      "mean_plant_bias_pct": 10.64966806411672,
+      "overprediction_fraction": 0.30126914462819265,
+      "underprediction_fraction": 0.2522453227156528
+    },
+    {
+      "condition": "spread=1",
+      "name": "개별청천응답_LightGBM",
+      "rows": 44203,
+      "wape_pct": 37.31955735090574,
+      "mean_plant_bias_pct": 8.953016818604603,
+      "overprediction_fraction": 0.3051150374408977,
+      "underprediction_fraction": 0.2497794267357419
+    },
+    {
+      "condition": "spread=1",
+      "name": "개별예보교호항_LightGBM",
+      "rows": 44203,
+      "wape_pct": 36.979351549900024,
+      "mean_plant_bias_pct": 8.555392388540621,
+      "overprediction_fraction": 0.29233309956337805,
+      "underprediction_fraction": 0.2607289098025021
+    },
+    {
+      "condition": "spread=1",
+      "name": "개별과대경향_Q60_LightGBM",
+      "rows": 44203,
+      "wape_pct": 38.71586158849156,
+      "mean_plant_bias_pct": 16.695165474318866,
+      "overprediction_fraction": 0.34045200551998733,
+      "underprediction_fraction": 0.22093523064045426
+    },
+    {
+      "condition": "spread=1",
+      "name": "과거발전상태_공유_LightGBM",
+      "rows": 44203,
+      "wape_pct": 39.427963689087754,
+      "mean_plant_bias_pct": -4.305880489207999,
+      "overprediction_fraction": 0.2906363821460082,
+      "underprediction_fraction": 0.25828563672148946
+    },
+    {
+      "condition": "spread=1",
+      "name": "과거발전상태_개별_LightGBM",
+      "rows": 44203,
+      "wape_pct": 35.47457420355798,
+      "mean_plant_bias_pct": 7.168596956273803,
+      "overprediction_fraction": 0.2974232518154876,
+      "underprediction_fraction": 0.25550302015700294
+    },
+    {
+      "condition": "spread=1",
+      "name": "청천발전이력_개별_LightGBM",
+      "rows": 44203,
+      "wape_pct": 36.384174478708914,
+      "mean_plant_bias_pct": 8.515060153387873,
+      "overprediction_fraction": 0.3046173336651358,
+      "underprediction_fraction": 0.2524941746035337
+    },
+    {
+      "condition": "spread=1",
+      "name": "가동이력_Q60_개별_LightGBM",
+      "rows": 44203,
+      "wape_pct": 39.009513367692946,
+      "mean_plant_bias_pct": 17.62016049941189,
+      "overprediction_fraction": 0.34520281428862293,
+      "underprediction_fraction": 0.21143361310318304
+    },
+    {
+      "condition": "spread=1",
+      "name": "예보발전이력_XGBoost",
+      "rows": 44203,
+      "wape_pct": 38.229599861895615,
+      "mean_plant_bias_pct": -4.1669932395261995,
+      "overprediction_fraction": 0.28436983915118885,
+      "underprediction_fraction": 0.2734656018822252
+    },
+    {
+      "condition": "spread=2",
+      "name": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "rows": 66388,
+      "wape_pct": 38.49780223557404,
+      "mean_plant_bias_pct": 8.147125078194245,
+      "overprediction_fraction": 0.26780442248599146,
+      "underprediction_fraction": 0.2632252816774116
+    },
+    {
+      "condition": "spread=2",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "rows": 66388,
+      "wape_pct": 47.63736374361722,
+      "mean_plant_bias_pct": 16.319829950162365,
+      "overprediction_fraction": 0.2684521299029945,
+      "underprediction_fraction": 0.26446044465867324
+    },
+    {
+      "condition": "spread=2",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "rows": 66388,
+      "wape_pct": 61.22465962161573,
+      "mean_plant_bias_pct": 29.773233600285945,
+      "overprediction_fraction": 0.2650177742965596,
+      "underprediction_fraction": 0.2667650780261493
+    },
+    {
+      "condition": "spread=2",
+      "name": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "rows": 66388,
+      "wape_pct": 125.47329879052515,
+      "mean_plant_bias_pct": 88.32976943100239,
+      "overprediction_fraction": 0.20217509188407543,
+      "underprediction_fraction": 0.31776827137434477
+    },
+    {
+      "condition": "spread=2",
+      "name": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "rows": 66388,
+      "wape_pct": 99.68374166057738,
+      "mean_plant_bias_pct": 84.70845247739133,
+      "overprediction_fraction": 0.3518256311381575,
+      "underprediction_fraction": 0.18667530276556005
+    },
+    {
+      "condition": "spread=2",
+      "name": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "rows": 66388,
+      "wape_pct": 80.9368237547255,
+      "mean_plant_bias_pct": 57.0531614001689,
+      "overprediction_fraction": 0.2747183225884196,
+      "underprediction_fraction": 0.25582936675302764
+    },
+    {
+      "condition": "spread=2",
+      "name": "발전상태이력_직접예측_LightGBM",
+      "rows": 66388,
+      "wape_pct": 41.82992603584979,
+      "mean_plant_bias_pct": 9.069025010173632,
+      "overprediction_fraction": 0.2589775260589263,
+      "underprediction_fraction": 0.2744923781406278
+    },
+    {
+      "condition": "spread=2",
+      "name": "JMA_GFS예보차이_XGBoost",
+      "rows": 66388,
+      "wape_pct": 78.19442293187196,
+      "mean_plant_bias_pct": 48.4934088960842,
+      "overprediction_fraction": 0.281541844911731,
+      "underprediction_fraction": 0.2565373260227752
+    },
+    {
+      "condition": "spread=2",
+      "name": "GFS발전소개별_LightGBM",
+      "rows": 66388,
+      "wape_pct": 76.80329051524636,
+      "mean_plant_bias_pct": 47.980932476170395,
+      "overprediction_fraction": 0.2581340001205037,
+      "underprediction_fraction": 0.2715701632825209
+    },
+    {
+      "condition": "spread=2",
+      "name": "개별청천응답_LightGBM",
+      "rows": 66388,
+      "wape_pct": 84.0047003744427,
+      "mean_plant_bias_pct": 55.10795677419812,
+      "overprediction_fraction": 0.2735735373862746,
+      "underprediction_fraction": 0.25807374826775925
+    },
+    {
+      "condition": "spread=2",
+      "name": "개별예보교호항_LightGBM",
+      "rows": 66388,
+      "wape_pct": 75.1533578833722,
+      "mean_plant_bias_pct": 46.2239683338109,
+      "overprediction_fraction": 0.26205037054889435,
+      "underprediction_fraction": 0.26781948544917755
+    },
+    {
+      "condition": "spread=2",
+      "name": "개별과대경향_Q60_LightGBM",
+      "rows": 66388,
+      "wape_pct": 85.67550221040293,
+      "mean_plant_bias_pct": 62.72027875139014,
+      "overprediction_fraction": 0.30091281556907873,
+      "underprediction_fraction": 0.2358408146050491
+    },
+    {
+      "condition": "spread=2",
+      "name": "과거발전상태_공유_LightGBM",
+      "rows": 66388,
+      "wape_pct": 37.31689024523984,
+      "mean_plant_bias_pct": 2.06158910897204,
+      "overprediction_fraction": 0.2531632222690848,
+      "underprediction_fraction": 0.2729559558956438
+    },
+    {
+      "condition": "spread=2",
+      "name": "과거발전상태_개별_LightGBM",
+      "rows": 66388,
+      "wape_pct": 71.59273372936887,
+      "mean_plant_bias_pct": 44.04666492746854,
+      "overprediction_fraction": 0.2630144001928059,
+      "underprediction_fraction": 0.26781948544917755
+    },
+    {
+      "condition": "spread=2",
+      "name": "청천발전이력_개별_LightGBM",
+      "rows": 66388,
+      "wape_pct": 65.10953402379377,
+      "mean_plant_bias_pct": 38.359033510162845,
+      "overprediction_fraction": 0.2723685003313852,
+      "underprediction_fraction": 0.2608302705308188
+    },
+    {
+      "condition": "spread=2",
+      "name": "가동이력_Q60_개별_LightGBM",
+      "rows": 66388,
+      "wape_pct": 120.50925528907848,
+      "mean_plant_bias_pct": 98.32225762523376,
+      "overprediction_fraction": 0.3045580526601193,
+      "underprediction_fraction": 0.22821895523287342
+    },
+    {
+      "condition": "spread=2",
+      "name": "예보발전이력_XGBoost",
+      "rows": 66388,
+      "wape_pct": 38.339434783777165,
+      "mean_plant_bias_pct": 5.454386073636585,
+      "overprediction_fraction": 0.26095077423630775,
+      "underprediction_fraction": 0.27141953365065974
+    },
+    {
+      "condition": "spread=3",
+      "name": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "rows": 9620,
+      "wape_pct": 43.94318946119459,
+      "mean_plant_bias_pct": -3.941940037294416,
+      "overprediction_fraction": 0.13887733887733889,
+      "underprediction_fraction": 0.42006237006237007
+    },
+    {
+      "condition": "spread=3",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "rows": 9620,
+      "wape_pct": 41.512166350089345,
+      "mean_plant_bias_pct": -27.41664760156376,
+      "overprediction_fraction": 0.18908523908523908,
+      "underprediction_fraction": 0.3978170478170478
+    },
+    {
+      "condition": "spread=3",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "rows": 9620,
+      "wape_pct": 44.616452519665735,
+      "mean_plant_bias_pct": -31.465171735085033,
+      "overprediction_fraction": 0.16455301455301455,
+      "underprediction_fraction": 0.4103950103950104
+    },
+    {
+      "condition": "spread=3",
+      "name": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "rows": 9620,
+      "wape_pct": 42.063329421707365,
+      "mean_plant_bias_pct": -32.83397135101669,
+      "overprediction_fraction": 0.08700623700623701,
+      "underprediction_fraction": 0.46153846153846156
+    },
+    {
+      "condition": "spread=3",
+      "name": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "rows": 9620,
+      "wape_pct": 37.106018876805464,
+      "mean_plant_bias_pct": -25.330004602265046,
+      "overprediction_fraction": 0.1974012474012474,
+      "underprediction_fraction": 0.39656964656964655
+    },
+    {
+      "condition": "spread=3",
+      "name": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "rows": 9620,
+      "wape_pct": 43.669032464147634,
+      "mean_plant_bias_pct": -27.658112476745952,
+      "overprediction_fraction": 0.1287941787941788,
+      "underprediction_fraction": 0.4415800415800416
+    },
+    {
+      "condition": "spread=3",
+      "name": "발전상태이력_직접예측_LightGBM",
+      "rows": 9620,
+      "wape_pct": 42.598958746055374,
+      "mean_plant_bias_pct": -29.368124701279545,
+      "overprediction_fraction": 0.162993762993763,
+      "underprediction_fraction": 0.3987525987525988
+    },
+    {
+      "condition": "spread=3",
+      "name": "JMA_GFS예보차이_XGBoost",
+      "rows": 9620,
+      "wape_pct": 109.62023039864798,
+      "mean_plant_bias_pct": 95.61067185864695,
+      "overprediction_fraction": 0.4440748440748441,
+      "underprediction_fraction": 0.15582120582120582
+    },
+    {
+      "condition": "spread=3",
+      "name": "GFS발전소개별_LightGBM",
+      "rows": 9620,
+      "wape_pct": 41.05411898541273,
+      "mean_plant_bias_pct": -34.02509716390929,
+      "overprediction_fraction": 0.1311850311850312,
+      "underprediction_fraction": 0.4412681912681913
+    },
+    {
+      "condition": "spread=3",
+      "name": "개별청천응답_LightGBM",
+      "rows": 9620,
+      "wape_pct": 25.67342187180135,
+      "mean_plant_bias_pct": -8.223314088115327,
+      "overprediction_fraction": 0.2234927234927235,
+      "underprediction_fraction": 0.35706860706860705
+    },
+    {
+      "condition": "spread=3",
+      "name": "개별예보교호항_LightGBM",
+      "rows": 9620,
+      "wape_pct": 44.78672349698342,
+      "mean_plant_bias_pct": -38.94959587047015,
+      "overprediction_fraction": 0.11455301455301456,
+      "underprediction_fraction": 0.4565488565488566
+    },
+    {
+      "condition": "spread=3",
+      "name": "개별과대경향_Q60_LightGBM",
+      "rows": 9620,
+      "wape_pct": 46.324826877377966,
+      "mean_plant_bias_pct": -39.967983006741434,
+      "overprediction_fraction": 0.1531185031185031,
+      "underprediction_fraction": 0.4395010395010395
+    },
+    {
+      "condition": "spread=3",
+      "name": "과거발전상태_공유_LightGBM",
+      "rows": 9620,
+      "wape_pct": 48.86120045906018,
+      "mean_plant_bias_pct": -35.15575249687923,
+      "overprediction_fraction": 0.18367983367983368,
+      "underprediction_fraction": 0.37266112266112267
+    },
+    {
+      "condition": "spread=3",
+      "name": "과거발전상태_개별_LightGBM",
+      "rows": 9620,
+      "wape_pct": 43.47984789166769,
+      "mean_plant_bias_pct": -32.237212787208406,
+      "overprediction_fraction": 0.14532224532224533,
+      "underprediction_fraction": 0.42817047817047815
+    },
+    {
+      "condition": "spread=3",
+      "name": "청천발전이력_개별_LightGBM",
+      "rows": 9620,
+      "wape_pct": 37.642082924313605,
+      "mean_plant_bias_pct": -2.8294953040259685,
+      "overprediction_fraction": 0.22411642411642413,
+      "underprediction_fraction": 0.36247401247401245
+    },
+    {
+      "condition": "spread=3",
+      "name": "가동이력_Q60_개별_LightGBM",
+      "rows": 9620,
+      "wape_pct": 37.28928158051251,
+      "mean_plant_bias_pct": -23.22608545503795,
+      "overprediction_fraction": 0.1914760914760915,
+      "underprediction_fraction": 0.39147609147609147
+    },
+    {
+      "condition": "spread=3",
+      "name": "예보발전이력_XGBoost",
+      "rows": 9620,
+      "wape_pct": 45.27859667099514,
+      "mean_plant_bias_pct": -28.62094711216946,
+      "overprediction_fraction": 0.2801455301455301,
+      "underprediction_fraction": 0.31975051975051977
+    },
+    {
+      "condition": "history=0",
+      "name": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "rows": 230378,
+      "wape_pct": 25.381391415799772,
+      "mean_plant_bias_pct": 2.833771446166547,
+      "overprediction_fraction": 0.27971854951427655,
+      "underprediction_fraction": 0.25762008525119584
+    },
+    {
+      "condition": "history=0",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "rows": 230378,
+      "wape_pct": 25.922791369949778,
+      "mean_plant_bias_pct": 2.627174821269138,
+      "overprediction_fraction": 0.2810598234206391,
+      "underprediction_fraction": 0.2579499778624695
+    },
+    {
+      "condition": "history=0",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "rows": 230378,
+      "wape_pct": 26.065280764513407,
+      "mean_plant_bias_pct": 2.540989089797797,
+      "overprediction_fraction": 0.28079070050091587,
+      "underprediction_fraction": 0.2580020661695127
+    },
+    {
+      "condition": "history=0",
+      "name": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "rows": 230378,
+      "wape_pct": 26.631153043534688,
+      "mean_plant_bias_pct": -4.926505178927397,
+      "overprediction_fraction": 0.21498146524407713,
+      "underprediction_fraction": 0.3097648212936999
+    },
+    {
+      "condition": "history=0",
+      "name": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "rows": 230378,
+      "wape_pct": 27.198320778799314,
+      "mean_plant_bias_pct": 12.413580340187513,
+      "overprediction_fraction": 0.3625476390974833,
+      "underprediction_fraction": 0.18367639271110955
+    },
+    {
+      "condition": "history=0",
+      "name": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "rows": 230378,
+      "wape_pct": 25.70363139343527,
+      "mean_plant_bias_pct": 3.88927224700415,
+      "overprediction_fraction": 0.28924202831867624,
+      "underprediction_fraction": 0.24752797576157445
+    },
+    {
+      "condition": "history=0",
+      "name": "발전상태이력_직접예측_LightGBM",
+      "rows": 230378,
+      "wape_pct": 26.611437136403808,
+      "mean_plant_bias_pct": 2.212089869564156,
+      "overprediction_fraction": 0.27281684883105156,
+      "underprediction_fraction": 0.267334554514754
+    },
+    {
+      "condition": "history=0",
+      "name": "JMA_GFS예보차이_XGBoost",
+      "rows": 230378,
+      "wape_pct": 29.509798973973695,
+      "mean_plant_bias_pct": 3.16798751979852,
+      "overprediction_fraction": 0.3032928491435814,
+      "underprediction_fraction": 0.24162463429667763
+    },
+    {
+      "condition": "history=0",
+      "name": "GFS발전소개별_LightGBM",
+      "rows": 230378,
+      "wape_pct": 27.796297986587067,
+      "mean_plant_bias_pct": 0.5853304532770889,
+      "overprediction_fraction": 0.26979572702254556,
+      "underprediction_fraction": 0.26689614459714034
+    },
+    {
+      "condition": "history=0",
+      "name": "개별청천응답_LightGBM",
+      "rows": 230378,
+      "wape_pct": 27.73132739506642,
+      "mean_plant_bias_pct": 1.667900109623433,
+      "overprediction_fraction": 0.28566529790170936,
+      "underprediction_fraction": 0.25231575931729594
+    },
+    {
+      "condition": "history=0",
+      "name": "개별예보교호항_LightGBM",
+      "rows": 230378,
+      "wape_pct": 27.94016271401937,
+      "mean_plant_bias_pct": 0.14718799039736472,
+      "overprediction_fraction": 0.26880604918872464,
+      "underprediction_fraction": 0.26695257359643715
+    },
+    {
+      "condition": "history=0",
+      "name": "개별과대경향_Q60_LightGBM",
+      "rows": 230378,
+      "wape_pct": 28.05626682786128,
+      "mean_plant_bias_pct": 5.24177141378165,
+      "overprediction_fraction": 0.3111581835071057,
+      "underprediction_fraction": 0.23313424024863486
+    },
+    {
+      "condition": "history=0",
+      "name": "과거발전상태_공유_LightGBM",
+      "rows": 230378,
+      "wape_pct": 27.89023183611956,
+      "mean_plant_bias_pct": 1.2291162416049457,
+      "overprediction_fraction": 0.2706595247810121,
+      "underprediction_fraction": 0.26114472736111954
+    },
+    {
+      "condition": "history=0",
+      "name": "과거발전상태_개별_LightGBM",
+      "rows": 230378,
+      "wape_pct": 26.87583942628788,
+      "mean_plant_bias_pct": 1.8315595357828096,
+      "overprediction_fraction": 0.2760593459444912,
+      "underprediction_fraction": 0.2601246646815234
+    },
+    {
+      "condition": "history=0",
+      "name": "청천발전이력_개별_LightGBM",
+      "rows": 230378,
+      "wape_pct": 27.03759028145388,
+      "mean_plant_bias_pct": 3.574118998284428,
+      "overprediction_fraction": 0.28859092448063617,
+      "underprediction_fraction": 0.25134778494474297
+    },
+    {
+      "condition": "history=0",
+      "name": "가동이력_Q60_개별_LightGBM",
+      "rows": 230378,
+      "wape_pct": 27.65373482200492,
+      "mean_plant_bias_pct": 7.747159080759585,
+      "overprediction_fraction": 0.3180642248825843,
+      "underprediction_fraction": 0.2212016772434868
+    },
+    {
+      "condition": "history=0",
+      "name": "예보발전이력_XGBoost",
+      "rows": 230378,
+      "wape_pct": 26.020723197465216,
+      "mean_plant_bias_pct": 2.6573182957794583,
+      "overprediction_fraction": 0.27847711152974675,
+      "underprediction_fraction": 0.2632456224118622
+    },
+    {
+      "condition": "history=1",
+      "name": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "rows": 4823,
+      "wape_pct": 59.60006928871998,
+      "mean_plant_bias_pct": -31.77224358077505,
+      "overprediction_fraction": 0.2867509848641924,
+      "underprediction_fraction": 0.2867509848641924
+    },
+    {
+      "condition": "history=1",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "rows": 4823,
+      "wape_pct": 62.67182025563492,
+      "mean_plant_bias_pct": -36.008150239219496,
+      "overprediction_fraction": 0.2566867095168982,
+      "underprediction_fraction": 0.31204644412191584
+    },
+    {
+      "condition": "history=1",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "rows": 4823,
+      "wape_pct": 63.01376367987271,
+      "mean_plant_bias_pct": -35.8868757646982,
+      "overprediction_fraction": 0.2488077959776073,
+      "underprediction_fraction": 0.3137051627617665
+    },
+    {
+      "condition": "history=1",
+      "name": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "rows": 4823,
+      "wape_pct": 67.40540496251515,
+      "mean_plant_bias_pct": -4.958312920079467,
+      "overprediction_fraction": 0.27244453659548,
+      "underprediction_fraction": 0.29027576197387517
+    },
+    {
+      "condition": "history=1",
+      "name": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "rows": 4823,
+      "wape_pct": 63.888147668435764,
+      "mean_plant_bias_pct": 33.680491435485386,
+      "overprediction_fraction": 0.3850300642753473,
+      "underprediction_fraction": 0.1961434791623471
+    },
+    {
+      "condition": "history=1",
+      "name": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "rows": 4823,
+      "wape_pct": 61.68609885972252,
+      "mean_plant_bias_pct": 23.984710585803434,
+      "overprediction_fraction": 0.3340244660999378,
+      "underprediction_fraction": 0.2419655815882231
+    },
+    {
+      "condition": "history=1",
+      "name": "발전상태이력_직접예측_LightGBM",
+      "rows": 4823,
+      "wape_pct": 67.24083985513757,
+      "mean_plant_bias_pct": -39.62383742971568,
+      "overprediction_fraction": 0.25834542815674894,
+      "underprediction_fraction": 0.3134978229317852
+    },
+    {
+      "condition": "history=1",
+      "name": "JMA_GFS예보차이_XGBoost",
+      "rows": 4823,
+      "wape_pct": 66.54330819917986,
+      "mean_plant_bias_pct": 44.7920300689513,
+      "overprediction_fraction": 0.3958117354343769,
+      "underprediction_fraction": 0.18432510885341075
+    },
+    {
+      "condition": "history=1",
+      "name": "GFS발전소개별_LightGBM",
+      "rows": 4823,
+      "wape_pct": 66.16924788632997,
+      "mean_plant_bias_pct": 39.52803474667777,
+      "overprediction_fraction": 0.38585942359527264,
+      "underprediction_fraction": 0.18847190545303752
+    },
+    {
+      "condition": "history=1",
+      "name": "개별청천응답_LightGBM",
+      "rows": 4823,
+      "wape_pct": 66.67556258502009,
+      "mean_plant_bias_pct": 42.09400962010864,
+      "overprediction_fraction": 0.3958117354343769,
+      "underprediction_fraction": 0.17499481650425047
+    },
+    {
+      "condition": "history=1",
+      "name": "개별예보교호항_LightGBM",
+      "rows": 4823,
+      "wape_pct": 63.959402336177405,
+      "mean_plant_bias_pct": 39.73972471502077,
+      "overprediction_fraction": 0.38067592784573917,
+      "underprediction_fraction": 0.18639850715322415
+    },
+    {
+      "condition": "history=1",
+      "name": "개별과대경향_Q60_LightGBM",
+      "rows": 4823,
+      "wape_pct": 66.84736270569368,
+      "mean_plant_bias_pct": 46.35029026636616,
+      "overprediction_fraction": 0.421521874352063,
+      "underprediction_fraction": 0.15529753265602322
+    },
+    {
+      "condition": "history=1",
+      "name": "과거발전상태_공유_LightGBM",
+      "rows": 4823,
+      "wape_pct": 67.62311616149184,
+      "mean_plant_bias_pct": -42.954211054932,
+      "overprediction_fraction": 0.249844495127514,
+      "underprediction_fraction": 0.31868131868131866
+    },
+    {
+      "condition": "history=1",
+      "name": "과거발전상태_개별_LightGBM",
+      "rows": 4823,
+      "wape_pct": 61.69039224052465,
+      "mean_plant_bias_pct": 17.09670078454919,
+      "overprediction_fraction": 0.3041675305826249,
+      "underprediction_fraction": 0.2653949823761145
+    },
+    {
+      "condition": "history=1",
+      "name": "청천발전이력_개별_LightGBM",
+      "rows": 4823,
+      "wape_pct": 60.72417911229286,
+      "mean_plant_bias_pct": 28.357889945999855,
+      "overprediction_fraction": 0.34439145759900475,
+      "underprediction_fraction": 0.22869583246941738
+    },
+    {
+      "condition": "history=1",
+      "name": "가동이력_Q60_개별_LightGBM",
+      "rows": 4823,
+      "wape_pct": 60.69632562495821,
+      "mean_plant_bias_pct": 19.779926734681283,
+      "overprediction_fraction": 0.34376943810906074,
+      "underprediction_fraction": 0.22641509433962265
+    },
+    {
+      "condition": "history=1",
+      "name": "예보발전이력_XGBoost",
+      "rows": 4823,
+      "wape_pct": 62.0427786640932,
+      "mean_plant_bias_pct": -40.85171528335391,
+      "overprediction_fraction": 0.2471490773377566,
+      "underprediction_fraction": 0.33008500933029233
+    },
+    {
+      "condition": "history=2",
+      "name": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "rows": 4479,
+      "wape_pct": 70.94929193513518,
+      "mean_plant_bias_pct": -56.59064484571779,
+      "overprediction_fraction": 0.20964501004688546,
+      "underprediction_fraction": 0.3643670462156731
+    },
+    {
+      "condition": "history=2",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "rows": 4479,
+      "wape_pct": 75.26101008575613,
+      "mean_plant_bias_pct": -61.92549368102613,
+      "overprediction_fraction": 0.19379325742353204,
+      "underprediction_fraction": 0.3784326858673811
+    },
+    {
+      "condition": "history=2",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "rows": 4479,
+      "wape_pct": 73.96824778403754,
+      "mean_plant_bias_pct": -60.5625045414628,
+      "overprediction_fraction": 0.19334672918062068,
+      "underprediction_fraction": 0.38312123241795043
+    },
+    {
+      "condition": "history=2",
+      "name": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "rows": 4479,
+      "wape_pct": 48.878670046558184,
+      "mean_plant_bias_pct": -27.345939610403335,
+      "overprediction_fraction": 0.18709533377986157,
+      "underprediction_fraction": 0.3643670462156731
+    },
+    {
+      "condition": "history=2",
+      "name": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "rows": 4479,
+      "wape_pct": 42.5943974291777,
+      "mean_plant_bias_pct": 1.1393593246294744,
+      "overprediction_fraction": 0.3125697700379549,
+      "underprediction_fraction": 0.2554141549453003
+    },
+    {
+      "condition": "history=2",
+      "name": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "rows": 4479,
+      "wape_pct": 44.19851938190098,
+      "mean_plant_bias_pct": -13.017549146361972,
+      "overprediction_fraction": 0.2540745702165662,
+      "underprediction_fraction": 0.31279303415941057
+    },
+    {
+      "condition": "history=2",
+      "name": "발전상태이력_직접예측_LightGBM",
+      "rows": 4479,
+      "wape_pct": 78.54213747811419,
+      "mean_plant_bias_pct": -69.42087583183118,
+      "overprediction_fraction": 0.11855324849296718,
+      "underprediction_fraction": 0.4458584505469971
+    },
+    {
+      "condition": "history=2",
+      "name": "JMA_GFS예보차이_XGBoost",
+      "rows": 4479,
+      "wape_pct": 42.55541004940793,
+      "mean_plant_bias_pct": 1.3312202537302844,
+      "overprediction_fraction": 0.32596561732529583,
+      "underprediction_fraction": 0.25072560839473096
+    },
+    {
+      "condition": "history=2",
+      "name": "GFS발전소개별_LightGBM",
+      "rows": 4479,
+      "wape_pct": 38.59539392360364,
+      "mean_plant_bias_pct": 8.303842734637414,
+      "overprediction_fraction": 0.313909354766689,
+      "underprediction_fraction": 0.24693011832998438
+    },
+    {
+      "condition": "history=2",
+      "name": "개별청천응답_LightGBM",
+      "rows": 4479,
+      "wape_pct": 38.07114088760665,
+      "mean_plant_bias_pct": 9.312385250603247,
+      "overprediction_fraction": 0.343380218798839,
+      "underprediction_fraction": 0.23085510158517525
+    },
+    {
+      "condition": "history=2",
+      "name": "개별예보교호항_LightGBM",
+      "rows": 4479,
+      "wape_pct": 37.65037747418654,
+      "mean_plant_bias_pct": 8.615627101455953,
+      "overprediction_fraction": 0.3284215226613083,
+      "underprediction_fraction": 0.23933913820049119
+    },
+    {
+      "condition": "history=2",
+      "name": "개별과대경향_Q60_LightGBM",
+      "rows": 4479,
+      "wape_pct": 38.30945419673,
+      "mean_plant_bias_pct": 15.000340053096808,
+      "overprediction_fraction": 0.36592989506586293,
+      "underprediction_fraction": 0.2116543871399866
+    },
+    {
+      "condition": "history=2",
+      "name": "과거발전상태_공유_LightGBM",
+      "rows": 4479,
+      "wape_pct": 88.12366143089584,
+      "mean_plant_bias_pct": -83.01362689993913,
+      "overprediction_fraction": 0.10895289127037285,
+      "underprediction_fraction": 0.459254297834338
+    },
+    {
+      "condition": "history=2",
+      "name": "과거발전상태_개별_LightGBM",
+      "rows": 4479,
+      "wape_pct": 42.61692743145032,
+      "mean_plant_bias_pct": -11.721764717677296,
+      "overprediction_fraction": 0.26479124804643894,
+      "underprediction_fraction": 0.3038624693011833
+    },
+    {
+      "condition": "history=2",
+      "name": "청천발전이력_개별_LightGBM",
+      "rows": 4479,
+      "wape_pct": 39.412002807314806,
+      "mean_plant_bias_pct": -4.224263149681759,
+      "overprediction_fraction": 0.29180620674257646,
+      "underprediction_fraction": 0.2810895289127037
+    },
+    {
+      "condition": "history=2",
+      "name": "가동이력_Q60_개별_LightGBM",
+      "rows": 4479,
+      "wape_pct": 41.622376955651475,
+      "mean_plant_bias_pct": 4.303118600740333,
+      "overprediction_fraction": 0.3203840142889038,
+      "underprediction_fraction": 0.24960928778745256
+    },
+    {
+      "condition": "history=2",
+      "name": "예보발전이력_XGBoost",
+      "rows": 4479,
+      "wape_pct": 91.14935087718933,
+      "mean_plant_bias_pct": -84.17427225778994,
+      "overprediction_fraction": 0.10605045769144898,
+      "underprediction_fraction": 0.4686313909354767
+    },
+    {
+      "condition": "winter",
+      "name": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "rows": 62180,
+      "wape_pct": 21.419141831296248,
+      "mean_plant_bias_pct": 2.911527000989004,
+      "overprediction_fraction": 0.24432293341910583,
+      "underprediction_fraction": 0.22044065615953684
+    },
+    {
+      "condition": "winter",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "rows": 62180,
+      "wape_pct": 22.17398614892497,
+      "mean_plant_bias_pct": 2.5908032493397375,
+      "overprediction_fraction": 0.2475876487616597,
+      "underprediction_fraction": 0.21830170472820842
+    },
+    {
+      "condition": "winter",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "rows": 62180,
+      "wape_pct": 22.201434884030608,
+      "mean_plant_bias_pct": 2.5781170940551923,
+      "overprediction_fraction": 0.24802187198456097,
+      "underprediction_fraction": 0.21859118687680926
+    },
+    {
+      "condition": "winter",
+      "name": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "rows": 62180,
+      "wape_pct": 22.08666410275737,
+      "mean_plant_bias_pct": -2.894549332252263,
+      "overprediction_fraction": 0.20294306851077518,
+      "underprediction_fraction": 0.24929237697008685
+    },
+    {
+      "condition": "winter",
+      "name": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "rows": 62180,
+      "wape_pct": 23.265647561658678,
+      "mean_plant_bias_pct": 13.25077082188166,
+      "overprediction_fraction": 0.3326632357671277,
+      "underprediction_fraction": 0.1407526535863622
+    },
+    {
+      "condition": "winter",
+      "name": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "rows": 62180,
+      "wape_pct": 21.51385867132245,
+      "mean_plant_bias_pct": 5.176910027484816,
+      "overprediction_fraction": 0.2727404310067546,
+      "underprediction_fraction": 0.1930845931167578
+    },
+    {
+      "condition": "winter",
+      "name": "발전상태이력_직접예측_LightGBM",
+      "rows": 62180,
+      "wape_pct": 22.970385485310903,
+      "mean_plant_bias_pct": 2.283464330884742,
+      "overprediction_fraction": 0.23533290447089097,
+      "underprediction_fraction": 0.233338694113863
+    },
+    {
+      "condition": "winter",
+      "name": "JMA_GFS예보차이_XGBoost",
+      "rows": 62180,
+      "wape_pct": 26.93337969531021,
+      "mean_plant_bias_pct": -0.5661962569842243,
+      "overprediction_fraction": 0.25344162110003216,
+      "underprediction_fraction": 0.22052106786748152
+    },
+    {
+      "condition": "winter",
+      "name": "GFS발전소개별_LightGBM",
+      "rows": 62180,
+      "wape_pct": 24.16795749479421,
+      "mean_plant_bias_pct": -0.2529837339072073,
+      "overprediction_fraction": 0.241042135734963,
+      "underprediction_fraction": 0.22640720488903185
+    },
+    {
+      "condition": "winter",
+      "name": "개별청천응답_LightGBM",
+      "rows": 62180,
+      "wape_pct": 24.70977606212492,
+      "mean_plant_bias_pct": -1.4418450251744384,
+      "overprediction_fraction": 0.2403988420714056,
+      "underprediction_fraction": 0.227114827918945
+    },
+    {
+      "condition": "winter",
+      "name": "개별예보교호항_LightGBM",
+      "rows": 62180,
+      "wape_pct": 23.87222144660782,
+      "mean_plant_bias_pct": 0.3534474034014888,
+      "overprediction_fraction": 0.24279511096815695,
+      "underprediction_fraction": 0.22182373753618526
+    },
+    {
+      "condition": "winter",
+      "name": "개별과대경향_Q60_LightGBM",
+      "rows": 62180,
+      "wape_pct": 24.030982811731544,
+      "mean_plant_bias_pct": 5.216782803141214,
+      "overprediction_fraction": 0.27745255709231265,
+      "underprediction_fraction": 0.19506272113219686
+    },
+    {
+      "condition": "winter",
+      "name": "과거발전상태_공유_LightGBM",
+      "rows": 62180,
+      "wape_pct": 24.261864175275438,
+      "mean_plant_bias_pct": 0.6680893527963295,
+      "overprediction_fraction": 0.22013509166934705,
+      "underprediction_fraction": 0.23634609199099388
+    },
+    {
+      "condition": "winter",
+      "name": "과거발전상태_개별_LightGBM",
+      "rows": 62180,
+      "wape_pct": 22.87921756271442,
+      "mean_plant_bias_pct": 2.8058608535331766,
+      "overprediction_fraction": 0.25189771630749436,
+      "underprediction_fraction": 0.2139594724991959
+    },
+    {
+      "condition": "winter",
+      "name": "청천발전이력_개별_LightGBM",
+      "rows": 62180,
+      "wape_pct": 22.855740658806244,
+      "mean_plant_bias_pct": 1.1463905796160618,
+      "overprediction_fraction": 0.2497748472177549,
+      "underprediction_fraction": 0.22190414924412993
+    },
+    {
+      "condition": "winter",
+      "name": "가동이력_Q60_개별_LightGBM",
+      "rows": 62180,
+      "wape_pct": 23.22908124725617,
+      "mean_plant_bias_pct": 7.468396577545047,
+      "overprediction_fraction": 0.2786908973946607,
+      "underprediction_fraction": 0.1885815374718559
+    },
+    {
+      "condition": "winter",
+      "name": "예보발전이력_XGBoost",
+      "rows": 62180,
+      "wape_pct": 22.49343078182513,
+      "mean_plant_bias_pct": 2.533539089603154,
+      "overprediction_fraction": 0.2289803795432615,
+      "underprediction_fraction": 0.23449662270826632
+    },
+    {
+      "condition": "spring",
+      "name": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "rows": 77660,
+      "wape_pct": 27.041506040617854,
+      "mean_plant_bias_pct": 1.1603704226740463,
+      "overprediction_fraction": 0.27894669070306466,
+      "underprediction_fraction": 0.2802086015967036
+    },
+    {
+      "condition": "spring",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "rows": 77660,
+      "wape_pct": 27.71401013903346,
+      "mean_plant_bias_pct": 1.0341672809705778,
+      "overprediction_fraction": 0.28703322173577134,
+      "underprediction_fraction": 0.27736286376513003
+    },
+    {
+      "condition": "spring",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "rows": 77660,
+      "wape_pct": 27.78949808619691,
+      "mean_plant_bias_pct": 0.8147783719583646,
+      "overprediction_fraction": 0.28279680659284057,
+      "underprediction_fraction": 0.2797965490600052
+    },
+    {
+      "condition": "spring",
+      "name": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "rows": 77660,
+      "wape_pct": 27.421424803792842,
+      "mean_plant_bias_pct": -4.6026718966458455,
+      "overprediction_fraction": 0.21522019057429823,
+      "underprediction_fraction": 0.33157352562451714
+    },
+    {
+      "condition": "spring",
+      "name": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "rows": 77660,
+      "wape_pct": 28.05546918296053,
+      "mean_plant_bias_pct": 10.344055339394712,
+      "overprediction_fraction": 0.3564125676023693,
+      "underprediction_fraction": 0.212425959309812
+    },
+    {
+      "condition": "spring",
+      "name": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "rows": 77660,
+      "wape_pct": 26.872784610893508,
+      "mean_plant_bias_pct": 2.708354051787627,
+      "overprediction_fraction": 0.2821529745042493,
+      "underprediction_fraction": 0.2761009528714911
+    },
+    {
+      "condition": "spring",
+      "name": "발전상태이력_직접예측_LightGBM",
+      "rows": 77660,
+      "wape_pct": 27.805381945316206,
+      "mean_plant_bias_pct": 1.188472826672356,
+      "overprediction_fraction": 0.27503219160442954,
+      "underprediction_fraction": 0.2854365181560649
+    },
+    {
+      "condition": "spring",
+      "name": "JMA_GFS예보차이_XGBoost",
+      "rows": 77660,
+      "wape_pct": 29.654987500078445,
+      "mean_plant_bias_pct": 7.105566880125542,
+      "overprediction_fraction": 0.32697656451197527,
+      "underprediction_fraction": 0.24188771568374967
+    },
+    {
+      "condition": "spring",
+      "name": "GFS발전소개별_LightGBM",
+      "rows": 77660,
+      "wape_pct": 28.790867649741735,
+      "mean_plant_bias_pct": -0.10137109043801491,
+      "overprediction_fraction": 0.2674736028843678,
+      "underprediction_fraction": 0.2904970383723925
+    },
+    {
+      "condition": "spring",
+      "name": "개별청천응답_LightGBM",
+      "rows": 77660,
+      "wape_pct": 27.757862021599138,
+      "mean_plant_bias_pct": 3.3746462812664904,
+      "overprediction_fraction": 0.2965619366469225,
+      "underprediction_fraction": 0.26299253154777236
+    },
+    {
+      "condition": "spring",
+      "name": "개별예보교호항_LightGBM",
+      "rows": 77660,
+      "wape_pct": 29.28255324784126,
+      "mean_plant_bias_pct": -0.7163385875069503,
+      "overprediction_fraction": 0.26471800154519703,
+      "underprediction_fraction": 0.2919520988926088
+    },
+    {
+      "condition": "spring",
+      "name": "개별과대경향_Q60_LightGBM",
+      "rows": 77660,
+      "wape_pct": 29.250994873108528,
+      "mean_plant_bias_pct": 3.6298288195023134,
+      "overprediction_fraction": 0.30824105073396857,
+      "underprediction_fraction": 0.25840844707700233
+    },
+    {
+      "condition": "spring",
+      "name": "과거발전상태_공유_LightGBM",
+      "rows": 77660,
+      "wape_pct": 29.759805088086033,
+      "mean_plant_bias_pct": -0.715076834049034,
+      "overprediction_fraction": 0.2734612413082668,
+      "underprediction_fraction": 0.27961627607519957
+    },
+    {
+      "condition": "spring",
+      "name": "과거발전상태_개별_LightGBM",
+      "rows": 77660,
+      "wape_pct": 27.920115260934402,
+      "mean_plant_bias_pct": 1.2748252129660016,
+      "overprediction_fraction": 0.27508369817151684,
+      "underprediction_fraction": 0.28233324748905486
+    },
+    {
+      "condition": "spring",
+      "name": "청천발전이력_개별_LightGBM",
+      "rows": 77660,
+      "wape_pct": 28.284517341756274,
+      "mean_plant_bias_pct": 5.938635236067544,
+      "overprediction_fraction": 0.29802987380891066,
+      "underprediction_fraction": 0.26355910378573266
+    },
+    {
+      "condition": "spring",
+      "name": "가동이력_Q60_개별_LightGBM",
+      "rows": 77660,
+      "wape_pct": 28.567457017513235,
+      "mean_plant_bias_pct": 6.504371377415736,
+      "overprediction_fraction": 0.317898532062838,
+      "underprediction_fraction": 0.2429049703837239
+    },
+    {
+      "condition": "spring",
+      "name": "예보발전이력_XGBoost",
+      "rows": 77660,
+      "wape_pct": 28.198200191765682,
+      "mean_plant_bias_pct": 0.8387232410843672,
+      "overprediction_fraction": 0.28689157867628123,
+      "underprediction_fraction": 0.27876641771825905
+    },
+    {
+      "condition": "summer",
+      "name": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "rows": 61824,
+      "wape_pct": 41.08756420636627,
+      "mean_plant_bias_pct": -13.760533255011493,
+      "overprediction_fraction": 0.31167507763975155,
+      "underprediction_fraction": 0.2926856884057971
+    },
+    {
+      "condition": "summer",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "rows": 61824,
+      "wape_pct": 41.603921105602524,
+      "mean_plant_bias_pct": -13.715667736284232,
+      "overprediction_fraction": 0.299511516563147,
+      "underprediction_fraction": 0.3021318581780538
+    },
+    {
+      "condition": "summer",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "rows": 61824,
+      "wape_pct": 41.52574248943851,
+      "mean_plant_bias_pct": -13.523748436310889,
+      "overprediction_fraction": 0.3009025621118012,
+      "underprediction_fraction": 0.3008216873706004
+    },
+    {
+      "condition": "summer",
+      "name": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "rows": 61824,
+      "wape_pct": 37.661277426951905,
+      "mean_plant_bias_pct": -12.977703513512536,
+      "overprediction_fraction": 0.23880693581780538,
+      "underprediction_fraction": 0.3500905797101449
+    },
+    {
+      "condition": "summer",
+      "name": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "rows": 61824,
+      "wape_pct": 35.60075791039093,
+      "mean_plant_bias_pct": 11.66055037089457,
+      "overprediction_fraction": 0.4059265010351967,
+      "underprediction_fraction": 0.20527626811594202
+    },
+    {
+      "condition": "summer",
+      "name": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "rows": 61824,
+      "wape_pct": 34.60581442080195,
+      "mean_plant_bias_pct": -0.04959013264725802,
+      "overprediction_fraction": 0.3226093426501035,
+      "underprediction_fraction": 0.2778694358178054
+    },
+    {
+      "condition": "summer",
+      "name": "발전상태이력_직접예측_LightGBM",
+      "rows": 61824,
+      "wape_pct": 44.895089755966275,
+      "mean_plant_bias_pct": -19.264564056455693,
+      "overprediction_fraction": 0.2952575051759834,
+      "underprediction_fraction": 0.31021933229813664
+    },
+    {
+      "condition": "summer",
+      "name": "JMA_GFS예보차이_XGBoost",
+      "rows": 61824,
+      "wape_pct": 36.41081118863395,
+      "mean_plant_bias_pct": 8.48874533473029,
+      "overprediction_fraction": 0.3484083850931677,
+      "underprediction_fraction": 0.260157867494824
+    },
+    {
+      "condition": "summer",
+      "name": "GFS발전소개별_LightGBM",
+      "rows": 61824,
+      "wape_pct": 35.725722238773905,
+      "mean_plant_bias_pct": 9.38326742702594,
+      "overprediction_fraction": 0.3229166666666667,
+      "underprediction_fraction": 0.27641369047619047
+    },
+    {
+      "condition": "summer",
+      "name": "개별청천응답_LightGBM",
+      "rows": 61824,
+      "wape_pct": 35.810509889693385,
+      "mean_plant_bias_pct": 11.802971145879116,
+      "overprediction_fraction": 0.3434750258799172,
+      "underprediction_fraction": 0.25797424948240166
+    },
+    {
+      "condition": "summer",
+      "name": "개별예보교호항_LightGBM",
+      "rows": 61824,
+      "wape_pct": 35.48371843081993,
+      "mean_plant_bias_pct": 8.16686766556754,
+      "overprediction_fraction": 0.31670548654244307,
+      "underprediction_fraction": 0.2833365683229814
+    },
+    {
+      "condition": "summer",
+      "name": "개별과대경향_Q60_LightGBM",
+      "rows": 61824,
+      "wape_pct": 36.153712619835346,
+      "mean_plant_bias_pct": 14.609760662228659,
+      "overprediction_fraction": 0.3691123188405797,
+      "underprediction_fraction": 0.24014945652173914
+    },
+    {
+      "condition": "summer",
+      "name": "과거발전상태_공유_LightGBM",
+      "rows": 61824,
+      "wape_pct": 46.21246845242339,
+      "mean_plant_bias_pct": -20.72077937252906,
+      "overprediction_fraction": 0.3068064182194617,
+      "underprediction_fraction": 0.2926209886128364
+    },
+    {
+      "condition": "summer",
+      "name": "과거발전상태_개별_LightGBM",
+      "rows": 61824,
+      "wape_pct": 34.94547341074911,
+      "mean_plant_bias_pct": 0.993381888402961,
+      "overprediction_fraction": 0.31313082298136646,
+      "underprediction_fraction": 0.2867494824016563
+    },
+    {
+      "condition": "summer",
+      "name": "청천발전이력_개별_LightGBM",
+      "rows": 61824,
+      "wape_pct": 34.12109435147165,
+      "mean_plant_bias_pct": 4.216599294455803,
+      "overprediction_fraction": 0.3351934523809524,
+      "underprediction_fraction": 0.26526915113871635
+    },
+    {
+      "condition": "summer",
+      "name": "가동이력_Q60_개별_LightGBM",
+      "rows": 61824,
+      "wape_pct": 36.92597436494006,
+      "mean_plant_bias_pct": 12.094933356280457,
+      "overprediction_fraction": 0.37427212732919257,
+      "underprediction_fraction": 0.2298945393374741
+    },
+    {
+      "condition": "summer",
+      "name": "예보발전이력_XGBoost",
+      "rows": 61824,
+      "wape_pct": 47.08635264135917,
+      "mean_plant_bias_pct": -22.4860707949672,
+      "overprediction_fraction": 0.3039919772256729,
+      "underprediction_fraction": 0.30599767080745344
+    },
+    {
+      "condition": "autumn",
+      "name": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "rows": 38016,
+      "wape_pct": 35.60641415547629,
+      "mean_plant_bias_pct": -13.438757123032056,
+      "overprediction_fraction": 0.2798558501683502,
+      "underprediction_fraction": 0.2315340909090909
+    },
+    {
+      "condition": "autumn",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "rows": 38016,
+      "wape_pct": 35.814838713537576,
+      "mean_plant_bias_pct": -13.69818079891067,
+      "overprediction_fraction": 0.2802241161616162,
+      "underprediction_fraction": 0.23234953703703703
+    },
+    {
+      "condition": "autumn",
+      "name": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "rows": 38016,
+      "wape_pct": 35.74064327635332,
+      "mean_plant_bias_pct": -12.955983359128815,
+      "overprediction_fraction": 0.28322285353535354,
+      "underprediction_fraction": 0.23011363636363635
+    },
+    {
+      "condition": "autumn",
+      "name": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "rows": 38016,
+      "wape_pct": 31.302346243890472,
+      "mean_plant_bias_pct": -15.211684035323687,
+      "overprediction_fraction": 0.19944234006734007,
+      "underprediction_fraction": 0.30250420875420875
+    },
+    {
+      "condition": "autumn",
+      "name": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "rows": 38016,
+      "wape_pct": 28.647109997682193,
+      "mean_plant_bias_pct": 5.17566653061671,
+      "overprediction_fraction": 0.3503787878787879,
+      "underprediction_fraction": 0.17005997474747475
+    },
+    {
+      "condition": "autumn",
+      "name": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "rows": 38016,
+      "wape_pct": 28.637598270665144,
+      "mean_plant_bias_pct": -4.214320843394244,
+      "overprediction_fraction": 0.2779882154882155,
+      "underprediction_fraction": 0.23584806397306396
+    },
+    {
+      "condition": "autumn",
+      "name": "발전상태이력_직접예측_LightGBM",
+      "rows": 38016,
+      "wape_pct": 38.09257702250761,
+      "mean_plant_bias_pct": -17.633196902965057,
+      "overprediction_fraction": 0.2730955387205387,
+      "underprediction_fraction": 0.24310816498316498
+    },
+    {
+      "condition": "autumn",
+      "name": "JMA_GFS예보차이_XGBoost",
+      "rows": 38016,
+      "wape_pct": 27.83184132338589,
+      "mean_plant_bias_pct": -0.4467822932704524,
+      "overprediction_fraction": 0.27748842592592593,
+      "underprediction_fraction": 0.23926767676767677
+    },
+    {
+      "condition": "autumn",
+      "name": "GFS발전소개별_LightGBM",
+      "rows": 38016,
+      "wape_pct": 25.868797123890225,
+      "mean_plant_bias_pct": -0.4597700417435684,
+      "overprediction_fraction": 0.25510311447811446,
+      "underprediction_fraction": 0.2571285774410774
+    },
+    {
+      "condition": "autumn",
+      "name": "개별청천응답_LightGBM",
+      "rows": 38016,
+      "wape_pct": 25.850436262795412,
+      "mean_plant_bias_pct": -1.2121030889279187,
+      "overprediction_fraction": 0.26420454545454547,
+      "underprediction_fraction": 0.250184132996633
+    },
+    {
+      "condition": "autumn",
+      "name": "개별예보교호항_LightGBM",
+      "rows": 38016,
+      "wape_pct": 25.536286047498997,
+      "mean_plant_bias_pct": -0.27762217178307624,
+      "overprediction_fraction": 0.2630208333333333,
+      "underprediction_fraction": 0.24957912457912457
+    },
+    {
+      "condition": "autumn",
+      "name": "개별과대경향_Q60_LightGBM",
+      "rows": 38016,
+      "wape_pct": 25.86149875455473,
+      "mean_plant_bias_pct": 4.281842338024371,
+      "overprediction_fraction": 0.2984532828282828,
+      "underprediction_fraction": 0.21996001683501684
+    },
+    {
+      "condition": "autumn",
+      "name": "과거발전상태_공유_LightGBM",
+      "rows": 38016,
+      "wape_pct": 42.28195281196593,
+      "mean_plant_bias_pct": -22.170264078535755,
+      "overprediction_fraction": 0.26709806397306396,
+      "underprediction_fraction": 0.24342382154882156
+    },
+    {
+      "condition": "autumn",
+      "name": "과거발전상태_개별_LightGBM",
+      "rows": 38016,
+      "wape_pct": 27.92163725530584,
+      "mean_plant_bias_pct": -6.408667596739524,
+      "overprediction_fraction": 0.2595223063973064,
+      "underprediction_fraction": 0.2527882996632997
+    },
+    {
+      "condition": "autumn",
+      "name": "청천발전이력_개별_LightGBM",
+      "rows": 38016,
+      "wape_pct": 26.47582333955176,
+      "mean_plant_bias_pct": -4.471918762106816,
+      "overprediction_fraction": 0.2644675925925926,
+      "underprediction_fraction": 0.25255155723905726
+    },
+    {
+      "condition": "autumn",
+      "name": "가동이력_Q60_개별_LightGBM",
+      "rows": 38016,
+      "wape_pct": 27.00028324672089,
+      "mean_plant_bias_pct": 1.1911743515722817,
+      "overprediction_fraction": 0.2949284511784512,
+      "underprediction_fraction": 0.22009154040404041
+    },
+    {
+      "condition": "autumn",
+      "name": "예보발전이력_XGBoost",
+      "rows": 38016,
+      "wape_pct": 39.49153788197497,
+      "mean_plant_bias_pct": -19.590935190966945,
+      "overprediction_fraction": 0.27646254208754206,
+      "underprediction_fraction": 0.24171401515151514
+    }
+  ],
+  "pair_error_relationships": [
+    {
+      "a": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "b": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "normalized_error_correlation": 0.9730964419663026,
+      "opposite_sign_fraction": 0.061780074121064406
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "b": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "normalized_error_correlation": 0.9726855881609188,
+      "opposite_sign_fraction": 0.06188441120496811
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "b": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "normalized_error_correlation": 0.8554572332912148,
+      "opposite_sign_fraction": 0.11088945277286234
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "b": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "normalized_error_correlation": 0.8304984208032864,
+      "opposite_sign_fraction": 0.12364361790925178
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "b": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "normalized_error_correlation": 0.8637128058004407,
+      "opposite_sign_fraction": 0.10328536609796
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "b": "발전상태이력_직접예측_LightGBM",
+      "normalized_error_correlation": 0.94789854268625,
+      "opposite_sign_fraction": 0.07358685853560816
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "b": "JMA_GFS예보차이_XGBoost",
+      "normalized_error_correlation": 0.7735718463587291,
+      "opposite_sign_fraction": 0.11188274181162565
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "b": "GFS발전소개별_LightGBM",
+      "normalized_error_correlation": 0.7765754316940607,
+      "opposite_sign_fraction": 0.12271293112083069
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "b": "개별청천응답_LightGBM",
+      "normalized_error_correlation": 0.7553196832299195,
+      "opposite_sign_fraction": 0.12258772662014623
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "b": "개별예보교호항_LightGBM",
+      "normalized_error_correlation": 0.7688891914137999,
+      "opposite_sign_fraction": 0.12501252045006844
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "b": "개별과대경향_Q60_LightGBM",
+      "normalized_error_correlation": 0.7680203715016468,
+      "opposite_sign_fraction": 0.12508346966712297
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "b": "과거발전상태_공유_LightGBM",
+      "normalized_error_correlation": 0.9407110525543553,
+      "opposite_sign_fraction": 0.07761426997429134
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "b": "과거발전상태_개별_LightGBM",
+      "normalized_error_correlation": 0.8520522779220061,
+      "opposite_sign_fraction": 0.10975009181663384
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "b": "청천발전이력_개별_LightGBM",
+      "normalized_error_correlation": 0.7465883682292779,
+      "opposite_sign_fraction": 0.1115321692097092
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "b": "가동이력_Q60_개별_LightGBM",
+      "normalized_error_correlation": 0.8369776772382382,
+      "opposite_sign_fraction": 0.11785499649427399
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L511_raw_I600_N500000",
+      "b": "예보발전이력_XGBoost",
+      "normalized_error_correlation": 0.9574347211398101,
+      "opposite_sign_fraction": 0.07085740042068712
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "b": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "normalized_error_correlation": 0.9949509273551979,
+      "opposite_sign_fraction": 0.02779957263530433
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "b": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "normalized_error_correlation": 0.8458579546866005,
+      "opposite_sign_fraction": 0.11141113819238088
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "b": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "normalized_error_correlation": 0.8109776745296844,
+      "opposite_sign_fraction": 0.1260851056725986
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "b": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "normalized_error_correlation": 0.8466911718824925,
+      "opposite_sign_fraction": 0.10620263096390771
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "b": "발전상태이력_직접예측_LightGBM",
+      "normalized_error_correlation": 0.9630728386970159,
+      "opposite_sign_fraction": 0.0633409568962639
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "b": "JMA_GFS예보차이_XGBoost",
+      "normalized_error_correlation": 0.7784868340574227,
+      "opposite_sign_fraction": 0.10922423291375914
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "b": "GFS발전소개별_LightGBM",
+      "normalized_error_correlation": 0.7604631362495319,
+      "opposite_sign_fraction": 0.12439484491335849
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "b": "개별청천응답_LightGBM",
+      "normalized_error_correlation": 0.7481131763579965,
+      "opposite_sign_fraction": 0.12366865880938867
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "b": "개별예보교호항_LightGBM",
+      "normalized_error_correlation": 0.7504748498506177,
+      "opposite_sign_fraction": 0.1267862508764315
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "b": "개별과대경향_Q60_LightGBM",
+      "normalized_error_correlation": 0.7475427331231193,
+      "opposite_sign_fraction": 0.12804246936663216
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "b": "과거발전상태_공유_LightGBM",
+      "normalized_error_correlation": 0.953957657015998,
+      "opposite_sign_fraction": 0.07279389669793997
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "b": "과거발전상태_개별_LightGBM",
+      "normalized_error_correlation": 0.8384622965500869,
+      "opposite_sign_fraction": 0.1109896163734099
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "b": "청천발전이력_개별_LightGBM",
+      "normalized_error_correlation": 0.7413613761563108,
+      "opposite_sign_fraction": 0.11247120296484257
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "b": "가동이력_Q60_개별_LightGBM",
+      "normalized_error_correlation": 0.8227551708458222,
+      "opposite_sign_fraction": 0.11960368602050014
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I1000_N150000",
+      "b": "예보발전이력_XGBoost",
+      "normalized_error_correlation": 0.9626924271397981,
+      "opposite_sign_fraction": 0.07046091950185303
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "b": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "normalized_error_correlation": 0.8451761182544739,
+      "opposite_sign_fraction": 0.11085606490601316
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "b": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "normalized_error_correlation": 0.81103135540803,
+      "opposite_sign_fraction": 0.12610597308937932
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "b": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "normalized_error_correlation": 0.846789441507988,
+      "opposite_sign_fraction": 0.10548896531000634
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "b": "발전상태이력_직접예측_LightGBM",
+      "normalized_error_correlation": 0.9637822165447937,
+      "opposite_sign_fraction": 0.061492103769490165
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "b": "JMA_GFS예보차이_XGBoost",
+      "normalized_error_correlation": 0.7781935347003569,
+      "opposite_sign_fraction": 0.10881105806150045
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "b": "GFS발전소개별_LightGBM",
+      "normalized_error_correlation": 0.7612228588579709,
+      "opposite_sign_fraction": 0.12402340489466128
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "b": "개별청천응답_LightGBM",
+      "normalized_error_correlation": 0.747159456173579,
+      "opposite_sign_fraction": 0.12343911722480051
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "b": "개별예보교호항_LightGBM",
+      "normalized_error_correlation": 0.7512652757105409,
+      "opposite_sign_fraction": 0.12627291242362526
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "b": "개별과대경향_Q60_LightGBM",
+      "normalized_error_correlation": 0.7485748246742976,
+      "opposite_sign_fraction": 0.12737888551300458
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "b": "과거발전상태_공유_LightGBM",
+      "normalized_error_correlation": 0.9561291454815155,
+      "opposite_sign_fraction": 0.07142082067376715
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "b": "과거발전상태_개별_LightGBM",
+      "normalized_error_correlation": 0.8387734347020631,
+      "opposite_sign_fraction": 0.11055974758772662
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "b": "청천발전이력_개별_LightGBM",
+      "normalized_error_correlation": 0.7393969008942707,
+      "opposite_sign_fraction": 0.1122667022803913
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "b": "가동이력_Q60_개별_LightGBM",
+      "normalized_error_correlation": 0.8233774454462848,
+      "opposite_sign_fraction": 0.11937414443591199
+    },
+    {
+      "a": "전체입력_직접예측_LightGBM_L255_raw_I600_N150000",
+      "b": "예보발전이력_XGBoost",
+      "normalized_error_correlation": 0.9628203471880886,
+      "opposite_sign_fraction": 0.07010617341658042
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "b": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "normalized_error_correlation": 0.878320895181899,
+      "opposite_sign_fraction": 0.1367483556475577
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "b": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "normalized_error_correlation": 0.9464473715073254,
+      "opposite_sign_fraction": 0.08235117358351975
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "b": "발전상태이력_직접예측_LightGBM",
+      "normalized_error_correlation": 0.8309782576319777,
+      "opposite_sign_fraction": 0.11143200560916162
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "b": "JMA_GFS예보차이_XGBoost",
+      "normalized_error_correlation": 0.800172852744739,
+      "opposite_sign_fraction": 0.12731628326266234
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "b": "GFS발전소개별_LightGBM",
+      "normalized_error_correlation": 0.8818424000952301,
+      "opposite_sign_fraction": 0.09964191512804246
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "b": "개별청천응답_LightGBM",
+      "normalized_error_correlation": 0.8480773098195601,
+      "opposite_sign_fraction": 0.11388184033922073
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "b": "개별예보교호항_LightGBM",
+      "normalized_error_correlation": 0.8720636762560439,
+      "opposite_sign_fraction": 0.10453741110480451
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "b": "개별과대경향_Q60_LightGBM",
+      "normalized_error_correlation": 0.8565621280293269,
+      "opposite_sign_fraction": 0.11868969316550365
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "b": "과거발전상태_공유_LightGBM",
+      "normalized_error_correlation": 0.8068571934807515,
+      "opposite_sign_fraction": 0.11613552135154084
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "b": "과거발전상태_개별_LightGBM",
+      "normalized_error_correlation": 0.9187442751944938,
+      "opposite_sign_fraction": 0.09554355447230477
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "b": "청천발전이력_개별_LightGBM",
+      "normalized_error_correlation": 0.8089477646064053,
+      "opposite_sign_fraction": 0.10672431638342626
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "b": "가동이력_Q60_개별_LightGBM",
+      "normalized_error_correlation": 0.8884979665389993,
+      "opposite_sign_fraction": 0.12025057594070315
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.35_LightGBM",
+      "b": "예보발전이력_XGBoost",
+      "normalized_error_correlation": 0.8223813700292836,
+      "opposite_sign_fraction": 0.11132349504190177
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "b": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "normalized_error_correlation": 0.9542140256246306,
+      "opposite_sign_fraction": 0.08680845380788621
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "b": "발전상태이력_직접예측_LightGBM",
+      "normalized_error_correlation": 0.7917429336542451,
+      "opposite_sign_fraction": 0.1334012219959267
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "b": "JMA_GFS예보차이_XGBoost",
+      "normalized_error_correlation": 0.7857949309219209,
+      "opposite_sign_fraction": 0.13497879870455076
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "b": "GFS발전소개별_LightGBM",
+      "normalized_error_correlation": 0.8686281913180508,
+      "opposite_sign_fraction": 0.12288821742178892
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "b": "개별청천응답_LightGBM",
+      "normalized_error_correlation": 0.8394410497499372,
+      "opposite_sign_fraction": 0.12110196654535742
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "b": "개별예보교호항_LightGBM",
+      "normalized_error_correlation": 0.8628347494076978,
+      "opposite_sign_fraction": 0.12371874060966245
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "b": "개별과대경향_Q60_LightGBM",
+      "normalized_error_correlation": 0.8931562707083623,
+      "opposite_sign_fraction": 0.10357333644953425
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "b": "과거발전상태_공유_LightGBM",
+      "normalized_error_correlation": 0.7647231045629366,
+      "opposite_sign_fraction": 0.1337225802143501
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "b": "과거발전상태_개별_LightGBM",
+      "normalized_error_correlation": 0.9102309659810798,
+      "opposite_sign_fraction": 0.11423241294113719
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "b": "청천발전이력_개별_LightGBM",
+      "normalized_error_correlation": 0.814573228224985,
+      "opposite_sign_fraction": 0.11285933691696437
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "b": "가동이력_Q60_개별_LightGBM",
+      "normalized_error_correlation": 0.9239513451762147,
+      "opposite_sign_fraction": 0.09818954292010283
+    },
+    {
+      "a": "발전소개별_직접예측_raw_Q0.65_LightGBM",
+      "b": "예보발전이력_XGBoost",
+      "normalized_error_correlation": 0.78049976308785,
+      "opposite_sign_fraction": 0.12962004607525626
+    },
+    {
+      "a": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "b": "발전상태이력_직접예측_LightGBM",
+      "normalized_error_correlation": 0.8286073091935292,
+      "opposite_sign_fraction": 0.11017161363560482
+    },
+    {
+      "a": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "b": "JMA_GFS예보차이_XGBoost",
+      "normalized_error_correlation": 0.820542544945379,
+      "opposite_sign_fraction": 0.12023805549063471
+    },
+    {
+      "a": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "b": "GFS발전소개별_LightGBM",
+      "normalized_error_correlation": 0.9084400571004968,
+      "opposite_sign_fraction": 0.09649510867750659
+    },
+    {
+      "a": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "b": "개별청천응답_LightGBM",
+      "normalized_error_correlation": 0.8709258433820692,
+      "opposite_sign_fraction": 0.10649477479883811
+    },
+    {
+      "a": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "b": "개별예보교호항_LightGBM",
+      "normalized_error_correlation": 0.9003010921873503,
+      "opposite_sign_fraction": 0.10056425494975126
+    },
+    {
+      "a": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "b": "개별과대경향_Q60_LightGBM",
+      "normalized_error_correlation": 0.9056096967748312,
+      "opposite_sign_fraction": 0.09849838068845782
+    },
+    {
+      "a": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "b": "과거발전상태_공유_LightGBM",
+      "normalized_error_correlation": 0.8015440300947488,
+      "opposite_sign_fraction": 0.11357300257086575
+    },
+    {
+      "a": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "b": "과거발전상태_개별_LightGBM",
+      "normalized_error_correlation": 0.9435713459476173,
+      "opposite_sign_fraction": 0.08883259323561818
+    },
+    {
+      "a": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "b": "청천발전이력_개별_LightGBM",
+      "normalized_error_correlation": 0.8339392364815035,
+      "opposite_sign_fraction": 0.09763446963373511
+    },
+    {
+      "a": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "b": "가동이력_Q60_개별_LightGBM",
+      "normalized_error_correlation": 0.9289784621424523,
+      "opposite_sign_fraction": 0.09653684351106807
+    },
+    {
+      "a": "발전소개별_직접예측_raw_QNone_LightGBM",
+      "b": "예보발전이력_XGBoost",
+      "normalized_error_correlation": 0.8185826379325768,
+      "opposite_sign_fraction": 0.10805148409068145
+    },
+    {
+      "a": "발전상태이력_직접예측_LightGBM",
+      "b": "JMA_GFS예보차이_XGBoost",
+      "normalized_error_correlation": 0.7688601317205059,
+      "opposite_sign_fraction": 0.11365229875463256
+    },
+    {
+      "a": "발전상태이력_직접예측_LightGBM",
+      "b": "GFS발전소개별_LightGBM",
+      "normalized_error_correlation": 0.7468518668089873,
+      "opposite_sign_fraction": 0.12488314246602784
+    },
+    {
+      "a": "발전상태이력_직접예측_LightGBM",
+      "b": "개별청천응답_LightGBM",
+      "normalized_error_correlation": 0.7321630613937377,
+      "opposite_sign_fraction": 0.12666939334245936
+    },
+    {
+      "a": "발전상태이력_직접예측_LightGBM",
+      "b": "개별예보교호항_LightGBM",
+      "normalized_error_correlation": 0.7271220887493056,
+      "opposite_sign_fraction": 0.12961169910854395
+    },
+    {
+      "a": "발전상태이력_직접예측_LightGBM",
+      "b": "개별과대경향_Q60_LightGBM",
+      "normalized_error_correlation": 0.726083272839734,
+      "opposite_sign_fraction": 0.13151063403559146
+    },
+    {
+      "a": "발전상태이력_직접예측_LightGBM",
+      "b": "과거발전상태_공유_LightGBM",
+      "normalized_error_correlation": 0.9551603508504892,
+      "opposite_sign_fraction": 0.070010183299389
+    },
+    {
+      "a": "발전상태이력_직접예측_LightGBM",
+      "b": "과거발전상태_개별_LightGBM",
+      "normalized_error_correlation": 0.8242951055953521,
+      "opposite_sign_fraction": 0.11093536108977997
+    },
+    {
+      "a": "발전상태이력_직접예측_LightGBM",
+      "b": "청천발전이력_개별_LightGBM",
+      "normalized_error_correlation": 0.7292104084522822,
+      "opposite_sign_fraction": 0.11553871323161163
+    },
+    {
+      "a": "발전상태이력_직접예측_LightGBM",
+      "b": "가동이력_Q60_개별_LightGBM",
+      "normalized_error_correlation": 0.8116711596462415,
+      "opposite_sign_fraction": 0.1213941103802878
+    },
+    {
+      "a": "발전상태이력_직접예측_LightGBM",
+      "b": "예보발전이력_XGBoost",
+      "normalized_error_correlation": 0.9504180182489931,
+      "opposite_sign_fraction": 0.07171713799205369
+    },
+    {
+      "a": "JMA_GFS예보차이_XGBoost",
+      "b": "GFS발전소개별_LightGBM",
+      "normalized_error_correlation": 0.8294542114044688,
+      "opposite_sign_fraction": 0.11856448866481921
+    },
+    {
+      "a": "JMA_GFS예보차이_XGBoost",
+      "b": "개별청천응답_LightGBM",
+      "normalized_error_correlation": 0.8481014427165315,
+      "opposite_sign_fraction": 0.11284681646689593
+    },
+    {
+      "a": "JMA_GFS예보차이_XGBoost",
+      "b": "개별예보교호항_LightGBM",
+      "normalized_error_correlation": 0.8103923105960897,
+      "opposite_sign_fraction": 0.12201595940035391
+    },
+    {
+      "a": "JMA_GFS예보차이_XGBoost",
+      "b": "개별과대경향_Q60_LightGBM",
+      "normalized_error_correlation": 0.8047194335452036,
+      "opposite_sign_fraction": 0.12205352075055925
+    },
+    {
+      "a": "JMA_GFS예보차이_XGBoost",
+      "b": "과거발전상태_공유_LightGBM",
+      "normalized_error_correlation": 0.7529211198196779,
+      "opposite_sign_fraction": 0.10801392274047611
+    },
+    {
+      "a": "JMA_GFS예보차이_XGBoost",
+      "b": "과거발전상태_개별_LightGBM",
+      "normalized_error_correlation": 0.8229602613248734,
+      "opposite_sign_fraction": 0.11946596106974726
+    },
+    {
+      "a": "JMA_GFS예보차이_XGBoost",
+      "b": "청천발전이력_개별_LightGBM",
+      "normalized_error_correlation": 0.7800892514919349,
+      "opposite_sign_fraction": 0.10992955160094822
+    },
+    {
+      "a": "JMA_GFS예보차이_XGBoost",
+      "b": "가동이력_Q60_개별_LightGBM",
+      "normalized_error_correlation": 0.8164212204985997,
+      "opposite_sign_fraction": 0.1231887082234316
+    },
+    {
+      "a": "JMA_GFS예보차이_XGBoost",
+      "b": "예보발전이력_XGBoost",
+      "normalized_error_correlation": 0.7518389980122487,
+      "opposite_sign_fraction": 0.10654068311575574
+    },
+    {
+      "a": "GFS발전소개별_LightGBM",
+      "b": "개별청천응답_LightGBM",
+      "normalized_error_correlation": 0.9279544261518857,
+      "opposite_sign_fraction": 0.0909318553637608
+    },
+    {
+      "a": "GFS발전소개별_LightGBM",
+      "b": "개별예보교호항_LightGBM",
+      "normalized_error_correlation": 0.9553231688108713,
+      "opposite_sign_fraction": 0.0784740075456579
+    },
+    {
+      "a": "GFS발전소개별_LightGBM",
+      "b": "개별과대경향_Q60_LightGBM",
+      "normalized_error_correlation": 0.9632415193738236,
+      "opposite_sign_fraction": 0.076057560682448
+    },
+    {
+      "a": "GFS발전소개별_LightGBM",
+      "b": "과거발전상태_공유_LightGBM",
+      "normalized_error_correlation": 0.7164500521936733,
+      "opposite_sign_fraction": 0.12706587426129345
+    },
+    {
+      "a": "GFS발전소개별_LightGBM",
+      "b": "과거발전상태_개별_LightGBM",
+      "normalized_error_correlation": 0.9214819557486884,
+      "opposite_sign_fraction": 0.08361991252378885
+    },
+    {
+      "a": "GFS발전소개별_LightGBM",
+      "b": "청천발전이력_개별_LightGBM",
+      "normalized_error_correlation": 0.8119459850183675,
+      "opposite_sign_fraction": 0.09869870788955294
+    },
+    {
+      "a": "GFS발전소개별_LightGBM",
+      "b": "가동이력_Q60_개별_LightGBM",
+      "normalized_error_correlation": 0.9250203805929665,
+      "opposite_sign_fraction": 0.08848619411705787
+    },
+    {
+      "a": "GFS발전소개별_LightGBM",
+      "b": "예보발전이력_XGBoost",
+      "normalized_error_correlation": 0.7244873006352675,
+      "opposite_sign_fraction": 0.12609345263931088
+    },
+    {
+      "a": "개별청천응답_LightGBM",
+      "b": "개별예보교호항_LightGBM",
+      "normalized_error_correlation": 0.9253443839238658,
+      "opposite_sign_fraction": 0.0900512503756135
+    },
+    {
+      "a": "개별청천응답_LightGBM",
+      "b": "개별과대경향_Q60_LightGBM",
+      "normalized_error_correlation": 0.9193921083720152,
+      "opposite_sign_fraction": 0.09002203599212047
+    },
+    {
+      "a": "개별청천응답_LightGBM",
+      "b": "과거발전상태_공유_LightGBM",
+      "normalized_error_correlation": 0.7048451730765631,
+      "opposite_sign_fraction": 0.12818436780074122
+    },
+    {
+      "a": "개별청천응답_LightGBM",
+      "b": "과거발전상태_개별_LightGBM",
+      "normalized_error_correlation": 0.8802724410813726,
+      "opposite_sign_fraction": 0.10060598978331274
+    },
+    {
+      "a": "개별청천응답_LightGBM",
+      "b": "청천발전이력_개별_LightGBM",
+      "normalized_error_correlation": 0.8388083216688238,
+      "opposite_sign_fraction": 0.07313194884978799
+    },
+    {
+      "a": "개별청천응답_LightGBM",
+      "b": "가동이력_Q60_개별_LightGBM",
+      "normalized_error_correlation": 0.8811039367049679,
+      "opposite_sign_fraction": 0.10131548195385796
+    },
+    {
+      "a": "개별청천응답_LightGBM",
+      "b": "예보발전이력_XGBoost",
+      "normalized_error_correlation": 0.7129603684258655,
+      "opposite_sign_fraction": 0.125759573970819
+    },
+    {
+      "a": "개별예보교호항_LightGBM",
+      "b": "개별과대경향_Q60_LightGBM",
+      "normalized_error_correlation": 0.9591439023262278,
+      "opposite_sign_fraction": 0.08267253180194317
+    },
+    {
+      "a": "개별예보교호항_LightGBM",
+      "b": "과거발전상태_공유_LightGBM",
+      "normalized_error_correlation": 0.702738554989769,
+      "opposite_sign_fraction": 0.13126022503422258
+    },
+    {
+      "a": "개별예보교호항_LightGBM",
+      "b": "과거발전상태_개별_LightGBM",
+      "normalized_error_correlation": 0.926656972994448,
+      "opposite_sign_fraction": 0.08291459383659978
+    },
+    {
+      "a": "개별예보교호항_LightGBM",
+      "b": "청천발전이력_개별_LightGBM",
+      "normalized_error_correlation": 0.8191320477414334,
+      "opposite_sign_fraction": 0.09363627257854495
+    },
+    {
+      "a": "개별예보교호항_LightGBM",
+      "b": "가동이력_Q60_개별_LightGBM",
+      "normalized_error_correlation": 0.8976520249902297,
+      "opposite_sign_fraction": 0.10277202764515375
+    },
+    {
+      "a": "개별예보교호항_LightGBM",
+      "b": "예보발전이력_XGBoost",
+      "normalized_error_correlation": 0.7129848605234635,
+      "opposite_sign_fraction": 0.12917765683950452
+    },
+    {
+      "a": "개별과대경향_Q60_LightGBM",
+      "b": "과거발전상태_공유_LightGBM",
+      "normalized_error_correlation": 0.698816564854894,
+      "opposite_sign_fraction": 0.13175686955360422
+    },
+    {
+      "a": "개별과대경향_Q60_LightGBM",
+      "b": "과거발전상태_개별_LightGBM",
+      "normalized_error_correlation": 0.9144928842365032,
+      "opposite_sign_fraction": 0.09358619077827117
+    },
+    {
+      "a": "개별과대경향_Q60_LightGBM",
+      "b": "청천발전이력_개별_LightGBM",
+      "normalized_error_correlation": 0.802394671806749,
+      "opposite_sign_fraction": 0.09778054155120029
+    },
+    {
+      "a": "개별과대경향_Q60_LightGBM",
+      "b": "가동이력_Q60_개별_LightGBM",
+      "normalized_error_correlation": 0.9302679650249667,
+      "opposite_sign_fraction": 0.07645821508463824
+    },
+    {
+      "a": "개별과대경향_Q60_LightGBM",
+      "b": "예보발전이력_XGBoost",
+      "normalized_error_correlation": 0.7087125411636193,
+      "opposite_sign_fraction": 0.1301667723949117
+    },
+    {
+      "a": "과거발전상태_공유_LightGBM",
+      "b": "과거발전상태_개별_LightGBM",
+      "normalized_error_correlation": 0.8033199668833195,
+      "opposite_sign_fraction": 0.11181596607792728
+    },
+    {
+      "a": "과거발전상태_공유_LightGBM",
+      "b": "청천발전이력_개별_LightGBM",
+      "normalized_error_correlation": 0.7057240666383878,
+      "opposite_sign_fraction": 0.11480835364428567
+    },
+    {
+      "a": "과거발전상태_공유_LightGBM",
+      "b": "가동이력_Q60_개별_LightGBM",
+      "normalized_error_correlation": 0.7824941519989008,
+      "opposite_sign_fraction": 0.12182397916597108
+    },
+    {
+      "a": "과거발전상태_공유_LightGBM",
+      "b": "예보발전이력_XGBoost",
+      "normalized_error_correlation": 0.9564302257354818,
+      "opposite_sign_fraction": 0.06817385062268372
+    },
+    {
+      "a": "과거발전상태_개별_LightGBM",
+      "b": "청천발전이력_개별_LightGBM",
+      "normalized_error_correlation": 0.8517490520930999,
+      "opposite_sign_fraction": 0.08743864979466462
+    },
+    {
+      "a": "과거발전상태_개별_LightGBM",
+      "b": "가동이력_Q60_개별_LightGBM",
+      "normalized_error_correlation": 0.9329733723401903,
+      "opposite_sign_fraction": 0.09255116690594638
+    },
+    {
+      "a": "과거발전상태_개별_LightGBM",
+      "b": "예보발전이력_XGBoost",
+      "normalized_error_correlation": 0.8103240914673163,
+      "opposite_sign_fraction": 0.11131097459183333
+    },
+    {
+      "a": "청천발전이력_개별_LightGBM",
+      "b": "가동이력_Q60_개별_LightGBM",
+      "normalized_error_correlation": 0.8196629100793947,
+      "opposite_sign_fraction": 0.0997921605288638
+    },
+    {
+      "a": "청천발전이력_개별_LightGBM",
+      "b": "예보발전이력_XGBoost",
+      "normalized_error_correlation": 0.7169983607157434,
+      "opposite_sign_fraction": 0.11246702948148643
+    },
+    {
+      "a": "가동이력_Q60_개별_LightGBM",
+      "b": "예보발전이력_XGBoost",
+      "normalized_error_correlation": 0.7945363691044824,
+      "opposite_sign_fraction": 0.12091833327768689
+    }
+  ],
+  "evaluation_truth_used_only_for_descriptive_audit": true
+}

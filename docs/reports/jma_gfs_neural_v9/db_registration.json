@@ -1,0 +1,30 @@
+{
+  "models": [
+    {
+      "version": "Ver9_1",
+      "model_version_id": 16,
+      "sha256": "9ed2662a9836713659e49724d2b573fd4668406cb8f18b352488bef3a8f2bfbf",
+      "bytes": 1535221,
+      "status": "candidate",
+      "active": false,
+      "inserted": true
+    },
+    {
+      "version": "Ver9_2",
+      "model_version_id": 17,
+      "sha256": "f0374dcaf4b043091778310c098d4d742083a50a38f90991ef39c637b7f00b8f",
+      "bytes": 336203323,
+      "status": "candidate",
+      "active": false,
+      "inserted": true
+    }
+  ],
+  "actual_model_bytes_stored": true,
+  "committed_round_trip_sha256_verified": true,
+  "existing_analysis_variants_unchanged": true,
+  "new_analysis_variant_ids": [
+    "Ver9_1",
+    "Ver9_2"
+  ],
+  "website_activation_changed": false
+}

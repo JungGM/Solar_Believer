@@ -3,11 +3,11 @@
   "end_exclusive": "2026-11-01T00:00:00+09:00",
   "created_at": "2026-11-29 15:37:13.315212+00:00",
   "transaction_snapshot": "185822:185822:",
-  "rows": 2276410,
+  "rows": 2278642,
   "plants": 88,
   "excluded_invalid_labels": 0,
   "excluded_no_primary_weather": 0,
-  "sha256": "3b8f1ca18024aa1bd4ac943dbf5600012b1da184e62f587edb3e8c845b60f69a",
+  "sha256": "6cdfc6a8eb022a6ff9eddccda7402d660a5ded9e63252ac331caa66d447584d5",
   "mapping": [
     {
       "scope_id": "KOEN_987B",
@@ -8985,10 +8985,10 @@
   ],
   "generation_and_jma_inputs_identical_to_baseline": true,
   "context_contract": "GFS past 1h/3h forecasts only; fixed-lead references precede current reference",
-  "db_snapshot_at": "2026-12-03 15:27:05.508563+00:00",
-  "db_transaction_snapshot": "231659:231659:",
+  "db_snapshot_at": "2026-12-05 10:13:43.626107+00:00",
+  "db_transaction_snapshot": "248584:248584:",
   "invalid_generation_rows": 0,
-  "generation_source_sha256": "b79fd72c70eed4d4a720c8aed4d17bb507899f10558179303ed8bd6a88b94b8d",
+  "generation_source_sha256": "e4a5a53317c2826cc1622b1b83df4dd33180241011f51698a4857c4ff08a74d1",
   "base_jma_gfs_snapshot_sha256": "9c5396a31804ee8c570cf3d5036ac1bd4dac015b0a2edceaba5445a7062ad721",
   "source_quality_exclusions": [
     "KOEN_84S1",

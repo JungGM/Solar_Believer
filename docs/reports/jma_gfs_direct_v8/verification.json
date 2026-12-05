@@ -1,0 +1,10 @@
+{
+  "final_artifact_inference_verified": true,
+  "reloaded_models_verified": true,
+  "batch_invariance_verified": true,
+  "finite_nonnegative_predictions": true,
+  "unit_sum_nonnegative_weights": true,
+  "paired_cv_targets_identical": true,
+  "paired_november_targets_identical": true,
+  "actual_source_availability_historically_verified": false
+}

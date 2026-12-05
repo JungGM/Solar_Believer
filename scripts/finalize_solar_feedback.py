@@ -1,0 +1,238 @@
+"""Compare fresh DL-only/tree-only/mixed final models on identical old targets."""
+import argparse
+from datetime import datetime,timezone
+import gc
+import hashlib
+import time
+
+import joblib
+import numpy as np
+import pandas as pd
+import pyarrow.parquet as pq
+from threadpoolctl import threadpool_limits
+
+from scripts.solar_context_ensemble import ContextErrorTables,error_profiles
+from scripts.solar_dataset import save_json
+from scripts.solar_feedback_model import FeedbackFinalModel
+from scripts.solar_final_data import ROOT,REPORT,BASE,load,read,build_bank
+from scripts.solar_patch_transformer import PatchSolarExpert
+from scripts.solar_validation import macro_wape
+
+
+def greedy_members(P,y,plants,rows,names):
+    """Forward selection with replacement on past OOF WAPE, not rank weights."""
+    actual=np.asarray(y)[rows]
+    p=np.asarray(plants)[rows]
+    totals=pd.Series(actual).groupby(p).sum().to_dict()
+    defined=[v for v in totals if totals[v]>0]
+    weights=np.array([100/(len(defined)*totals[v]) if totals[v]>0 else 0. for v in p])
+    values=P[rows]
+    def cost(prediction):
+        return float(np.sum(np.abs(prediction-actual)*weights))
+    counts=np.zeros(P.shape[1],dtype=int)
+    running=np.zeros(len(rows))
+    best=float("inf")
+    best_counts=counts.copy()
+    history=[]
+    for step in range(40):
+        trials=[cost((running+values[:,j])/(step+1)) for j in range(P.shape[1])]
+        chosen=int(np.argmin(trials))
+        counts[chosen]+=1
+        running+=values[:,chosen]
+        history.append(dict(step=step+1,added=names[chosen],wape_pct=trials[chosen]))
+        if trials[chosen]<best-1e-8:
+            best=trials[chosen]
+            best_counts=counts.copy()
+    selected=np.flatnonzero(best_counts>0)
+    return selected,dict(selected=[names[j] for j in selected],excluded=[n for j,n in enumerate(names) if j not in selected],
+        weights={names[j]:float(best_counts[j]/best_counts.sum()) for j in selected},
+        past_oof_wape_pct=best,steps=history,used_for_final_weight_initialization=False)
+
+
+def run():
+    f,X,scoring,benchmark=load()
+    bundles=[]
+    for folder,kind in (("patch","patch"),("trees","tree")):
+        result=np.load(ROOT/folder/"selected_oof.npz")
+        selected=read(ROOT/folder/"experts_complete.json")["selected"]
+        bundles.append(dict(indices=result["indices"],P=result["predictions"],kind=kind,
+            specs=[v["spec"] for v in selected],paths=[ROOT/folder/f"full_expert{i}.joblib" for i in range(len(selected))]))
+    if not np.array_equal(bundles[0]["indices"],bundles[1]["indices"]):
+        raise ValueError("Neural/tree OOF keys differ")
+    indices=bundles[0]["indices"]
+    frame=f.iloc[indices].reset_index(drop=True)
+    design=X.iloc[indices].reset_index(drop=True)
+    headline=scoring[indices]
+    y,plants,times=frame.generation_raw.to_numpy(),frame.scope_id.to_numpy(),frame.target_start
+    from scripts.solar_evaluation_cohort import evaluation_cohort
+    qualified,_=evaluation_cohort(f)
+    qualified=qualified[indices]
+    all_P=np.column_stack([v["P"] for v in bundles])
+    specs=[s for v in bundles for s in v["specs"]]
+    names=[s["name"] for s in specs]
+    paths=[p for v in bundles for p in v["paths"]]
+    pools={"Ver10_1":np.arange(bundles[0]["P"].shape[1]),
+        "Ver10_2":np.arange(bundles[0]["P"].shape[1],all_P.shape[1]),
+        "Ver10_3":np.arange(all_P.shape[1])}
+    past_selection=np.flatnonzero((times>=pd.Timestamp("2025-01-01",tz="Asia/Seoul"))&
+        (times<pd.Timestamp("2026-01-01",tz="Asia/Seoul"))&qualified)
+    meta_selection=np.flatnonzero((times>=pd.Timestamp("2025-04-01",tz="Asia/Seoul"))&
+        (times<pd.Timestamp("2026-01-01",tz="Asia/Seoul"))&qualified)
+    current=np.flatnonzero(times>=pd.Timestamp("2026-01-01",tz="Asia/Seoul"))
+    keep=headline[current]
+    cv=frame.iloc[current][["scope_id","target_start","generation_raw"]].reset_index(drop=True)
+    cv["evaluation_eligible"]=keep
+    # Additional fresh rows stay in auxiliary OOF; headline keys remain exact.
+    original=benchmark[["scope_id","target_start","generation_raw","evaluation_eligible"]]
+    keys=["scope_id","target_start"]
+    paired=original.merge(cv.rename(columns={"evaluation_eligible":"fresh_eligible","generation_raw":"fresh_y"}),
+        on=keys,validate="one_to_one",how="left")
+    np.testing.assert_allclose(paired.generation_raw,paired.fresh_y)
+    np.testing.assert_array_equal(paired.evaluation_eligible,paired.fresh_eligible)
+    output=original.copy()
+    choices,metrics,architectures={}, {}, []
+    bank=build_bank()
+    plan=read(BASE/"plan.json")
+    feature_names=pq.read_schema(ROOT/"features.parquet").names
+    def history(start):
+        cutoff=start-pd.Timedelta(hours=96)
+        return np.flatnonzero((times<cutoff)&(times>=cutoff-pd.Timedelta(days=365)))
+    settings=[("global",0.),("plant",500.),("plant",2000.),("plant_cloud",500.),("plant_cloud",2000.)]
+    for version,pool in pools.items():
+        local,selection=greedy_members(all_P[:,pool],y,plants,past_selection,[names[j] for j in pool])
+        columns=pool[local]
+        P=all_P[:,columns]
+        predictions={config:np.zeros(len(frame)) for config in settings}
+        for start in pd.date_range("2025-04-01","2025-10-01",freq="QS",tz="Asia/Seoul"):
+            rows=np.flatnonzero((times>=start)&(times<start+pd.DateOffset(months=3)))
+            table=ContextErrorTables().fit(P,y,plants,design,history(start))
+            for config in settings:
+                predictions[config][rows]=table.predict(P[rows],plants[rows],design.iloc[rows],*config)
+        trials=[dict(mode=mode,shrink=shrink,wape_pct=macro_wape(plants[meta_selection],y[meta_selection],
+            predictions[(mode,shrink)][meta_selection])["macro_plant_wape_pct"]) for mode,shrink in settings]
+        best=min(trials,key=lambda v:v["wape_pct"])
+        choices[version]=dict(greedy=selection,columns=columns.tolist(),best=best,candidates=trials,
+            names=[names[j] for j in columns],selection_uses_only_2025=True)
+        save_json(REPORT/"ensemble_selection.json",choices)
+        prediction=np.zeros(len(frame))
+        for start in pd.date_range("2026-01-01","2026-10-01",freq="QS",tz="Asia/Seoul"):
+            rows=np.flatnonzero((times>=start)&(times<start+pd.DateOffset(months=3)))
+            table=ContextErrorTables().fit(P,y,plants,design,history(start))
+            prediction[rows]=table.predict(P[rows],plants[rows],design.iloc[rows],best["mode"],best["shrink"])
+        metrics[version]=macro_wape(plants[current][keep],y[current][keep],prediction[current][keep],times.iloc[current[keep]])
+        pairs=frame.iloc[current][keys].copy()
+        pairs[version]=prediction[current]
+        output=output.merge(pairs,on=keys,validate="one_to_one",how="left")
+        final=ContextErrorTables().fit(P,y,plants,design,history(pd.Timestamp("2026-11-01",tz="Asia/Seoul")),full=True)
+        experts=[joblib.load(paths[j]) for j in columns]
+        if any(e.fitted_rows!=len(f) for e in experts):
+            raise ValueError("Selected final expert omitted fresh normal rows")
+        model=FeedbackFinalModel(version,experts,[names[j] for j in columns],feature_names,
+            plan["source_quality_exclusions"],final,best["mode"],best["shrink"],
+            bank=bank if any(isinstance(e,PatchSolarExpert) for e in experts) else None)
+        model.training_rows=len(f)
+        path=ROOT/f"{version}.joblib"
+        joblib.dump(model,path,compress=3)
+        descriptions=[]
+        for expert in experts:
+            spec=dict(expert.spec,family="patch_transformer" if isinstance(expert,PatchSolarExpert) else "lightgbm",topic="weather_history")
+            params=dict(expert.spec) if isinstance(expert,PatchSolarExpert) else expert.model.get_params()
+            descriptions.append(dict(name=expert.spec["name"],spec=spec,params=params,input_features=expert.columns,
+                training_rows=expert.training_rows,fitted_rows=expert.fitted_rows,training_start=expert.training_start,
+                training_end=expert.training_end,per_plant_model_count=1,
+                neural_parameter_shapes={k:list(v.shape) for k,v in expert.weights_numpy.items()}
+                    if isinstance(expert,PatchSolarExpert) else None,
+                sequence_features=read(REPORT/"weather_context_manifest.json") if isinstance(expert,PatchSolarExpert) else None))
+        architectures.append(dict(version=version,sha256=hashlib.file_digest(path.open("rb"),"sha256").hexdigest(),
+            experts=descriptions,meta_weight_method="conditional_error_lad",mode=model.mode,shrink=model.shrink,
+            output_equation="max(0, sum(nonnegative conditional weights * expert predictions)); solar night = 0",
+            stack_input_features=["plant","forecast_cloud"],weight_tables=dict(
+                global_weights=dict(zip(model.names,map(float,final.global_weights))),
+                conditional_tables={key:dict(rows=n,weights=dict(zip(model.names,map(float,w))))
+                    for key,(w,n) in final.tables.get(model.mode,{}).items()},audit=final.audit)))
+        print(dict(stage="final_model",version=version,cv_wape_pct=metrics[version]["macro_plant_wape_pct"],
+            selected_experts=len(experts)),flush=True)
+        del experts,model
+        gc.collect()
+    output.to_parquet(ROOT/"cv_final_predictions.parquet",index=False)
+    save_json(REPORT/"fitted_architecture.json",architectures)
+    save_json(REPORT/"error_condition_profiles.json",error_profiles(frame.iloc[current].reset_index(drop=True),
+        design.iloc[current].reset_index(drop=True),all_P[current],names,keep))
+    evaluation=dict(final_models=metrics,selected_from_2025_cv=min(choices,key=lambda k:choices[k]["best"]["wape_pct"]),
+        final_training_rows=len(f),retained_plants=f.scope_id.nunique(),excluded_plants=26,
+        final_training_range=["2022-01-01","2026-10-31"],scored_rows=int(scoring.sum()),
+        primary_metric="arithmetic mean per-plant WAPE percent",paired_cv_targets_identical=True,
+        fresh_blind_test=False,selection_uses_only_2025=True,meta_selection_period="2025-04-01 through 2025-12-31",
+        meta_refresh="quarterly, past OOF only, 365 days, 96h embargo",target_less_than_pct=10.)
+    save_json(REPORT/"evaluation.json",evaluation)
+    save_json(ROOT/"assembled.json",dict(versions=list(pools),artifact_sha256={v["version"]:v["sha256"] for v in architectures}))
+
+
+def verify():
+    from scripts.solar_history_models import predict_with_frozen_training_history
+    versions=read(ROOT/"assembled.json")["versions"]
+    frame=pd.read_parquet(BASE/"forward_validation/forecasts.parquet")
+    actual=pd.read_parquet(BASE/"forward_validation/actual.parquet")
+    warmup=pd.read_parquet(BASE/"forward_validation/history_warmup.parquet")
+    history=pd.concat([warmup,actual],ignore_index=True)
+    old=pd.read_parquet("artifacts/jma_gfs_wape_v6/forward_validation/matched_predictions.parquet")
+    keys=["scope_id","target_start"]
+    november=old[keys+["generation_raw","evaluation_eligible"]].copy()
+    profiles={}
+    (ROOT/"forward_validation").mkdir(exist_ok=True)
+    for filename in ("history_warmup.parquet","history_warmup.json"):
+        import shutil
+        shutil.copy2(BASE/"forward_validation"/filename,ROOT/"forward_validation"/filename)
+    for version in versions:
+        model=joblib.load(ROOT/f"{version}.joblib")
+        output,weights=predict_with_frozen_training_history(model,frame,ROOT,extra_history=history)
+        if not np.isfinite(output.prediction_raw).all() or (output.prediction_raw<0).any():
+            raise ValueError("Invalid artifact predictions")
+        np.testing.assert_allclose(weights.sum(axis=1),1.,atol=1e-6)
+        if (weights.to_numpy()<0).any():
+            raise ValueError("Negative mixture weights")
+        columns=output[keys+["prediction_raw"]].rename(columns={"prediction_raw":version})
+        november=november.merge(columns,on=keys,how="left",validate="one_to_one")
+        sample=frame.loc[frame.target_start<pd.Timestamp("2026-11-04",tz="Asia/Seoul")].reset_index(drop=True)
+        baseline,base_weights=predict_with_frozen_training_history(model,sample,ROOT,extra_history=history)
+        chosen=np.arange(0,len(sample),7)
+        small,small_weights=predict_with_frozen_training_history(model,sample.iloc[chosen].reset_index(drop=True),ROOT,extra_history=history)
+        np.testing.assert_allclose(baseline.prediction_raw.to_numpy()[chosen],small.prediction_raw,rtol=2e-5,atol=1e-4)
+        np.testing.assert_allclose(base_weights.to_numpy()[chosen],small_weights.to_numpy(),atol=1e-6)
+        day=sample.target_start.dt.tz_convert("Asia/Seoul").dt.hour.between(7,17)
+        profiles[version]=dict(forecast_date="2026-11-03",plants=sample.scope_id.nunique(),rows=len(sample),
+            daylight_mean_weights=base_weights.loc[day].mean().to_dict(),conditional_not_permanent_percentages=True)
+        del model
+        gc.collect()
+    if november[versions].isna().any().any():
+        raise ValueError("Missing predictions on old November benchmark")
+    november.to_parquet(ROOT/"forward_validation/matched_predictions.parquet",index=False)
+    use=november.evaluation_eligible
+    evaluation=read(REPORT/"evaluation.json")
+    evaluation["forward_evaluation"]=dict(models={version:macro_wape(november.scope_id[use],november.generation_raw[use],
+        november[version][use],november.target_start[use]) for version in versions},scored_rows=int(use.sum()),
+        paired_november_targets_identical=True,fresh_blind_test=False,used_to_select_model=False)
+    save_json(REPORT/"evaluation.json",evaluation)
+    save_json(REPORT/"final_artifact_weight_profiles.json",profiles)
+    save_json(REPORT/"verification.json",dict(final_artifact_inference_verified=True,
+        reloaded_models_verified=True,batch_invariance_verified=True,unit_sum_nonnegative_weights=True,
+        finite_nonnegative_predictions=True,paired_cv_targets_identical=True,paired_november_targets_identical=True,
+        source_availability_historically_verified=False))
+    save_json(ROOT/"experiment_complete.json",dict(**read(ROOT/"assembled.json"),verified=True,
+        completed_at=datetime.now(timezone.utc).isoformat()))
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--wait",action="store_true")
+    args=parser.parse_args()
+    if args.wait:
+        while not all((ROOT/folder/"experts_complete.json").exists() for folder in ("patch","trees")):
+            time.sleep(15)
+    with threadpool_limits(limits=3):
+        run()
+        verify()
+
+
+if __name__=="__main__":
+    main()

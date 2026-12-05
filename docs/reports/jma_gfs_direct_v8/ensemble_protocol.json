@@ -1,0 +1,80 @@
+{
+  "model_families": [
+    "new_direct_only",
+    "new_plus_old"
+  ],
+  "meta_settings": [
+    [
+      "global",
+      0.0
+    ],
+    [
+      "plant",
+      100.0
+    ],
+    [
+      "plant",
+      500.0
+    ],
+    [
+      "plant",
+      2000.0
+    ],
+    [
+      "plant_cloud",
+      100.0
+    ],
+    [
+      "plant_cloud",
+      500.0
+    ],
+    [
+      "plant_cloud",
+      2000.0
+    ],
+    [
+      "plant_cloud_sun",
+      100.0
+    ],
+    [
+      "plant_cloud_sun",
+      500.0
+    ],
+    [
+      "plant_cloud_sun",
+      2000.0
+    ],
+    [
+      "plant_cloud_spread",
+      100.0
+    ],
+    [
+      "plant_cloud_spread",
+      500.0
+    ],
+    [
+      "plant_cloud_spread",
+      2000.0
+    ],
+    [
+      "plant_cloud_history",
+      100.0
+    ],
+    [
+      "plant_cloud_history",
+      500.0
+    ],
+    [
+      "plant_cloud_history",
+      2000.0
+    ]
+  ],
+  "window_days": 365,
+  "selection_year": 2025,
+  "cv_year": 2026,
+  "label_embargo_hours": 96,
+  "quarterly_meta_refresh": true,
+  "final_weight_origin": "2026-11-01",
+  "final_weights_frozen": true,
+  "primary_metric": "same equal-plant WAPE, same 2026 evaluation rows as Ver6"
+}
