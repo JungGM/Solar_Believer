@@ -37,7 +37,7 @@ def main():
     np.testing.assert_allclose(gpu,expected,rtol=2e-4,atol=5e-5)
     if not losses[-1]<losses[0]:
         raise ValueError("GPU optimizer did not learn")
-    result=dict(device_name=torch_directml.device_name(index),tensor_device=str(next(net.parameters()).device),
+    result=dict(device_name=torch_directml.device_name(index).rstrip("\x00"),tensor_device=str(next(net.parameters()).device),
         first_loss=losses[0],last_loss=losses[-1],steps=len(losses),
         cpu_gpu_max_absolute_difference=float(np.max(np.abs(gpu-expected))),
         synthetic_device_check_only=True,not_solar_forecast_accuracy=True)

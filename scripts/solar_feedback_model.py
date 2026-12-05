@@ -7,6 +7,14 @@ from scripts.solar_final_data import enrich
 from scripts.solar_patch_transformer import CONTEXT_COLUMNS,ForecastBank,PatchSolarExpert
 
 
+def apply_history_ceiling(values,X,ratio):
+    if ratio is None:
+        return values
+    history=X.history_raw_p99.to_numpy()
+    known=np.isfinite(history)&(history>0)
+    return np.where(known,np.minimum(values,history*ratio),values)
+
+
 def bank_for_frame(bank,frame):
     hours=pd.to_datetime(frame.target_end,utc=True).astype("int64").to_numpy()//3600000000000
     if hours.min()-23>=bank.first_hour and hours.max()<=bank.last_hour and set(frame.location_id)<=set(bank.locations):
@@ -71,8 +79,11 @@ class FeedbackFinalModel(PhysicalEnsembleModel):
         P=np.column_stack([expert.predict(X,plants,bank=bank) if isinstance(expert,PatchSolarExpert)
             else expert.predict(X,plants) for expert in self.experts])
         weights=self.tables.weights(plants,X,self.mode,self.shrink)
-        values=np.maximum((P*weights).sum(axis=1),0.)
+        before_ceiling=np.maximum((P*weights).sum(axis=1),0.)
+        values=apply_history_ceiling(before_ceiling,X,getattr(self,"ceiling_ratio",None))
         values[X.solar_elevation.to_numpy() < -6]=0.
         out=frame[["scope_id","target_start"]].reset_index(drop=True)
         out["prediction_raw"],out["model_version"],out["additive_correction_raw"]=values,self.version,0.
+        out["pre_ceiling_prediction_raw"]=before_ceiling
+        out["history_ceiling_applied"]=values<before_ceiling
         return out,pd.DataFrame(weights,columns=self.names)

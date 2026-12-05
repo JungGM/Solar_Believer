@@ -2,6 +2,7 @@ import numpy as np
 
 from scripts.finalize_solar_feedback import greedy_members
 from scripts.solar_compact_expert import CompactPhysicalExpert
+from scripts.solar_feedback_model import apply_history_ceiling
 from scripts.tests.test_solar_spatial_residual import sample
 
 
@@ -34,3 +35,11 @@ def test_reduced_tree_preserves_past_scale_change_and_real_missing_values():
     prediction=expert.predict(X,frame.scope_id)
     keep=np.arange(0,len(X),13)
     np.testing.assert_allclose(prediction[keep],expert.predict(X.iloc[keep],frame.scope_id.iloc[keep]),rtol=1e-6)
+
+
+def test_output_ceiling_uses_past_scale_only_and_preserves_unknown_scale():
+    import pandas as pd
+    X=pd.DataFrame(dict(history_raw_p99=[10.,np.nan,0.,20.]))
+    values=np.array([100.,50.,20.,5.])
+    np.testing.assert_allclose(apply_history_ceiling(values,X,1.2),[12.,50.,20.,5.])
+    np.testing.assert_array_equal(apply_history_ceiling(values,X,None),values)

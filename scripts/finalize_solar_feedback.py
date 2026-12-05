@@ -13,7 +13,7 @@ from threadpoolctl import threadpool_limits
 
 from scripts.solar_context_ensemble import ContextErrorTables,error_profiles
 from scripts.solar_dataset import save_json
-from scripts.solar_feedback_model import FeedbackFinalModel
+from scripts.solar_feedback_model import FeedbackFinalModel,apply_history_ceiling
 from scripts.solar_final_data import ROOT,REPORT,BASE,load,read,build_bank
 from scripts.solar_patch_transformer import PatchSolarExpert
 from scripts.solar_validation import macro_wape
@@ -52,12 +52,12 @@ def greedy_members(P,y,plants,rows,names):
 def run():
     f,X,scoring,benchmark=load()
     bundles=[]
-    for folder,kind in (("patch","patch"),("trees","tree")):
+    for folder,kind in (("patch","patch"),("trees","tree"),("strong_control","tree")):
         result=np.load(ROOT/folder/"selected_oof.npz")
         selected=read(ROOT/folder/"experts_complete.json")["selected"]
         bundles.append(dict(indices=result["indices"],P=result["predictions"],kind=kind,
             specs=[v["spec"] for v in selected],paths=[ROOT/folder/f"full_expert{i}.joblib" for i in range(len(selected))]))
-    if not np.array_equal(bundles[0]["indices"],bundles[1]["indices"]):
+    if not all(np.array_equal(bundles[0]["indices"],v["indices"]) for v in bundles[1:]):
         raise ValueError("Neural/tree OOF keys differ")
     indices=bundles[0]["indices"]
     frame=f.iloc[indices].reset_index(drop=True)
@@ -108,8 +108,9 @@ def run():
             table=ContextErrorTables().fit(P,y,plants,design,history(start))
             for config in settings:
                 predictions[config][rows]=table.predict(P[rows],plants[rows],design.iloc[rows],*config)
-        trials=[dict(mode=mode,shrink=shrink,wape_pct=macro_wape(plants[meta_selection],y[meta_selection],
-            predictions[(mode,shrink)][meta_selection])["macro_plant_wape_pct"]) for mode,shrink in settings]
+        trials=[dict(mode=mode,shrink=shrink,ceiling_ratio=ceiling,wape_pct=macro_wape(plants[meta_selection],y[meta_selection],
+            apply_history_ceiling(predictions[(mode,shrink)][meta_selection],design.iloc[meta_selection],ceiling))
+                ["macro_plant_wape_pct"]) for mode,shrink in settings for ceiling in (None,1.2,1.5)]
         best=min(trials,key=lambda v:v["wape_pct"])
         choices[version]=dict(greedy=selection,columns=columns.tolist(),best=best,candidates=trials,
             names=[names[j] for j in columns],selection_uses_only_2025=True)
@@ -119,6 +120,7 @@ def run():
             rows=np.flatnonzero((times>=start)&(times<start+pd.DateOffset(months=3)))
             table=ContextErrorTables().fit(P,y,plants,design,history(start))
             prediction[rows]=table.predict(P[rows],plants[rows],design.iloc[rows],best["mode"],best["shrink"])
+            prediction[rows]=apply_history_ceiling(prediction[rows],design.iloc[rows],best["ceiling_ratio"])
         metrics[version]=macro_wape(plants[current][keep],y[current][keep],prediction[current][keep],times.iloc[current[keep]])
         pairs=frame.iloc[current][keys].copy()
         pairs[version]=prediction[current]
@@ -131,6 +133,7 @@ def run():
             plan["source_quality_exclusions"],final,best["mode"],best["shrink"],
             bank=bank if any(isinstance(e,PatchSolarExpert) for e in experts) else None)
         model.training_rows=len(f)
+        model.ceiling_ratio=best["ceiling_ratio"]
         path=ROOT/f"{version}.joblib"
         joblib.dump(model,path,compress=3)
         descriptions=[]
@@ -140,12 +143,18 @@ def run():
             descriptions.append(dict(name=expert.spec["name"],spec=spec,params=params,input_features=expert.columns,
                 training_rows=expert.training_rows,fitted_rows=expert.fitted_rows,training_start=expert.training_start,
                 training_end=expert.training_end,per_plant_model_count=1,
+                preprocessing=dict(own_training_positive_p99=expert.scales,
+                    static_mean=expert.mean.tolist(),static_std=expert.std.tolist(),static_missing_indicators=True,
+                    weather_context_hours=24,power_context_lags=[119,96],
+                    weather_scaling=[40.,100.,15.,40.,100.,15.,40.,100.,1000.,40.,100.,1000.])
+                        if isinstance(expert,PatchSolarExpert) else dict(own_training_positive_p99=expert.scales,native_numeric_missing=True),
                 neural_parameter_shapes={k:list(v.shape) for k,v in expert.weights_numpy.items()}
                     if isinstance(expert,PatchSolarExpert) else None,
                 sequence_features=read(REPORT/"weather_context_manifest.json") if isinstance(expert,PatchSolarExpert) else None))
         architectures.append(dict(version=version,sha256=hashlib.file_digest(path.open("rb"),"sha256").hexdigest(),
             experts=descriptions,meta_weight_method="conditional_error_lad",mode=model.mode,shrink=model.shrink,
-            output_equation="max(0, sum(nonnegative conditional weights * expert predictions)); solar night = 0",
+            output_equation="max(0, weighted expert sum); optional past-30-day p99 ceiling; solar night = 0",
+            output_ceiling_ratio=model.ceiling_ratio,ceiling_capacity_certified=False,
             stack_input_features=["plant","forecast_cloud"],weight_tables=dict(
                 global_weights=dict(zip(model.names,map(float,final.global_weights))),
                 conditional_tables={key:dict(rows=n,weights=dict(zip(model.names,map(float,w))))
@@ -227,7 +236,7 @@ def main():
     parser.add_argument("--wait",action="store_true")
     args=parser.parse_args()
     if args.wait:
-        while not all((ROOT/folder/"experts_complete.json").exists() for folder in ("patch","trees")):
+        while not all((ROOT/folder/"experts_complete.json").exists() for folder in ("patch","trees","strong_control")):
             time.sleep(15)
     with threadpool_limits(limits=3):
         run()

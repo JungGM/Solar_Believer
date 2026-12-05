@@ -10,7 +10,19 @@
         "features": "compact",
         "name": "물리기본특성_새학습_LightGBM_0"
       },
-      "selection_wape_pct": 31.54878059593808
+      "selection_wape_pct": 29.568285263472116
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 127,
+        "features": "compact",
+        "name": "물리기본특성_새학습_LightGBM_1"
+      },
+      "selection_wape_pct": 28.261954703223395
     }
   ],
   "total": 8

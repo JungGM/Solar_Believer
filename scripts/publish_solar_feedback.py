@@ -44,6 +44,7 @@ def reports():
         "후보 선택은 2025년 사계절 OOF, 결합 설정 선택은 2025년 4~12월 OOF로 했다. 결합 선택 구간에도 12월 겨울을 포함한다.",
         "2026년은 기존과 같은 239,680개 평가 행과 실제값·발전소 자격을 유지한다. 추가 실측은 분기 시작 96시간 이전 학습과 보조 OOF에만 반영했다.",
         "비중은 과거 365일 OOF를 이용해 분기마다 학습한 비음수·합 1 조건별 LAD 표다. 최종 파일은 11월 기준 동결 표이며 이후에는 재학습이 필요하다.",
+        "최근 과거 30일 발전량 99% 분위수의 1.2배·1.5배 출력 제한과 제한 없음을 2025년 OOF로 비교했다. 실제 선택값은 fitted_architecture.json의 output_ceiling_ratio이며 인증 설비용량이 아니다.",
         "위 점수는 이미 개발에 사용한 기간의 재평가이다. 재학습 후 과거 재현을 미리 발행한 운영 예측이라고 표시하지 않는다.",
         "10% 목표 달성 여부는 실제 WAPE로 판정한다. 다른 정규화 지표·학습 손실·논문 수치로 대신하지 않는다.",
         "모델 구조·실제 특성·정규화/가중치·조건별 오차·발전소별 MAE/RMSE·검증 SHA를 함께 보관한다."]
@@ -58,6 +59,7 @@ def reports():
         "6. RESULTS.md의 실제 수치와 발전소별 MAE/RMSE를 사용한다. 1%·6%·10% 성능을 달성했다고 추정하거나 약속하지 않는다.",
         "Transformer를 PatchTST 원논문 그대로 구현했다고 설명하지 않는다. 실수 행렬과 학습 가능한 위치 임베딩을 사용한다.",
         "daylight_mean_weights는 11월 3일 예보 07~17시의 평균 예시이다. 모든 입력의 영구 비중이라고 발표하지 않는다.",
+        "출력 상한을 채택했다면 비중 합산 후 과거 30일 p99 기반 제한을 적용한다. 순수 가중합만으로 출력된다고 설명하지 않는다. 상한은 인증 설비용량이 아니다.",
         "JMA 일사량 전체 결측과 초기 GFS 일사량 결측을 숨기지 않는다. 결측 표시를 입력으로 쓰며 실제 0과 구분한다."])+"\n",encoding="utf8")
     rows=[]
     for version,metric in result["final_models"].items():
@@ -85,6 +87,7 @@ def publish():
     paths=["scripts/solar_patch_transformer.py","scripts/solar_compact_expert.py","scripts/solar_feedback_model.py",
         "scripts/solar_final_data.py","scripts/train_solar_patch_final.py","scripts/train_solar_compact_final.py",
         "scripts/finalize_solar_feedback.py","scripts/publish_solar_feedback.py","scripts/solar_physical_experts.py",
+        "scripts/train_solar_strong_control.py",
         "scripts/solar_context_ensemble.py","scripts/solar_neural_models.py","scripts/solar_history_models.py"]
     hashes={p:hashlib.file_digest(Path(p).open("rb"),"sha256").hexdigest() for p in paths}
     commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()

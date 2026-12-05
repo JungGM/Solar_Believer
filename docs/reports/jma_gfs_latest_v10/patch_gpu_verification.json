@@ -1,5 +1,5 @@
 {
-  "device_name": "AMD Radeon RX 5500\u0000",
+  "device_name": "AMD Radeon RX 5500",
   "tensor_device": "privateuseone:1",
   "first_loss": 0.048947952687740326,
   "last_loss": 0.0004896633327007294,

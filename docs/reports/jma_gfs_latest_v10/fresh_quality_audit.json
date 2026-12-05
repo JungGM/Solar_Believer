@@ -1238,5 +1238,5 @@
       "night_energy_fraction": 3.304711840374237e-05
     }
   ],
-  "rule": "Original source-quality rules including minimum 3 positive hours for 23h concentration and minimum 30 positive hours for night-energy rule"
+  "rule": "Original QC: >=90 percent energy at 23h and >=3 positive hours; or >10 percent solar-night energy and >=30 positive hours"
 }

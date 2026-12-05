@@ -1,0 +1,17 @@
+{
+  "spec": {
+    "name": "전체입력_새학습_대용량_LightGBM_L511",
+    "family": "lightgbm",
+    "topic": "all",
+    "features": "full",
+    "leaves": 511,
+    "iterations": 600,
+    "response": "raw"
+  },
+  "selection_origin": "strongest Ver8 2025-only setting",
+  "tuning_rows": 500000,
+  "final_training_rows": 2278642,
+  "final_subsampling": false,
+  "source_signature": "3254411b602c9c555e9f0274c2142cf6aba48fdbe088dec922ac4d65834546d6",
+  "reason": "Retain a strong full-input control while testing feature reduction; no old fitted weights reused"
+}
