@@ -17,6 +17,10 @@ def test_diverse_models_preserve_missingness_scale_and_batch_invariance(family,p
     expert=DiverseSolarExpert(dict(name="test",family=family,features="compact",**{parameter:value}),threads=1).fit(
         X,frame.generation_raw,frame.scope_id.to_numpy(),frame.target_start)
     prediction=expert.predict(X,frame.scope_id)
+    X["context_location"]="L"
+    X["context_hour"]=0
+    X["patch_power_lag96"]=10.
+    np.testing.assert_allclose(prediction,expert.predict(X,frame.scope_id),rtol=1e-5,atol=1e-5)
     assert np.isfinite(prediction).all() and (prediction>=0).all()
     indices=np.arange(0,len(X),13)
     np.testing.assert_allclose(prediction[indices],expert.predict(X.iloc[indices],frame.scope_id.iloc[indices]),rtol=1e-5,atol=1e-5)

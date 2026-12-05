@@ -4,12 +4,13 @@ import pandas as pd
 
 from scripts.solar_compact_expert import CompactPhysicalExpert
 from scripts.solar_physical_experts import PhysicalDirectExpert
+from scripts.solar_patch_transformer import static_frame
 
 
 class DiverseSolarExpert(CompactPhysicalExpert):
     def matrix(self,X,plants,fitting=False):
         if self.spec["family"]=="catboost":
-            return PhysicalDirectExpert.matrix(self,X,plants,fitting)
+            return PhysicalDirectExpert.matrix(self,static_frame(X),plants,fitting)
         return super().matrix(X,plants,fitting)
 
     def fit(self,X,y,plants,times):

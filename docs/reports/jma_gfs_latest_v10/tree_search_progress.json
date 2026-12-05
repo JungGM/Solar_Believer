@@ -47,6 +47,18 @@
         "name": "물리기본특성_새학습_LightGBM_3"
       },
       "selection_wape_pct": 28.29219180274602
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "response": "raw",
+        "leaves": 127,
+        "learning_rate": 0.02,
+        "iterations": 1000,
+        "name": "물리기본특성_새학습_LightGBM_4"
+      },
+      "selection_wape_pct": 28.300636873501496
     }
   ],
   "total": 8
