@@ -151,6 +151,9 @@ def run():
             descriptions.append(dict(name=expert.spec["name"],spec=spec,params=params,input_features=features,
                 input_features_by_plant={p:v.columns for p,v in expert.models.items()} if hasattr(expert,"models") else None,
                 training_rows=expert.training_rows,fitted_rows=expert.fitted_rows,training_start=expert.training_start,
+                actual_training_epochs=getattr(expert,"epochs",None),
+                neural_parameter_count=sum(v.size for v in expert.weights_numpy.values())
+                    if isinstance(expert,PatchSolarExpert) else None,
                 training_end=expert.training_end,per_plant_model_count=len(expert.models) if hasattr(expert,"models") else 1,
                 training_device=getattr(expert,"training_device",
                     "AMD OpenCL GPU" if params.get("device_type")=="gpu" else "CPU"),

@@ -17,6 +17,9 @@ from scripts.train_solar_variety import load_numeric
 
 
 def main():
+    from scripts.run_solar_bounded_matrix import BoundedMatrices
+    bounded=BoundedMatrices(ROOT/"matrix_scratch")
+    bounded.install()
     output=ROOT/"hgb_refined"
     output.mkdir(parents=True,exist_ok=True)
     f,X,scoring=load_numeric()

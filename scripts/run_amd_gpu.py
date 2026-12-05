@@ -69,7 +69,13 @@ def main():
             return original(**params)
         lightgbm.LGBMRegressor = gpu_factory
         sys.argv = [args.module]
-        runpy.run_module(args.module, run_name="__main__")
+        from scripts.run_solar_bounded_matrix import BoundedMatrices
+        bounded = BoundedMatrices(cache/"matrix_scratch")
+        bounded.install()
+        try:
+            runpy.run_module(args.module, run_name="__main__")
+        finally:
+            bounded.restore()
     for handle in handles:
         handle.close()
 
