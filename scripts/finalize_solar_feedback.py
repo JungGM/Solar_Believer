@@ -99,7 +99,7 @@ def run():
     def history(start):
         cutoff=start-pd.Timedelta(hours=96)
         return np.flatnonzero((times<cutoff)&(times>=cutoff-pd.Timedelta(days=365)))
-    settings=[("global",0.),("plant",500.),("plant",2000.),("plant_cloud",500.),("plant_cloud",2000.)]
+    settings=[("global",0.)]+[(mode,shrink) for mode in ContextErrorTables.MODES for shrink in (500.,2000.)]
     for version,pool in pools.items():
         local,selection=greedy_members(all_P[:,pool],y,plants,past_selection,[names[j] for j in pool])
         columns=pool[local]
@@ -166,7 +166,7 @@ def run():
             experts=descriptions,meta_weight_method="conditional_error_lad",mode=model.mode,shrink=model.shrink,
             output_equation="max(0, weighted expert sum); optional past-30-day p99 ceiling; solar night = 0",
             output_ceiling_ratio=model.ceiling_ratio,ceiling_capacity_certified=False,
-            stack_input_features=["plant","forecast_cloud"],weight_tables=dict(
+            stack_input_features=["plant","forecast_cloud","solar_elevation","JMA_GFS_cloud_difference","past_zero_fraction"],weight_tables=dict(
                 global_weights=dict(zip(model.names,map(float,final.global_weights))),
                 conditional_tables={key:dict(rows=n,weights=dict(zip(model.names,map(float,w))))
                     for key,(w,n) in final.tables.get(model.mode,{}).items()},audit=final.audit)))
