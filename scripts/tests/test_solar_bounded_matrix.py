@@ -39,5 +39,7 @@ def test_disk_matrix_matches_original_global_schema_and_values(tmp_path, family,
         else:
             np.testing.assert_array_equal(expected, actual)
         del actual
+        bounded.reap()
+        assert not bounded.paths
     finally:
         bounded.restore()

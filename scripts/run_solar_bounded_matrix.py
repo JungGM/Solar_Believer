@@ -38,11 +38,25 @@ class BoundedMatrices:
         return out
 
     def allocate(self, shape, dtype="float32"):
+        self.reap()
         self.directory.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(dir=self.directory, suffix=".f32", delete=False) as stream:
             path = Path(stream.name)
         self.paths.append(path)
         return np.memmap(path, mode="w+", dtype=dtype, shape=shape)
+
+    def reap(self):
+        """Delete only our closed temporary files; never close live mappings."""
+        gc.collect()
+        retained=[]
+        for path in self.paths:
+            try:
+                path.unlink()
+            except FileNotFoundError:
+                pass
+            except PermissionError:
+                retained.append(path)
+        self.paths=retained
 
     def matrix(self, expert, X, plants, fitting, compact):
         original = self.original_compact if compact else self.original_physical
@@ -91,6 +105,7 @@ class BoundedMatrices:
         storage.flush()
         selected.flush()
         del storage
+        self.reap()
         if categorical:
             result = pd.DataFrame({f"feature_{i}": np.asarray(selected[:, i]).astype(dtypes[name], copy=False)
                                    for i, name in enumerate(expert.columns)}, copy=False)
@@ -114,12 +129,7 @@ class BoundedMatrices:
     def restore(self):
         CompactPhysicalExpert.matrix = self.original_compact
         PhysicalDirectExpert.matrix = self.original_physical
-        gc.collect()
-        for path in self.paths:
-            try:
-                path.unlink()
-            except PermissionError:
-                pass  # Native estimator may retain a live view until process exit.
+        self.reap()
 
 
 def main():

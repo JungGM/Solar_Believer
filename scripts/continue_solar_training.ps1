@@ -37,6 +37,7 @@ function Start-Worker([string]$name, [string]$python, [string[]]$workerArgs) {
     $stderr = Join-Path $logs "$name.err.log"
     $process = Start-Process -FilePath $python -ArgumentList $workerArgs -WorkingDirectory $repo -WindowStyle Hidden `
         -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
+    $null=$process.Handle
     $state.children[$name] = @{ pid=$process.Id; stdout=$stdout; stderr=$stderr; state='running' }
     Save-State
     return $process
@@ -52,7 +53,14 @@ function Wait-Worker([string]$name, $process) {
     $state.children[$name].exit_code = $process.ExitCode
     $state.children[$name].state = 'exited'
     Save-State
-    if ($process.ExitCode -ne 0) { throw "$name failed, exit=$($process.ExitCode); see $logs" }
+    $successful=$process.ExitCode -eq 0
+    if ($null -eq $process.ExitCode -and $state.children[$name].adopted -and
+        $name -eq 'dl_variety' -and (Ready 'architectures/experts_complete.json')) {
+        $successful=$true
+        $state.children[$name].completion_evidence='verified full-row completion marker; adopted process exit code unavailable'
+        Save-State
+    }
+    if (-not $successful) { throw "$name failed, exit=$($process.ExitCode); see $logs" }
 }
 function Run-Worker([string]$name, [string]$python, [string[]]$workerArgs) {
     $process = Start-Worker $name $python $workerArgs
@@ -70,6 +78,7 @@ try {
             $owned=Get-CimInstance Win32_Process -Filter "ProcessId = $AdoptDlPid"
             if ($owned.CommandLine -notlike '*scripts.train_solar_variety --kind dl*') { throw 'Cannot adopt an unverified DL worker' }
             $neural=Get-Process -Id $AdoptDlPid
+            $null=$neural.Handle
             $state.children['dl_variety']=@{pid=$AdoptDlPid;stdout=$previous.children.dl_variety.stdout;stderr=$previous.children.dl_variety.stderr;state='adopted';adopted=$true}
             Save-State
         } else {

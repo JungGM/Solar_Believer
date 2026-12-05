@@ -1,0 +1,212 @@
+{
+  "selected": [
+    {
+      "spec": {
+        "name": "전체기상_24시간문맥_GRU_W128",
+        "architecture": "gru",
+        "features": "compact",
+        "width": 128,
+        "dropout": 0.1,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205
+      },
+      "selection_wape_pct": 29.900279742155682
+    },
+    {
+      "spec": {
+        "name": "전체기상_24시간문맥_TCN_W128",
+        "architecture": "tcn",
+        "features": "compact",
+        "width": 128,
+        "dropout": 0.1,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205
+      },
+      "selection_wape_pct": 30.361848805388245
+    },
+    {
+      "spec": {
+        "name": "전체기상_24시간문맥_RESNET_W128",
+        "architecture": "resnet",
+        "features": "full",
+        "width": 128,
+        "dropout": 0.1,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205
+      },
+      "selection_wape_pct": 30.58129060346161
+    },
+    {
+      "spec": {
+        "name": "전체기상_24시간문맥_MLP_W256",
+        "architecture": "mlp",
+        "features": "full",
+        "width": 256,
+        "dropout": 0.1,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205
+      },
+      "selection_wape_pct": 30.821445546677744
+    }
+  ],
+  "candidates": [
+    {
+      "spec": {
+        "name": "전체기상_24시간문맥_GRU_W128",
+        "architecture": "gru",
+        "features": "compact",
+        "width": 128,
+        "dropout": 0.1,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205
+      },
+      "selection_wape_pct": 29.900279742155682
+    },
+    {
+      "spec": {
+        "name": "전체기상_24시간문맥_TCN_W128",
+        "architecture": "tcn",
+        "features": "compact",
+        "width": 128,
+        "dropout": 0.1,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205
+      },
+      "selection_wape_pct": 30.361848805388245
+    },
+    {
+      "spec": {
+        "name": "전체기상_24시간문맥_GRU_W64",
+        "architecture": "gru",
+        "features": "compact",
+        "width": 64,
+        "dropout": 0.1,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205
+      },
+      "selection_wape_pct": 30.381567720980957
+    },
+    {
+      "spec": {
+        "name": "전체기상_24시간문맥_RESNET_W128",
+        "architecture": "resnet",
+        "features": "full",
+        "width": 128,
+        "dropout": 0.1,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205
+      },
+      "selection_wape_pct": 30.58129060346161
+    },
+    {
+      "spec": {
+        "name": "전체기상_24시간문맥_MLP_W256",
+        "architecture": "mlp",
+        "features": "full",
+        "width": 256,
+        "dropout": 0.1,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205
+      },
+      "selection_wape_pct": 30.821445546677744
+    },
+    {
+      "spec": {
+        "name": "전체기상_24시간문맥_TCN_W64",
+        "architecture": "tcn",
+        "features": "compact",
+        "width": 64,
+        "dropout": 0.1,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205
+      },
+      "selection_wape_pct": 30.961799209869586
+    },
+    {
+      "spec": {
+        "name": "전체기상_24시간문맥_MLP_W128",
+        "architecture": "mlp",
+        "features": "full",
+        "width": 128,
+        "dropout": 0.1,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205
+      },
+      "selection_wape_pct": 31.03454706657813
+    },
+    {
+      "spec": {
+        "name": "전체기상_24시간문맥_RESNET_W256",
+        "architecture": "resnet",
+        "features": "full",
+        "width": 256,
+        "dropout": 0.1,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205
+      },
+      "selection_wape_pct": 99.99999999334521
+    }
+  ],
+  "admission_wape_pct": 38.87036366480239,
+  "decision_uses_only_2025": true
+}
