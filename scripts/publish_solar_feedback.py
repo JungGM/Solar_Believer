@@ -40,7 +40,7 @@ def reports():
         "| 모델 | 공통 2026 WAPE | 공통 11월 WAPE | 최종 학습 행 |",
         "|---|---:|---:|---:|"]
     lines += [f"| {v['version']} | {v['cv_wape_pct']:.3f}% | {v['november_wape_pct']:.3f}% | {v['training_rows']:,} |" for v in comparisons]
-    lines += ["", "Ver10_1: 새 패치 Transformer만 결합. Ver10_2: 새 LightGBM만 결합. Ver10_3: 두 종류를 결합.",
+    lines += ["", "Ver10_1: 새 딥러닝 전문가만 결합. Ver10_2: 새 머신러닝 전문가만 결합. Ver10_3: 두 종류를 결합. 실제 채택 계열은 구조 JSON을 따른다.",
         "후보 선택은 2025년 사계절 OOF, 결합 설정 선택은 2025년 4~12월 OOF로 했다. 결합 선택 구간에도 12월 겨울을 포함한다.",
         "2026년은 기존과 같은 239,680개 평가 행과 실제값·발전소 자격을 유지한다. 추가 실측은 분기 시작 96시간 이전 학습과 보조 OOF에만 반영했다.",
         "비중은 과거 365일 OOF를 이용해 분기마다 학습한 비음수·합 1 조건별 LAD 표다. 최종 파일은 11월 기준 동결 표이며 이후에는 재학습이 필요하다.",
@@ -48,12 +48,12 @@ def reports():
         "위 점수는 이미 개발에 사용한 기간의 재평가이다. 재학습 후 과거 재현을 미리 발행한 운영 예측이라고 표시하지 않는다.",
         "10% 목표 달성 여부는 실제 WAPE로 판정한다. 다른 정규화 지표·학습 손실·논문 수치로 대신하지 않는다.",
         "모델 구조·실제 특성·정규화/가중치·조건별 오차·발전소별 MAE/RMSE·검증 SHA를 함께 보관한다."]
-    (REPORT/"RESULTS.md").write_text("\n\n".join(lines)+"\n",encoding="utf8")
+    (REPORT/"RESULTS.md").write_text("\n".join(lines)+"\n",encoding="utf8")
     (REPORT/"PRESENTATION_NOTES.md").write_text("\n".join([
         "# 발표 구조와 근거", "",
         "1. JMA/GFS 24/48시간 고정 리드 예보 + 최소 96시간 전 발전 이력 → 발전소별 원천 단위 예측.",
-        "2. 패치 Transformer: 연속 24시간 예보와 119~96시간 전 실측을 4시간 패치로 토큰화. 학습 설정에 따라 실제 폭·층·입력 범위가 달라지며 fitted_architecture.json을 기준으로 설명한다.",
-        "3. LightGBM: 기본 물리/기상/이력 입력과 전체 입력 비교, 모델별 학습률·복잡도·정규화 대조.",
+        "2. 딥러닝 후보는 패치 Transformer, GRU, TCN, MLP, ResNet이다. Transformer는 연속 24시간 예보와 119~96시간 전 실측을 4시간 패치로 토큰화한다. 실제 채택 계열·폭·층·입력은 fitted_architecture.json을 기준으로 설명한다.",
+        "3. 머신러닝 후보는 LightGBM, XGBoost, CatBoost, ExtraTrees, RandomForest, HistGradientBoosting이다. 모델별로 기본/전체 입력과 복잡도 설정을 비교한다.",
         "4. 과거 OOF의 WAPE를 줄이는 greedy 조합으로 후보 선별 → 조건별 비음수 LAD 비중표. 단순 순위 비례 비중이 아니다.",
         "5. 2022~2026-10월 전량 최종 학습과 과거순 CV를 구분한다. 2026·11월은 개발 재평가이며 실운영 성적은 이후 발행 예측·수집 실측으로 별도 계산한다.",
         "6. RESULTS.md의 실제 수치와 발전소별 MAE/RMSE를 사용한다. 1%·6%·10% 성능을 달성했다고 추정하거나 약속하지 않는다.",
@@ -88,6 +88,7 @@ def publish():
         "scripts/solar_final_data.py","scripts/train_solar_patch_final.py","scripts/train_solar_compact_final.py",
         "scripts/finalize_solar_feedback.py","scripts/publish_solar_feedback.py","scripts/solar_physical_experts.py",
         "scripts/train_solar_strong_control.py",
+        "scripts/train_solar_variety.py","scripts/solar_architecture_models.py","scripts/solar_diverse_experts.py",
         "scripts/solar_context_ensemble.py","scripts/solar_neural_models.py","scripts/solar_history_models.py"]
     hashes={p:hashlib.file_digest(Path(p).open("rb"),"sha256").hexdigest() for p in paths}
     commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()

@@ -52,7 +52,8 @@ def greedy_members(P,y,plants,rows,names):
 def run():
     f,X,scoring,benchmark=load()
     bundles=[]
-    for folder,kind in (("patch","patch"),("trees","tree"),("strong_control","tree")):
+    for folder,kind in (("patch","neural"),("architectures","neural"),("trees","tree"),
+                        ("strong_control","tree"),("variety_ml","tree")):
         result=np.load(ROOT/folder/"selected_oof.npz")
         selected=read(ROOT/folder/"experts_complete.json")["selected"]
         bundles.append(dict(indices=result["indices"],P=result["predictions"],kind=kind,
@@ -71,8 +72,9 @@ def run():
     specs=[s for v in bundles for s in v["specs"]]
     names=[s["name"] for s in specs]
     paths=[p for v in bundles for p in v["paths"]]
-    pools={"Ver10_1":np.arange(bundles[0]["P"].shape[1]),
-        "Ver10_2":np.arange(bundles[0]["P"].shape[1],all_P.shape[1]),
+    neural_count=sum(v["P"].shape[1] for v in bundles if v["kind"]=="neural")
+    pools={"Ver10_1":np.arange(neural_count),
+        "Ver10_2":np.arange(neural_count,all_P.shape[1]),
         "Ver10_3":np.arange(all_P.shape[1])}
     past_selection=np.flatnonzero((times>=pd.Timestamp("2025-01-01",tz="Asia/Seoul"))&
         (times<pd.Timestamp("2026-01-01",tz="Asia/Seoul"))&qualified)
@@ -138,7 +140,8 @@ def run():
         joblib.dump(model,path,compress=3)
         descriptions=[]
         for expert in experts:
-            spec=dict(expert.spec,family="patch_transformer" if isinstance(expert,PatchSolarExpert) else "lightgbm",topic="weather_history")
+            spec=dict(expert.spec,family=expert.spec.get("architecture","patch_transformer")
+                if isinstance(expert,PatchSolarExpert) else expert.spec.get("family","lightgbm"),topic="weather_history")
             params=dict(expert.spec) if isinstance(expert,PatchSolarExpert) else expert.model.get_params()
             descriptions.append(dict(name=expert.spec["name"],spec=spec,params=params,input_features=expert.columns,
                 training_rows=expert.training_rows,fitted_rows=expert.fitted_rows,training_start=expert.training_start,
@@ -236,7 +239,8 @@ def main():
     parser.add_argument("--wait",action="store_true")
     args=parser.parse_args()
     if args.wait:
-        while not all((ROOT/folder/"experts_complete.json").exists() for folder in ("patch","trees","strong_control")):
+        while not all((ROOT/folder/"experts_complete.json").exists() for folder in
+                      ("patch","architectures","trees","strong_control","variety_ml")):
             time.sleep(15)
     with threadpool_limits(limits=3):
         run()
