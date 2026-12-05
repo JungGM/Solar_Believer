@@ -1,0 +1,7 @@
+{
+  "approved_plants": 76,
+  "maximum_whole_history_night_energy_fraction": 0.0054373265,
+  "whole_history_night_energy_above_1pct": 0,
+  "additional_monthly_audit_flagged_cases": 0,
+  "uses_model_errors_for_exclusion": false
+}

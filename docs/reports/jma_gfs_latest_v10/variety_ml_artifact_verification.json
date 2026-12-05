@@ -1,0 +1,17 @@
+{
+  "models": [
+    {
+      "name": "물리기상_새학습_xgboost_depth7",
+      "sha256": "e47458828a60ff50abd703d9311fef9395fe0f626faa1458d0ffd74753c05d35",
+      "fitted_rows": 2050474,
+      "fitted_plants": 76,
+      "excluded_sources_present": false,
+      "reloaded_cpu_inference_verified": true,
+      "actual_training_epochs": null,
+      "training_device": "CPU",
+      "batch_invariance_verified": true,
+      "sample_rows": 1024
+    }
+  ],
+  "verification_scope": "completed individual models; final stacking and its verification are separate"
+}
