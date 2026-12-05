@@ -1,0 +1,810 @@
+{
+  "threshold": 0.9,
+  "minimum_positive_rows": null,
+  "scope": "all clock hours, whole plant excluded from training",
+  "excluded": [
+    {
+      "scope_id": "komipo:d35c23c6063a3a500cf297d6",
+      "total": 19121.0,
+      "peak_hour": 11,
+      "peak_hour_share": 1.0,
+      "rows": 672,
+      "positive_hours": 1,
+      "name": "인천태양광"
+    }
+  ],
+  "all_plants": [
+    {
+      "scope_id": "KOEN_85G1",
+      "total": 15643452.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1417362869,
+      "rows": 42360,
+      "positive_hours": 21211,
+      "name": "광양항세방태양광"
+    },
+    {
+      "scope_id": "KOEN_85M1",
+      "total": 432733.38,
+      "peak_hour": 14,
+      "peak_hour_share": 0.1213803289,
+      "rows": 42360,
+      "positive_hours": 22285,
+      "name": "두산엔진MG태양광"
+    },
+    {
+      "scope_id": "KOEN_85S1",
+      "total": 346829.252,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1494682346,
+      "rows": 42360,
+      "positive_hours": 18313,
+      "name": "삼천포태양광"
+    },
+    {
+      "scope_id": "KOEN_85S2",
+      "total": 5862533.552,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1459949983,
+      "rows": 42360,
+      "positive_hours": 21609,
+      "name": "삼천포태양광"
+    },
+    {
+      "scope_id": "KOEN_85S3",
+      "total": 2045209.578,
+      "peak_hour": 12,
+      "peak_hour_share": 0.148507645,
+      "rows": 42360,
+      "positive_hours": 20928,
+      "name": "삼천포태양광"
+    },
+    {
+      "scope_id": "KOEN_85S5",
+      "total": 5716353.784999999,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1451276167,
+      "rows": 42360,
+      "positive_hours": 20881,
+      "name": "구미태양광"
+    },
+    {
+      "scope_id": "KOEN_9875",
+      "total": 22345393.519,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1454789847,
+      "rows": 42360,
+      "positive_hours": 20875,
+      "name": "영흥태양광#5"
+    },
+    {
+      "scope_id": "KOEN_9973",
+      "total": 5405468.749,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1514670346,
+      "rows": 42360,
+      "positive_hours": 19826,
+      "name": "영흥태양광"
+    },
+    {
+      "scope_id": "KOEN_9978",
+      "total": 11069983.620000001,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1403252483,
+      "rows": 42336,
+      "positive_hours": 19833,
+      "name": "예천태양광"
+    },
+    {
+      "scope_id": "KOEN_997J",
+      "total": 5001626.642,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1398980962,
+      "rows": 42360,
+      "positive_hours": 20104,
+      "name": "영흥태양광"
+    },
+    {
+      "scope_id": "KOEN_C005",
+      "total": 5051828.016000001,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1423171347,
+      "rows": 42360,
+      "positive_hours": 20982,
+      "name": "경상대태양광"
+    },
+    {
+      "scope_id": "KOEN_K001",
+      "total": 281927213.4,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1394419774,
+      "rows": 27768,
+      "positive_hours": 14679,
+      "name": "고흥만 수상태양광"
+    },
+    {
+      "scope_id": "ewp:28fd28705871ceb8df40996c",
+      "total": 5054362978.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1459943983,
+      "rows": 37029,
+      "positive_hours": 17413,
+      "name": "당진태양광"
+    },
+    {
+      "scope_id": "ewp:909a497e3f3a39e6df3c0b6c",
+      "total": 4812995776.0,
+      "peak_hour": 13,
+      "peak_hour_share": 0.145307087,
+      "rows": 37169,
+      "positive_hours": 18399,
+      "name": "당진화력수상태양광"
+    },
+    {
+      "scope_id": "ewp:c91d15a6c9f52b62901c2856",
+      "total": 3617336598.0,
+      "peak_hour": 13,
+      "peak_hour_share": 0.1453282728,
+      "rows": 37201,
+      "positive_hours": 18613,
+      "name": "당진자재창고태양광"
+    },
+    {
+      "scope_id": "ewp:e94a736139259759f54a0441",
+      "total": 2490945330.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1454711766,
+      "rows": 36571,
+      "positive_hours": 17981,
+      "name": "울산태양광#1"
+    },
+    {
+      "scope_id": "iwest:08d2859688b1fc1bc0be612b",
+      "total": 835464000.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1583134641,
+      "rows": 37944,
+      "positive_hours": 16895,
+      "name": "경기도안산목내태양광"
+    },
+    {
+      "scope_id": "iwest:2ed46dada9db618064ec246b",
+      "total": 2083437360.0,
+      "peak_hour": 13,
+      "peak_hour_share": 0.1552036294,
+      "rows": 37392,
+      "positive_hours": 18093,
+      "name": "평택2복합태양광"
+    },
+    {
+      "scope_id": "iwest:32ea77744092176b407f7af7",
+      "total": 489235600.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1483857675,
+      "rows": 37944,
+      "positive_hours": 17705,
+      "name": "[서인천]발전부지내 태양광 2단계"
+    },
+    {
+      "scope_id": "iwest:3e7b3a9f0369267fee69b14d",
+      "total": 65665899.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1503776412,
+      "rows": 16224,
+      "positive_hours": 2365,
+      "name": "태안태양광"
+    },
+    {
+      "scope_id": "iwest:48c448ace6ba05ac940ad259",
+      "total": 6962782800.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1417133391,
+      "rows": 37944,
+      "positive_hours": 18848,
+      "name": "경기도안산연성정수장태양광"
+    },
+    {
+      "scope_id": "iwest:50b2ac0ae8aa6e1d8c278760",
+      "total": 650620100.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1428906054,
+      "rows": 37944,
+      "positive_hours": 19175,
+      "name": "새빛태양광"
+    },
+    {
+      "scope_id": "iwest:5144c5695c4ce8cb8aab4ecb",
+      "total": 122476986072.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.142722838,
+      "rows": 20400,
+      "positive_hours": 10118,
+      "name": "이원호수상태양광"
+    },
+    {
+      "scope_id": "iwest:584d176e22a283b849eab0eb",
+      "total": 5387132640.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1460645112,
+      "rows": 37944,
+      "positive_hours": 18544,
+      "name": "삼랑진태양광"
+    },
+    {
+      "scope_id": "iwest:6a7cbc1f6448be74ae894b34",
+      "total": 8515433160.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1481066337,
+      "rows": 32136,
+      "positive_hours": 15548,
+      "name": "삼랑진태양광"
+    },
+    {
+      "scope_id": "iwest:70abb5dc091c96217ad8170e",
+      "total": 3065756976.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1473526583,
+      "rows": 37944,
+      "positive_hours": 18629,
+      "name": "세종시자전거도로태양광"
+    },
+    {
+      "scope_id": "iwest:70fd9e1abae244295a7e75a5",
+      "total": 8815248840.0,
+      "peak_hour": 13,
+      "peak_hour_share": 0.1325813373,
+      "rows": 37944,
+      "positive_hours": 18840,
+      "name": "세종시폐기물매립장태양광"
+    },
+    {
+      "scope_id": "iwest:789c1e9a390f7df1bc1594cf",
+      "total": 7001068800.0,
+      "peak_hour": 17,
+      "peak_hour_share": 0.1719275777,
+      "rows": 30912,
+      "positive_hours": 13793,
+      "name": "태안저탄장태양광1호기"
+    },
+    {
+      "scope_id": "iwest:7a48f8d7c2f166a1f6363c93",
+      "total": 2159092992.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1486993516,
+      "rows": 37944,
+      "positive_hours": 18289,
+      "name": "세종시자전거도로태양광"
+    },
+    {
+      "scope_id": "iwest:819f891a96f8e98b31a9285f",
+      "total": 991972320.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1573817302,
+      "rows": 37944,
+      "positive_hours": 17225,
+      "name": "경기도안산공단태양광"
+    },
+    {
+      "scope_id": "iwest:977cc9ee7b06c067a75e7947",
+      "total": 1082412720.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1519997659,
+      "rows": 37920,
+      "positive_hours": 17833,
+      "name": "경기도안산와동태양광"
+    },
+    {
+      "scope_id": "iwest:aaef7aece021a44afd2ee07d",
+      "total": 9775648800.0,
+      "peak_hour": 17,
+      "peak_hour_share": 0.1352305946,
+      "rows": 37224,
+      "positive_hours": 19271,
+      "name": "평택발전본부태양광"
+    },
+    {
+      "scope_id": "iwest:b13603958a98edce4eb1ec8b",
+      "total": 72659616000.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1425534867,
+      "rows": 37944,
+      "positive_hours": 18748,
+      "name": "영암F1태양광"
+    },
+    {
+      "scope_id": "iwest:d21213a813837bc43c5a1e5e",
+      "total": 1062330720.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1440402665,
+      "rows": 37944,
+      "positive_hours": 19765,
+      "name": "석정태양광발전소"
+    },
+    {
+      "scope_id": "iwest:da17cdad81c06b4484b0f6a4",
+      "total": 7252066964.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1473436236,
+      "rows": 14568,
+      "positive_hours": 7311,
+      "name": "만도평택공장태양광"
+    },
+    {
+      "scope_id": "iwest:dd53ec6ed49cea8c0be62ad3",
+      "total": 746057040.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1551236887,
+      "rows": 37944,
+      "positive_hours": 16643,
+      "name": "경기도안산초지태양광"
+    },
+    {
+      "scope_id": "iwest:e775958877ffbc9c609f16c5",
+      "total": 871366560.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1516831217,
+      "rows": 37944,
+      "positive_hours": 16601,
+      "name": "경기도안산성곡태양광"
+    },
+    {
+      "scope_id": "iwest:e9471d6f6c95337596d68bb0",
+      "total": 6156255960.0,
+      "peak_hour": 17,
+      "peak_hour_share": 0.1517402113,
+      "rows": 37920,
+      "positive_hours": 16307,
+      "name": "태안발전부지태양광1호기"
+    },
+    {
+      "scope_id": "iwest:fda6f6360f59d5fb79ed8e15",
+      "total": 1724983680.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.148019376,
+      "rows": 37944,
+      "positive_hours": 17756,
+      "name": "세종시자전거도로태양광"
+    },
+    {
+      "scope_id": "komipo:0304284afafcd30a506afb88",
+      "total": 0.0,
+      "peak_hour": 0,
+      "peak_hour_share": null,
+      "rows": 48,
+      "positive_hours": 0,
+      "name": "제주태양광"
+    },
+    {
+      "scope_id": "komipo:3a04bf8d72c3844e4cedb740",
+      "total": 2762712.96,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1465087187,
+      "rows": 19824,
+      "positive_hours": 9764,
+      "name": "보령태양광"
+    },
+    {
+      "scope_id": "komipo:49bbe2bdd156d4086d89b31d",
+      "total": 16295.0,
+      "peak_hour": 11,
+      "peak_hour_share": 0.8671371586,
+      "rows": 576,
+      "positive_hours": 7,
+      "name": "보령태양광"
+    },
+    {
+      "scope_id": "komipo:4f55de4941618fcfbaf87a83",
+      "total": 1424502.74,
+      "peak_hour": 12,
+      "peak_hour_share": 0.146088143,
+      "rows": 19848,
+      "positive_hours": 10571,
+      "name": "보령태양광"
+    },
+    {
+      "scope_id": "komipo:59aaf30eec3d6679cc95df3e",
+      "total": 7941565.458,
+      "peak_hour": 17,
+      "peak_hour_share": 0.137110329,
+      "rows": 20472,
+      "positive_hours": 10893,
+      "name": "신보령태양광"
+    },
+    {
+      "scope_id": "komipo:7298ac5263b586f1e695d724",
+      "total": 3293636.042,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1468083397,
+      "rows": 20472,
+      "positive_hours": 10145,
+      "name": "신보령태양광"
+    },
+    {
+      "scope_id": "komipo:7de3df476aa2270c958fd5a3",
+      "total": 1477156.62,
+      "peak_hour": 13,
+      "peak_hour_share": 0.1768347767,
+      "rows": 11808,
+      "positive_hours": 5649,
+      "name": "인천아시아드태양광"
+    },
+    {
+      "scope_id": "komipo:7fc927c6818983469a96126f",
+      "total": 2520757.0940000005,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1467509586,
+      "rows": 20376,
+      "positive_hours": 9250,
+      "name": "서천태양광"
+    },
+    {
+      "scope_id": "komipo:82d40ae7828e406d86e4a601",
+      "total": 2678572.996,
+      "peak_hour": 11,
+      "peak_hour_share": 0.136284483,
+      "rows": 20064,
+      "positive_hours": 9819,
+      "name": "제주성읍리태양광"
+    },
+    {
+      "scope_id": "komipo:85fd3de1301321d261b20f4e",
+      "total": 2703010.045,
+      "peak_hour": 11,
+      "peak_hour_share": 0.13785109,
+      "rows": 20136,
+      "positive_hours": 9851,
+      "name": "제주성읍리태양광"
+    },
+    {
+      "scope_id": "komipo:91a9eb0ef03500e07c8e3ab1",
+      "total": 2634626.9869999997,
+      "peak_hour": 17,
+      "peak_hour_share": 0.1759567519,
+      "rows": 19968,
+      "positive_hours": 10740,
+      "name": "보령수상태양광"
+    },
+    {
+      "scope_id": "komipo:985ec1b328dc457bbedd21fc",
+      "total": 0.0,
+      "peak_hour": 0,
+      "peak_hour_share": null,
+      "rows": 600,
+      "positive_hours": 0,
+      "name": "서천태양광"
+    },
+    {
+      "scope_id": "komipo:a518a79f3d68d714af25de76",
+      "total": 1351216.3199999998,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1474782543,
+      "rows": 19800,
+      "positive_hours": 9163,
+      "name": "보령태양광"
+    },
+    {
+      "scope_id": "komipo:c2146058fc2699f87f1c8946",
+      "total": 3757545.915,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1481188918,
+      "rows": 19896,
+      "positive_hours": 9678,
+      "name": "서울태양광"
+    },
+    {
+      "scope_id": "komipo:d32c3659ac0fe8b3e43d1c47",
+      "total": 1730734.223,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1420515275,
+      "rows": 20472,
+      "positive_hours": 10247,
+      "name": "신서천태양광"
+    },
+    {
+      "scope_id": "komipo:d35c23c6063a3a500cf297d6",
+      "total": 19121.0,
+      "peak_hour": 11,
+      "peak_hour_share": 1.0,
+      "rows": 672,
+      "positive_hours": 1,
+      "name": "인천태양광"
+    },
+    {
+      "scope_id": "komipo:e81c7799a501e4110db1c01e",
+      "total": 2155536.216,
+      "peak_hour": 16,
+      "peak_hour_share": 0.1655238661,
+      "rows": 15600,
+      "positive_hours": 8782,
+      "name": "인천태양광"
+    },
+    {
+      "scope_id": "komipo:ef47e7b6d5fbb67921490f8b",
+      "total": 4281721.341,
+      "peak_hour": 13,
+      "peak_hour_share": 0.1428532481,
+      "rows": 15648,
+      "positive_hours": 7932,
+      "name": "인천아시아드태양광"
+    },
+    {
+      "scope_id": "komipo:f5a8ca1546bfb763f8a8aee2",
+      "total": 5629252.735,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1490782995,
+      "rows": 20520,
+      "positive_hours": 10376,
+      "name": "신서천태양광"
+    },
+    {
+      "scope_id": "kospo:02c0c7088b463720e8865795",
+      "total": 835558.584,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1780592419,
+      "rows": 41808,
+      "positive_hours": 18824,
+      "name": "한국남부발전(주)_부산본부 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:070b176744d1488ed19b9acf",
+      "total": 857545.7690000001,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1456392119,
+      "rows": 41352,
+      "positive_hours": 18818,
+      "name": "한국남부발전(주)_남제주소내 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:2fb7919cf451886015df771c",
+      "total": 23398.992,
+      "peak_hour": 13,
+      "peak_hour_share": 0.1509172703,
+      "rows": 288,
+      "positive_hours": 138,
+      "name": "한국남부발전(주)_하동본부 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:30d0708fa7c0fce184d103cc",
+      "total": 119430.72,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1482362327,
+      "rows": 10968,
+      "positive_hours": 4872,
+      "name": "한국남부발전(주)_부산신항 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:333d8aafedf8ee742e19d2c6",
+      "total": 2948268.8850000002,
+      "peak_hour": 12,
+      "peak_hour_share": 0.148000965,
+      "rows": 41952,
+      "positive_hours": 20049,
+      "name": "한국남부발전(주)_부산본부 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:3ab5953d75e2096f8a892747",
+      "total": 3086828.74,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1465329107,
+      "rows": 19248,
+      "positive_hours": 9859,
+      "name": "한국남부발전(주)_삼척소내 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:3f2d93f3b670b5af9dce6fd6",
+      "total": 57347.46,
+      "peak_hour": 11,
+      "peak_hour_share": 0.1480742129,
+      "rows": 288,
+      "positive_hours": 132,
+      "name": "한국남부발전(주)_하동본부 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:584e53272c5eda4909cd0268",
+      "total": 10886.906,
+      "peak_hour": 11,
+      "peak_hour_share": 0.1533079279,
+      "rows": 72,
+      "positive_hours": 33,
+      "name": "한국남부발전(주)_송당리 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:5ea8487005414904ab5ebd06",
+      "total": 1375250.392,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1500862688,
+      "rows": 41952,
+      "positive_hours": 21245,
+      "name": "한국남부발전(주)_신인천 1, 2단계 주차장 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:6c84adb42035f9f69491a9b5",
+      "total": 1294074.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1632442658,
+      "rows": 10992,
+      "positive_hours": 5268,
+      "name": "한국남부발전(주)_부산역선상주차장 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:723402e1743290264857414b",
+      "total": 3686.384,
+      "peak_hour": 11,
+      "peak_hour_share": 0.1508144567,
+      "rows": 360,
+      "positive_hours": 167,
+      "name": "한국남부발전(주)_하동정수장 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:7ef5e4bc8eed1fac604b9e37",
+      "total": 1582.444,
+      "peak_hour": 13,
+      "peak_hour_share": 0.1535321313,
+      "rows": 264,
+      "positive_hours": 132,
+      "name": "한국남부발전(주)_하동보건소 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:871b4136be597b0654d3b578",
+      "total": 558.711,
+      "peak_hour": 13,
+      "peak_hour_share": 0.1505966412,
+      "rows": 168,
+      "positive_hours": 61,
+      "name": "한국남부발전(주)_영월본부 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:8b3f71f1cd86edbccebb7bfb",
+      "total": 2904734.4,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1414967785,
+      "rows": 19272,
+      "positive_hours": 9213,
+      "name": "한국남부발전(주)_삼척소내 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:90df5dadaa9e638bcf6e227a",
+      "total": 9495354.0,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1442131383,
+      "rows": 41928,
+      "positive_hours": 20937,
+      "name": "한국남부발전(주)_부산운동장 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:916b948605a3e0c8c1ebfe7b",
+      "total": 4518656.851,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1438098491,
+      "rows": 41952,
+      "positive_hours": 20389,
+      "name": "한국남부발전(주)_신인천해수구취수구 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:9c448d1d39d37f94ac2807c5",
+      "total": 2208169.6,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1444620015,
+      "rows": 41952,
+      "positive_hours": 21307,
+      "name": "한국남부발전(주)_신인천 북측부지 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:a75a29390ed665d5398d119b",
+      "total": 40220.64,
+      "peak_hour": 11,
+      "peak_hour_share": 0.1441170504,
+      "rows": 312,
+      "positive_hours": 141,
+      "name": "한국남부발전(주)_하동본부 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:b3fa6d2b9a46ff4692c44edb",
+      "total": 49969.483,
+      "peak_hour": 11,
+      "peak_hour_share": 0.1507691805,
+      "rows": 288,
+      "positive_hours": 155,
+      "name": "한국남부발전(주)_화촌주민참여형 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:b50e35261208de47a21dbca2",
+      "total": 1570589.868,
+      "peak_hour": 13,
+      "peak_hour_share": 0.154368407,
+      "rows": 10920,
+      "positive_hours": 5202,
+      "name": "한국남부발전(주)_이천D(백사면B) 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:b7bdf25d8db97b54e2228419",
+      "total": 3420637.808,
+      "peak_hour": 12,
+      "peak_hour_share": 0.146800178,
+      "rows": 41952,
+      "positive_hours": 20823,
+      "name": "한국남부발전(주)_신인천 주차장 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:c4bb81fc034344ead79af4e3",
+      "total": 8556.33,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1489871242,
+      "rows": 72,
+      "positive_hours": 35,
+      "name": "한국남부발전(주)_용수리 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:c757eeca27540a6b93a6343c",
+      "total": 6162.48,
+      "peak_hour": 11,
+      "peak_hour_share": 0.1690618063,
+      "rows": 48,
+      "positive_hours": 24,
+      "name": "한국남부발전(주)_부산역선상주차장 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:d413ce39ce5748686dead7a7",
+      "total": 5802949.869,
+      "peak_hour": 12,
+      "peak_hour_share": 0.148922672,
+      "rows": 19200,
+      "positive_hours": 9778,
+      "name": "한국남부발전(주)_삼척소내 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:d8f10c54ed9cf01a17f41d46",
+      "total": 12542.76,
+      "peak_hour": 11,
+      "peak_hour_share": 0.1468614563,
+      "rows": 264,
+      "positive_hours": 136,
+      "name": "한국남부발전(주)_하동공설운동장 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:dab6a9d054aa183e74530b0a",
+      "total": 2250.608,
+      "peak_hour": 11,
+      "peak_hour_share": 0.143671399,
+      "rows": 288,
+      "positive_hours": 149,
+      "name": "한국남부발전(주)_하동변전소 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:db953f46bedfe20cae2e6630",
+      "total": 842207.0520000001,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1453355677,
+      "rows": 41952,
+      "positive_hours": 18446,
+      "name": "한국남부발전(주)_부산복합자재창고 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:e81035ae2ac56894b8f9934b",
+      "total": 630738.674,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1489156823,
+      "rows": 41880,
+      "positive_hours": 19963,
+      "name": "한국남부발전(주)_부산수처리장 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:e8d0a6838814df51c53a6448",
+      "total": 2390.808,
+      "peak_hour": 13,
+      "peak_hour_share": 0.1418683558,
+      "rows": 288,
+      "positive_hours": 161,
+      "name": "한국남부발전(주)_하동하수처리장 태양광발전실적"
+    },
+    {
+      "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+      "total": 1074980.2619999999,
+      "peak_hour": 12,
+      "peak_hour_share": 0.1481972996,
+      "rows": 41976,
+      "positive_hours": 20186,
+      "name": "한국남부발전(주)_신인천소내 태양광발전실적"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "scope_id": "iwest:aaef7aece021a44afd2ee07d",
+    "name": "평택발전본부태양광",
+    "zero_only": false,
+    "sample_keys": [
+      "request_id",
+      "unit_status",
+      "delivery_date",
+      "provider_hour",
+      "generation_raw",
+      "source_resource",
+      "interval_end_kst",
+      "interval_start_kst"
+    ],
+    "sample_generation": 0.0,
+    "unit_fields": {
+      "unit_status": "not_independently_verified"
+    }
+  },
+  {
+    "scope_id": "komipo:0304284afafcd30a506afb88",
+    "name": "제주태양광",
+    "zero_only": true,
+    "sample_keys": [
+      "request_id",
+      "unit_status",
+      "delivery_date",
+      "provider_hour",
+      "generation_raw",
+      "source_resource",
+      "interval_end_kst",
+      "interval_start_kst"
+    ],
+    "sample_generation": 0.0,
+    "unit_fields": {
+      "unit_status": "not_independently_verified"
+    }
+  },
+  {
+    "scope_id": "komipo:985ec1b328dc457bbedd21fc",
+    "name": "서천태양광",
+    "zero_only": true,
+    "sample_keys": [
+      "request_id",
+      "unit_status",
+      "delivery_date",
+      "provider_hour",
+      "generation_raw",
+      "source_resource",
+      "interval_end_kst",
+      "interval_start_kst"
+    ],
+    "sample_generation": 0.0,
+    "unit_fields": {
+      "unit_status": "not_independently_verified"
+    }
+  },
+  {
+    "scope_id": "kospo:e81035ae2ac56894b8f9934b",
+    "name": "한국남부발전(주)_부산수처리장 태양광발전실적",
+    "zero_only": false,
+    "sample_keys": [
+      "request_id",
+      "unit_status",
+      "delivery_date",
+      "provider_hour",
+      "generation_raw",
+      "source_resource",
+      "interval_end_kst",
+      "interval_start_kst"
+    ],
+    "sample_generation": 0.0,
+    "unit_fields": {
+      "unit_status": "not_independently_verified"
+    }
+  }
+]

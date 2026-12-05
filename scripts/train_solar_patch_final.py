@@ -49,6 +49,9 @@ def fit(spec,X,y,plants,times,bank,device,maximum=100000,full=False):
     totals=pd.Series(y[chosen]/scale).groupby(plants[chosen]).sum().to_dict()
     weights=np.array([factor[i]/totals[p] if totals[p]>0 else 0.
         for i,p in enumerate(plants[chosen])],dtype="float32")
+    from scripts.solar_loss_reliability import plant_loss_reliability
+    expert.loss_reliability=plant_loss_reliability(plants,y,times)
+    weights*=np.array([expert.loss_reliability[p] for p in plants[chosen]],dtype="float32")
     weights/=max(float(weights.mean()),1e-12)
     model=expert.network().to(device)
     learning_rate=spec.get("learning_rate",.001)
@@ -109,6 +112,7 @@ def main():
     save_json(REPORT/"evaluation_cohort.json",dict(**cohort,headline="original frozen 2026 benchmark only",
         scored_rows=int(scoring.sum()),additional_rows_used_for_training_and_auxiliary_oof=True))
     source=hashlib.sha256(Path(__file__).read_bytes()+Path("scripts/solar_patch_transformer.py").read_bytes()+
+        Path("scripts/solar_loss_reliability.py").read_bytes()+
         (ROOT/"snapshot/snapshot.json").read_bytes()).hexdigest()
     trials={}
     def fold(spec,year,quarter):
@@ -160,7 +164,8 @@ def main():
         selection_year=2025,common_comparison_year=2026,minimum_label_lag_hours=96,
         weather_context_hours=24,patch_tokens=6,full_training_rows=len(f),full_training_end="2026-10-31",
         final_training_subsampling=False,fresh_blind_test=False,source_signature=source,
-        reference="https://arxiv.org/abs/2211.14730",channel_independence=False))
+        reference="https://arxiv.org/abs/2211.14730",channel_independence=False,
+        training_only_credibility="min(positive-generation training days/90,1); scoring unchanged"))
     current=beam([evaluate(dict(base,learning_rate=lr)) for lr in (.0003,.001,.003)])
     # One-factor neighbors keep each setting's architecture/lr paired. Retain
     # several candidates; do not independently glue marginal best parameters.

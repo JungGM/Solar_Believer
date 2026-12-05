@@ -1,0 +1,96 @@
+{
+  "training_end": "2024-12-27 23:00 KST",
+  "top_plants": [
+    {
+      "scope_id": "komipo:d35c23c6063a3a500cf297d6",
+      "rows": 288,
+      "energy": 0.5023794355,
+      "weighted_rows": 202.8110463818,
+      "positive_hours": 1,
+      "relative_training_weight_mass": 403.7009320817,
+      "weight_share": 0.3985489955
+    },
+    {
+      "scope_id": "komipo:49bbe2bdd156d4086d89b31d",
+      "rows": 384,
+      "energy": 2.7871150536,
+      "weighted_rows": 278.1707638095,
+      "positive_hours": 6,
+      "relative_training_weight_mass": 99.805985207,
+      "weight_share": 0.0985322846
+    },
+    {
+      "scope_id": "iwest:3e7b3a9f0369267fee69b14d",
+      "rows": 16224,
+      "energy": 140.5221829983,
+      "weighted_rows": 4187.6393546375,
+      "positive_hours": 2365,
+      "relative_training_weight_mass": 29.8005572166,
+      "weight_share": 0.0294202495
+    },
+    {
+      "scope_id": "iwest:fda6f6360f59d5fb79ed8e15",
+      "rows": 26208,
+      "energy": 1188.5234467618,
+      "weighted_rows": 11049.6689513885,
+      "positive_hours": 12442,
+      "relative_training_weight_mass": 9.2969717859,
+      "weight_share": 0.009178326
+    },
+    {
+      "scope_id": "iwest:789c1e9a390f7df1bc1594cf",
+      "rows": 24984,
+      "energy": 1086.923686559,
+      "weighted_rows": 10002.7156808671,
+      "positive_hours": 11752,
+      "relative_training_weight_mass": 9.2027764272,
+      "weight_share": 0.0090853328
+    },
+    {
+      "scope_id": "kospo:db953f46bedfe20cae2e6630",
+      "rows": 25968,
+      "energy": 1306.6256078208,
+      "weighted_rows": 10964.7009910736,
+      "positive_hours": 11452,
+      "relative_training_weight_mass": 8.3916164856,
+      "weight_share": 0.0082845246
+    },
+    {
+      "scope_id": "kospo:723402e1743290264857414b",
+      "rows": 264,
+      "energy": 8.0828703676,
+      "weighted_rows": 66.2378933839,
+      "positive_hours": 129,
+      "relative_training_weight_mass": 8.1948479156,
+      "weight_share": 0.0080902672
+    },
+    {
+      "scope_id": "iwest:dd53ec6ed49cea8c0be62ad3",
+      "rows": 26208,
+      "energy": 1471.6035717606,
+      "weighted_rows": 11049.6689513885,
+      "positive_hours": 11160,
+      "relative_training_weight_mass": 7.5085907397,
+      "weight_share": 0.0074127679
+    },
+    {
+      "scope_id": "iwest:08d2859688b1fc1bc0be612b",
+      "rows": 26208,
+      "energy": 1509.5021235091,
+      "weighted_rows": 11049.6689513885,
+      "positive_hours": 11418,
+      "relative_training_weight_mass": 7.3200751289,
+      "weight_share": 0.007226658
+    },
+    {
+      "scope_id": "iwest:e775958877ffbc9c609f16c5",
+      "rows": 26208,
+      "energy": 1523.6095107272,
+      "weighted_rows": 11049.6689513885,
+      "positive_hours": 11052,
+      "relative_training_weight_mass": 7.2522971756,
+      "weight_share": 0.0071597451
+    }
+  ],
+  "descriptive_not_metric_change": true
+}

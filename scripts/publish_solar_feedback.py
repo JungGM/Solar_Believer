@@ -36,7 +36,7 @@ def reports():
         observed_best_november_model=min(comparisons,key=lambda r:r["november_wape_pct"])["version"],
         observed_scores_are_development_re_evaluations=True))
     lines=["# 마지막 최종 모델 비교", "",
-        f"새 학습 범위: 2022-01-01~2026-10-31, 정상 88개 발전소 {result['final_training_rows']:,}행 전량.","",
+        f"새 학습 범위: 2022-01-01~2026-10-31, 정제 후 {result['retained_plants']}개 발전소 {result['final_training_rows']:,}행 전량.","",
         "| 모델 | 공통 2026년 1~10월 WAPE | 공통 11월 3~28일 WAPE | 최종 학습 행 |",
         "|---|---:|---:|---:|"]
     lines += [f"| {v['version']} | {v['cv_wape_pct']:.3f}% | {v['november_wape_pct']:.3f}% | {v['training_rows']:,} |" for v in comparisons]
@@ -90,6 +90,7 @@ def publish():
         "scripts/train_solar_strong_control.py",
         "scripts/train_solar_variety.py","scripts/solar_architecture_models.py","scripts/solar_diverse_experts.py",
         "scripts/train_solar_hgb_refined.py",
+        "scripts/solar_generation_qc.py","scripts/solar_loss_reliability.py","scripts/prepare_solar_strict.py",
         "scripts/solar_context_ensemble.py","scripts/solar_neural_models.py","scripts/solar_history_models.py"]
     hashes={p:hashlib.file_digest(Path(p).open("rb"),"sha256").hexdigest() for p in paths}
     commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()

@@ -32,6 +32,7 @@ def main():
             spec["quantile"]=quantile
         specs.append(spec)
     signature=hashlib.sha256(Path(__file__).read_bytes()+Path("scripts/solar_compact_expert.py").read_bytes()+
+        Path("scripts/solar_loss_reliability.py").read_bytes()+
         Path("scripts/solar_physical_experts.py").read_bytes()+(ROOT/"snapshot/snapshot.json").read_bytes()).hexdigest()
     save_json(REPORT/"strong_control_protocol.json",dict(specs=specs,selection_origin="strong Ver8 2025-only global/local settings",
         tuning_rows=500000,final_training_rows=len(f),final_subsampling=False,source_signature=signature,

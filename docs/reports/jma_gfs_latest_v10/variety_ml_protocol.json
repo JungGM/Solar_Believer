@@ -81,7 +81,7 @@
       "leaves": 63
     }
   ],
-  "source_signature": "cf50416cb0bd99d273d42a75010fd1f7182de7aff8f4e3a117c1e8160e05a3ca",
+  "source_signature": "ee95eaa9052531920add4ff3968f8b079926476a41b61629b343f9b772b6dbfc",
   "selection_year": 2025,
   "common_evaluation_year": 2026,
   "final_training_rows": 2278642,
@@ -89,5 +89,6 @@
   "minimum_label_lag_hours": 96,
   "tuning": "two predeclared capacities per family; select within family using 2025 four seasons",
   "neural_device": null,
-  "cpu_families": "NVIDIA CUDA-only training is not claimed as AMD GPU training"
+  "cpu_families": "NVIDIA CUDA-only training is not claimed as AMD GPU training",
+  "training_only_credibility": "min(positive-generation training days/90,1); scoring unchanged"
 }

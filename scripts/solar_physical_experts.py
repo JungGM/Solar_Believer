@@ -69,6 +69,9 @@ class PhysicalDirectExpert:
         # normalizers so the sampled objective remains equal-plant WAPE.
         totals = pd.Series((recency*y/scales)[rows]).groupby(plants[rows]).sum().to_dict()
         weight = np.array([recency[i]*factor[i]/totals[plants[i]] if totals[plants[i]] > 0 else 0. for i in rows])
+        from scripts.solar_loss_reliability import plant_loss_reliability
+        self.loss_reliability=plant_loss_reliability(plants,y,times)
+        weight*=np.array([self.loss_reliability[p] for p in plants[rows]])
         weight /= max(weight.mean(), 1e-12)
         v = self.matrix(X.iloc[rows], plants[rows], True)
         family = self.spec.get("family", "lightgbm")

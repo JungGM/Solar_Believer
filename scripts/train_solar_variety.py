@@ -18,10 +18,16 @@ from scripts.solar_validation import macro_wape
 
 
 def load_numeric():
+    ready=read(ROOT/"data_ready.json")
+    manifest=read(ROOT/"snapshot/snapshot.json")
+    if not ready.get("strict_generation_qc_passed") or ready["snapshot_sha256"]!=manifest["sha256"]:
+        raise ValueError("Strict source QC must finish before training")
     f=pd.read_parquet(ROOT/"snapshot/dataset.parquet",columns=["scope_id","target_start","generation_raw"])
+    if set(f.scope_id)&set(manifest["source_quality_exclusions"]):
+        raise ValueError("Excluded plant reached numeric training")
     names=[c for c in pq.read_schema(ROOT/"features.parquet").names if not c.startswith("plant_")]
     X=pd.read_parquet(ROOT/"features.parquet",columns=names)
-    reference=pd.read_parquet("artifacts/jma_gfs_wape_v6/cv_final_predictions.parquet")
+    reference=pd.read_parquet(ROOT/"benchmark_reference.parquet")
     keys=["scope_id","target_start"]
     joined=reference[keys+["generation_raw","evaluation_eligible"]].merge(f.reset_index(names="fresh_index"),
         on=keys,suffixes=("_old","_new"),validate="one_to_one")
@@ -76,7 +82,7 @@ def main():
     eligible,_=evaluation_cohort(f)
     specs=configurations(kind)
     paths=[Path(__file__),Path("scripts/solar_architecture_models.py" if kind=="dl" else "scripts/solar_diverse_experts.py"),
-        ROOT/"snapshot/snapshot.json"]
+        Path("scripts/solar_loss_reliability.py"),ROOT/"snapshot/snapshot.json"]
     if kind=="dl":
         paths += [Path("scripts/train_solar_patch_final.py"),Path("scripts/solar_patch_transformer.py")]
     signature=hashlib.sha256(b"".join(p.read_bytes() for p in paths)).hexdigest()
@@ -84,7 +90,8 @@ def main():
         selection_year=2025,common_evaluation_year=2026,final_training_rows=len(f),final_subsampling=False,
         minimum_label_lag_hours=96,tuning="two predeclared capacities per family; select within family using 2025 four seasons",
         neural_device="AMD RX 5500 DirectML" if kind=="dl" else None,
-        cpu_families="NVIDIA CUDA-only training is not claimed as AMD GPU training" if kind=="ml" else None))
+        cpu_families="NVIDIA CUDA-only training is not claimed as AMD GPU training" if kind=="ml" else None,
+        training_only_credibility="min(positive-generation training days/90,1); scoring unchanged"))
     def key(spec):
         return hashlib.sha256(json.dumps(spec,sort_keys=True).encode()).hexdigest()[:14]
     def fold(spec,year,q):

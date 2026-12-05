@@ -30,10 +30,12 @@ def main():
         dict(family="lightgbm",topic="all",response="raw",**s,name=f"물리기본특성_새학습_LightGBM_{i}")
         for i,s in enumerate(specs)]
     digest=hashlib.sha256(Path(__file__).read_bytes()+Path("scripts/solar_compact_expert.py").read_bytes()+
+        Path("scripts/solar_loss_reliability.py").read_bytes()+
         Path("scripts/solar_physical_experts.py").read_bytes()+(ROOT/"snapshot/snapshot.json").read_bytes()).hexdigest()
     save_json(REPORT/"tree_protocol.json",dict(configurations=specs,source_signature=digest,
         full_training_rows=len(f),final_training_subsampling=False,selection_year=2025,
-        common_evaluation_year=2026,minimum_label_lag_hours=96,old_predictions_as_inputs=False))
+        common_evaluation_year=2026,minimum_label_lag_hours=96,old_predictions_as_inputs=False,
+        training_only_credibility="min(positive-generation training days/90,1); scoring unchanged"))
     def fold(spec,year,q):
         path=OUT/f"{spec['name']}_{year}Q{q}.npz"
         a=pd.Timestamp(year=year,month=q*3-2,day=1,tz="Asia/Seoul")

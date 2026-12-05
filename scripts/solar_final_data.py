@@ -32,10 +32,14 @@ def load():
     manifest=read(ROOT/"snapshot/snapshot.json")
     if ready["snapshot_sha256"]!=manifest["sha256"]:
         raise ValueError("Fresh snapshot preparation has not finished")
+    if not ready.get("strict_generation_qc_passed"):
+        raise ValueError("Training requires the finalized strict source-QC snapshot")
     f=pd.read_parquet(ROOT/"snapshot/dataset.parquet")
     X=pd.read_parquet(ROOT/"features.parquet")
     if len(f)!=len(X) or len(f)!=ready["rows"]:
         raise ValueError("Feature/label snapshot differs")
+    if set(f.scope_id)&set(manifest["source_quality_exclusions"]):
+        raise ValueError("Excluded plant reached a training loader")
     if (ROOT/"power_context.parquet").exists():
         extra=pd.read_parquet(ROOT/"power_context.parquet")
         if len(extra)!=len(f):
@@ -45,7 +49,7 @@ def load():
         X=enrich(f,X,f)
         X[[c for c in X if c.startswith(("patch_power_","context_"))]].to_parquet(ROOT/"power_context.parquet",index=False)
     # Score ONLY the unchanged original benchmark population.
-    benchmark=pd.read_parquet("artifacts/jma_gfs_wape_v6/cv_final_predictions.parquet")
+    benchmark=pd.read_parquet(ROOT/"benchmark_reference.parquet")
     keys=["scope_id","target_start"]
     joined=benchmark[keys+["generation_raw","evaluation_eligible"]].merge(
         f[keys+["generation_raw"]].reset_index(names="fresh_index"),on=keys,suffixes=("_old","_new"),validate="one_to_one")

@@ -28,6 +28,9 @@ class DiverseSolarExpert(CompactPhysicalExpert):
         recency=np.exp2(-age/self.spec.get("half_life",365))
         totals=pd.Series((recency*target)[rows]).groupby(plants[rows]).sum().to_dict()
         weights=np.array([recency[r]/totals[p] if totals[p]>0 else 0. for r,p in zip(rows,plants[rows])])
+        from scripts.solar_loss_reliability import plant_loss_reliability
+        self.loss_reliability=plant_loss_reliability(plants,y,times)
+        weights*=np.array([self.loss_reliability[p] for p in plants[rows]])
         weights/=max(weights.mean(),1e-12)
         matrix=self.matrix(X.iloc[rows],plants[rows],True)
         family=self.spec["family"]

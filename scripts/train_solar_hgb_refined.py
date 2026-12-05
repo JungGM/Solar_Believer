@@ -23,13 +23,14 @@ def main():
     y,plants,times=f.generation_raw.to_numpy(),f.scope_id.to_numpy(),f.target_start
     qualified,_=evaluation_cohort(f)
     signature=hashlib.sha256(Path(__file__).read_bytes()+Path("scripts/solar_diverse_experts.py").read_bytes()+
+        Path("scripts/solar_loss_reliability.py").read_bytes()+
         (ROOT/"snapshot/snapshot.json").read_bytes()).hexdigest()
     specs=[dict(name=f"기상물리_HistGB_{loss}_L{leaves}_R{regularization}",family="hist_gradient_boosting",
         topic="all",features="compact",response="raw",loss=loss,leaves=leaves,reg_lambda=regularization)
         for loss,leaves,regularization in [("squared_error",31,10.),("squared_error",63,10.),
             ("absolute_error",31,0.),("absolute_error",63,0.)]]
     save_json(REPORT/"hgb_refinement_protocol.json",dict(configurations=specs,source_signature=signature,
-        reason="Initial absolute-error histogram models stayed near zero output; ablate loss and regularization on 2025 only",
+        reason="Initial archived weighting run stalled; compare loss and regularization after training credibility correction",
         benchmark_year_not_used_to_select_changes=True,final_training_rows=len(f)))
     def fold(i,spec,year,q):
         path=output/f"expert{i}_{year}Q{q}.npz"

@@ -1,0 +1,84 @@
+{
+  "configurations": [
+    {
+      "family": "lightgbm",
+      "topic": "all",
+      "iterations": 600,
+      "response": "raw",
+      "leaves": 63,
+      "features": "compact",
+      "name": "물리기본특성_새학습_LightGBM_0"
+    },
+    {
+      "family": "lightgbm",
+      "topic": "all",
+      "iterations": 600,
+      "response": "raw",
+      "leaves": 127,
+      "features": "compact",
+      "name": "물리기본특성_새학습_LightGBM_1"
+    },
+    {
+      "family": "lightgbm",
+      "topic": "all",
+      "iterations": 600,
+      "response": "raw",
+      "leaves": 255,
+      "features": "compact",
+      "name": "물리기본특성_새학습_LightGBM_2"
+    },
+    {
+      "family": "lightgbm",
+      "topic": "all",
+      "iterations": 600,
+      "response": "raw",
+      "leaves": 127,
+      "features": "full",
+      "name": "물리기본특성_새학습_LightGBM_3"
+    },
+    {
+      "family": "lightgbm",
+      "topic": "all",
+      "response": "raw",
+      "leaves": 127,
+      "learning_rate": 0.02,
+      "iterations": 1000,
+      "name": "물리기본특성_새학습_LightGBM_4"
+    },
+    {
+      "family": "lightgbm",
+      "topic": "all",
+      "iterations": 600,
+      "response": "raw",
+      "leaves": 127,
+      "reg_lambda": 30.0,
+      "min_leaf": 150,
+      "name": "물리기본특성_새학습_LightGBM_5"
+    },
+    {
+      "family": "lightgbm",
+      "topic": "all",
+      "iterations": 600,
+      "response": "raw",
+      "leaves": 127,
+      "quantile": 0.35,
+      "name": "물리기본특성_새학습_LightGBM_6"
+    },
+    {
+      "family": "lightgbm",
+      "topic": "all",
+      "iterations": 600,
+      "response": "raw",
+      "leaves": 127,
+      "quantile": 0.65,
+      "name": "물리기본특성_새학습_LightGBM_7"
+    }
+  ],
+  "source_signature": "af73259b4fc0cddf2031dbe4061cd081eddadf68153c3b2aadb415c6154b8402",
+  "full_training_rows": 2278642,
+  "final_training_subsampling": false,
+  "selection_year": 2025,
+  "common_evaluation_year": 2026,
+  "minimum_label_lag_hours": 96,
+  "old_predictions_as_inputs": false
+}

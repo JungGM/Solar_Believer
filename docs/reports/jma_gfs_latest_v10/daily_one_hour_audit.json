@@ -1,0 +1,518 @@
+[
+  {
+    "scope_id": "KOEN_85G1",
+    "positive_days": 1727,
+    "one_hour_day_fraction": 0.0,
+    "name": "광양항세방태양광"
+  },
+  {
+    "scope_id": "KOEN_85M1",
+    "positive_days": 1765,
+    "one_hour_day_fraction": 0.0005665722,
+    "name": "두산엔진MG태양광"
+  },
+  {
+    "scope_id": "KOEN_85S1",
+    "positive_days": 1683,
+    "one_hour_day_fraction": 0.0005941771,
+    "name": "삼천포태양광"
+  },
+  {
+    "scope_id": "KOEN_85S2",
+    "positive_days": 1744,
+    "one_hour_day_fraction": 0.0005733945,
+    "name": "삼천포태양광"
+  },
+  {
+    "scope_id": "KOEN_85S3",
+    "positive_days": 1756,
+    "one_hour_day_fraction": 0.0,
+    "name": "삼천포태양광"
+  },
+  {
+    "scope_id": "KOEN_85S5",
+    "positive_days": 1736,
+    "one_hour_day_fraction": 0.0,
+    "name": "구미태양광"
+  },
+  {
+    "scope_id": "KOEN_9875",
+    "positive_days": 1701,
+    "one_hour_day_fraction": 0.001175779,
+    "name": "영흥태양광#5"
+  },
+  {
+    "scope_id": "KOEN_9973",
+    "positive_days": 1714,
+    "one_hour_day_fraction": 0.0017502917,
+    "name": "영흥태양광"
+  },
+  {
+    "scope_id": "KOEN_9978",
+    "positive_days": 1660,
+    "one_hour_day_fraction": 0.0012048193,
+    "name": "예천태양광"
+  },
+  {
+    "scope_id": "KOEN_997J",
+    "positive_days": 1734,
+    "one_hour_day_fraction": 0.0017301038,
+    "name": "영흥태양광"
+  },
+  {
+    "scope_id": "KOEN_C005",
+    "positive_days": 1715,
+    "one_hour_day_fraction": 0.0005830904,
+    "name": "경상대태양광"
+  },
+  {
+    "scope_id": "KOEN_K001",
+    "positive_days": 1153,
+    "one_hour_day_fraction": 0.0,
+    "name": "고흥만 수상태양광"
+  },
+  {
+    "scope_id": "ewp:28fd28705871ceb8df40996c",
+    "positive_days": 1525,
+    "one_hour_day_fraction": 0.0019672131,
+    "name": "당진태양광"
+  },
+  {
+    "scope_id": "ewp:909a497e3f3a39e6df3c0b6c",
+    "positive_days": 1526,
+    "one_hour_day_fraction": 0.0,
+    "name": "당진화력수상태양광"
+  },
+  {
+    "scope_id": "ewp:c91d15a6c9f52b62901c2856",
+    "positive_days": 1526,
+    "one_hour_day_fraction": 0.000655308,
+    "name": "당진자재창고태양광"
+  },
+  {
+    "scope_id": "ewp:e94a736139259759f54a0441",
+    "positive_days": 1501,
+    "one_hour_day_fraction": 0.0006662225,
+    "name": "울산태양광#1"
+  },
+  {
+    "scope_id": "iwest:08d2859688b1fc1bc0be612b",
+    "positive_days": 1516,
+    "one_hour_day_fraction": 0.0019788918,
+    "name": "경기도안산목내태양광"
+  },
+  {
+    "scope_id": "iwest:2ed46dada9db618064ec246b",
+    "positive_days": 1537,
+    "one_hour_day_fraction": 0.0006506181,
+    "name": "평택2복합태양광"
+  },
+  {
+    "scope_id": "iwest:32ea77744092176b407f7af7",
+    "positive_days": 1558,
+    "one_hour_day_fraction": 0.0025673941,
+    "name": "[서인천]발전부지내 태양광 2단계"
+  },
+  {
+    "scope_id": "iwest:3e7b3a9f0369267fee69b14d",
+    "positive_days": 215,
+    "one_hour_day_fraction": 0.0139534884,
+    "name": "태안태양광"
+  },
+  {
+    "scope_id": "iwest:48c448ace6ba05ac940ad259",
+    "positive_days": 1570,
+    "one_hour_day_fraction": 0.0006369427,
+    "name": "경기도안산연성정수장태양광"
+  },
+  {
+    "scope_id": "iwest:50b2ac0ae8aa6e1d8c278760",
+    "positive_days": 1532,
+    "one_hour_day_fraction": 0.0006527415,
+    "name": "새빛태양광"
+  },
+  {
+    "scope_id": "iwest:5144c5695c4ce8cb8aab4ecb",
+    "positive_days": 828,
+    "one_hour_day_fraction": 0.0012077295,
+    "name": "이원호수상태양광"
+  },
+  {
+    "scope_id": "iwest:584d176e22a283b849eab0eb",
+    "positive_days": 1555,
+    "one_hour_day_fraction": 0.0006430868,
+    "name": "삼랑진태양광"
+  },
+  {
+    "scope_id": "iwest:6a7cbc1f6448be74ae894b34",
+    "positive_days": 1312,
+    "one_hour_day_fraction": 0.0,
+    "name": "삼랑진태양광"
+  },
+  {
+    "scope_id": "iwest:70abb5dc091c96217ad8170e",
+    "positive_days": 1550,
+    "one_hour_day_fraction": 0.0,
+    "name": "세종시자전거도로태양광"
+  },
+  {
+    "scope_id": "iwest:70fd9e1abae244295a7e75a5",
+    "positive_days": 1553,
+    "one_hour_day_fraction": 0.000643915,
+    "name": "세종시폐기물매립장태양광"
+  },
+  {
+    "scope_id": "iwest:789c1e9a390f7df1bc1594cf",
+    "positive_days": 1193,
+    "one_hour_day_fraction": 0.0050293378,
+    "name": "태안저탄장태양광1호기"
+  },
+  {
+    "scope_id": "iwest:7a48f8d7c2f166a1f6363c93",
+    "positive_days": 1551,
+    "one_hour_day_fraction": 0.0,
+    "name": "세종시자전거도로태양광"
+  },
+  {
+    "scope_id": "iwest:819f891a96f8e98b31a9285f",
+    "positive_days": 1526,
+    "one_hour_day_fraction": 0.0,
+    "name": "경기도안산공단태양광"
+  },
+  {
+    "scope_id": "iwest:977cc9ee7b06c067a75e7947",
+    "positive_days": 1559,
+    "one_hour_day_fraction": 0.0,
+    "name": "경기도안산와동태양광"
+  },
+  {
+    "scope_id": "iwest:aaef7aece021a44afd2ee07d",
+    "positive_days": 1542,
+    "one_hour_day_fraction": 0.0025940337,
+    "name": "평택발전본부태양광"
+  },
+  {
+    "scope_id": "iwest:b13603958a98edce4eb1ec8b",
+    "positive_days": 1554,
+    "one_hour_day_fraction": 0.0,
+    "name": "영암F1태양광"
+  },
+  {
+    "scope_id": "iwest:d21213a813837bc43c5a1e5e",
+    "positive_days": 1580,
+    "one_hour_day_fraction": 0.0,
+    "name": "석정태양광발전소"
+  },
+  {
+    "scope_id": "iwest:da17cdad81c06b4484b0f6a4",
+    "positive_days": 598,
+    "one_hour_day_fraction": 0.0,
+    "name": "만도평택공장태양광"
+  },
+  {
+    "scope_id": "iwest:dd53ec6ed49cea8c0be62ad3",
+    "positive_days": 1478,
+    "one_hour_day_fraction": 0.0,
+    "name": "경기도안산초지태양광"
+  },
+  {
+    "scope_id": "iwest:e775958877ffbc9c609f16c5",
+    "positive_days": 1465,
+    "one_hour_day_fraction": 0.0013651877,
+    "name": "경기도안산성곡태양광"
+  },
+  {
+    "scope_id": "iwest:e9471d6f6c95337596d68bb0",
+    "positive_days": 1395,
+    "one_hour_day_fraction": 0.0035842294,
+    "name": "태안발전부지태양광1호기"
+  },
+  {
+    "scope_id": "iwest:fda6f6360f59d5fb79ed8e15",
+    "positive_days": 1549,
+    "one_hour_day_fraction": 0.0,
+    "name": "세종시자전거도로태양광"
+  },
+  {
+    "scope_id": "komipo:3a04bf8d72c3844e4cedb740",
+    "positive_days": 825,
+    "one_hour_day_fraction": 0.0,
+    "name": "보령태양광"
+  },
+  {
+    "scope_id": "komipo:49bbe2bdd156d4086d89b31d",
+    "positive_days": 7,
+    "one_hour_day_fraction": 1.0,
+    "name": "보령태양광"
+  },
+  {
+    "scope_id": "komipo:4f55de4941618fcfbaf87a83",
+    "positive_days": 825,
+    "one_hour_day_fraction": 0.0,
+    "name": "보령태양광"
+  },
+  {
+    "scope_id": "komipo:59aaf30eec3d6679cc95df3e",
+    "positive_days": 841,
+    "one_hour_day_fraction": 0.0,
+    "name": "신보령태양광"
+  },
+  {
+    "scope_id": "komipo:7298ac5263b586f1e695d724",
+    "positive_days": 845,
+    "one_hour_day_fraction": 0.0,
+    "name": "신보령태양광"
+  },
+  {
+    "scope_id": "komipo:7de3df476aa2270c958fd5a3",
+    "positive_days": 478,
+    "one_hour_day_fraction": 0.0,
+    "name": "인천아시아드태양광"
+  },
+  {
+    "scope_id": "komipo:7fc927c6818983469a96126f",
+    "positive_days": 828,
+    "one_hour_day_fraction": 0.0024154589,
+    "name": "서천태양광"
+  },
+  {
+    "scope_id": "komipo:82d40ae7828e406d86e4a601",
+    "positive_days": 836,
+    "one_hour_day_fraction": 0.0,
+    "name": "제주성읍리태양광"
+  },
+  {
+    "scope_id": "komipo:85fd3de1301321d261b20f4e",
+    "positive_days": 837,
+    "one_hour_day_fraction": 0.0,
+    "name": "제주성읍리태양광"
+  },
+  {
+    "scope_id": "komipo:91a9eb0ef03500e07c8e3ab1",
+    "positive_days": 830,
+    "one_hour_day_fraction": 0.0060240964,
+    "name": "보령수상태양광"
+  },
+  {
+    "scope_id": "komipo:a518a79f3d68d714af25de76",
+    "positive_days": 813,
+    "one_hour_day_fraction": 0.0012300123,
+    "name": "보령태양광"
+  },
+  {
+    "scope_id": "komipo:c2146058fc2699f87f1c8946",
+    "positive_days": 825,
+    "one_hour_day_fraction": 0.0024242424,
+    "name": "서울태양광"
+  },
+  {
+    "scope_id": "komipo:d32c3659ac0fe8b3e43d1c47",
+    "positive_days": 849,
+    "one_hour_day_fraction": 0.0011778563,
+    "name": "신서천태양광"
+  },
+  {
+    "scope_id": "komipo:d35c23c6063a3a500cf297d6",
+    "positive_days": 1,
+    "one_hour_day_fraction": 1.0,
+    "name": "인천태양광"
+  },
+  {
+    "scope_id": "komipo:e81c7799a501e4110db1c01e",
+    "positive_days": 650,
+    "one_hour_day_fraction": 0.0015384615,
+    "name": "인천태양광"
+  },
+  {
+    "scope_id": "komipo:ef47e7b6d5fbb67921490f8b",
+    "positive_days": 639,
+    "one_hour_day_fraction": 0.0031298905,
+    "name": "인천아시아드태양광"
+  },
+  {
+    "scope_id": "komipo:f5a8ca1546bfb763f8a8aee2",
+    "positive_days": 853,
+    "one_hour_day_fraction": 0.0,
+    "name": "신서천태양광"
+  },
+  {
+    "scope_id": "kospo:02c0c7088b463720e8865795",
+    "positive_days": 1678,
+    "one_hour_day_fraction": 0.0029797378,
+    "name": "한국남부발전(주)_부산본부 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:070b176744d1488ed19b9acf",
+    "positive_days": 1613,
+    "one_hour_day_fraction": 0.0018598884,
+    "name": "한국남부발전(주)_남제주소내 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:2fb7919cf451886015df771c",
+    "positive_days": 11,
+    "one_hour_day_fraction": 0.0,
+    "name": "한국남부발전(주)_하동본부 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:30d0708fa7c0fce184d103cc",
+    "positive_days": 443,
+    "one_hour_day_fraction": 0.0,
+    "name": "한국남부발전(주)_부산신항 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:333d8aafedf8ee742e19d2c6",
+    "positive_days": 1707,
+    "one_hour_day_fraction": 0.0017574692,
+    "name": "한국남부발전(주)_부산본부 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:3ab5953d75e2096f8a892747",
+    "positive_days": 798,
+    "one_hour_day_fraction": 0.0,
+    "name": "한국남부발전(주)_삼척소내 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:3f2d93f3b670b5af9dce6fd6",
+    "positive_days": 11,
+    "one_hour_day_fraction": 0.0,
+    "name": "한국남부발전(주)_하동본부 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:584e53272c5eda4909cd0268",
+    "positive_days": 3,
+    "one_hour_day_fraction": 0.0,
+    "name": "한국남부발전(주)_송당리 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:5ea8487005414904ab5ebd06",
+    "positive_days": 1725,
+    "one_hour_day_fraction": 0.0,
+    "name": "한국남부발전(주)_신인천 1, 2단계 주차장 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:6c84adb42035f9f69491a9b5",
+    "positive_days": 457,
+    "one_hour_day_fraction": 0.0,
+    "name": "한국남부발전(주)_부산역선상주차장 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:723402e1743290264857414b",
+    "positive_days": 14,
+    "one_hour_day_fraction": 0.0,
+    "name": "한국남부발전(주)_하동정수장 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:7ef5e4bc8eed1fac604b9e37",
+    "positive_days": 11,
+    "one_hour_day_fraction": 0.0,
+    "name": "한국남부발전(주)_하동보건소 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:871b4136be597b0654d3b578",
+    "positive_days": 5,
+    "one_hour_day_fraction": 0.0,
+    "name": "한국남부발전(주)_영월본부 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:8b3f71f1cd86edbccebb7bfb",
+    "positive_days": 789,
+    "one_hour_day_fraction": 0.0012674271,
+    "name": "한국남부발전(주)_삼척소내 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:90df5dadaa9e638bcf6e227a",
+    "positive_days": 1724,
+    "one_hour_day_fraction": 0.0,
+    "name": "한국남부발전(주)_부산운동장 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:916b948605a3e0c8c1ebfe7b",
+    "positive_days": 1719,
+    "one_hour_day_fraction": 0.0017452007,
+    "name": "한국남부발전(주)_신인천해수구취수구 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:9c448d1d39d37f94ac2807c5",
+    "positive_days": 1724,
+    "one_hour_day_fraction": 0.0,
+    "name": "한국남부발전(주)_신인천 북측부지 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:a75a29390ed665d5398d119b",
+    "positive_days": 12,
+    "one_hour_day_fraction": 0.0,
+    "name": "한국남부발전(주)_하동본부 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:b3fa6d2b9a46ff4692c44edb",
+    "positive_days": 12,
+    "one_hour_day_fraction": 0.0,
+    "name": "한국남부발전(주)_화촌주민참여형 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:b50e35261208de47a21dbca2",
+    "positive_days": 442,
+    "one_hour_day_fraction": 0.0022624434,
+    "name": "한국남부발전(주)_이천D(백사면B) 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:b7bdf25d8db97b54e2228419",
+    "positive_days": 1725,
+    "one_hour_day_fraction": 0.0005797101,
+    "name": "한국남부발전(주)_신인천 주차장 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:c4bb81fc034344ead79af4e3",
+    "positive_days": 3,
+    "one_hour_day_fraction": 0.0,
+    "name": "한국남부발전(주)_용수리 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:c757eeca27540a6b93a6343c",
+    "positive_days": 2,
+    "one_hour_day_fraction": 0.0,
+    "name": "한국남부발전(주)_부산역선상주차장 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:d413ce39ce5748686dead7a7",
+    "positive_days": 795,
+    "one_hour_day_fraction": 0.0012578616,
+    "name": "한국남부발전(주)_삼척소내 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:d8f10c54ed9cf01a17f41d46",
+    "positive_days": 11,
+    "one_hour_day_fraction": 0.0,
+    "name": "한국남부발전(주)_하동공설운동장 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:dab6a9d054aa183e74530b0a",
+    "positive_days": 12,
+    "one_hour_day_fraction": 0.0,
+    "name": "한국남부발전(주)_하동변전소 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:db953f46bedfe20cae2e6630",
+    "positive_days": 1655,
+    "one_hour_day_fraction": 0.003021148,
+    "name": "한국남부발전(주)_부산복합자재창고 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:e81035ae2ac56894b8f9934b",
+    "positive_days": 1698,
+    "one_hour_day_fraction": 0.0011778563,
+    "name": "한국남부발전(주)_부산수처리장 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:e8d0a6838814df51c53a6448",
+    "positive_days": 12,
+    "one_hour_day_fraction": 0.0,
+    "name": "한국남부발전(주)_하동하수처리장 태양광발전실적"
+  },
+  {
+    "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+    "positive_days": 1726,
+    "one_hour_day_fraction": 0.0,
+    "name": "한국남부발전(주)_신인천소내 태양광발전실적"
+  }
+]

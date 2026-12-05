@@ -94,7 +94,8 @@ def run():
     output=original.copy()
     choices,metrics,architectures={}, {}, []
     bank=build_bank()
-    plan=read(BASE/"plan.json")
+    snapshot=read(ROOT/"snapshot/snapshot.json")
+    excluded=snapshot["source_quality_exclusions"]
     feature_names=pq.read_schema(ROOT/"features.parquet").names
     def history(start):
         cutoff=start-pd.Timedelta(hours=96)
@@ -131,8 +132,10 @@ def run():
         experts=[joblib.load(paths[j]) for j in columns]
         if any(e.fitted_rows!=len(f) for e in experts):
             raise ValueError("Selected final expert omitted fresh normal rows")
+        if any(set(e.scales)&set(excluded) for e in experts):
+            raise ValueError("Final expert contains a source-QC excluded plant")
         model=FeedbackFinalModel(version,experts,[names[j] for j in columns],feature_names,
-            plan["source_quality_exclusions"],final,best["mode"],best["shrink"],
+            excluded,final,best["mode"],best["shrink"],
             bank=bank if any(isinstance(e,PatchSolarExpert) for e in experts) else None)
         model.training_rows=len(f)
         model.ceiling_ratio=best["ceiling_ratio"]
@@ -179,7 +182,7 @@ def run():
     save_json(REPORT/"error_condition_profiles.json",error_profiles(frame.iloc[current].reset_index(drop=True),
         design.iloc[current].reset_index(drop=True),all_P[current],names,keep))
     evaluation=dict(final_models=metrics,selected_from_2025_cv=min(choices,key=lambda k:choices[k]["best"]["wape_pct"]),
-        final_training_rows=len(f),retained_plants=f.scope_id.nunique(),excluded_plants=26,
+        final_training_rows=len(f),retained_plants=f.scope_id.nunique(),excluded_plants=len(excluded),
         final_training_range=["2022-01-01","2026-10-31"],scored_rows=int(scoring.sum()),
         primary_metric="arithmetic mean per-plant WAPE percent",paired_cv_targets_identical=True,
         fresh_blind_test=False,selection_uses_only_2025=True,meta_selection_period="2025-04-01 through 2025-12-31",
@@ -192,10 +195,15 @@ def verify():
     from scripts.solar_history_models import predict_with_frozen_training_history
     versions=read(ROOT/"assembled.json")["versions"]
     frame=pd.read_parquet(BASE/"forward_validation/forecasts.parquet")
+    fitted={v["scope_id"] for v in read(ROOT/"snapshot/snapshot.json")["mapping"]}
+    frame=frame.loc[frame.scope_id.isin(fitted)].reset_index(drop=True)
     actual=pd.read_parquet(BASE/"forward_validation/actual.parquet")
     warmup=pd.read_parquet(BASE/"forward_validation/history_warmup.parquet")
     history=pd.concat([warmup,actual],ignore_index=True)
     old=pd.read_parquet("artifacts/jma_gfs_wape_v6/forward_validation/matched_predictions.parquet")
+    if (old.evaluation_eligible & ~old.scope_id.isin(fitted)).any():
+        raise ValueError("Source QC changes November scored plants; common-cohort comparison required")
+    old=old.loc[old.scope_id.isin(fitted)].reset_index(drop=True)
     keys=["scope_id","target_start"]
     november=old[keys+["generation_raw","evaluation_eligible"]].copy()
     profiles={}

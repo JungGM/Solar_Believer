@@ -74,11 +74,12 @@
       "name": "물리기본특성_새학습_LightGBM_7"
     }
   ],
-  "source_signature": "af73259b4fc0cddf2031dbe4061cd081eddadf68153c3b2aadb415c6154b8402",
+  "source_signature": "a0f957eaeeb02da2a27587f95e83a3863a425dd78cea95820d4a7e71408fdb7a",
   "full_training_rows": 2278642,
   "final_training_subsampling": false,
   "selection_year": 2025,
   "common_evaluation_year": 2026,
   "minimum_label_lag_hours": 96,
-  "old_predictions_as_inputs": false
+  "old_predictions_as_inputs": false,
+  "training_only_credibility": "min(positive-generation training days/90,1); scoring unchanged"
 }
