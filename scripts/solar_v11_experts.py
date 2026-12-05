@@ -36,7 +36,8 @@ class Ver11PhysicsExpert(PhysicalDirectExpert):
             X=X.copy(deep=False)
             for column in X:
                 excluded=("gfs" in column or column.startswith("nwp_")) if regime=="jma_only" else (
-                    "jma" in column or column.startswith("nwp_"))
+                    "jma" in column or column.startswith("nwp_") or
+                    (column.startswith("revision_") and not column.startswith("revision_gfs_")))
                 if excluded:
                     X[column]=np.nan
         extra = new_physics_features(X)

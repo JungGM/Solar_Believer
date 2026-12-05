@@ -16,6 +16,8 @@ def expert_data():
                 X[f"{source}{lead}_cloud_cover_{layer}"] = 30.
     X["gfs1_relative_humidity_2m"], X["gfs1_precipitation"] = 50., 0.
     X["history_raw_p99"] = np.where(frame.scope_id == "a", 25., 40.)
+    X["revision_temperature_2m"]=signal
+    X["revision_gfs_temperature_2m"]=signal*.5
     for plant in ("a", "b"):
         X[f"plant_{plant}"] = (frame.scope_id == plant).astype("float32")
     return frame,X
@@ -50,9 +52,14 @@ def test_source_specific_expert_cannot_use_masked_provider(regime,excluded):
         leaves=3,min_leaf=10),threads=1,maximum_rows=0).fit(
             X,frame.generation_raw,frame.scope_id,frame.target_start)
     assert not any(excluded in name or name.startswith("nwp_") for name in model.columns)
+    if regime=="gfs_only":
+        assert "revision_temperature_2m" not in model.columns
+        assert "revision_gfs_temperature_2m" in model.columns
     before=model.predict(X,frame.scope_id)
     changed=X.copy()
     for name in changed:
         if excluded in name or name.startswith("nwp_"):
             changed[name]=1e10
+    if regime=="gfs_only":
+        changed["revision_temperature_2m"]=1e10
     np.testing.assert_array_equal(before,model.predict(changed,frame.scope_id))

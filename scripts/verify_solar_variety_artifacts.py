@@ -13,10 +13,10 @@ from scripts.solar_final_data import ROOT, REPORT, read
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--kind",choices=("ml","dl"),default="ml")
+    parser.add_argument("--kind",choices=("ml","dl","hgb"),default="ml")
     kind=parser.parse_args().kind
-    folder=ROOT/("variety_ml" if kind=="ml" else "architectures")
-    protocol=read(REPORT/f"variety_{kind}_protocol.json")
+    folder=ROOT/{"ml":"variety_ml","dl":"architectures","hgb":"hgb_refined"}[kind]
+    protocol=read(REPORT/("hgb_refinement_protocol.json" if kind=="hgb" else f"variety_{kind}_protocol.json"))
     receipts=sorted(folder.glob("full_expert*.json"))
     if not receipts:
         raise ValueError("No completed individual artifacts")
@@ -50,7 +50,8 @@ def main():
             fitted_plants=len(model.scales),excluded_sources_present=False,reloaded_cpu_inference_verified=True,
             actual_training_epochs=getattr(model,"epochs",None),
             training_device=getattr(model,"training_device","CPU"),batch_invariance_verified=True,sample_rows=len(X)))
-    save_json(REPORT/f"variety_{kind}_artifact_verification.json",dict(models=records,
+    output_name="hgb_refined_artifact_verification.json" if kind=="hgb" else f"variety_{kind}_artifact_verification.json"
+    save_json(REPORT/output_name,dict(models=records,
         verification_scope="completed individual models; final stacking and its verification are separate"))
     print(records)
 

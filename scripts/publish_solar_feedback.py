@@ -45,10 +45,10 @@ def reports():
         "| 모델 | 공통 2026년 1~10월 WAPE | 공통 11월 3~28일 WAPE | 최종 학습 행 |",
         "|---|---:|---:|---:|"]
     lines += [f"| {v['version']} | {v['cv_wape_pct']:.3f}% | {v['november_wape_pct']:.3f}% | {v['training_rows']:,} |" for v in comparisons]
-    composition="Ver10_1: 새 딥러닝 전문가만 결합. Ver10_2: 새 머신러닝 전문가만 결합. Ver10_3: 두 종류를 결합." if MODEL_FAMILY=="Ver10" else (
+    composition="Ver10_1: 새 딥러닝 후보 풀에서 결합. Ver10_2: 새 머신러닝 후보 풀에서 결합. Ver10_3: 두 계열의 혼합 후보 풀에서 선택해 결합." if MODEL_FAMILY=="Ver10" else (
         f"{MODEL_FAMILY}_1: 이번에 새로 학습한 물리·과거규모 보정 전문가만 결합. "
-        f"{MODEL_FAMILY}_2: Ver10 머신러닝 대조군과 새 전문가를 결합. "
-        f"{MODEL_FAMILY}_3: Ver10 머신러닝·딥러닝 대조군과 새 전문가를 결합. "
+        f"{MODEL_FAMILY}_2: Ver10 머신러닝 대조군·새 전문가의 후보 풀에서 선택. "
+        f"{MODEL_FAMILY}_3: Ver10 머신러닝·딥러닝 대조군·새 전문가의 후보 풀에서 선택. "
         "Ver10 대조군의 기존 적합을 새 딥러닝 학습이라고 표시하지 않는다.")
     lines += ["", composition+" 실제 채택 계열은 구조 JSON을 따른다.",
         "주 평가 WAPE 10% 미만 목표: "+("달성" if any(v["macro_plant_wape_pct"]<10. for v in result["final_models"].values()) else "미달")+".",
