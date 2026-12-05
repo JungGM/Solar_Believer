@@ -15,36 +15,31 @@ from backend.app.model_auto_import import sync_verified_models
 from scripts.solar_dataset import save_json
 from scripts.solar_final_data import ROOT,REPORT,read
 from scripts.store_solar_final_models import legacy_definitions
+from scripts.solar_common_comparison import comparisons as common_comparisons
 
 MODEL_FAMILY="Ver10"
 ADDITIONAL_SOURCE_PATHS=()
 
 def reports():
     result=read(REPORT/"evaluation.json")
-    comparisons=[]
-    folders=("jma_gfs_wape_v6","jma_gfs_direct_v8","jma_gfs_neural_v9","jma_gfs_latest_v10")
-    if REPORT.name not in folders:
-        folders=folders+(REPORT.name,)
-    for folder in folders:
-        path=Path("docs/reports")/folder/"evaluation.json"
-        if not path.exists():
-            continue
-        value=read(path)
-        for version,metric in value["final_models"].items():
-            comparisons.append(dict(version=version,cv_wape_pct=metric["macro_plant_wape_pct"],
-                november_wape_pct=value["forward_evaluation"]["models"][version]["macro_plant_wape_pct"],
-                training_rows=value.get("final_training_rows",2110450)))
+    comparisons=common_comparisons(ROOT)
+    november_available=[r for r in comparisons if r["november_wape_pct"] is not None]
     save_json(REPORT/"comparison_with_existing.json",dict(models=comparisons,
         common_cv_targets_identical=True,common_november_targets_identical=True,
+        source_quality_cohort_revision=result.get("quality_cohort_revision"),
+        old_published_scores_preserved=True,comparison_scores_recomputed_from_saved_predictions=True,
         final_fresh_model_selected_before_2026_comparison=result["selected_from_2025_cv"],
         observed_best_cv_model=min(comparisons,key=lambda r:r["cv_wape_pct"])["version"],
-        observed_best_november_model=min(comparisons,key=lambda r:r["november_wape_pct"])["version"],
+        observed_best_november_model=min(november_available,key=lambda r:r["november_wape_pct"])["version"],
         observed_scores_are_development_re_evaluations=True))
     lines=["# 마지막 최종 모델 비교", "",
         f"새 학습 범위: 2022-01-01~2026-10-31, 정제 후 {result['retained_plants']}개 발전소 {result['final_training_rows']:,}행 전량.","",
         "| 모델 | 공통 2026년 1~10월 WAPE | 공통 11월 3~28일 WAPE | 최종 학습 행 |",
         "|---|---:|---:|---:|"]
-    lines += [f"| {v['version']} | {v['cv_wape_pct']:.3f}% | {v['november_wape_pct']:.3f}% | {v['training_rows']:,} |" for v in comparisons]
+    for v in comparisons:
+        nov=f"{v['november_wape_pct']:.3f}%" if v['november_wape_pct'] is not None else "저장 예측 없음"
+        rows=f"{v['training_rows']:,}" if v['training_rows'] is not None else "기존 보고서 참조"
+        lines.append(f"| {v['version']} | {v['cv_wape_pct']:.3f}% | {nov} | {rows} |")
     composition="Ver10_1: 새 딥러닝 후보 풀에서 결합. Ver10_2: 새 머신러닝 후보 풀에서 결합. Ver10_3: 두 계열의 혼합 후보 풀에서 선택해 결합." if MODEL_FAMILY=="Ver10" else (
         f"{MODEL_FAMILY}_1: 이번에 새로 학습한 물리·과거규모 보정 전문가만 결합. "
         f"{MODEL_FAMILY}_2: Ver10 머신러닝 대조군·새 전문가의 후보 풀에서 선택. "
@@ -53,7 +48,7 @@ def reports():
     lines += ["", composition+" 실제 채택 계열은 구조 JSON을 따른다.",
         "주 평가 WAPE 10% 미만 목표: "+("달성" if any(v["macro_plant_wape_pct"]<10. for v in result["final_models"].values()) else "미달")+".",
         "후보 선택은 2025년 사계절 OOF, 결합 설정 선택은 2025년 4~12월 OOF로 했다. 결합 선택 구간에도 12월 겨울을 포함한다.",
-        "2026년은 기존과 같은 239,680개 평가 행과 실제값·발전소 자격을 유지한다. 추가 실측은 분기 시작 96시간 이전 학습과 보조 OOF에만 반영했다.",
+        f"2026년 정상 공통 평가 {result['scored_rows']:,}행에서 기존·새 예측을 같은 정답으로 재계산했다. 시간 계약 문제로 제외한 발전소와 이전 평가 대비 변경 수는 quality_cohort_revision.json에 기록했다. 기존 발표 점수는 원래 보고서에 보존하며 다른 모집단의 점수를 직접 비교하지 않는다.",
         "비중은 과거 365일 OOF를 이용해 분기마다 학습한 비음수·합 1 조건별 LAD 표다. 최종 파일은 11월 기준 동결 표이며 이후에는 재학습이 필요하다.",
         "최근 과거 30일 발전량 99% 분위수의 1.2배·1.5배 출력 제한과 제한 없음을 2025년 OOF로 비교했다. 실제 선택값은 fitted_architecture.json의 output_ceiling_ratio이며 인증 설비용량이 아니다.",
         "위 점수는 이미 개발에 사용한 기간의 재평가이다. 재학습 후 과거 재현을 미리 발행한 운영 예측이라고 표시하지 않는다.",

@@ -1,0 +1,35 @@
+{
+  "models": [
+    {
+      "architecture": "gru",
+      "device": "privateuseone:1",
+      "first_loss": 0.04642550274729729,
+      "last_loss": 0.002263996284455061,
+      "cpu_gpu_max_difference": 5.960464477539063e-08
+    },
+    {
+      "architecture": "tcn",
+      "device": "privateuseone:1",
+      "first_loss": 0.029985696077346802,
+      "last_loss": 0.0018897110130637884,
+      "cpu_gpu_max_difference": 8.940696716308594e-08
+    },
+    {
+      "architecture": "mlp",
+      "device": "privateuseone:1",
+      "first_loss": 0.0343741849064827,
+      "last_loss": 0.0007193562341853976,
+      "cpu_gpu_max_difference": 1.1920928955078125e-07
+    },
+    {
+      "architecture": "resnet",
+      "device": "privateuseone:1",
+      "first_loss": 0.08016438782215118,
+      "last_loss": 0.0008419674704782665,
+      "cpu_gpu_max_difference": 2.384185791015625e-07
+    }
+  ],
+  "synthetic_device_test_only": true,
+  "not_solar_accuracy": true,
+  "device_name": "AMD Radeon RX 5500"
+}

@@ -81,10 +81,10 @@
       "leaves": 63
     }
   ],
-  "source_signature": "ee95eaa9052531920add4ff3968f8b079926476a41b61629b343f9b772b6dbfc",
+  "source_signature": "a80cf993e1abb44649d4b52f9e64c09f8c704bd87b7200c71001c9b58c6175dc",
   "selection_year": 2025,
   "common_evaluation_year": 2026,
-  "final_training_rows": 2278642,
+  "final_training_rows": 2050474,
   "final_subsampling": false,
   "minimum_label_lag_hours": 96,
   "tuning": "two predeclared capacities per family; select within family using 2025 four seasons",

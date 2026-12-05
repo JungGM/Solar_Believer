@@ -1,0 +1,31 @@
+{
+  "rows": 2246400,
+  "columns": [
+    "jma1_temperature_2m",
+    "jma1_cloud_cover",
+    "jma1_wind_speed_10m",
+    "jma2_temperature_2m",
+    "jma2_cloud_cover",
+    "jma2_wind_speed_10m",
+    "gfs1_temperature_2m",
+    "gfs1_cloud_cover",
+    "gfs1_shortwave_radiation",
+    "gfs2_temperature_2m",
+    "gfs2_cloud_cover",
+    "gfs2_shortwave_radiation"
+  ],
+  "weather_context_hours": 24,
+  "generation_context_lags_hours": [
+    119,
+    96
+  ],
+  "fixed_leads_hours": [
+    24,
+    48
+  ],
+  "historical_availability_verified": false,
+  "db_snapshot_at": "2026-12-05 10:16:57.911632+00:00",
+  "db_transaction_snapshot": "249830:249830:",
+  "artifact_sha256": "ee1316015f142f77928c7b589a0e00c9ea3e0d4ef8da76113e52d0d019caf4b5",
+  "forecast_context_after_training_contains_labels": false
+}

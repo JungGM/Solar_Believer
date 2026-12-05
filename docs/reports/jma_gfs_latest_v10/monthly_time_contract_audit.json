@@ -1,0 +1,19 @@
+{
+  "source_snapshot_sha256": "586e3e90339cc8d70d7dc8c97139d1eda3a9180afa20164c7c7fe9c735aa9e82",
+  "source_data_modified": false,
+  "training_inputs_modified": false,
+  "primary_population_changed": false,
+  "positive_plant_months": 2934,
+  "flagged_plant_months": 0,
+  "thresholds": {
+    "minimum_positive_days": 7,
+    "clock_share": 0.8,
+    "one_hour_day_fraction": 0.9,
+    "cumulative_eligible_days": 14,
+    "cumulative_fraction": 0.9,
+    "night_positive_days": 14,
+    "night_energy_share": 0.2,
+    "night_minimum_relative_to_own_peak_month": 0.02
+  },
+  "review_cases": []
+}

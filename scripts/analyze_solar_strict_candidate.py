@@ -31,7 +31,7 @@ def main():
     reference = pd.read_parquet(ROOT/"benchmark_reference.parquet", columns=["scope_id", "target_start", "evaluation_eligible"])
     targets = targets.merge(reference, on=["scope_id", "target_start"], how="inner", validate="one_to_one")
     targets = targets.loc[targets.evaluation_eligible].reset_index(drop=True)
-    if len(targets) != 239680:
+    if len(targets) != read(ROOT/"data_ready.json")["scored_rows"]:
         raise ValueError("Changed primary evaluation population")
     result = macro_wape(targets.scope_id, targets.generation_raw, targets.prediction, targets.target_start)
     rows = pd.DataFrame(result["per_plant"])

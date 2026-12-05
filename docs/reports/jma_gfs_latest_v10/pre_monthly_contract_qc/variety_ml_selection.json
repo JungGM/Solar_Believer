@@ -1,0 +1,140 @@
+{
+  "selected": [
+    {
+      "spec": {
+        "name": "물리기상_새학습_xgboost_depth7",
+        "family": "xgboost",
+        "topic": "all",
+        "response": "raw",
+        "features": "full",
+        "depth": 7
+      },
+      "selection_wape_pct": 27.63732662596324
+    },
+    {
+      "spec": {
+        "name": "물리기상_새학습_catboost_depth7",
+        "family": "catboost",
+        "topic": "all",
+        "response": "raw",
+        "features": "full",
+        "depth": 7
+      },
+      "selection_wape_pct": 28.26023447590888
+    }
+  ],
+  "candidates": [
+    {
+      "spec": {
+        "name": "물리기상_새학습_xgboost_depth7",
+        "family": "xgboost",
+        "topic": "all",
+        "response": "raw",
+        "features": "full",
+        "depth": 7
+      },
+      "selection_wape_pct": 27.63732662596324
+    },
+    {
+      "spec": {
+        "name": "물리기상_새학습_catboost_depth7",
+        "family": "catboost",
+        "topic": "all",
+        "response": "raw",
+        "features": "full",
+        "depth": 7
+      },
+      "selection_wape_pct": 28.26023447590888
+    },
+    {
+      "spec": {
+        "name": "물리기상_새학습_catboost_depth5",
+        "family": "catboost",
+        "topic": "all",
+        "response": "raw",
+        "features": "full",
+        "depth": 5
+      },
+      "selection_wape_pct": 28.941218490751265
+    },
+    {
+      "spec": {
+        "name": "물리기상_새학습_xgboost_depth4",
+        "family": "xgboost",
+        "topic": "all",
+        "response": "raw",
+        "features": "full",
+        "depth": 4
+      },
+      "selection_wape_pct": 29.007209552034702
+    },
+    {
+      "spec": {
+        "name": "물리기상_새학습_random_forest_depth16",
+        "family": "random_forest",
+        "topic": "all",
+        "response": "raw",
+        "features": "compact",
+        "depth": 16
+      },
+      "selection_wape_pct": 37.444679190278336
+    },
+    {
+      "spec": {
+        "name": "물리기상_새학습_random_forest_depth10",
+        "family": "random_forest",
+        "topic": "all",
+        "response": "raw",
+        "features": "compact",
+        "depth": 10
+      },
+      "selection_wape_pct": 38.23324797870424
+    },
+    {
+      "spec": {
+        "name": "물리기상_새학습_extra_trees_depth18",
+        "family": "extra_trees",
+        "topic": "all",
+        "response": "raw",
+        "features": "compact",
+        "depth": 18
+      },
+      "selection_wape_pct": 41.953528823754816
+    },
+    {
+      "spec": {
+        "name": "물리기상_새학습_extra_trees_depth12",
+        "family": "extra_trees",
+        "topic": "all",
+        "response": "raw",
+        "features": "compact",
+        "depth": 12
+      },
+      "selection_wape_pct": 42.68467523352256
+    },
+    {
+      "spec": {
+        "name": "물리기상_새학습_hist_gradient_boosting_leaves31",
+        "family": "hist_gradient_boosting",
+        "topic": "all",
+        "response": "raw",
+        "features": "compact",
+        "leaves": 31
+      },
+      "selection_wape_pct": 99.96936807601102
+    },
+    {
+      "spec": {
+        "name": "물리기상_새학습_hist_gradient_boosting_leaves63",
+        "family": "hist_gradient_boosting",
+        "topic": "all",
+        "response": "raw",
+        "features": "compact",
+        "leaves": 63
+      },
+      "selection_wape_pct": 99.96936807601102
+    }
+  ],
+  "admission_wape_pct": 35.92852461375222,
+  "decision_uses_only_2025": true
+}

@@ -77,3 +77,27 @@ def test_previously_unresolved_contract_is_not_readmitted_by_dilution():
     assert table.excluded.iloc[0]
     assert "prior_hourly_contract_failure_preserved" in table.reasons.iloc[0]
     assert not rows.training_allowed.any()
+
+
+def test_bad_month_cannot_be_hidden_by_years_of_normal_generation():
+    f=normal(730)
+    h=f.target_start.dt.hour
+    month=f.target_start.dt.strftime("%Y-%m")
+    bad=(month=="2025-11") & h.between(19,20)
+    f.loc[bad,"generation_raw"]=100.
+    table,rows=inspect_generation(f)
+    assert table.solar_night_energy_fraction.iloc[0]<.10
+    assert "monthly_generation_time_contract_unresolved" in table.reasons.iloc[0]
+    assert table.monthly_time_contract_failures.iloc[0][0]["month"]=="2025-11"
+    assert not rows.training_allowed.any()
+
+
+def test_monthly_one_hour_dump_is_excluded_even_if_full_history_is_normal():
+    f=normal(400)
+    bad=f.target_start.dt.strftime("%Y-%m")=="2025-07"
+    f.loc[bad,"generation_raw"]=np.where(f.loc[bad,"target_start"].dt.hour==11,100.,0.)
+    table,rows=inspect_generation(f)
+    assert table.peak_clock_hour_share.iloc[0]<.8
+    assert table.one_hour_day_fraction.iloc[0]<.9
+    assert table.excluded.iloc[0] and not rows.training_allowed.any()
+    assert "daily_one_hour" in table.monthly_time_contract_failures.iloc[0][0]["failures"]

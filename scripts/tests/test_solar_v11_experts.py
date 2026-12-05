@@ -1,5 +1,6 @@
 import joblib
 import numpy as np
+import pandas as pd
 import pytest
 
 from scripts.solar_v11_experts import Ver11PhysicsExpert
@@ -63,3 +64,26 @@ def test_source_specific_expert_cannot_use_masked_provider(regime,excluded):
     if regime=="gfs_only":
         changed["revision_temperature_2m"]=1e10
     np.testing.assert_array_equal(before,model.predict(changed,frame.scope_id))
+
+
+def test_daylight_preconditioning_and_weekday_expert_retain_all_labels():
+    frame,X=expert_data()
+    local=pd.to_datetime(frame.target_start,utc=True).dt.tz_convert("Asia/Seoul")
+    X["year"]=local.dt.year
+    X["year_day_sin"]=np.sin(2*np.pi*local.dt.dayofyear/365.2425)
+    X["year_day_cos"]=np.cos(2*np.pi*local.dt.dayofyear/365.2425)
+    night=np.arange(0,len(X),6)
+    X.loc[night,"solar_elevation"]=-10.
+    frame.loc[night,"generation_raw"]=0.
+    before=frame.generation_raw.copy()
+    model=Ver11PhysicsExpert(dict(name="주간요일_대조군",family="lightgbm",topic="all",engineering_theme="all",
+        response="raw",daylight_loss=True,calendar_features=True,leaves=7,iterations=10,min_leaf=10),
+        threads=1,maximum_rows=0).fit(X,frame.generation_raw,frame.scope_id,frame.target_start)
+    assert model.fitted_rows==len(frame)
+    pd.testing.assert_series_equal(before,frame.generation_raw)
+    factor=model.factor(X)
+    np.testing.assert_array_equal(factor[night],np.full(len(night),1e-4))
+    assert any(c.startswith("calendar_weekday_") for c in model.columns)
+    prediction=model.predict(X,frame.scope_id)
+    assert np.isfinite(prediction).all()
+    np.testing.assert_array_equal(prediction[night],np.zeros(len(night)))

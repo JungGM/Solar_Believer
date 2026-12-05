@@ -1,17 +1,5 @@
 [
   {
-    "scope_id": "iwest:aaef7aece021a44afd2ee07d",
-    "name": "평택발전본부태양광",
-    "changes": [
-      {
-        "month": "2025-02",
-        "ratio": 5.282623866
-      }
-    ],
-    "decision": "retain_real_variation_not_confirmed_unit_error",
-    "source_unit_status": "not_independently_verified"
-  },
-  {
     "scope_id": "kospo:e81035ae2ac56894b8f9934b",
     "name": "한국남부발전(주)_부산수처리장 태양광발전실적",
     "changes": [

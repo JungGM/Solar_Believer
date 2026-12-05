@@ -1,0 +1,102 @@
+{
+  "candidates": [
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 63,
+        "features": "compact",
+        "name": "물리기본특성_새학습_LightGBM_0"
+      },
+      "selection_wape_pct": 27.470742135956193
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 127,
+        "features": "compact",
+        "name": "물리기본특성_새학습_LightGBM_1"
+      },
+      "selection_wape_pct": 27.250419453913327
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 255,
+        "features": "compact",
+        "name": "물리기본특성_새학습_LightGBM_2"
+      },
+      "selection_wape_pct": 27.256449839166105
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 127,
+        "features": "full",
+        "name": "물리기본특성_새학습_LightGBM_3"
+      },
+      "selection_wape_pct": 27.218919414293097
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "response": "raw",
+        "leaves": 127,
+        "learning_rate": 0.02,
+        "iterations": 1000,
+        "name": "물리기본특성_새학습_LightGBM_4"
+      },
+      "selection_wape_pct": 27.230211524102646
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 127,
+        "reg_lambda": 30.0,
+        "min_leaf": 150,
+        "name": "물리기본특성_새학습_LightGBM_5"
+      },
+      "selection_wape_pct": 27.165277960355088
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 127,
+        "quantile": 0.35,
+        "name": "물리기본특성_새학습_LightGBM_6"
+      },
+      "selection_wape_pct": 29.146200892832006
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 127,
+        "quantile": 0.65,
+        "name": "물리기본특성_새학습_LightGBM_7"
+      },
+      "selection_wape_pct": 28.99471509975253
+    }
+  ],
+  "total": 8
+}

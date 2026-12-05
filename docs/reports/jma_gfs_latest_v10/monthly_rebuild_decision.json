@@ -1,0 +1,36 @@
+{
+  "newly_quarantined_scope_ids": [
+    "KOEN_85M1",
+    "iwest:70fd9e1abae244295a7e75a5",
+    "iwest:789c1e9a390f7df1bc1594cf",
+    "iwest:aaef7aece021a44afd2ee07d",
+    "iwest:e9471d6f6c95337596d68bb0",
+    "komipo:59aaf30eec3d6679cc95df3e",
+    "komipo:91a9eb0ef03500e07c8e3ab1",
+    "komipo:e81c7799a501e4110db1c01e"
+  ],
+  "newly_quarantined_plants": 8,
+  "newly_quarantined_months": 33,
+  "removed_training_rows": 247536,
+  "approved_training_rows": 2050474,
+  "approved_training_plants": 76,
+  "uses_prediction_errors_for_qc": false,
+  "source_database_modified": false,
+  "labels_shifted_or_redistributed": false,
+  "superseded_training_artifacts": "artifacts\\jma_gfs_latest_v10\\pre_monthly_contract_qc",
+  "superseded_artifacts_reused_in_new_final": false,
+  "retained_actuals_unchanged": true,
+  "cohort_revision": {
+    "original_scored_rows": 239680,
+    "removed_scored_rows": 12360,
+    "retained_scored_rows": 227320,
+    "removed_scored_scope_ids": [
+      "KOEN_85M1",
+      "komipo:59aaf30eec3d6679cc95df3e",
+      "komipo:91a9eb0ef03500e07c8e3ab1"
+    ],
+    "reason": "source-only monthly time-contract quarantine; no prediction errors used",
+    "primary_population_unchanged": false,
+    "retained_actuals_unchanged": true
+  }
+}

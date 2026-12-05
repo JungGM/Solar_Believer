@@ -31,12 +31,21 @@ def main():
     joined=reference[keys+["generation_raw","evaluation_eligible"]].merge(f[keys+["generation_raw"]],
         on=keys,how="left",suffixes=("_old","_new"),validate="one_to_one")
     missing=joined.generation_raw_new.isna()
-    if (missing&joined.evaluation_eligible).any():
-        raise ValueError("Strict QC changes scored targets; require common-cohort comparison")
-    np.testing.assert_allclose(joined.loc[joined.evaluation_eligible,"generation_raw_old"],
-        joined.loc[joined.evaluation_eligible,"generation_raw_new"],rtol=1e-12,atol=1e-9)
-    # Only unscored invalid/unusable rows can disappear. Headline population is
-    # unchanged; never fill their absent target labels with artificial zeros.
+    if (missing & joined.evaluation_eligible & ~joined.scope_id.isin(excluded)).any():
+        raise ValueError("Benchmark row disappeared without documented source quarantine")
+    retained=~missing & joined.evaluation_eligible
+    np.testing.assert_allclose(joined.loc[retained,"generation_raw_old"],
+        joined.loc[retained,"generation_raw_new"],rtol=1e-12,atol=1e-9)
+    # Record a source-driven cohort revision explicitly; score old and new
+    # predictions on the same retained keys. Never compare unlike populations.
+    affected_scored=missing & joined.evaluation_eligible
+    reference.loc[affected_scored.to_numpy()].to_parquet(ROOT/"quality_excluded_benchmark.parquet",index=False)
+    revision=dict(original_scored_rows=int(joined.evaluation_eligible.sum()),
+        removed_scored_rows=int(affected_scored.sum()),retained_scored_rows=int(retained.sum()),
+        removed_scored_scope_ids=sorted(set(joined.loc[affected_scored,"scope_id"])),
+        reason="source-only monthly time-contract quarantine; no prediction errors used",
+        primary_population_unchanged=not bool(affected_scored.any()),retained_actuals_unchanged=True)
+    save_json(REPORT/"quality_cohort_revision.json",revision)
     reference=reference.loc[~missing.to_numpy()].reset_index(drop=True)
     reference.to_parquet(ROOT/"benchmark_reference.parquet",index=False)
     (ROOT/"snapshot").mkdir(exist_ok=True)
@@ -49,7 +58,9 @@ def main():
         sha256=hashlib.file_digest((ROOT/"snapshot/dataset.parquet").open("rb"),"sha256").hexdigest(),
         generation_qc_code_sha256=hashlib.file_digest(Path("scripts/solar_generation_qc.py").open("rb"),"sha256").hexdigest(),
         frozen_benchmark_rows=len(reference),original_scored_rows=int(reference.evaluation_eligible.sum()),
-        original_scored_targets_identical=True,removed_unscored_rows=int(missing.sum()))
+        original_scored_targets_identical=not bool(affected_scored.any()),
+        retained_scored_targets_identical=True,quality_cohort_revision=revision,
+        removed_unscored_rows=int((missing & ~joined.evaluation_eligible).sum()))
     save_json(ROOT/"snapshot/snapshot.json",manifest)
     save_json(REPORT/"input_snapshot_manifest.json",manifest)
     print(dict(stage="strict_feature_engineering",rows=len(f),plants=f.scope_id.nunique(),excluded=len(excluded)),flush=True)
@@ -57,7 +68,8 @@ def main():
     X.to_parquet(ROOT/"features.parquet",index=False)
     save_json(ROOT/"data_ready.json",dict(rows=len(f),plants=f.scope_id.nunique(),snapshot_sha256=manifest["sha256"],
         excluded_scope_ids=sorted(excluded),strict_generation_qc_passed=True,feature_columns=list(X.columns),
-        original_scored_targets_identical=True,scored_rows=int(reference.evaluation_eligible.sum())))
+        original_scored_targets_identical=not bool(affected_scored.any()),retained_scored_targets_identical=True,
+        quality_cohort_revision=revision,scored_rows=int(reference.evaluation_eligible.sum())))
     print(dict(stage="strict_data_ready",rows=len(f),plants=f.scope_id.nunique()),flush=True)
 
 

@@ -198,6 +198,7 @@ def run():
         final_training_rows=len(f),retained_plants=f.scope_id.nunique(),excluded_plants=len(excluded),
         final_training_range=["2022-01-01","2026-10-31"],scored_rows=int(scoring.sum()),
         primary_metric="arithmetic mean per-plant WAPE percent",paired_cv_targets_identical=True,
+        quality_cohort_revision=read(ROOT/"data_ready.json").get("quality_cohort_revision"),
         fresh_blind_test=False,selection_uses_only_2025=True,meta_selection_period="2025-04-01 through 2025-12-31",
         meta_refresh="quarterly, past OOF only, 365 days, 96h embargo",target_less_than_pct=10.)
     evaluation["target_reached"]=any(v["passes_target_10pct"] for v in metrics.values())
@@ -215,8 +216,10 @@ def verify():
     warmup=pd.read_parquet(BASE/"forward_validation/history_warmup.parquet")
     history=pd.concat([warmup,actual],ignore_index=True)
     old=pd.read_parquet("artifacts/jma_gfs_wape_v6/forward_validation/matched_predictions.parquet")
-    if (old.evaluation_eligible & ~old.scope_id.isin(fitted)).any():
-        raise ValueError("Source QC changes November scored plants; common-cohort comparison required")
+    removed_november=old.loc[old.evaluation_eligible & ~old.scope_id.isin(fitted)]
+    excluded=set(read(ROOT/"snapshot/snapshot.json")["source_quality_exclusions"])
+    if not set(removed_november.scope_id)<=excluded:
+        raise ValueError("November target disappeared without source-QC exclusion")
     old=old.loc[old.scope_id.isin(fitted)].reset_index(drop=True)
     keys=["scope_id","target_start"]
     november=old[keys+["generation_raw","evaluation_eligible"]].copy()
@@ -255,6 +258,8 @@ def verify():
     evaluation["forward_evaluation"]=dict(models={version:macro_wape(november.scope_id[use],november.generation_raw[use],
         november[version][use],november.target_start[use]) for version in versions},scored_rows=int(use.sum()),
         paired_november_targets_identical=True,fresh_blind_test=False,used_to_select_model=False,
+        original_november_scored_rows=int(use.sum())+len(removed_november),
+        source_quality_removed_scored_rows=len(removed_november),
         start="2026-11-03T00:00:00+09:00",end_exclusive="2026-11-29T00:00:00+09:00",
         db_snapshot_at=previous["db_snapshot_at"],db_transaction_snapshot=previous["db_transaction_snapshot"],
         frozen_forecast_sha256=hashlib.file_digest((BASE/"forward_validation/forecasts.parquet").open("rb"),"sha256").hexdigest(),

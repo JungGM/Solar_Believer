@@ -74,8 +74,8 @@
       "name": "물리기본특성_새학습_LightGBM_7"
     }
   ],
-  "source_signature": "a0f957eaeeb02da2a27587f95e83a3863a425dd78cea95820d4a7e71408fdb7a",
-  "full_training_rows": 2278642,
+  "source_signature": "e0543d245ff001a4236297decd1204fa71f0742baa6d6e3a27d44dcc5046d385",
+  "full_training_rows": 2298010,
   "final_training_subsampling": false,
   "selection_year": 2025,
   "common_evaluation_year": 2026,

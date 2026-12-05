@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pvlib
 
-from scripts.solar_v11_features import new_physics_features
+from scripts.solar_v11_features import new_physics_features,known_calendar_features
 
 
 def inputs():
@@ -51,3 +51,13 @@ def test_more_wind_reduces_temperature_proxy_and_no_labels_are_consumed():
     assert (result.gfs1_v11_cell_temperature_wind < baseline.gfs1_v11_cell_temperature_wind).all()
     X["generation_raw"] = -9999.
     pd.testing.assert_frame_equal(result, new_physics_features(X))
+
+
+def test_known_weekday_recovery_handles_leap_year_wrap_without_labels():
+    dates=pd.DatetimeIndex(["2024-01-01","2024-02-29","2024-03-02","2024-12-31","2025-01-01","2026-12-31"])
+    X=pd.DataFrame(dict(year=dates.year,year_day_sin=np.sin(2*np.pi*dates.dayofyear/365.2425),
+        year_day_cos=np.cos(2*np.pi*dates.dayofyear/365.2425))).astype("float32")
+    result=known_calendar_features(X)
+    np.testing.assert_allclose(result.calendar_weekday_sin,np.sin(2*np.pi*dates.dayofweek/7),atol=1e-6)
+    np.testing.assert_allclose(result.calendar_weekday_cos,np.cos(2*np.pi*dates.dayofweek/7),atol=1e-6)
+    np.testing.assert_array_equal(result.calendar_weekend,dates.dayofweek>=5)

@@ -46,6 +46,15 @@ def configurations():
                 specs.append(dict(name=f"{label}_{response}_LightGBM_L{leaves}",family="lightgbm",topic="all",
                     engineering_theme="all",input_regime=regime,response=response,leaves=leaves,
                     learning_rate=rate,iterations=600,reg_lambda=10.,min_leaf=50))
+    for response,regime,leaves,rate in (("raw","jma_gfs",63,.04),("adaptive","jma_gfs",127,.02),
+                                      ("adaptive","jma_only",63,.04)):
+        specs.append(dict(name=f"주간출력학습_{regime}_{response}_LightGBM_L{leaves}",family="lightgbm",topic="all",
+            engineering_theme="all",input_regime=regime,response=response,leaves=leaves,learning_rate=rate,
+            iterations=600,reg_lambda=10.,min_leaf=50,daylight_loss=True))
+    for response,leaves,rate in (("raw",63,.04),("adaptive",127,.02)):
+        specs.append(dict(name=f"요일운영_전체기상_{response}_LightGBM_L{leaves}",family="lightgbm",topic="all",
+            engineering_theme="all",response=response,leaves=leaves,learning_rate=rate,
+            iterations=600,reg_lambda=10.,min_leaf=50,calendar_features=True))
     return specs
 
 
@@ -91,7 +100,7 @@ def train():
         maximum_search_fit_rows=200000,final_subsampling=False,minimum_label_lag_hours=96,
         new_features="hypothetical plane-of-array irradiation, wind cooling, cloud layers, causal rolling-scale target normalization",
         actual_plant_tilt_capacity_or_module_temperature_certified=False,
-        tuning="32 initial theme/response/source trials; retain best three coupled settings for learning-rate then regularization neighbors; qualified theme/quantile complements",
+        tuning="37 initial theme/response/source/daylight/calendar trials; retain best three coupled settings for learning-rate then regularization neighbors; qualified theme/quantile complements",
         refinement_axes=REFINEMENT_AXES))
     def identity(spec):
         return hashlib.sha256(json.dumps(spec,sort_keys=True).encode()).hexdigest()[:14]

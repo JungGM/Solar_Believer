@@ -1,0 +1,392 @@
+{
+  "read_only": true,
+  "source_database_modified": false,
+  "db_checked_at": "2026-12-05 18:23:44.536041+00:00",
+  "samples": [
+    {
+      "scope_id": "KOEN_85M1",
+      "name": "두산엔진MG태양광",
+      "observed_at": "2022-01-07 09:00:00+00:00",
+      "source": "koen_solar",
+      "source_values": {
+        "delivery_date": "2022-01-07",
+        "provider_hour": 19,
+        "generation_raw": 45.12,
+        "interval_start_kst": "2022-01-07T18:00:00+09:00",
+        "interval_end_kst": "2022-01-07T19:00:00+09:00",
+        "source_resource": "85M1:1",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "KOEN_85M1",
+      "name": "두산엔진MG태양광",
+      "observed_at": "2022-01-07 10:00:00+00:00",
+      "source": "koen_solar",
+      "source_values": {
+        "delivery_date": "2022-01-07",
+        "provider_hour": 20,
+        "generation_raw": 49.98,
+        "interval_start_kst": "2022-01-07T19:00:00+09:00",
+        "interval_end_kst": "2022-01-07T20:00:00+09:00",
+        "source_resource": "85M1:1",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "KOEN_85M1",
+      "name": "두산엔진MG태양광",
+      "observed_at": "2022-01-07 11:00:00+00:00",
+      "source": "koen_solar",
+      "source_values": {
+        "delivery_date": "2022-01-07",
+        "provider_hour": 21,
+        "generation_raw": 13.74,
+        "interval_start_kst": "2022-01-07T20:00:00+09:00",
+        "interval_end_kst": "2022-01-07T21:00:00+09:00",
+        "source_resource": "85M1:1",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "iwest:70fd9e1abae244295a7e75a5",
+      "name": "세종시폐기물매립장태양광",
+      "observed_at": "2022-01-01 09:00:00+00:00",
+      "source": "iwest_generation",
+      "source_values": {
+        "delivery_date": "2022-01-01",
+        "provider_hour": 19,
+        "generation_raw": 691200.0,
+        "interval_start_kst": "2022-01-01T18:00:00+09:00",
+        "interval_end_kst": "2022-01-01T19:00:00+09:00",
+        "source_resource": "세종시폐기물매립장태양광|qcap=1.628",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "iwest:70fd9e1abae244295a7e75a5",
+      "name": "세종시폐기물매립장태양광",
+      "observed_at": "2022-01-01 10:00:00+00:00",
+      "source": "iwest_generation",
+      "source_values": {
+        "delivery_date": "2022-01-01",
+        "provider_hour": 20,
+        "generation_raw": 691200.0,
+        "interval_start_kst": "2022-01-01T19:00:00+09:00",
+        "interval_end_kst": "2022-01-01T20:00:00+09:00",
+        "source_resource": "세종시폐기물매립장태양광|qcap=1.628",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "iwest:70fd9e1abae244295a7e75a5",
+      "name": "세종시폐기물매립장태양광",
+      "observed_at": "2022-01-01 11:00:00+00:00",
+      "source": "iwest_generation",
+      "source_values": {
+        "delivery_date": "2022-01-01",
+        "provider_hour": 21,
+        "generation_raw": 692160.0,
+        "interval_start_kst": "2022-01-01T20:00:00+09:00",
+        "interval_end_kst": "2022-01-01T21:00:00+09:00",
+        "source_resource": "세종시폐기물매립장태양광|qcap=1.628",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "iwest:789c1e9a390f7df1bc1594cf",
+      "name": "태안저탄장태양광1호기",
+      "observed_at": "2022-11-01 09:00:00+00:00",
+      "source": "iwest_generation",
+      "source_values": {
+        "delivery_date": "2022-11-01",
+        "provider_hour": 19,
+        "generation_raw": 1310400.0,
+        "interval_start_kst": "2022-11-01T18:00:00+09:00",
+        "interval_end_kst": "2022-11-01T19:00:00+09:00",
+        "source_resource": "태안저탄장태양광1호기|qcap=2.81",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "iwest:789c1e9a390f7df1bc1594cf",
+      "name": "태안저탄장태양광1호기",
+      "observed_at": "2022-11-02 09:00:00+00:00",
+      "source": "iwest_generation",
+      "source_values": {
+        "delivery_date": "2022-11-02",
+        "provider_hour": 19,
+        "generation_raw": 1732800.0,
+        "interval_start_kst": "2022-11-02T18:00:00+09:00",
+        "interval_end_kst": "2022-11-02T19:00:00+09:00",
+        "source_resource": "태안저탄장태양광1호기|qcap=2.81",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "iwest:789c1e9a390f7df1bc1594cf",
+      "name": "태안저탄장태양광1호기",
+      "observed_at": "2022-11-02 10:00:00+00:00",
+      "source": "iwest_generation",
+      "source_values": {
+        "delivery_date": "2022-11-02",
+        "provider_hour": 20,
+        "generation_raw": 45600.0,
+        "interval_start_kst": "2022-11-02T19:00:00+09:00",
+        "interval_end_kst": "2022-11-02T20:00:00+09:00",
+        "source_resource": "태안저탄장태양광1호기|qcap=2.81",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "iwest:aaef7aece021a44afd2ee07d",
+      "name": "평택발전본부태양광",
+      "observed_at": "2022-01-01 09:00:00+00:00",
+      "source": "iwest_generation",
+      "source_values": {
+        "delivery_date": "2022-01-01",
+        "provider_hour": 19,
+        "generation_raw": 966600.0,
+        "interval_start_kst": "2022-01-01T18:00:00+09:00",
+        "interval_end_kst": "2022-01-01T19:00:00+09:00",
+        "source_resource": "평택발전본부태양광|qcap=2.22",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "iwest:aaef7aece021a44afd2ee07d",
+      "name": "평택발전본부태양광",
+      "observed_at": "2022-01-01 10:00:00+00:00",
+      "source": "iwest_generation",
+      "source_values": {
+        "delivery_date": "2022-01-01",
+        "provider_hour": 20,
+        "generation_raw": 864000.0,
+        "interval_start_kst": "2022-01-01T19:00:00+09:00",
+        "interval_end_kst": "2022-01-01T20:00:00+09:00",
+        "source_resource": "평택발전본부태양광|qcap=2.22",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "iwest:aaef7aece021a44afd2ee07d",
+      "name": "평택발전본부태양광",
+      "observed_at": "2022-01-02 09:00:00+00:00",
+      "source": "iwest_generation",
+      "source_values": {
+        "delivery_date": "2022-01-02",
+        "provider_hour": 19,
+        "generation_raw": 799200.0,
+        "interval_start_kst": "2022-01-02T18:00:00+09:00",
+        "interval_end_kst": "2022-01-02T19:00:00+09:00",
+        "source_resource": "평택발전본부태양광|qcap=2.22",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "iwest:e9471d6f6c95337596d68bb0",
+      "name": "태안발전부지태양광1호기",
+      "observed_at": "2022-01-01 09:00:00+00:00",
+      "source": "iwest_generation",
+      "source_values": {
+        "delivery_date": "2022-01-01",
+        "provider_hour": 19,
+        "generation_raw": 1139400.0,
+        "interval_start_kst": "2022-01-01T18:00:00+09:00",
+        "interval_end_kst": "2022-01-01T19:00:00+09:00",
+        "source_resource": "태안발전부지태양광1호기|qcap=1.884",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "iwest:e9471d6f6c95337596d68bb0",
+      "name": "태안발전부지태양광1호기",
+      "observed_at": "2022-01-02 09:00:00+00:00",
+      "source": "iwest_generation",
+      "source_values": {
+        "delivery_date": "2022-01-02",
+        "provider_hour": 19,
+        "generation_raw": 846000.0,
+        "interval_start_kst": "2022-01-02T18:00:00+09:00",
+        "interval_end_kst": "2022-01-02T19:00:00+09:00",
+        "source_resource": "태안발전부지태양광1호기|qcap=1.884",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "iwest:e9471d6f6c95337596d68bb0",
+      "name": "태안발전부지태양광1호기",
+      "observed_at": "2022-01-03 09:00:00+00:00",
+      "source": "iwest_generation",
+      "source_values": {
+        "delivery_date": "2022-01-03",
+        "provider_hour": 19,
+        "generation_raw": 630000.0,
+        "interval_start_kst": "2022-01-03T18:00:00+09:00",
+        "interval_end_kst": "2022-01-03T19:00:00+09:00",
+        "source_resource": "태안발전부지태양광1호기|qcap=1.884",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "komipo:59aaf30eec3d6679cc95df3e",
+      "name": "신보령태양광",
+      "observed_at": "2024-11-02 09:00:00+00:00",
+      "source": "komipo_solar",
+      "source_values": {
+        "delivery_date": "2024-11-02",
+        "provider_hour": 19,
+        "generation_raw": 1538.157,
+        "interval_start_kst": "2024-11-02T18:00:00+09:00",
+        "interval_end_kst": "2024-11-02T19:00:00+09:00",
+        "source_resource": "A801:001",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "komipo:59aaf30eec3d6679cc95df3e",
+      "name": "신보령태양광",
+      "observed_at": "2024-11-02 10:00:00+00:00",
+      "source": "komipo_solar",
+      "source_values": {
+        "delivery_date": "2024-11-02",
+        "provider_hour": 20,
+        "generation_raw": 1537.916,
+        "interval_start_kst": "2024-11-02T19:00:00+09:00",
+        "interval_end_kst": "2024-11-02T20:00:00+09:00",
+        "source_resource": "A801:001",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "komipo:59aaf30eec3d6679cc95df3e",
+      "name": "신보령태양광",
+      "observed_at": "2024-11-02 11:00:00+00:00",
+      "source": "komipo_solar",
+      "source_values": {
+        "delivery_date": "2024-11-02",
+        "provider_hour": 21,
+        "generation_raw": 288.781,
+        "interval_start_kst": "2024-11-02T20:00:00+09:00",
+        "interval_end_kst": "2024-11-02T21:00:00+09:00",
+        "source_resource": "A801:001",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "komipo:91a9eb0ef03500e07c8e3ab1",
+      "name": "보령수상태양광",
+      "observed_at": "2024-01-01 09:00:00+00:00",
+      "source": "komipo_solar",
+      "source_values": {
+        "delivery_date": "2024-01-01",
+        "provider_hour": 19,
+        "generation_raw": 261.504,
+        "interval_start_kst": "2024-01-01T18:00:00+09:00",
+        "interval_end_kst": "2024-01-01T19:00:00+09:00",
+        "source_resource": "85E3:001",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "komipo:91a9eb0ef03500e07c8e3ab1",
+      "name": "보령수상태양광",
+      "observed_at": "2024-01-01 10:00:00+00:00",
+      "source": "komipo_solar",
+      "source_values": {
+        "delivery_date": "2024-01-01",
+        "provider_hour": 20,
+        "generation_raw": 13.248,
+        "interval_start_kst": "2024-01-01T19:00:00+09:00",
+        "interval_end_kst": "2024-01-01T20:00:00+09:00",
+        "source_resource": "85E3:001",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "komipo:91a9eb0ef03500e07c8e3ab1",
+      "name": "보령수상태양광",
+      "observed_at": "2024-01-04 09:00:00+00:00",
+      "source": "komipo_solar",
+      "source_values": {
+        "delivery_date": "2024-01-04",
+        "provider_hour": 19,
+        "generation_raw": 496.8,
+        "interval_start_kst": "2024-01-04T18:00:00+09:00",
+        "interval_end_kst": "2024-01-04T19:00:00+09:00",
+        "source_resource": "85E3:001",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "komipo:e81c7799a501e4110db1c01e",
+      "name": "인천태양광",
+      "observed_at": "2024-11-02 09:00:00+00:00",
+      "source": "komipo_solar",
+      "source_values": {
+        "delivery_date": "2024-11-02",
+        "provider_hour": 19,
+        "generation_raw": 601.488,
+        "interval_start_kst": "2024-11-02T18:00:00+09:00",
+        "interval_end_kst": "2024-11-02T19:00:00+09:00",
+        "source_resource": "88E1:002",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "komipo:e81c7799a501e4110db1c01e",
+      "name": "인천태양광",
+      "observed_at": "2024-11-02 10:00:00+00:00",
+      "source": "komipo_solar",
+      "source_values": {
+        "delivery_date": "2024-11-02",
+        "provider_hour": 20,
+        "generation_raw": 299.52,
+        "interval_start_kst": "2024-11-02T19:00:00+09:00",
+        "interval_end_kst": "2024-11-02T20:00:00+09:00",
+        "source_resource": "88E1:002",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    },
+    {
+      "scope_id": "komipo:e81c7799a501e4110db1c01e",
+      "name": "인천태양광",
+      "observed_at": "2024-11-03 09:00:00+00:00",
+      "source": "komipo_solar",
+      "source_values": {
+        "delivery_date": "2024-11-03",
+        "provider_hour": 19,
+        "generation_raw": 601.416,
+        "interval_start_kst": "2024-11-03T18:00:00+09:00",
+        "interval_end_kst": "2024-11-03T19:00:00+09:00",
+        "source_resource": "88E1:002",
+        "unit_status": "not_independently_verified"
+      },
+      "matches_frozen_generation": true
+    }
+  ],
+  "distinct_scopes": 8
+}

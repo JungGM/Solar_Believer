@@ -1,0 +1,94 @@
+{
+  "configurations": [
+    {
+      "name": "물리기상_새학습_xgboost_depth4",
+      "family": "xgboost",
+      "topic": "all",
+      "response": "raw",
+      "features": "full",
+      "depth": 4
+    },
+    {
+      "name": "물리기상_새학습_xgboost_depth7",
+      "family": "xgboost",
+      "topic": "all",
+      "response": "raw",
+      "features": "full",
+      "depth": 7
+    },
+    {
+      "name": "물리기상_새학습_catboost_depth5",
+      "family": "catboost",
+      "topic": "all",
+      "response": "raw",
+      "features": "full",
+      "depth": 5
+    },
+    {
+      "name": "물리기상_새학습_catboost_depth7",
+      "family": "catboost",
+      "topic": "all",
+      "response": "raw",
+      "features": "full",
+      "depth": 7
+    },
+    {
+      "name": "물리기상_새학습_extra_trees_depth12",
+      "family": "extra_trees",
+      "topic": "all",
+      "response": "raw",
+      "features": "compact",
+      "depth": 12
+    },
+    {
+      "name": "물리기상_새학습_extra_trees_depth18",
+      "family": "extra_trees",
+      "topic": "all",
+      "response": "raw",
+      "features": "compact",
+      "depth": 18
+    },
+    {
+      "name": "물리기상_새학습_random_forest_depth10",
+      "family": "random_forest",
+      "topic": "all",
+      "response": "raw",
+      "features": "compact",
+      "depth": 10
+    },
+    {
+      "name": "물리기상_새학습_random_forest_depth16",
+      "family": "random_forest",
+      "topic": "all",
+      "response": "raw",
+      "features": "compact",
+      "depth": 16
+    },
+    {
+      "name": "물리기상_새학습_hist_gradient_boosting_leaves31",
+      "family": "hist_gradient_boosting",
+      "topic": "all",
+      "response": "raw",
+      "features": "compact",
+      "leaves": 31
+    },
+    {
+      "name": "물리기상_새학습_hist_gradient_boosting_leaves63",
+      "family": "hist_gradient_boosting",
+      "topic": "all",
+      "response": "raw",
+      "features": "compact",
+      "leaves": 63
+    }
+  ],
+  "source_signature": "fc94f4f67749a7679f86ec307282d89e516e468a4fd838741f9a1abf6f8d5ae4",
+  "selection_year": 2025,
+  "common_evaluation_year": 2026,
+  "final_training_rows": 2298010,
+  "final_subsampling": false,
+  "minimum_label_lag_hours": 96,
+  "tuning": "two predeclared capacities per family; select within family using 2025 four seasons",
+  "neural_device": null,
+  "cpu_families": "NVIDIA CUDA-only training is not claimed as AMD GPU training",
+  "training_only_credibility": "min(positive-generation training days/90,1); scoring unchanged"
+}

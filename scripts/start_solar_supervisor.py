@@ -13,6 +13,7 @@ def main():
     parser.add_argument("--shell")
     parser.add_argument("--adopt-dl-pid",type=int,default=0)
     parser.add_argument("--skip-parallel-locals",action="store_true")
+    parser.add_argument("--monthly-qc-rebuild",action="store_true")
     args=parser.parse_args()
     if os.name!="nt":
         raise RuntimeError("Windows training supervisor launcher")
@@ -46,6 +47,9 @@ def main():
                 raise RuntimeError("Previous owned training workers are still alive; inspect durable_state before resuming: "+orphan.stdout.strip())
     command=[shell,"-NoProfile","-NonInteractive","-ExecutionPolicy","Bypass","-WindowStyle","Hidden",
              "-File",str(root/"scripts/continue_solar_training.ps1")]
+    if args.monthly_qc_rebuild:
+        command=[sys.executable,"-u","-m","scripts.rebuild_solar_monthly_qc"]
+        launch_path=state_path.parent/"monthly_qc_rebuild_launch.json"
     if args.adopt_dl_pid:
         command += ["-AdoptDlPid",str(args.adopt_dl_pid)]
     if args.skip_parallel_locals:
@@ -54,8 +58,9 @@ def main():
     startup.dwFlags|=subprocess.STARTF_USESHOWWINDOW
     startup.wShowWindow=0
     base=subprocess.CREATE_NO_WINDOW|subprocess.CREATE_NEW_PROCESS_GROUP
-    stdout=(state_path.parent/"supervisor_bootstrap.out.log").open("ab")
-    stderr=(state_path.parent/"supervisor_bootstrap.err.log").open("ab")
+    log_prefix="monthly_qc_rebuild" if args.monthly_qc_rebuild else "supervisor_bootstrap"
+    stdout=(state_path.parent/f"{log_prefix}.out.log").open("ab")
+    stderr=(state_path.parent/f"{log_prefix}.err.log").open("ab")
     try:
         process=subprocess.Popen(command,cwd=root,stdin=subprocess.DEVNULL,stdout=stdout,
             stderr=stderr,startupinfo=startup,creationflags=base|subprocess.CREATE_BREAKAWAY_FROM_JOB)
@@ -68,7 +73,7 @@ def main():
         breakaway=False
     receipt=dict(supervisor_pid=process.pid,detached=True,job_breakaway=breakaway,launcher=sys.executable,
                  shell=shell,state_file=str(state_path))
-    (state_path.parent/"durable_launch.json").write_text(json.dumps(receipt,indent=2),encoding="utf8")
+    launch_path.write_text(json.dumps(receipt,indent=2),encoding="utf8")
     print(json.dumps(receipt))
     import time
     time.sleep(4)

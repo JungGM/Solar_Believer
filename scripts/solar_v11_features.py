@@ -7,6 +7,29 @@ import numpy as np
 import pandas as pd
 
 
+def known_calendar_features(X):
+    """Recover the already-known local date from the frozen calendar encoding."""
+    year=X.year.to_numpy(dtype=int)
+    phase=np.mod(np.arctan2(X.year_day_sin.to_numpy(),X.year_day_cos.to_numpy()),2*np.pi)
+    day_float=phase*365.2425/(2*np.pi)
+    first=np.rint(day_float).astype(int)
+    second=np.rint(day_float+365.2425).astype(int)
+    leap=((year%4==0)&((year%100!=0)|(year%400==0))).astype(int)
+    use_second=(second<=365+leap)&(abs(day_float+365.2425-second)<abs(day_float-first))
+    day=np.where(use_second,second,first)
+    residual=np.where(use_second,abs(day_float+365.2425-second),abs(day_float-first))
+    if ((day<1)|(day>365+leap)|(residual>.01)).any():
+        raise ValueError("Invalid known calendar encoding")
+    values=np.empty((len(X),3),dtype="float32")
+    for own_year in np.unique(year):
+        own=year==own_year
+        days=366 if int(own_year)%4==0 and (int(own_year)%100!=0 or int(own_year)%400==0) else 365
+        weekday=pd.date_range(f"{own_year}-01-01",periods=days).dayofweek.to_numpy()
+        lookup=np.column_stack([np.sin(2*np.pi*weekday/7),np.cos(2*np.pi*weekday/7),weekday>=5])
+        values[own]=lookup[day[own]-1]
+    return pd.DataFrame(values,index=X.index,columns=["calendar_weekday_sin","calendar_weekday_cos","calendar_weekend"])
+
+
 def new_physics_features(X):
     extra = {}
     elevation = np.radians(X.solar_elevation)

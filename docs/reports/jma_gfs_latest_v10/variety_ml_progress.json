@@ -1,0 +1,27 @@
+{
+  "candidates": [
+    {
+      "spec": {
+        "name": "물리기상_새학습_xgboost_depth4",
+        "family": "xgboost",
+        "topic": "all",
+        "response": "raw",
+        "features": "full",
+        "depth": 4
+      },
+      "selection_wape_pct": 25.7423042649508
+    },
+    {
+      "spec": {
+        "name": "물리기상_새학습_xgboost_depth7",
+        "family": "xgboost",
+        "topic": "all",
+        "response": "raw",
+        "features": "full",
+        "depth": 7
+      },
+      "selection_wape_pct": 24.884936051801333
+    }
+  ],
+  "total": 10
+}

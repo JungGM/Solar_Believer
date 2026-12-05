@@ -7,7 +7,10 @@ POLICY=dict(clock_hour_energy_share=.80,daily_dominant_hour_energy_share=.80,
     fraction_of_positive_days_dominated_by_one_hour=.90,solar_night_elevation_deg=-6.,
     maximum_solar_night_energy_fraction=.10,minimum_positive_rows_for_concentration=1,
     isolated_spike_p99_multiple=8.,isolated_spike_neighbor_multiple=8.,
-    spike_minimum_positive_days=30,cumulative_minimum_days=14,cumulative_day_fraction=.90)
+    spike_minimum_positive_days=30,cumulative_minimum_days=14,cumulative_day_fraction=.90,
+    monthly_minimum_positive_days=14,monthly_concentration_minimum_positive_days=7,
+    monthly_maximum_night_energy_fraction=.20,
+    monthly_minimum_energy_relative_to_peak=.02)
 
 
 def inspect_generation(frame,previous_exclusions=()):
@@ -75,14 +78,19 @@ def inspect_generation(frame,previous_exclusions=()):
         night_share=night/total if total>0 else 0.
         cumulative_days=0
         eligible_cumulative_days=0
+        cumulative_months={}
         for _,day in positives.groupby("day",sort=False):
             if len(day)<5 or day.hour.max()-day.hour.min()<5:
                 continue
             eligible_cumulative_days+=1
+            month=day.day.iloc[0].strftime("%Y-%m")
+            counts=cumulative_months.setdefault(month,[0,0])
+            counts[0]+=1
             differences=np.diff(day.numeric.to_numpy())
             # Strict increases distinguish a counter from a legitimate cap.
             if np.mean(differences>0)>=.8 and day.numeric.iloc[-1]>=.98*day.numeric.max():
                 cumulative_days+=1
+                counts[1]+=1
         cumulative_fraction=cumulative_days/eligible_cumulative_days if eligible_cumulative_days else 0.
         reasons=[]
         if total<=0:
@@ -95,6 +103,40 @@ def inspect_generation(frame,previous_exclusions=()):
             reasons.append("daily_one_hour_reporting_pattern")
         if night_share>POLICY["maximum_solar_night_energy_fraction"]:
             reasons.append("solar_night_generation_time_contract_unresolved")
+        # A multi-year mean can hide a broken historical recording regime.
+        # Quarantine the whole source, never shift or spread its labels.
+        monthly_contract=[]
+        month_key=own.day.dt.strftime("%Y-%m")
+        month_energy=own.groupby(month_key).numeric.sum()
+        peak_month=float(month_energy.max())
+        for month,part in own.groupby(month_key,sort=True):
+            energy=float(part.numeric.sum())
+            days=int(part.loc[part.numeric>0,"day"].nunique())
+            share=float(part.loc[part.solar_elevation<POLICY["solar_night_elevation_deg"],"numeric"].sum())/energy if energy>0 else 0.
+            relative=energy/peak_month if peak_month>0 else 0.
+            failures=[]
+            if (days>=POLICY["monthly_minimum_positive_days"] and
+                share>POLICY["monthly_maximum_night_energy_fraction"] and
+                relative>=POLICY["monthly_minimum_energy_relative_to_peak"]):
+                failures.append("solar_night")
+            monthly_clock=float(part.groupby("hour").numeric.sum().max())/energy if energy>0 else 0.
+            daily_part=part.groupby("day").numeric.agg(["sum","max"])
+            daily_part=daily_part.loc[daily_part["sum"]>0]
+            monthly_dominant=float((daily_part["max"]/daily_part["sum"]>=POLICY["daily_dominant_hour_energy_share"]).mean()) if days else 0.
+            if days>=POLICY["monthly_concentration_minimum_positive_days"]:
+                if monthly_clock>=POLICY["clock_hour_energy_share"]:
+                    failures.append("one_clock_hour")
+                if monthly_dominant>=POLICY["fraction_of_positive_days_dominated_by_one_hour"]:
+                    failures.append("daily_one_hour")
+            eligible_count,cumulative_count=cumulative_months.get(month,[0,0])
+            if eligible_count>=POLICY["cumulative_minimum_days"] and cumulative_count/eligible_count>=POLICY["cumulative_day_fraction"]:
+                failures.append("cumulative_counter")
+            if failures:
+                monthly_contract.append(dict(month=str(month),positive_days=days,
+                    solar_night_energy_fraction=share,energy_relative_to_peak_month=relative,
+                    peak_clock_share=monthly_clock,one_hour_day_fraction=monthly_dominant,failures=failures))
+        if monthly_contract:
+            reasons.append("monthly_generation_time_contract_unresolved")
         if eligible_cumulative_days>=POLICY["cumulative_minimum_days"] and cumulative_fraction>=POLICY["cumulative_day_fraction"]:
             reasons.append("cumulative_meter_pattern_quarantine")
         # Monthly shifts may be actual capacity changes. Record, do not invent a
@@ -119,6 +161,7 @@ def inspect_generation(frame,previous_exclusions=()):
             positive_hours=len(positives),positive_days=len(positive_days),total_energy_raw=total,
             peak_clock_hour=int(hourly.idxmax()),peak_clock_hour_share=clock_share,
             one_hour_day_fraction=dominant,solar_night_energy_fraction=night_share,
+            monthly_time_contract_failures=monthly_contract,
             cumulative_pattern_day_fraction=cumulative_fraction,cumulative_pattern_eligible_days=eligible_cumulative_days,
             missing_hours_inside_recorded_span=max(0,int((own.target_start.max()-own.target_start.min()).total_seconds()/3600)+1-own.target_start.nunique()),
             non_hourly_gap_count=int(((gaps>0)&(gaps!=1)).sum()),maximum_gap_hours=float(gaps.max()) if len(own)>1 else 0.,
