@@ -4,7 +4,7 @@ import pandas as pd
 
 from scripts.solar_context_ensemble import PhysicalEnsembleModel,align_model_features
 from scripts.solar_final_data import enrich
-from scripts.solar_patch_transformer import CONTEXT_COLUMNS,ForecastBank,PatchSolarExpert
+from scripts.solar_patch_transformer import CONTEXT_COLUMNS,ForecastBank,PatchSolarExpert,static_frame
 
 
 def apply_history_ceiling(values,X,ratio):
@@ -77,7 +77,7 @@ class FeedbackFinalModel(PhysicalEnsembleModel):
         plants=frame.scope_id.to_numpy()
         bank=bank_for_frame(self.bank,frame) if any(isinstance(e,PatchSolarExpert) for e in self.experts) else self.bank
         P=np.column_stack([expert.predict(X,plants,bank=bank) if isinstance(expert,PatchSolarExpert)
-            else expert.predict(X,plants) for expert in self.experts])
+            else expert.predict(static_frame(X),plants) for expert in self.experts])
         weights=self.tables.weights(plants,X,self.mode,self.shrink)
         before_ceiling=np.maximum((P*weights).sum(axis=1),0.)
         values=apply_history_ceiling(before_ceiling,X,getattr(self,"ceiling_ratio",None))

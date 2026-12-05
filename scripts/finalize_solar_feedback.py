@@ -142,17 +142,23 @@ def run():
         for expert in experts:
             spec=dict(expert.spec,family=expert.spec.get("architecture","patch_transformer")
                 if isinstance(expert,PatchSolarExpert) else expert.spec.get("family","lightgbm"),topic="weather_history")
-            params=dict(expert.spec) if isinstance(expert,PatchSolarExpert) else expert.model.get_params()
-            descriptions.append(dict(name=expert.spec["name"],spec=spec,params=params,input_features=expert.columns,
+            estimator=next(iter(expert.models.values())).model if hasattr(expert,"models") else getattr(expert,"model",None)
+            params=dict(expert.spec) if isinstance(expert,PatchSolarExpert) else estimator.get_params()
+            features=sorted(set().union(*(set(v.columns) for v in expert.models.values()))) if hasattr(expert,"models") else expert.columns
+            descriptions.append(dict(name=expert.spec["name"],spec=spec,params=params,input_features=features,
+                input_features_by_plant={p:v.columns for p,v in expert.models.items()} if hasattr(expert,"models") else None,
                 training_rows=expert.training_rows,fitted_rows=expert.fitted_rows,training_start=expert.training_start,
-                training_end=expert.training_end,per_plant_model_count=1,
+                training_end=expert.training_end,per_plant_model_count=len(expert.models) if hasattr(expert,"models") else 1,
                 training_device=getattr(expert,"training_device",
                     "AMD OpenCL GPU" if params.get("device_type")=="gpu" else "CPU"),
                 preprocessing=dict(own_training_positive_p99=expert.scales,
                     static_mean=expert.mean.tolist(),static_std=expert.std.tolist(),static_missing_indicators=True,
                     weather_context_hours=24,power_context_lags=[119,96],
                     weather_scaling=[40.,100.,15.,40.,100.,15.,40.,100.,1000.,40.,100.,1000.])
-                        if isinstance(expert,PatchSolarExpert) else dict(own_training_positive_p99=expert.scales,native_numeric_missing=True),
+                        if isinstance(expert,PatchSolarExpert) else dict(own_training_positive_p99=expert.scales,
+                            native_numeric_missing=getattr(expert,"imputer",None) is None,
+                            imputation_strategy=getattr(getattr(expert,"imputer",None),"strategy",None),
+                            imputation_missing_indicators=getattr(getattr(expert,"imputer",None),"add_indicator",False)),
                 neural_parameter_shapes={k:list(v.shape) for k,v in expert.weights_numpy.items()}
                     if isinstance(expert,PatchSolarExpert) else None,
                 sequence_features=read(REPORT/"weather_context_manifest.json") if isinstance(expert,PatchSolarExpert) else None))
