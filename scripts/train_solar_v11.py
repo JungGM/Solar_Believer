@@ -38,6 +38,13 @@ def configurations():
         specs.append(dict(name=f"전체기상_과거규모보정_Q{int(quantile*100)}_LightGBM",
             family="lightgbm",topic="all",engineering_theme="all",response="adaptive",leaves=63,
             learning_rate=.04,iterations=600,reg_lambda=10.,min_leaf=50,quantile=quantile))
+    for regime,label,responses in (("jma_only","JMA장기기상",("raw","adaptive")),
+                                   ("gfs_only","GFS일사기상",("adaptive",))):
+        for response in responses:
+            for leaves,rate in ((31,.04),(127,.02)):
+                specs.append(dict(name=f"{label}_{response}_LightGBM_L{leaves}",family="lightgbm",topic="all",
+                    engineering_theme="all",input_regime=regime,response=response,leaves=leaves,
+                    learning_rate=rate,iterations=600,reg_lambda=10.,min_leaf=50))
     return specs
 
 

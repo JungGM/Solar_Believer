@@ -47,4 +47,14 @@ def new_physics_features(X):
             extra[p+"v11_layer_radiation_proxy"] = clear*extra[p+"v11_layer_transmittance"]/1000
     extra["v11_poa_lead_disagreement"] = extra["gfs1_v11_poa_south20"]-extra["gfs2_v11_poa_south20"]
     extra["v11_thermal_lead_disagreement"] = extra["gfs1_v11_thermal_radiation"]-extra["gfs2_v11_thermal_radiation"]
+    for source in ("jma","gfs"):
+        for variable in ("temperature_2m","cloud_cover","wind_speed_10m","shortwave_radiation",
+                         "direct_radiation","diffuse_radiation","direct_normal_irradiance"):
+            first,second=f"{source}1_{variable}",f"{source}2_{variable}"
+            if first not in X or second not in X:
+                continue
+            best=X[first].combine_first(X[second])
+            extra[f"{source}_v11_best_{variable}"]=best
+            extra[f"{source}_v11_best_{variable}_uses48h"]=pd.Series(
+                np.where(X[first].notna(),0.,np.where(X[second].notna(),1.,np.nan)),index=X.index)
     return pd.DataFrame(extra, index=X.index).replace([np.inf, -np.inf], np.nan).astype("float32")

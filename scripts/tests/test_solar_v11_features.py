@@ -30,9 +30,15 @@ def test_hypothetical_plane_features_match_pvlib_and_retain_missing_forecasts():
         X.gfs1_temperature_2m, X.gfs1_wind_speed_10m)
     np.testing.assert_allclose(actual.gfs1_v11_cell_temperature_wind, expected_temperature, rtol=1e-6)
     X.loc[1, "gfs1_direct_normal_irradiance"] = np.nan
+    X.loc[2, "gfs1_direct_normal_irradiance"] = np.nan
+    X.loc[2, "gfs2_direct_normal_irradiance"] = np.nan
     missing = new_physics_features(X)
     assert np.isnan(missing.loc[1, "gfs1_v11_poa_south20"])
     assert np.isnan(missing.loc[3, "gfs1_v11_poa_south20"])
+    assert missing.loc[1,"gfs_v11_best_direct_normal_irradiance"]==600.
+    assert missing.loc[1,"gfs_v11_best_direct_normal_irradiance_uses48h"]==1.
+    assert np.isnan(missing.loc[2,"gfs_v11_best_direct_normal_irradiance"])
+    assert np.isnan(missing.loc[2,"gfs_v11_best_direct_normal_irradiance_uses48h"])
     pd.testing.assert_frame_equal(missing.iloc[[1, 3]], new_physics_features(X.iloc[[1, 3]]))
 
 

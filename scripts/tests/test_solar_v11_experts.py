@@ -1,11 +1,12 @@
 import joblib
 import numpy as np
+import pytest
 
 from scripts.solar_v11_experts import Ver11PhysicsExpert
 from scripts.tests.test_solar_spatial_residual import sample
 
 
-def test_adaptive_specialist_uses_only_supplied_past_scale_and_serializes(tmp_path):
+def expert_data():
     frame, X, _, signal = sample(100)
     X["solar_azimuth_sin"], X["solar_azimuth_cos"] = signal, np.sqrt(1-signal**2)
     for lead in (1, 2):
@@ -17,6 +18,11 @@ def test_adaptive_specialist_uses_only_supplied_past_scale_and_serializes(tmp_pa
     X["history_raw_p99"] = np.where(frame.scope_id == "a", 25., 40.)
     for plant in ("a", "b"):
         X[f"plant_{plant}"] = (frame.scope_id == plant).astype("float32")
+    return frame,X
+
+
+def test_adaptive_specialist_uses_only_supplied_past_scale_and_serializes(tmp_path):
+    frame,X=expert_data()
     model = Ver11PhysicsExpert(dict(name="경사면일사_과거규모보정_LightGBM", family="lightgbm",
         topic="all", engineering_theme="orientation", response="adaptive", iterations=15,
         leaves=7, min_leaf=10), threads=1, maximum_rows=0).fit(
@@ -34,3 +40,19 @@ def test_adaptive_specialist_uses_only_supplied_past_scale_and_serializes(tmp_pa
     changed["history_raw_p99"] *= 1.1
     np.testing.assert_allclose(model.factor(changed), factor*1.1)
     assert (prediction >= 0).all() and np.isfinite(prediction).all()
+
+
+@pytest.mark.parametrize("regime,excluded",[("jma_only","gfs"),("gfs_only","jma")])
+def test_source_specific_expert_cannot_use_masked_provider(regime,excluded):
+    frame,X=expert_data()
+    model=Ver11PhysicsExpert(dict(name="source_ablation",family="lightgbm",topic="all",
+        engineering_theme="all",input_regime=regime,response="adaptive",iterations=5,
+        leaves=3,min_leaf=10),threads=1,maximum_rows=0).fit(
+            X,frame.generation_raw,frame.scope_id,frame.target_start)
+    assert not any(excluded in name or name.startswith("nwp_") for name in model.columns)
+    before=model.predict(X,frame.scope_id)
+    changed=X.copy()
+    for name in changed:
+        if excluded in name or name.startswith("nwp_"):
+            changed[name]=1e10
+    np.testing.assert_array_equal(before,model.predict(changed,frame.scope_id))

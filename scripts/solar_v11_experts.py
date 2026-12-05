@@ -29,11 +29,21 @@ class Ver11PhysicsExpert(PhysicalDirectExpert):
         return relative
 
     def matrix(self, X, plants, fitting=False):
+        regime=self.spec.get("input_regime","jma_gfs")
+        if regime not in {"jma_gfs","jma_only","gfs_only"}:
+            raise ValueError("Unknown weather input regime")
+        if regime!="jma_gfs":
+            X=X.copy(deep=False)
+            for column in X:
+                excluded=("gfs" in column or column.startswith("nwp_")) if regime=="jma_only" else (
+                    "jma" in column or column.startswith("nwp_"))
+                if excluded:
+                    X[column]=np.nan
         extra = new_physics_features(X)
         theme = self.spec.get("engineering_theme", "all")
         terms = {"orientation": ("poa_", "radiation_closure"),
-                 "cooling": ("cell_temperature", "thermal_", "efficiency"),
-                 "cloud_layers": ("layer_", "cloud_sensitivity", "direct_diffuse"),
+                 "cooling": ("cell_temperature", "thermal_", "efficiency", "best_temperature", "best_wind"),
+                 "cloud_layers": ("layer_", "cloud_sensitivity", "direct_diffuse", "best_cloud"),
                  "all": ("v11_",)}[theme]
         expanded = X.copy(deep=False)
         for column in extra:
