@@ -1,0 +1,94 @@
+{
+  "checked_at_utc": "2026-12-06T08:42:09.761086+00:00",
+  "read_only": true,
+  "actual_weather_observation_rows": 0,
+  "demo_weather_observation_rows": 1,
+  "kma_archive_observation_rows": 0,
+  "kma_archive_first": null,
+  "kma_archive_last": null,
+  "kma_tasks": [
+    {
+      "kind": "forecast",
+      "state": "excluded_by_hour_policy",
+      "rows": 812
+    },
+    {
+      "kind": "forecast",
+      "state": "ok",
+      "rows": 31601
+    },
+    {
+      "kind": "forecast",
+      "state": "pending",
+      "rows": 851
+    },
+    {
+      "kind": "observation",
+      "state": "ok",
+      "rows": 9
+    },
+    {
+      "kind": "observation",
+      "state": "pending",
+      "rows": 209
+    },
+    {
+      "kind": "observation",
+      "state": "retry",
+      "rows": 1
+    }
+  ],
+  "demo_records_used_for_model": false,
+  "model_input_data_changed": false,
+  "scope": "availability check for optional historical measured irradiance calibration; no calibration model trained",
+  "successful_raw_observation_task_records": [
+    {
+      "id": "observation:202611210000",
+      "day": "2026-11-21",
+      "reported_station_rows": "97"
+    },
+    {
+      "id": "observation:202611210100",
+      "day": "2026-11-21",
+      "reported_station_rows": "97"
+    },
+    {
+      "id": "observation:202611210200",
+      "day": "2026-11-21",
+      "reported_station_rows": "97"
+    },
+    {
+      "id": "observation:202611210300",
+      "day": "2026-11-21",
+      "reported_station_rows": "97"
+    },
+    {
+      "id": "observation:202611210400",
+      "day": "2026-11-21",
+      "reported_station_rows": "97"
+    },
+    {
+      "id": "observation:202611210500",
+      "day": "2026-11-21",
+      "reported_station_rows": "97"
+    },
+    {
+      "id": "observation:202611220000",
+      "day": "2026-11-22",
+      "reported_station_rows": "97"
+    },
+    {
+      "id": "observation:202611220100",
+      "day": "2026-11-22",
+      "reported_station_rows": "97"
+    },
+    {
+      "id": "observation:202611220200",
+      "day": "2026-11-22",
+      "reported_station_rows": "97"
+    }
+  ],
+  "raw_observation_tasks_inside_approved_training_period": 0,
+  "raw_success_metadata_is_not_parsed_measurement_validation": true,
+  "conclusion": "No parsed real ground-weather supervision; successful raw task records are after the Oct 31 training cutoff. Do not use demo or post-cutoff weather to fit the frozen model."
+}
