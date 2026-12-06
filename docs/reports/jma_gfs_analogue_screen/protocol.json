@@ -1,0 +1,53 @@
+{
+  "source_signature": "ca33e4bd03882135a0a9effb05931c52bc3bfbff4cb980540291084db46e6341",
+  "snapshot_sha256": "586e3e90339cc8d70d7dc8c97139d1eda3a9180afa20164c7c7fe9c735aa9e82",
+  "approved_snapshot_rows": 2050474,
+  "approved_plants": 76,
+  "configurations": [
+    {
+      "name": "전체기상_과거유사사례_중앙값_KNN64",
+      "family": "weather_analogue",
+      "features": "full",
+      "response": "adaptive",
+      "aggregation": "median",
+      "neighbors": 64,
+      "half_life": 365.0
+    },
+    {
+      "name": "구름일사_과거유사사례_중앙값_KNN64",
+      "family": "weather_analogue",
+      "features": "radiation",
+      "response": "adaptive",
+      "aggregation": "median",
+      "neighbors": 64,
+      "half_life": 365.0
+    },
+    {
+      "name": "전체기상_과거유사사례_평균_KNN64",
+      "family": "weather_analogue",
+      "features": "full",
+      "response": "adaptive",
+      "aggregation": "mean",
+      "neighbors": 64,
+      "half_life": 365.0
+    },
+    {
+      "name": "청천비율_과거유사사례_중앙값_KNN64",
+      "family": "weather_analogue",
+      "features": "full",
+      "response": "adaptive_clear_ratio",
+      "aggregation": "median",
+      "neighbors": 64,
+      "half_life": 365.0
+    }
+  ],
+  "compute": "CPU only, one computational thread; independent of Ver11 GPU workers",
+  "evaluation_year": 2025,
+  "embargo_hours": 96,
+  "maximum_search_fit_rows": 100000,
+  "final_model_created": false,
+  "primary_2026_score_not_used_for_selection": true,
+  "method": "plant-specific nearest historical weather/solar states, missing masks, distance and recency weights, adaptive past-p99 output scale",
+  "future_current_generation_input": false,
+  "source_weather_or_labels_changed": false
+}
