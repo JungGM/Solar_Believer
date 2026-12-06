@@ -1,0 +1,172 @@
+{
+  "source_signature": "f6eced42f869c2df03ed3aa33b3797ea0beb1825502c2a91861c361e8f01c524",
+  "snapshot_sha256": "586e3e90339cc8d70d7dc8c97139d1eda3a9180afa20164c7c7fe9c735aa9e82",
+  "parent_versions": [
+    "Ver10_1",
+    "Ver10_2",
+    "Ver10_3"
+  ],
+  "parent_artifact_sha256": {
+    "Ver10_1": "161c5c5aee4e3692636879291a11f3d114367bc73dd9bc488e9bebb13bd7caf7",
+    "Ver10_2": "bab0f3c9b621a5873e87e304fa31fb437edcec453ea8016240956fe4b10f5296",
+    "Ver10_3": "502b219e53d1696d451dd07ad810fe2835bc95d69f90463516dac134c46769db"
+  },
+  "configurations": [
+    {
+      "window_days": 7,
+      "prior_hours": 24.0,
+      "bounds": [
+        0.5,
+        1.5
+      ]
+    },
+    {
+      "window_days": 7,
+      "prior_hours": 24.0,
+      "bounds": [
+        0.25,
+        2.0
+      ]
+    },
+    {
+      "window_days": 7,
+      "prior_hours": 72.0,
+      "bounds": [
+        0.5,
+        1.5
+      ]
+    },
+    {
+      "window_days": 7,
+      "prior_hours": 72.0,
+      "bounds": [
+        0.25,
+        2.0
+      ]
+    },
+    {
+      "window_days": 7,
+      "prior_hours": 240.0,
+      "bounds": [
+        0.5,
+        1.5
+      ]
+    },
+    {
+      "window_days": 7,
+      "prior_hours": 240.0,
+      "bounds": [
+        0.25,
+        2.0
+      ]
+    },
+    {
+      "window_days": 30,
+      "prior_hours": 24.0,
+      "bounds": [
+        0.5,
+        1.5
+      ]
+    },
+    {
+      "window_days": 30,
+      "prior_hours": 24.0,
+      "bounds": [
+        0.25,
+        2.0
+      ]
+    },
+    {
+      "window_days": 30,
+      "prior_hours": 72.0,
+      "bounds": [
+        0.5,
+        1.5
+      ]
+    },
+    {
+      "window_days": 30,
+      "prior_hours": 72.0,
+      "bounds": [
+        0.25,
+        2.0
+      ]
+    },
+    {
+      "window_days": 30,
+      "prior_hours": 240.0,
+      "bounds": [
+        0.5,
+        1.5
+      ]
+    },
+    {
+      "window_days": 30,
+      "prior_hours": 240.0,
+      "bounds": [
+        0.25,
+        2.0
+      ]
+    },
+    {
+      "window_days": 90,
+      "prior_hours": 24.0,
+      "bounds": [
+        0.5,
+        1.5
+      ]
+    },
+    {
+      "window_days": 90,
+      "prior_hours": 24.0,
+      "bounds": [
+        0.25,
+        2.0
+      ]
+    },
+    {
+      "window_days": 90,
+      "prior_hours": 72.0,
+      "bounds": [
+        0.5,
+        1.5
+      ]
+    },
+    {
+      "window_days": 90,
+      "prior_hours": 72.0,
+      "bounds": [
+        0.25,
+        2.0
+      ]
+    },
+    {
+      "window_days": 90,
+      "prior_hours": 240.0,
+      "bounds": [
+        0.5,
+        1.5
+      ]
+    },
+    {
+      "window_days": 90,
+      "prior_hours": 240.0,
+      "bounds": [
+        0.25,
+        2.0
+      ]
+    }
+  ],
+  "selection_year": 2025,
+  "selection_months": "April-December",
+  "minimum_selection_gain_percentage_points": 0.1,
+  "calibration_is_not_a_new_base_model": true,
+  "past_actual_available_rule": "hourly interval end +96 hours <= query target start",
+  "ratio": "1 + n/(n+prior_hours) * (past_actual_sum/past_prediction_sum -1); bounded",
+  "historical_forecasts": "retrospective chronological OOF; November uses frozen full-fit forecasts",
+  "actual_historical_forecast_issuance_or_observation_delivery_certified": false,
+  "correction_applies_after_parent_output_ceiling": true,
+  "final_model_created": false,
+  "DB_registration_performed": false,
+  "primary_scores_changed": false
+}

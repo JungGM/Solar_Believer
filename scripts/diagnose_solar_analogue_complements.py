@@ -1,4 +1,5 @@
 """Check analogue signed-error niches against actual past meta predictions."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -14,7 +15,7 @@ from scripts.solar_specialist_selection import specialist_regimes, conditional_s
 from scripts.solar_validation import macro_wape
 
 
-def main():
+def main(folders=('jma_gfs_analogue_screen','jma_gfs_analogue_dense_screen'),report_folder='jma_gfs_analogue_screen'):
     base=np.load(ROOT/'ensemble_oof/Ver10_2.npz')
     digest=hashlib.file_digest((ROOT/'Ver10_2.joblib').open('rb'),'sha256').hexdigest()
     snapshot=read(ROOT/'data_ready.json')['snapshot_sha256']
@@ -29,9 +30,9 @@ def main():
     X=pd.read_parquet(ROOT/'features.parquet',columns=INPUT_COLUMNS).iloc[rows].reset_index(drop=True)
     names=['Ver10_2_과거OOF기본결합']
     values=[base['predictions'][own]];sources=[]
-    for folder in ('jma_gfs_analogue_screen','jma_gfs_analogue_dense_screen'):
+    for folder in folders:
         directory=Path('artifacts')/folder;report=Path('docs/reports')/folder
-        if not (directory/'screen_complete.json').exists():raise ValueError('Finish all analogue screens first')
+        if not (directory/'screen_complete.json').exists():raise ValueError('Finish all candidate screens first')
         protocol=read(report/'protocol.json')
         if protocol['snapshot_sha256']!=snapshot:raise ValueError('Analogue snapshot differs')
         for spec in protocol['configurations']:
@@ -44,7 +45,7 @@ def main():
             current=prediction[rows]
             if not np.isfinite(current).all():raise ValueError('Analogue does not cover paired past rows')
             names.append(spec['name']);values.append(current)
-            sources.append(dict(name=spec['name'],source_signature=protocol['source_signature'],
+            sources.append(dict(name=spec['name'],family=spec.get('family'),source_signature=protocol['source_signature'],
                 all_past_fit_rows=protocol.get('search_fit_uses_all_past_rows',False)))
     P=np.column_stack(values);y=frame.generation_raw.to_numpy();plants=frame.scope_id.to_numpy()
     selected,audit=conditional_specialists(P,y,plants,frame.target_start,np.ones(len(frame),bool),
@@ -61,7 +62,7 @@ def main():
         sources=sources,admitted_as_possible_specialists=[names[j] for j in selected],conditional_audit=audit,
         global_blend_screen=global_blends,global_blend_weights_fitted_on_same_2025_selection_rows=True,
         individual_metrics={name:macro_wape(plants,y,P[:,j],frame.target_start) for j,name in enumerate(names)})
-    save_json(Path('docs/reports/jma_gfs_analogue_screen/conditional_complement_audit.json'),output)
+    save_json(Path('docs/reports')/report_folder/'conditional_complement_audit.json',output)
     print(dict(stage='analogue_complement_audit',paired_rows=len(frame),
         admitted_as_possible_specialists=output['admitted_as_possible_specialists'],
         global_blend_best={v['name']:v['best'] for v in global_blends},
@@ -69,4 +70,8 @@ def main():
 
 
 if __name__=='__main__':
-    with threadpool_limits(limits=1):main()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--study',choices=('analogue','monotone'),default='analogue')
+    args=parser.parse_args()
+    with threadpool_limits(limits=1):
+        if args.study=='monotone':main(('jma_gfs_monotone_screen',),'jma_gfs_monotone_screen')
+        else:main()
