@@ -1,0 +1,40 @@
+{
+  "synthetic_speed_probe_only": true,
+  "solar_forecast_accuracy": false,
+  "gpu_already_running_other_training": true,
+  "torch_threads": 2,
+  "records": [
+    {
+      "architecture": "mlp",
+      "width": 128,
+      "backend": "cpu",
+      "median_step_seconds": 0.0074257999658584595,
+      "batch_rows": 512,
+      "timed_steps": 30
+    },
+    {
+      "architecture": "mlp",
+      "width": 128,
+      "backend": "directml_under_active_opencl_load",
+      "median_step_seconds": 0.008695299737155437,
+      "batch_rows": 512,
+      "timed_steps": 30
+    },
+    {
+      "architecture": "resnet",
+      "width": 256,
+      "backend": "cpu",
+      "median_step_seconds": 0.037437498569488525,
+      "batch_rows": 512,
+      "timed_steps": 30
+    },
+    {
+      "architecture": "resnet",
+      "width": 256,
+      "backend": "directml_under_active_opencl_load",
+      "median_step_seconds": 0.01999959908425808,
+      "batch_rows": 512,
+      "timed_steps": 30
+    }
+  ]
+}
