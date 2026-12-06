@@ -242,12 +242,15 @@ def finalize():
         subprocess.run([sys.executable,"-u","-m","scripts.verify_solar_variety_artifacts",
             "--kind","physics","--root-family","Ver11"],check=True)
         engine.run()
+        from scripts.augment_solar_residual_final import augment
+        augment(ROOT,REPORT)
         engine.verify()
     import scripts.publish_solar_feedback as publisher
     publisher.ROOT,publisher.REPORT,publisher.MODEL_FAMILY=ROOT,REPORT,"Ver11"
     publisher.ADDITIONAL_SOURCE_PATHS=("scripts/train_solar_v11.py","scripts/finalize_solar_v11.py",
         "scripts/solar_v11_experts.py","scripts/solar_v11_features.py","scripts/solar_regional_forecasts.py",
-        "scripts/solar_stable_architectures.py","scripts/train_solar_stable_architectures.py")
+        "scripts/solar_stable_architectures.py","scripts/train_solar_stable_architectures.py",
+        "scripts/augment_solar_residual_final.py","scripts/solar_spatial_residual.py")
     if not (REPORT/"db_registration.json").exists():
         publisher.publish()
 

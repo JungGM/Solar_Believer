@@ -238,6 +238,15 @@ def run():
                     for key,(w,n) in final.tables.get(model.mode,{}).items()},audit=final.audit)))
         print(dict(stage="final_model",version=version,cv_wape_pct=metrics[version]["macro_plant_wape_pct"],
             selected_experts=len(experts)),flush=True)
+        # A separate optional meta-regressor can later use these actual past
+        # OOF predictions. Q1 has no earlier OOF weights and uses uniform fallback.
+        from scripts.solar_residual_meta import ensemble_replay
+        replay=ensemble_replay(P,predictions[(best['mode'],best['shrink'])],prediction,times,design,best['ceiling_ratio'])
+        replay_dir=ROOT/'ensemble_oof';replay_dir.mkdir(exist_ok=True)
+        np.savez_compressed(replay_dir/f'{version}.npz',indices=indices,predictions=replay,
+            names=np.asarray(model.names),base_artifact_sha256=architectures[-1]['sha256'],
+            snapshot_sha256=read(ROOT/'data_ready.json')['snapshot_sha256'],
+            evaluation_eligible=qualified,headline_scoring=headline)
         del experts,model
         gc.collect()
     output.to_parquet(ROOT/"cv_final_predictions.parquet",index=False)
@@ -299,6 +308,11 @@ def verify():
         day=sample.target_start.dt.tz_convert("Asia/Seoul").dt.hour.between(7,17)
         profiles[version]=dict(forecast_date="2026-11-03",plants=sample.scope_id.nunique(),rows=len(sample),
             daylight_mean_weights=base_weights.loc[day].mean().to_dict(),conditional_not_permanent_percentages=True)
+        if hasattr(model,'residual_meta'):
+            profiles[version]['weights_describe_base_only']=True
+            profiles[version]['residual_strength']=model.residual_strength
+            profiles[version]['mean_absolute_correction_by_plant']=output.assign(
+                absolute_correction=output.additive_correction_raw.abs()).groupby('scope_id').absolute_correction.mean().to_dict()
         del model
         gc.collect()
     if november[versions].isna().any().any():

@@ -45,6 +45,8 @@ def reports():
         f"{MODEL_FAMILY}_2: Ver10 머신러닝 대조군·새 전문가의 후보 풀에서 선택. "
         f"{MODEL_FAMILY}_3: Ver10 머신러닝·딥러닝 대조군·새 전문가의 후보 풀에서 선택. "
         "Ver10 대조군의 기존 적합을 새 딥러닝 학습이라고 표시하지 않는다.")
+    if f'{MODEL_FAMILY}_4' in result['final_models']:
+        composition += f" {MODEL_FAMILY}_4: 2025년 OOF에서 개선 기준을 통과한 조건별 결합·과거 잔차 보정. 비중은 기본 결합을 설명하며 추가 보정은 별도로 기록한다."
     lines += ["", composition+" 실제 채택 계열은 구조 JSON을 따른다.",
         "주 평가 WAPE 10% 미만 목표: "+("달성" if any(v["macro_plant_wape_pct"]<10. for v in result["final_models"].values()) else "미달")+".",
         "후보 선택은 2025년 사계절 OOF, 결합 설정 선택은 2025년 4~12월 OOF로 했다. 결합 선택 구간에도 12월 겨울을 포함한다.",
@@ -100,7 +102,7 @@ def publish():
         "scripts/train_solar_variety.py","scripts/solar_architecture_models.py","scripts/solar_diverse_experts.py",
         "scripts/train_solar_hgb_refined.py","scripts/solar_worker_lock.py",
         "scripts/run_solar_bounded_matrix.py","scripts/run_amd_gpu.py",
-        "scripts/solar_pool_diagnostics.py",
+        "scripts/solar_pool_diagnostics.py","scripts/solar_residual_meta.py",
         "scripts/verify_solar_variety_artifacts.py","scripts/solar_common_comparison.py",
         "scripts/solar_artifact_sanity.py","scripts/solar_stable_architectures.py",
         "scripts/train_solar_stable_architectures.py",
@@ -123,8 +125,11 @@ def publish():
             raise ValueError("Artifact changed after verification")
         metrics=dict(cv=result["final_models"][version],november=result["forward_evaluation"]["models"][version],
             inference_verified=True,fresh_blind_test=False,target_less_than_pct=10.)
+        variant_schema=dict(schema,model_class=architectures[version].get('model_class',schema['model_class']),
+            meta_weight_method=architectures[version].get('meta_weight_method',schema['meta_weight_method']),
+            conditional_weights_describe_base_only=architectures[version].get('mixture_weights_describe_base_only',False))
         manifest=dict(family=MODEL_FAMILY,version=version,sha256=digest,code_git_commit=commit,source_file_sha256=hashes,
-            feature_schema=schema,metrics=metrics,architecture=architectures[version],final_weight_profile=profiles[version],
+            feature_schema=variant_schema,metrics=metrics,architecture=architectures[version],final_weight_profile=profiles[version],
             verification=verification,input_snapshot_manifest=snapshot,evaluation_cohort=read(REPORT/"evaluation_cohort.json"),
             presentation_notes=(REPORT/"PRESENTATION_NOTES.md").read_text(encoding="utf8"),
             results=(REPORT/"RESULTS.md").read_text(encoding="utf8"),
@@ -136,7 +141,7 @@ def publish():
             input_normalizers_stored_in_model=True)
         json.dumps(manifest,allow_nan=False)
         bundles.append(dict(version=version,sha256=digest,content=content,manifest=manifest,
-            artifact_path=path.relative_to(Path("artifacts")).as_posix(),feature_schema=schema,metrics=metrics))
+            artifact_path=path.relative_to(Path("artifacts")).as_posix(),feature_schema=variant_schema,metrics=metrics))
     with session_factory()() as session,session.begin():
         before=legacy_definitions(session)
         receipt=publish_models(session,bundles,dict(status="completed",cutoff_at=datetime.fromisoformat("2026-11-01T00:00:00+09:00"),
