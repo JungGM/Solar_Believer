@@ -58,3 +58,19 @@ def test_temperature_gate_learns_complementary_experts_with_unknown_plant_fallba
     np.testing.assert_allclose(weights.sum(axis=1),1.)
     assert (weights>=0).all()
     np.testing.assert_allclose(fitted.weights(['unseen'],X.iloc[[0]],'plant_cloud_temperature',1.)[0],fitted.global_weights)
+
+
+def test_selected_mode_only_fit_preserves_weights_and_full_refinement():
+    X=pd.concat([inputs().iloc[[0]]]*160,ignore_index=True)
+    X['gfs1_temperature_2m']=np.repeat([5.,30.],80)
+    plants=np.repeat('site',len(X));y=np.linspace(5.,15.,len(X))
+    P=np.column_stack([y*.7,y*1.3]);rows=np.arange(len(y))
+    for full in (False,True):
+        all_modes=ContextErrorTables().fit(P,y,plants,X,rows,full=full)
+        chosen=ContextErrorTables().fit(P,y,plants,X,rows,full=full,modes=('plant_cloud_temperature',))
+        assert set(chosen.tables)=={'plant','plant_cloud_temperature'}
+        np.testing.assert_array_equal(chosen.global_weights,all_modes.global_weights)
+        np.testing.assert_array_equal(chosen.weights(plants,X,'plant_cloud_temperature',500.),
+            all_modes.weights(plants,X,'plant_cloud_temperature',500.))
+        global_only=ContextErrorTables().fit(P,y,plants,X,rows,full=full,modes=('global',))
+        np.testing.assert_array_equal(global_only.weights(plants,X,'global',0.),all_modes.weights(plants,X,'global',0.))

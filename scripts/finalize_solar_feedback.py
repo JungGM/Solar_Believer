@@ -176,7 +176,7 @@ def run():
         prediction=np.zeros(len(frame))
         for start in pd.date_range("2026-01-01","2026-10-01",freq="QS",tz="Asia/Seoul"):
             rows=np.flatnonzero((times>=start)&(times<start+pd.DateOffset(months=3)))
-            table=ContextErrorTables().fit(P,y,plants,design,history(start))
+            table=ContextErrorTables().fit(P,y,plants,design,history(start),modes=(best["mode"],))
             prediction[rows]=table.predict(P[rows],plants[rows],design.iloc[rows],best["mode"],best["shrink"])
             prediction[rows]=apply_history_ceiling(prediction[rows],design.iloc[rows],best["ceiling_ratio"])
         metrics[version]=macro_wape(plants[current][keep],y[current][keep],prediction[current][keep],times.iloc[current[keep]])
@@ -184,7 +184,8 @@ def run():
         pairs=frame.iloc[current][keys].copy()
         pairs[version]=prediction[current]
         output=output.merge(pairs,on=keys,validate="one_to_one",how="left")
-        final=ContextErrorTables().fit(P,y,plants,design,history(pd.Timestamp("2026-11-01",tz="Asia/Seoul")),full=True)
+        final=ContextErrorTables().fit(P,y,plants,design,history(pd.Timestamp("2026-11-01",tz="Asia/Seoul")),
+            full=True,modes=(best["mode"],))
         experts=[joblib.load(paths[j]) for j in columns]
         if any(e.fitted_rows!=len(f) for e in experts):
             raise ValueError("Selected final expert omitted fresh normal rows")

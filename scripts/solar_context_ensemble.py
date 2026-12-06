@@ -72,13 +72,19 @@ class ContextErrorTables:
              "plant_cloud_temperature", "plant_cloud_thermal", "plant_cloud_wind",
              "plant_cloud_aspect", "plant_cloud_revision")
 
-    def fit(self, P, y, plants, X, rows, full=False):
+    def fit(self, P, y, plants, X, rows, full=False, modes=None):
+        requested = self.MODES if modes is None else tuple(modes)
+        if any(mode not in (*self.MODES, "global") for mode in requested):
+            raise ValueError("Unknown conditional weight mode")
+        # Selection searches every mode; later CV and final fitting need only
+        # the chosen mode plus the unchanged plant parent used for shrinkage.
+        fitted_modes = tuple(dict.fromkeys(("plant", *(m for m in requested if m != "global"))))
         plants, y, rows = np.asarray(plants), np.asarray(y), np.asarray(rows)
         self.scales = pd.DataFrame(dict(p=plants[rows], y=y[rows])).groupby("p").y.mean().to_dict()
         valid = rows[np.array([self.scales[p] > 0 for p in plants[rows]])]
         if not len(valid):
             self.global_weights = np.full(P.shape[1], 1/P.shape[1])
-            self.tables, self.audit = {mode: {} for mode in self.MODES}, {}
+            self.tables, self.audit = {mode: {} for mode in fitted_modes}, {}
             return self
         sample = plant_balanced_indices(valid, plants, 6000)
         scale = np.array([self.scales[p] for p in plants[sample]])
@@ -92,7 +98,7 @@ class ContextErrorTables:
             weights = np.array([1/counts[p] for p in plants[valid]])
             self.global_weights, self.audit["global"] = refine_full_lad(
                 P[valid]/scale[:, None], y[valid]/scale, self.global_weights, weights)
-        for mode in self.MODES:
+        for mode in fitted_modes:
             table = {}
             keys = condition_keys(plants[valid], X.iloc[valid], mode)
             for key in sorted(set(keys)):
