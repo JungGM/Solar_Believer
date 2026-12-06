@@ -78,7 +78,7 @@ class MonotonePhysicsExpert:
         weights/=weights.mean()
         matrix=self.matrix(X.iloc[rows],plants[rows],True)
         constraints=dict(monotone_constraints=[int(c in self.radiation_columns) for c in self.columns],
-            monotone_constraints_method='advanced') if self.spec.get('monotone',True) else {}
+            monotone_constraints_method=self.spec.get('constraint_method','basic')) if self.spec.get('monotone',True) else {}
         # LightGBM rejects monotonic constraints with regression_l1. Both
         # constrained and unconstrained controls therefore use the same Huber
         # surrogate and are selected by the unchanged actual macro WAPE.

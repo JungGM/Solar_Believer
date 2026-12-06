@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
+import lightgbm
 from threadpoolctl import threadpool_limits
 
 from scripts.solar_dataset import save_json
@@ -22,7 +23,7 @@ REPORT=Path('docs/reports/jma_gfs_monotone_screen')
 
 def configurations():
     return [dict(name=f'일사{"단조" if constrained else "무제약"}_열효율_Huber_A{alpha}',family='lightgbm',
-        monotone=constrained,alpha=alpha,leaves=31,iterations=500)
+        monotone=constrained,alpha=alpha,leaves=31,iterations=500,constraint_method='basic')
         for alpha in (.9,.98) for constrained in (False,True)]
 
 
@@ -66,6 +67,7 @@ def main():
     eligible,_=evaluation_cohort(f);specs=configurations();candidates=[]
     save_json(REPORT/'protocol.json',dict(source_signature=signature,snapshot_sha256=manifest['sha256'],
         approved_snapshot_rows=len(f),configurations=specs,compute='CPU, one computational thread',
+        lightgbm_version=lightgbm.__version__,constraint_method='basic',
         selection_year=2025,embargo_hours=96,maximum_search_fit_rows=150000,
         final_model_created=False,primary_2026_score_not_used_for_selection=True,
         surrogate_loss='Huber for BOTH controls; LightGBM rejects monotonic regression_l1',
@@ -89,7 +91,10 @@ def main():
                 if not np.isfinite(prediction).all() or (prediction<0).any():raise ValueError('Invalid physics predictions')
                 audit=direction_audit(model,X.iloc[valid],plants[valid])
                 if spec['monotone'] and (audit.get('violations_beyond_relative_1e_minus6',0) or
-                    audit.get('decreasing_constrained_feature_cells',0)):raise ValueError('Constrained physical response failed')
+                    audit.get('decreasing_constrained_feature_cells',0)):
+                    save_json(REPORT/f'direction_rejection_{key}_2025Q{q}.json',dict(spec=spec,
+                        source_signature=signature,quarter=q,audit=audit,admitted=False))
+                    raise ValueError('Constrained physical response failed')
                 np.savez_compressed(path,indices=valid,predictions=prediction,source=signature)
                 save_json(path.with_suffix('.json'),dict(spec=spec,source_signature=signature,training_rows=len(train),
                     fitted_rows=model.fitted_rows,training_end=model.training_end,training_device='CPU',

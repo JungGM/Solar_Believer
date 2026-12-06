@@ -1,0 +1,65 @@
+{
+  "source_signature": "66c58f90fcc4499a094d24eb8084e04b8f8d6cbd8c683fbacb3cc591215c7449",
+  "snapshot_sha256": "586e3e90339cc8d70d7dc8c97139d1eda3a9180afa20164c7c7fe9c735aa9e82",
+  "approved_snapshot_rows": 2050474,
+  "configurations": [
+    {
+      "name": "일사무제약_열효율_Huber_A0.9",
+      "family": "lightgbm",
+      "monotone": false,
+      "alpha": 0.9,
+      "leaves": 31,
+      "iterations": 500
+    },
+    {
+      "name": "일사단조_열효율_Huber_A0.9",
+      "family": "lightgbm",
+      "monotone": true,
+      "alpha": 0.9,
+      "leaves": 31,
+      "iterations": 500
+    },
+    {
+      "name": "일사무제약_열효율_Huber_A0.98",
+      "family": "lightgbm",
+      "monotone": false,
+      "alpha": 0.98,
+      "leaves": 31,
+      "iterations": 500
+    },
+    {
+      "name": "일사단조_열효율_Huber_A0.98",
+      "family": "lightgbm",
+      "monotone": true,
+      "alpha": 0.98,
+      "leaves": 31,
+      "iterations": 500
+    }
+  ],
+  "compute": "CPU, one computational thread",
+  "selection_year": 2025,
+  "embargo_hours": 96,
+  "maximum_search_fit_rows": 150000,
+  "final_model_created": false,
+  "primary_2026_score_not_used_for_selection": true,
+  "surrogate_loss": "Huber for BOTH controls; LightGBM rejects monotonic regression_l1",
+  "physical_derivative": "d[G*(1-.004*(T+G/(25+6.84*w)-25))]/dG = 1-.004*(T-25)-.008*G/(25+6.84*w)",
+  "derivative_valid_bounds": {
+    "ghi": [
+      0,
+      2000
+    ],
+    "ambient_temperature": [
+      -80,
+      65
+    ],
+    "wind": [
+      0,
+      120
+    ]
+  },
+  "derivative_lower_bound": 0.2,
+  "physics_check_is_not_accuracy_validation": true,
+  "current_target_generation_is_not_an_input": true,
+  "source_data_changed": false
+}
