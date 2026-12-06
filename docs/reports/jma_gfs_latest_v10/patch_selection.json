@@ -1,0 +1,368 @@
+{
+  "selected": [
+    {
+      "spec": {
+        "architecture": "patch_transformer",
+        "features": "compact",
+        "width": 128,
+        "heads": 4,
+        "layers": 2,
+        "patch": 4,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "dropout": 0.1,
+        "response": "raw",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205,
+        "name": "24시간예보_과거발전_패치Transformer_5f614dec"
+      },
+      "selection_wape_pct": 26.595576428512107
+    },
+    {
+      "spec": {
+        "architecture": "patch_transformer",
+        "features": "compact",
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "patch": 4,
+        "learning_rate": 0.003,
+        "weight_decay": 0.01,
+        "dropout": 0.1,
+        "response": "clear_ratio",
+        "loss": "huber",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205,
+        "name": "24시간예보_과거발전_패치Transformer_84998b9a"
+      },
+      "selection_wape_pct": 26.690602778741862
+    },
+    {
+      "spec": {
+        "architecture": "patch_transformer",
+        "features": "compact",
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "patch": 4,
+        "learning_rate": 0.003,
+        "weight_decay": 0.01,
+        "dropout": 0.1,
+        "response": "raw",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205,
+        "name": "24시간예보_과거발전_패치Transformer_eeba993d"
+      },
+      "selection_wape_pct": 26.78829952940595
+    }
+  ],
+  "candidates": [
+    {
+      "spec": {
+        "architecture": "patch_transformer",
+        "features": "compact",
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "patch": 4,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.01,
+        "dropout": 0.1,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205,
+        "name": "24시간예보_과거발전_패치Transformer_050f7513"
+      },
+      "selection_wape_pct": 27.921027608365986
+    },
+    {
+      "spec": {
+        "architecture": "patch_transformer",
+        "features": "compact",
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "patch": 4,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "dropout": 0.1,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205,
+        "name": "24시간예보_과거발전_패치Transformer_1999009e"
+      },
+      "selection_wape_pct": 26.98766672216599
+    },
+    {
+      "spec": {
+        "architecture": "patch_transformer",
+        "features": "compact",
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "patch": 4,
+        "learning_rate": 0.003,
+        "weight_decay": 0.01,
+        "dropout": 0.1,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205,
+        "name": "24시간예보_과거발전_패치Transformer_ff94d6bc"
+      },
+      "selection_wape_pct": 26.994052422522998
+    },
+    {
+      "spec": {
+        "architecture": "patch_transformer",
+        "features": "compact",
+        "width": 128,
+        "heads": 4,
+        "layers": 2,
+        "patch": 4,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "dropout": 0.1,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205,
+        "name": "24시간예보_과거발전_패치Transformer_976a54c0"
+      },
+      "selection_wape_pct": 27.031839166858784
+    },
+    {
+      "spec": {
+        "architecture": "patch_transformer",
+        "features": "compact",
+        "width": 64,
+        "heads": 4,
+        "layers": 1,
+        "patch": 4,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "dropout": 0.1,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205,
+        "name": "24시간예보_과거발전_패치Transformer_7f604142"
+      },
+      "selection_wape_pct": 27.181881467694925
+    },
+    {
+      "spec": {
+        "architecture": "patch_transformer",
+        "features": "full",
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "patch": 4,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "dropout": 0.1,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205,
+        "name": "24시간예보_과거발전_패치Transformer_540eb1e3"
+      },
+      "selection_wape_pct": 27.050386975694018
+    },
+    {
+      "spec": {
+        "architecture": "patch_transformer",
+        "features": "compact",
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "patch": 4,
+        "learning_rate": 0.001,
+        "weight_decay": 0.03,
+        "dropout": 0.25,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205,
+        "name": "24시간예보_과거발전_패치Transformer_112a4457"
+      },
+      "selection_wape_pct": 27.257653965343533
+    },
+    {
+      "spec": {
+        "architecture": "patch_transformer",
+        "features": "compact",
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "patch": 4,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "dropout": 0.1,
+        "response": "raw",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205,
+        "name": "24시간예보_과거발전_패치Transformer_dd89262d"
+      },
+      "selection_wape_pct": 26.92849859437179
+    },
+    {
+      "spec": {
+        "architecture": "patch_transformer",
+        "features": "compact",
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "patch": 4,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "dropout": 0.1,
+        "response": "clear_ratio",
+        "loss": "huber",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205,
+        "name": "24시간예보_과거발전_패치Transformer_a814d0dc"
+      },
+      "selection_wape_pct": 27.043883206502823
+    },
+    {
+      "spec": {
+        "architecture": "patch_transformer",
+        "features": "compact",
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "patch": 4,
+        "learning_rate": 0.003,
+        "weight_decay": 0.03,
+        "dropout": 0.25,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205,
+        "name": "24시간예보_과거발전_패치Transformer_bf8b9c43"
+      },
+      "selection_wape_pct": 27.055432668201973
+    },
+    {
+      "spec": {
+        "architecture": "patch_transformer",
+        "features": "compact",
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "patch": 4,
+        "learning_rate": 0.003,
+        "weight_decay": 0.01,
+        "dropout": 0.1,
+        "response": "raw",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205,
+        "name": "24시간예보_과거발전_패치Transformer_eeba993d"
+      },
+      "selection_wape_pct": 26.78829952940595
+    },
+    {
+      "spec": {
+        "architecture": "patch_transformer",
+        "features": "compact",
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "patch": 4,
+        "learning_rate": 0.003,
+        "weight_decay": 0.01,
+        "dropout": 0.1,
+        "response": "clear_ratio",
+        "loss": "huber",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205,
+        "name": "24시간예보_과거발전_패치Transformer_84998b9a"
+      },
+      "selection_wape_pct": 26.690602778741862
+    },
+    {
+      "spec": {
+        "architecture": "patch_transformer",
+        "features": "compact",
+        "width": 128,
+        "heads": 4,
+        "layers": 2,
+        "patch": 4,
+        "learning_rate": 0.001,
+        "weight_decay": 0.03,
+        "dropout": 0.25,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205,
+        "name": "24시간예보_과거발전_패치Transformer_8268a2d9"
+      },
+      "selection_wape_pct": 26.868248144683857
+    },
+    {
+      "spec": {
+        "architecture": "patch_transformer",
+        "features": "compact",
+        "width": 128,
+        "heads": 4,
+        "layers": 2,
+        "patch": 4,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "dropout": 0.1,
+        "response": "raw",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205,
+        "name": "24시간예보_과거발전_패치Transformer_5f614dec"
+      },
+      "selection_wape_pct": 26.595576428512107
+    },
+    {
+      "spec": {
+        "architecture": "patch_transformer",
+        "features": "compact",
+        "width": 128,
+        "heads": 4,
+        "layers": 2,
+        "patch": 4,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "dropout": 0.1,
+        "response": "clear_ratio",
+        "loss": "huber",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205,
+        "name": "24시간예보_과거발전_패치Transformer_4cc61b4e"
+      },
+      "selection_wape_pct": 26.93379249115953
+    }
+  ],
+  "decision_uses_only_2025": true,
+  "source_signature": "71c42ecee7d40ceff5abd877ba305cd3facbf86cb865da4f6654d750bc528adf"
+}

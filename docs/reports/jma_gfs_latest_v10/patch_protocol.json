@@ -1,0 +1,32 @@
+{
+  "base": {
+    "architecture": "patch_transformer",
+    "features": "compact",
+    "width": 64,
+    "heads": 4,
+    "layers": 2,
+    "patch": 4,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "dropout": 0.1,
+    "response": "clear_ratio",
+    "loss": "l1",
+    "epochs": 12,
+    "full_epochs": 8,
+    "seed": 20261205
+  },
+  "tuning": "sequential coordinate beam, retain top 3",
+  "selection_year": 2025,
+  "common_comparison_year": 2026,
+  "minimum_label_lag_hours": 96,
+  "weather_context_hours": 24,
+  "patch_tokens": 6,
+  "full_training_rows": 2050474,
+  "full_training_end": "2026-10-31",
+  "final_training_subsampling": false,
+  "fresh_blind_test": false,
+  "source_signature": "71c42ecee7d40ceff5abd877ba305cd3facbf86cb865da4f6654d750bc528adf",
+  "reference": "https://arxiv.org/abs/2211.14730",
+  "channel_independence": false,
+  "training_only_credibility": "min(positive-generation training days/90,1); scoring unchanged"
+}
