@@ -1,0 +1,39 @@
+{
+  "snapshot_sha256": "586e3e90339cc8d70d7dc8c97139d1eda3a9180afa20164c7c7fe9c735aa9e82",
+  "source_bank_sha256": "ee1316015f142f77928c7b589a0e00c9ea3e0d4ef8da76113e52d0d019caf4b5",
+  "samples": [
+    {
+      "batch": "first",
+      "rows": 2048,
+      "columns": 51,
+      "mean_valid_forecast_values": 15.0,
+      "finite_fraction": 0.6078431372549019
+    },
+    {
+      "batch": "last",
+      "rows": 426,
+      "columns": 51,
+      "mean_valid_forecast_values": 25.0,
+      "finite_fraction": 1.0
+    }
+  ],
+  "reference_contract": {
+    "valid_time_offsets_hours": [
+      1,
+      3,
+      6,
+      12,
+      24
+    ],
+    "source_lead_hours": 48,
+    "target_time_coordinate": "forecast valid interval-end UTC hour",
+    "assumed_prediction_origin_lead_hours": 24,
+    "reference_constraint": "target + offset - 48h <= target - 24h",
+    "actual_issuance_or_delivery_verified": false,
+    "uses_generation_or_actual_future_weather": false,
+    "features": "own-location forecast values and differences from current 48h-lead forecast",
+    "frozen_source_bank_sha256": "ee1316015f142f77928c7b589a0e00c9ea3e0d4ef8da76113e52d0d019caf4b5"
+  },
+  "future_actual_generation_or_weather_read": false,
+  "actual_new_model_training_completed": false
+}

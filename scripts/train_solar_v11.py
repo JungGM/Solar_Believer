@@ -20,6 +20,7 @@ from scripts.solar_final_data import ROOT as SOURCE, REPORT as SOURCE_REPORT, lo
 from scripts.solar_patch_transformer import static_frame
 from scripts.solar_validation import macro_wape
 from scripts.solar_v11_experts import Ver11PhysicsExpert
+from scripts.solar_specialist_selection import conditional_specialists,specialist_regimes
 
 ROOT=Path("artifacts/jma_gfs_physics_v11")
 REPORT=Path("docs/reports/jma_gfs_physics_v11")
@@ -60,6 +61,11 @@ def configurations():
             specs.append(dict(name=f"인접지역_예보공간차이_{int(radius)}km_{response}_LightGBM_L63",
                 family="lightgbm",topic="all",engineering_theme="all",response=response,leaves=63,
                 learning_rate=.04,iterations=600,reg_lambda=10.,min_leaf=50,regional_radius_km=radius))
+    for response in ("raw","adaptive"):
+        for leaves,rate in ((31,.04),(127,.02)):
+            specs.append(dict(name=f"고정리드_48h예보문맥_{response}_LightGBM_L{leaves}",family="lightgbm",
+                topic="all",engineering_theme="all",response=response,leaves=leaves,learning_rate=rate,
+                iterations=600,reg_lambda=10.,min_leaf=50,future48_context=True))
     return specs
 
 
@@ -100,24 +106,25 @@ def train():
     paths=[Path(__file__),Path("scripts/solar_v11_experts.py"),Path("scripts/solar_v11_features.py"),
         Path("scripts/solar_physical_experts.py"),Path("scripts/solar_loss_reliability.py"),
         Path("scripts/run_solar_bounded_matrix.py"),Path("scripts/solar_regional_forecasts.py"),
+        Path("scripts/solar_specialist_selection.py"),
         SOURCE_REPORT/"weather_context_manifest.json",SOURCE/"snapshot/snapshot.json"]
     signature=hashlib.sha256(b"".join(p.read_bytes() for p in paths)).hexdigest()
     specs=configurations()
     regional_context=None
-    if any(s.get("regional_radius_km") for s in specs):
+    if any(s.get("regional_radius_km") or s.get("future48_context") for s in specs):
         from scripts.solar_regional_forecasts import FrozenRegionalForecasts
         regional_context=FrozenRegionalForecasts.from_frozen_root(SOURCE)
     def new_expert(spec,maximum_rows):
         expert=Ver11PhysicsExpert(spec,threads=4,maximum_rows=maximum_rows)
-        if spec.get("regional_radius_km"):
+        if spec.get("regional_radius_km") or spec.get("future48_context"):
             expert.regional_context=regional_context
         return expert
     save_json(REPORT/"physics_protocol.json",dict(configurations=specs,source_signature=signature,
         selection_year=2025,common_evaluation_year=2026,full_training_rows=len(f),
         maximum_search_fit_rows=200000,final_subsampling=False,minimum_label_lag_hours=96,
-        new_features="hypothetical plane-of-array irradiation, wind cooling, cloud layers, causal rolling-scale target normalization, known weekday, same-valid-hour neighboring forecasts",
+        new_features="hypothetical plane-of-array irradiation, wind cooling, cloud layers, causal rolling-scale normalization, weekday, neighboring forecasts, stored-reference-constrained 48h forecast context",
         actual_plant_tilt_capacity_or_module_temperature_certified=False,
-        tuning="41 initial theme/response/source/daylight/calendar/regional trials; retain best three coupled settings for learning-rate then regularization neighbors; qualified theme/quantile complements",
+        tuning="45 initial theme/response/source/daylight/calendar/regional/known48 trials; coupled learning-rate and regularization neighbors; qualified theme/quantile and conditional-bias specialists",
         refinement_axes=REFINEMENT_AXES))
     def identity(spec):
         return hashlib.sha256(json.dumps(spec,sort_keys=True).encode()).hexdigest()[:14]
@@ -182,6 +189,21 @@ def train():
         candidate=next(v for v in candidates if v["spec"].get("quantile")==quantile)
         if candidate not in selected and candidate["selection_wape_pct"]<=candidates[0]["selection_wape_pct"]*1.25:
             selected.append(candidate)
+    # A useful specialist may lose the overall ranking but cancel a consistent
+    # conditional bias. All comparisons below use 2025 OOF, not 2026 outcomes.
+    past_columns=[];past_indices=None
+    for candidate in candidates:
+        chunks=[fold(candidate["spec"],2025,q) for q in (1,2,3,4)]
+        own=np.concatenate([chunk[0] for chunk in chunks])
+        if past_indices is not None:
+            np.testing.assert_array_equal(past_indices,own)
+        past_indices=own;past_columns.append(np.concatenate([chunk[1] for chunk in chunks]))
+    extra,conditional=conditional_specialists(np.column_stack(past_columns),y[past_indices],plants[past_indices],
+        times.iloc[past_indices],eligible[past_indices],specialist_regimes(X.iloc[past_indices]),
+        [candidate["spec"]["name"] for candidate in candidates],
+        existing=[candidates.index(candidate) for candidate in selected],maximum_extra=6)
+    selected.extend(candidates[i] for i in extra)
+    save_json(REPORT/"physics_conditional_admission.json",conditional)
     save_json(REPORT/"physics_selection.json",dict(selected=selected,candidates=candidates,decision_uses_only_2025=True))
     columns,metrics=[],{}
     for i,candidate in enumerate(selected):

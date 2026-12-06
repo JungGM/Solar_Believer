@@ -1,0 +1,165 @@
+{
+  "selected": [
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "response": "raw",
+        "leaves": 127,
+        "learning_rate": 0.02,
+        "iterations": 1000,
+        "name": "물리기본특성_새학습_LightGBM_4"
+      },
+      "selection_wape_pct": 24.344973339620175
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 127,
+        "reg_lambda": 30.0,
+        "min_leaf": 150,
+        "name": "물리기본특성_새학습_LightGBM_5"
+      },
+      "selection_wape_pct": 24.383099951753504
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 127,
+        "features": "full",
+        "name": "물리기본특성_새학습_LightGBM_3"
+      },
+      "selection_wape_pct": 24.400760659417788
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 127,
+        "quantile": 0.35,
+        "name": "물리기본특성_새학습_LightGBM_6"
+      },
+      "selection_wape_pct": 26.088981199282728
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 127,
+        "quantile": 0.65,
+        "name": "물리기본특성_새학습_LightGBM_7"
+      },
+      "selection_wape_pct": 25.38826741500772
+    }
+  ],
+  "candidates": [
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "response": "raw",
+        "leaves": 127,
+        "learning_rate": 0.02,
+        "iterations": 1000,
+        "name": "물리기본특성_새학습_LightGBM_4"
+      },
+      "selection_wape_pct": 24.344973339620175
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 127,
+        "reg_lambda": 30.0,
+        "min_leaf": 150,
+        "name": "물리기본특성_새학습_LightGBM_5"
+      },
+      "selection_wape_pct": 24.383099951753504
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 127,
+        "features": "full",
+        "name": "물리기본특성_새학습_LightGBM_3"
+      },
+      "selection_wape_pct": 24.400760659417788
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 255,
+        "features": "compact",
+        "name": "물리기본특성_새학습_LightGBM_2"
+      },
+      "selection_wape_pct": 24.440074895231728
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 127,
+        "features": "compact",
+        "name": "물리기본특성_새학습_LightGBM_1"
+      },
+      "selection_wape_pct": 24.44720839446314
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 63,
+        "features": "compact",
+        "name": "물리기본특성_새학습_LightGBM_0"
+      },
+      "selection_wape_pct": 24.589628420587548
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 127,
+        "quantile": 0.65,
+        "name": "물리기본특성_새학습_LightGBM_7"
+      },
+      "selection_wape_pct": 25.38826741500772
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 127,
+        "quantile": 0.35,
+        "name": "물리기본특성_새학습_LightGBM_6"
+      },
+      "selection_wape_pct": 26.088981199282728
+    }
+  ],
+  "decision_uses_only_2025": true
+}

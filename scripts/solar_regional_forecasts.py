@@ -57,15 +57,20 @@ class FrozenRegionalForecasts:
             generation_observations_stored=False,historical_delivery_certified=False,
             outside_frozen_period="read-only fixed-lead DB refresh for all frozen weather locations; no weight updates")
 
-    def for_frame(self,frame):
+    def for_frame(self,frame,future_hours=0):
         """Refresh only weather outside frozen bounds; never mutate fitted state."""
         from copy import copy
         from types import SimpleNamespace
         from scripts.solar_feedback_model import bank_for_frame
         hours=pd.to_datetime(frame.target_end,utc=True).astype("int64").to_numpy()//3600000000000
-        if len(hours)==0 or (hours.min()>=self.first_hour and hours.max()<self.first_hour+self.values.shape[1]):
+        if future_hours not in (0,24):
+            raise ValueError("Unsupported fixed-lead context horizon")
+        if len(hours)==0 or (hours.min()>=self.first_hour and hours.max()+future_hours<self.first_hour+self.values.shape[1]):
             return self
-        request=pd.MultiIndex.from_product([list(self.locations),frame.target_end.unique()],
+        targets=pd.DatetimeIndex(frame.target_end.unique())
+        if future_hours:
+            targets=targets.append(targets+pd.Timedelta(hours=future_hours)).unique()
+        request=pd.MultiIndex.from_product([list(self.locations),targets],
             names=["location_id","target_end"]).to_frame(index=False)
         proxy=SimpleNamespace(first_hour=self.first_hour,last_hour=self.first_hour+self.values.shape[1]-1,
             locations=self.locations)
@@ -78,6 +83,56 @@ class FrozenRegionalForecasts:
             if location in self.locations:
                 refreshed.values[self.locations[location]]=bank.values[index][:,columns]
         return refreshed
+
+    def future48_summary(self):
+        return dict(valid_time_offsets_hours=[1,3,6,12,24],source_lead_hours=48,
+            target_time_coordinate="forecast valid interval-end UTC hour",
+            assumed_prediction_origin_lead_hours=24,
+            reference_constraint="target + offset - 48h <= target - 24h",
+            actual_issuance_or_delivery_verified=False,uses_generation_or_actual_future_weather=False,
+            features="own-location forecast values and differences from current 48h-lead forecast",
+            frozen_source_bank_sha256=getattr(self,"source_bank_sha256",None))
+
+    def future48_features(self,X,regime="jma_gfs",offsets=(1,3,6,12,24)):
+        """Only 48h-lead points whose stored reference is <= target-24h.
+
+        This enforces the recorded fixed-lead contract, not certification of
+        original forecast issue/delivery times. No future actuals are read.
+        """
+        if regime not in {"jma_gfs","jma_only","gfs_only"} or any(d<1 or d>24 for d in offsets):
+            raise ValueError("Forecast offset would violate the fixed-lead reference constraint")
+        channels=[c for c in self.channels if c.startswith(("jma2_","gfs2_"))]
+        columns=[f"known48_{c}_plus{d}h_{kind}" for d in offsets for c in channels for kind in ("value","change")]
+        result=np.full((len(X),len(columns)),np.nan,dtype="float32")
+        times=known_target_end_hours(X)-self.first_hour
+        points,inverse=np.unique(X[["latitude","longitude"]].to_numpy(),axis=0,return_inverse=True)
+        if not np.isfinite(points).all():
+            raise ValueError("Missing plant coordinates for forecast context")
+        latitude,longitude=np.radians(self.coordinates).T
+        channel_indices=[self.channels.index(c) for c in channels]
+        for i,point in enumerate(points):
+            rows=np.flatnonzero(inverse==i);lat,lon=np.radians(point)
+            hav=np.sin((latitude-lat)/2)**2+np.cos(latitude)*np.cos(lat)*np.sin((longitude-lon)/2)**2
+            distance=12742*np.arcsin(np.sqrt(np.clip(hav,0,1)));own=int(distance.argmin())
+            if distance[own]>1.:
+                raise ValueError("Plant does not match a frozen forecast location")
+            for start in range(0,len(rows),32768):
+                take=rows[start:start+32768];t=times[take]
+                current=self.values[own,np.clip(t,0,self.values.shape[1]-1)][:,channel_indices].copy()
+                current[(t<0)|(t>=self.values.shape[1])]=np.nan
+                for k,delta in enumerate(offsets):
+                    future=t+delta
+                    values=self.values[own,np.clip(future,0,self.values.shape[1]-1)][:,channel_indices].copy()
+                    values[(future<0)|(future>=self.values.shape[1])]=np.nan
+                    for j,c in enumerate(channels):
+                        if (regime=="jma_only" and c.startswith("gfs")) or (regime=="gfs_only" and c.startswith("jma")):
+                            values[:,j]=np.nan
+                    first=k*len(channels)*2
+                    result[take,first:first+len(channels)*2:2]=values
+                    result[take,first+1:first+len(channels)*2:2]=values-current
+        out=pd.DataFrame(result,index=X.index,columns=columns)
+        out["known48_valid_forecast_values"]=np.isfinite(result[:,::2]).sum(axis=1).astype("float32")
+        return out
 
     @classmethod
     def from_frozen_root(cls,root):

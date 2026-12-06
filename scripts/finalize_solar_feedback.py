@@ -19,6 +19,7 @@ from scripts.solar_feedback_model import FeedbackFinalModel,apply_history_ceilin
 from scripts.solar_final_data import ROOT,REPORT,BASE,load,read,build_bank
 from scripts.solar_patch_transformer import PatchSolarExpert
 from scripts.solar_validation import macro_wape
+from scripts.solar_specialist_selection import conditional_specialists,specialist_regimes
 
 MODEL_FAMILY="Ver10"
 BUNDLE_ROOTS={}
@@ -147,6 +148,16 @@ def run():
     settings=[("global",0.)]+[(mode,shrink) for mode in ContextErrorTables.MODES for shrink in (500.,2000.)]
     for version,pool in pools.items():
         local,selection=greedy_members(all_P[:,pool],y,plants,past_selection,[names[j] for j in pool])
+        selected_names=[names[pool[i]] for i in local]
+        base_weights=np.array([selection["weights"][name] for name in selected_names])
+        baseline=(all_P[past_selection][:,pool[local]]*base_weights).sum(axis=1)
+        extra,conditional=conditional_specialists(all_P[past_selection][:,pool],y[past_selection],
+            plants[past_selection],times.iloc[past_selection],np.ones(len(past_selection),dtype=bool),
+            specialist_regimes(design.iloc[past_selection]),[names[j] for j in pool],existing=local,
+            baseline=baseline)
+        local=np.r_[local,extra].astype(int)
+        selection["conditional_admission"]=conditional
+        selection["final_candidate_members"]=[names[pool[i]] for i in local]
         columns=pool[local]
         P=all_P[:,columns]
         predictions={config:np.zeros(len(frame)) for config in settings}
@@ -214,7 +225,9 @@ def run():
                     if isinstance(expert,PatchSolarExpert) else None,
                 sequence_features=read(REPORT/"weather_context_manifest.json") if isinstance(expert,PatchSolarExpert) else None,
                 regional_forecast_context=expert.regional_context.summary(expert.spec["regional_radius_km"])
-                    if hasattr(expert,"regional_context") and expert.spec.get("regional_radius_km") else None))
+                    if hasattr(expert,"regional_context") and expert.spec.get("regional_radius_km") else None,
+                known48_forecast_context=expert.regional_context.future48_summary()
+                    if hasattr(expert,"regional_context") and expert.spec.get("future48_context") else None))
         architectures.append(dict(version=version,sha256=hashlib.file_digest(path.open("rb"),"sha256").hexdigest(),
             experts=descriptions,meta_weight_method="conditional_error_lad",mode=model.mode,shrink=model.shrink,
             output_equation="max(0, weighted expert sum); optional past-30-day p99 ceiling; solar night = 0",

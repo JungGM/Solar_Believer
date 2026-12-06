@@ -1,0 +1,525 @@
+{
+  "diagnostic_only": true,
+  "selection_year": 2025,
+  "uses_2026_labels": false,
+  "source_snapshot_sha256": "586e3e90339cc8d70d7dc8c97139d1eda3a9180afa20164c7c7fe9c735aa9e82",
+  "global_greedy": {
+    "selected": [
+      "물리기상_새학습_xgboost_depth7",
+      "물리기상_새학습_catboost_depth7",
+      "전체기상_24시간문맥_GRU_W128",
+      "전체기상_24시간문맥_MLP_W128"
+    ],
+    "excluded": [
+      "물리기상_새학습_random_forest_depth16",
+      "전체기상_24시간문맥_TCN_W128"
+    ],
+    "weights": {
+      "물리기상_새학습_xgboost_depth7": 0.4722222222222222,
+      "물리기상_새학습_catboost_depth7": 0.3055555555555556,
+      "전체기상_24시간문맥_GRU_W128": 0.19444444444444445,
+      "전체기상_24시간문맥_MLP_W128": 0.027777777777777776
+    },
+    "past_oof_wape_pct": 24.52579842183057,
+    "steps": [
+      {
+        "step": 1,
+        "added": "물리기상_새학습_xgboost_depth7",
+        "wape_pct": 24.884936051801333
+      },
+      {
+        "step": 2,
+        "added": "물리기상_새학습_catboost_depth7",
+        "wape_pct": 24.69381283407008
+      },
+      {
+        "step": 3,
+        "added": "전체기상_24시간문맥_GRU_W128",
+        "wape_pct": 24.581927529521877
+      },
+      {
+        "step": 4,
+        "added": "물리기상_새학습_xgboost_depth7",
+        "wape_pct": 24.533728725553775
+      },
+      {
+        "step": 5,
+        "added": "물리기상_새학습_catboost_depth7",
+        "wape_pct": 24.537760085397238
+      },
+      {
+        "step": 6,
+        "added": "물리기상_새학습_xgboost_depth7",
+        "wape_pct": 24.53640595290507
+      },
+      {
+        "step": 7,
+        "added": "전체기상_24시간문맥_GRU_W128",
+        "wape_pct": 24.544204082264113
+      },
+      {
+        "step": 8,
+        "added": "물리기상_새학습_xgboost_depth7",
+        "wape_pct": 24.533728725553775
+      },
+      {
+        "step": 9,
+        "added": "물리기상_새학습_catboost_depth7",
+        "wape_pct": 24.529550152776878
+      },
+      {
+        "step": 10,
+        "added": "물리기상_새학습_xgboost_depth7",
+        "wape_pct": 24.52947582747521
+      },
+      {
+        "step": 11,
+        "added": "물리기상_새학습_catboost_depth7",
+        "wape_pct": 24.53414195132198
+      },
+      {
+        "step": 12,
+        "added": "전체기상_24시간문맥_MLP_W128",
+        "wape_pct": 24.534236153637277
+      },
+      {
+        "step": 13,
+        "added": "물리기상_새학습_xgboost_depth7",
+        "wape_pct": 24.53072291099749
+      },
+      {
+        "step": 14,
+        "added": "물리기상_새학습_xgboost_depth7",
+        "wape_pct": 24.531775948010406
+      },
+      {
+        "step": 15,
+        "added": "전체기상_24시간문맥_GRU_W128",
+        "wape_pct": 24.531940865430663
+      },
+      {
+        "step": 16,
+        "added": "물리기상_새학습_catboost_depth7",
+        "wape_pct": 24.52908310393065
+      },
+      {
+        "step": 17,
+        "added": "물리기상_새학습_xgboost_depth7",
+        "wape_pct": 24.527379567917848
+      },
+      {
+        "step": 18,
+        "added": "물리기상_새학습_xgboost_depth7",
+        "wape_pct": 24.52828053569293
+      },
+      {
+        "step": 19,
+        "added": "물리기상_새학습_catboost_depth7",
+        "wape_pct": 24.528119277883146
+      },
+      {
+        "step": 20,
+        "added": "전체기상_24시간문맥_GRU_W128",
+        "wape_pct": 24.527663358459325
+      },
+      {
+        "step": 21,
+        "added": "물리기상_새학습_xgboost_depth7",
+        "wape_pct": 24.52658390005751
+      },
+      {
+        "step": 22,
+        "added": "물리기상_새학습_catboost_depth7",
+        "wape_pct": 24.526430520713788
+      },
+      {
+        "step": 23,
+        "added": "물리기상_새학습_xgboost_depth7",
+        "wape_pct": 24.526437838982147
+      },
+      {
+        "step": 24,
+        "added": "전체기상_24시간문맥_GRU_W128",
+        "wape_pct": 24.52738750909574
+      },
+      {
+        "step": 25,
+        "added": "물리기상_새학습_xgboost_depth7",
+        "wape_pct": 24.526588406375097
+      },
+      {
+        "step": 26,
+        "added": "물리기상_새학습_catboost_depth7",
+        "wape_pct": 24.52590809318269
+      },
+      {
+        "step": 27,
+        "added": "물리기상_새학습_xgboost_depth7",
+        "wape_pct": 24.525932886064723
+      },
+      {
+        "step": 28,
+        "added": "물리기상_새학습_catboost_depth7",
+        "wape_pct": 24.526439955794626
+      },
+      {
+        "step": 29,
+        "added": "전체기상_24시간문맥_GRU_W128",
+        "wape_pct": 24.526771978889368
+      },
+      {
+        "step": 30,
+        "added": "물리기상_새학습_xgboost_depth7",
+        "wape_pct": 24.52590093065923
+      },
+      {
+        "step": 31,
+        "added": "물리기상_새학습_xgboost_depth7",
+        "wape_pct": 24.525900463461497
+      },
+      {
+        "step": 32,
+        "added": "물리기상_새학습_catboost_depth7",
+        "wape_pct": 24.52592832533214
+      },
+      {
+        "step": 33,
+        "added": "물리기상_새학습_xgboost_depth7",
+        "wape_pct": 24.526371138257122
+      },
+      {
+        "step": 34,
+        "added": "전체기상_24시간문맥_GRU_W128",
+        "wape_pct": 24.526107670992687
+      },
+      {
+        "step": 35,
+        "added": "물리기상_새학습_catboost_depth7",
+        "wape_pct": 24.52603712663592
+      },
+      {
+        "step": 36,
+        "added": "물리기상_새학습_xgboost_depth7",
+        "wape_pct": 24.52579842183057
+      },
+      {
+        "step": 37,
+        "added": "물리기상_새학습_xgboost_depth7",
+        "wape_pct": 24.52617246254225
+      },
+      {
+        "step": 38,
+        "added": "전체기상_24시간문맥_GRU_W128",
+        "wape_pct": 24.52639904377055
+      },
+      {
+        "step": 39,
+        "added": "물리기상_새학습_catboost_depth7",
+        "wape_pct": 24.52609361392859
+      },
+      {
+        "step": 40,
+        "added": "물리기상_새학습_xgboost_depth7",
+        "wape_pct": 24.525884669202288
+      }
+    ],
+    "used_for_final_weight_initialization": false
+  },
+  "conditional_extra_names": [],
+  "conditional_audit": {
+    "selected": [],
+    "selected_indices": [],
+    "regimes": {
+      "cloud_0": {
+        "rows": 110700,
+        "positive_days": 343,
+        "defined_plants": 59,
+        "model_errors": {
+          "물리기상_새학습_xgboost_depth7": {
+            "wape_pct": 17.00702676326579,
+            "bias_pct": 2.8517904886888967
+          },
+          "물리기상_새학습_catboost_depth7": {
+            "wape_pct": 17.537247687244268,
+            "bias_pct": 5.141270137696674
+          },
+          "물리기상_새학습_random_forest_depth16": {
+            "wape_pct": 23.884409572853585,
+            "bias_pct": -0.5487852420476931
+          },
+          "전체기상_24시간문맥_GRU_W128": {
+            "wape_pct": 18.876061205134434,
+            "bias_pct": 5.537833185991309
+          },
+          "전체기상_24시간문맥_TCN_W128": {
+            "wape_pct": 19.409329608588106,
+            "bias_pct": 5.555019485258506
+          },
+          "전체기상_24시간문맥_MLP_W128": {
+            "wape_pct": 19.739349418014058,
+            "bias_pct": 2.988262421527613
+          }
+        },
+        "accepted": false,
+        "baseline_condition_wape_pct": 16.82695245477662,
+        "reason": "no_qualified_conditional_gain"
+      },
+      "cloud_1": {
+        "rows": 14061,
+        "positive_days": 345,
+        "defined_plants": 59,
+        "model_errors": {
+          "물리기상_새학습_xgboost_depth7": {
+            "wape_pct": 27.279425615963984,
+            "bias_pct": 4.72623931353858
+          },
+          "물리기상_새학습_catboost_depth7": {
+            "wape_pct": 27.489707856927957,
+            "bias_pct": 7.702798985438055
+          },
+          "물리기상_새학습_random_forest_depth16": {
+            "wape_pct": 32.85867180586426,
+            "bias_pct": 4.821900417818991
+          },
+          "전체기상_24시간문맥_GRU_W128": {
+            "wape_pct": 29.142722121346935,
+            "bias_pct": 7.752108393783653
+          },
+          "전체기상_24시간문맥_TCN_W128": {
+            "wape_pct": 29.453540727404484,
+            "bias_pct": 7.146787091978345
+          },
+          "전체기상_24시간문맥_MLP_W128": {
+            "wape_pct": 29.49668123305123,
+            "bias_pct": 2.560364744241654
+          }
+        },
+        "accepted": false,
+        "baseline_condition_wape_pct": 27.02401069383153,
+        "reason": "no_qualified_conditional_gain"
+      },
+      "cloud_2": {
+        "rows": 153753,
+        "positive_days": 355,
+        "defined_plants": 59,
+        "model_errors": {
+          "물리기상_새학습_xgboost_depth7": {
+            "wape_pct": 33.80407446444762,
+            "bias_pct": -2.4779980349659425
+          },
+          "물리기상_새학습_catboost_depth7": {
+            "wape_pct": 33.65706141053947,
+            "bias_pct": -0.5309896904703779
+          },
+          "물리기상_새학습_random_forest_depth16": {
+            "wape_pct": 39.971616416394184,
+            "bias_pct": 4.0033489892985346
+          },
+          "전체기상_24시간문맥_GRU_W128": {
+            "wape_pct": 34.80187938596084,
+            "bias_pct": -0.3963218173846409
+          },
+          "전체기상_24시간문맥_TCN_W128": {
+            "wape_pct": 35.480863298177624,
+            "bias_pct": -1.5605502232311443
+          },
+          "전체기상_24시간문맥_MLP_W128": {
+            "wape_pct": 35.72242281726787,
+            "bias_pct": -1.2113098603860402
+          }
+        },
+        "accepted": false,
+        "baseline_condition_wape_pct": 33.23178906145199,
+        "reason": "no_qualified_conditional_gain"
+      },
+      "cloud_3": {
+        "rows": 0,
+        "positive_days": 0,
+        "defined_plants": 0,
+        "accepted": false,
+        "reason": "insufficient_past_support"
+      },
+      "sun_0": {
+        "rows": 59431,
+        "positive_days": 365,
+        "defined_plants": 59,
+        "model_errors": {
+          "물리기상_새학습_xgboost_depth7": {
+            "wape_pct": 46.20108982322144,
+            "bias_pct": 3.762695885066512
+          },
+          "물리기상_새학습_catboost_depth7": {
+            "wape_pct": 46.90364541612985,
+            "bias_pct": 1.660824688046916
+          },
+          "물리기상_새학습_random_forest_depth16": {
+            "wape_pct": 71.53575568724224,
+            "bias_pct": 44.73391800459784
+          },
+          "전체기상_24시간문맥_GRU_W128": {
+            "wape_pct": 51.05276150987011,
+            "bias_pct": -8.428884890743541
+          },
+          "전체기상_24시간문맥_TCN_W128": {
+            "wape_pct": 50.77703123178941,
+            "bias_pct": -7.535818354482026
+          },
+          "전체기상_24시간문맥_MLP_W128": {
+            "wape_pct": 53.520226600686016,
+            "bias_pct": -12.413117213298946
+          }
+        },
+        "accepted": false,
+        "baseline_condition_wape_pct": 44.87582700337367,
+        "reason": "no_qualified_conditional_gain"
+      },
+      "sun_1": {
+        "rows": 110571,
+        "positive_days": 365,
+        "defined_plants": 59,
+        "model_errors": {
+          "물리기상_새학습_xgboost_depth7": {
+            "wape_pct": 27.427594324058347,
+            "bias_pct": 0.600670664172436
+          },
+          "물리기상_새학습_catboost_depth7": {
+            "wape_pct": 28.163757641709147,
+            "bias_pct": 2.767506401601988
+          },
+          "물리기상_새학습_random_forest_depth16": {
+            "wape_pct": 34.86934943852283,
+            "bias_pct": 6.169724584093295
+          },
+          "전체기상_24시간문맥_GRU_W128": {
+            "wape_pct": 28.862720536605554,
+            "bias_pct": 2.94022488370891
+          },
+          "전체기상_24시간문맥_TCN_W128": {
+            "wape_pct": 29.46077838624708,
+            "bias_pct": 3.131297304620766
+          },
+          "전체기상_24시간문맥_MLP_W128": {
+            "wape_pct": 30.005298446060362,
+            "bias_pct": -1.2874675860004956
+          }
+        },
+        "accepted": false,
+        "baseline_condition_wape_pct": 27.14083671211492,
+        "reason": "no_qualified_conditional_gain"
+      },
+      "sun_2": {
+        "rows": 108512,
+        "positive_days": 322,
+        "defined_plants": 59,
+        "model_errors": {
+          "물리기상_새학습_xgboost_depth7": {
+            "wape_pct": 23.20686994219524,
+            "bias_pct": 0.8198022329714342
+          },
+          "물리기상_새학습_catboost_depth7": {
+            "wape_pct": 23.170910396415188,
+            "bias_pct": 3.1034748663091163
+          },
+          "물리기상_새학습_random_forest_depth16": {
+            "wape_pct": 28.964088133834125,
+            "bias_pct": -0.884562943124276
+          },
+          "전체기상_24시간문맥_GRU_W128": {
+            "wape_pct": 24.585491464540695,
+            "bias_pct": 3.6040728012523697
+          },
+          "전체기상_24시간문맥_TCN_W128": {
+            "wape_pct": 25.158106373166568,
+            "bias_pct": 2.6772996275013066
+          },
+          "전체기상_24시간문맥_MLP_W128": {
+            "wape_pct": 25.26174325132992,
+            "bias_pct": 2.9514527083464577
+          }
+        },
+        "accepted": false,
+        "baseline_condition_wape_pct": 22.819109128196157,
+        "reason": "no_qualified_conditional_gain"
+      },
+      "nwp_disagreement": {
+        "rows": 81342,
+        "positive_days": 354,
+        "defined_plants": 59,
+        "model_errors": {
+          "물리기상_새학습_xgboost_depth7": {
+            "wape_pct": 26.273819698049813,
+            "bias_pct": -0.20783236768424823
+          },
+          "물리기상_새학습_catboost_depth7": {
+            "wape_pct": 26.408340966244403,
+            "bias_pct": 2.5571023446336705
+          },
+          "물리기상_새학습_random_forest_depth16": {
+            "wape_pct": 31.70049007850666,
+            "bias_pct": -1.1963233991633966
+          },
+          "전체기상_24시간문맥_GRU_W128": {
+            "wape_pct": 27.46612376591496,
+            "bias_pct": 3.3104309097151434
+          },
+          "전체기상_24시간문맥_TCN_W128": {
+            "wape_pct": 28.05598754570236,
+            "bias_pct": 2.1448207013397407
+          },
+          "전체기상_24시간문맥_MLP_W128": {
+            "wape_pct": 28.407559811649897,
+            "bias_pct": -0.11015312183411903
+          }
+        },
+        "accepted": false,
+        "baseline_condition_wape_pct": 25.90440329165771,
+        "reason": "no_qualified_conditional_gain"
+      },
+      "past_high_zero_fraction": {
+        "rows": 3667,
+        "positive_days": 131,
+        "defined_plants": 28,
+        "model_errors": {
+          "물리기상_새학습_xgboost_depth7": {
+            "wape_pct": 52.93458803250347,
+            "bias_pct": -10.35669192649921
+          },
+          "물리기상_새학습_catboost_depth7": {
+            "wape_pct": 56.70563566269959,
+            "bias_pct": -4.368512214019566
+          },
+          "물리기상_새학습_random_forest_depth16": {
+            "wape_pct": 74.46033033996467,
+            "bias_pct": 30.329156795548794
+          },
+          "전체기상_24시간문맥_GRU_W128": {
+            "wape_pct": 57.0186405335953,
+            "bias_pct": -8.84551723020225
+          },
+          "전체기상_24시간문맥_TCN_W128": {
+            "wape_pct": 55.58254610432069,
+            "bias_pct": -13.675967673413666
+          },
+          "전체기상_24시간문맥_MLP_W128": {
+            "wape_pct": 58.0345033974054,
+            "bias_pct": -25.969029307309224
+          }
+        },
+        "accepted": false,
+        "baseline_condition_wape_pct": 53.5228150408763,
+        "reason": "no_qualified_conditional_gain"
+      }
+    },
+    "overall_wape_pct": {
+      "물리기상_새학습_xgboost_depth7": 24.884936051801358,
+      "물리기상_새학습_catboost_depth7": 25.096412460750752,
+      "물리기상_새학습_random_forest_depth16": 31.352409902930297,
+      "전체기상_24시간문맥_GRU_W128": 26.36352232419273,
+      "전체기상_24시간문맥_TCN_W128": 26.94598101256721,
+      "전체기상_24시간문맥_MLP_W128": 27.220135696555904
+    },
+    "maximum_global_ratio": 1.3,
+    "admission_uses_past_oof_only": true,
+    "condition_switch_is_selection_diagnostic_not_deployable_score": true
+  }
+}

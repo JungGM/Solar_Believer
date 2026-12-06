@@ -104,6 +104,7 @@ def publish():
         "scripts/verify_solar_variety_artifacts.py","scripts/solar_common_comparison.py",
         "scripts/solar_artifact_sanity.py","scripts/solar_stable_architectures.py",
         "scripts/train_solar_stable_architectures.py",
+        "scripts/solar_specialist_selection.py",
         "scripts/solar_generation_qc.py","scripts/solar_loss_reliability.py","scripts/prepare_solar_strict.py",
         "scripts/solar_context_ensemble.py","scripts/solar_neural_models.py","scripts/solar_history_models.py"]
     paths += list(ADDITIONAL_SOURCE_PATHS)

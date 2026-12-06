@@ -101,12 +101,13 @@ def test_regional_expert_fits_and_reloads_without_live_database(tmp_path):
         blocks.append(block)
     context=FrozenRegionalForecasts(ForecastBank(pd.concat(blocks)),dict(A=(35.,127.),B=(35.,127.5)))
     model=Ver11PhysicsExpert(dict(name='인접지역_예보공간차이',family='lightgbm',topic='all',
-        engineering_theme='all',response='raw',regional_radius_km=75.,iterations=8,leaves=3,min_leaf=5),
+        engineering_theme='all',response='raw',regional_radius_km=75.,future48_context=True,iterations=8,leaves=3,min_leaf=5),
         threads=1,maximum_rows=0)
     model.regional_context=context
     model.fit(X,frame.generation_raw,frame.scope_id,frame.target_start)
     assert model.fitted_rows==len(X)
     assert any(c.startswith('regional_') for c in model.columns)
+    assert any(c.startswith('known48_') for c in model.columns)
     expected=model.predict(X,frame.scope_id)
     path=tmp_path/'expert.joblib';joblib.dump(model,path)
     restored=joblib.load(path)
@@ -134,3 +135,45 @@ def test_outside_snapshot_fetches_all_weather_locations_without_mutating_weights
     assert refreshed is not context and len(observed)==1
     np.testing.assert_array_equal(old_values,context.values)
     assert refreshed.for_frame(current) is refreshed
+
+
+def test_known48_context_excludes_future_24h_lead_data_and_preserves_zero_and_missing_values():
+    context=regional()
+    X=encoded(pd.date_range('2026-01-01 03:00',periods=2,freq='h',tz='UTC'))
+    before=context.future48_features(X)
+    assert before.known48_jma2_cloud_cover_plus1h_value.iloc[0]==10.
+    assert np.isnan(before.known48_jma2_cloud_cover_plus24h_value.iloc[0])
+    # Current-target forecasts with a 24h lead cannot borrow later references.
+    for j,c in enumerate(context.channels):
+        if c.startswith(('jma1_','gfs1_')):
+            context.values[:,1:,j]=1e20
+    pd.testing.assert_frame_equal(before,context.future48_features(X))
+    context.values[context.locations['A'],1,context.channels.index('gfs2_shortwave_radiation')]=0.
+    actual=context.future48_features(X)
+    assert actual.known48_gfs2_shortwave_radiation_plus1h_value.iloc[0]==0.
+    assert actual.known48_valid_forecast_values.iloc[0]==5.
+    chosen=[1,0,1]
+    pd.testing.assert_frame_equal(actual.iloc[chosen],context.future48_features(X.iloc[chosen]))
+    jma=context.future48_features(X,regime='jma_only')
+    assert np.isnan(jma.known48_gfs2_shortwave_radiation_plus1h_value.iloc[0])
+    assert jma.known48_valid_forecast_values.iloc[0]==2.
+    with pytest.raises(ValueError,match='reference constraint'):
+        context.future48_features(X,offsets=(25,))
+
+
+def test_known48_runtime_refresh_includes_current_and_plus24_hour_without_changing_frozen_context(monkeypatch):
+    import scripts.solar_feedback_model as feedback
+    context=regional();original=context.values.copy()
+    current=pd.DataFrame(dict(location_id=['A'],target_end=pd.to_datetime(['2027-01-01 04:00'],utc=True)))
+    def fetch(bank,request):
+        assert request.target_end.min()==current.target_end.iloc[0]
+        assert request.target_end.max()==current.target_end.iloc[0]+pd.Timedelta(hours=24)
+        grid=request.copy()
+        for c in CONTEXT_COLUMNS:
+            grid[c]=80.
+        return ForecastBank(grid)
+    monkeypatch.setattr(feedback,'bank_for_frame',fetch)
+    refreshed=context.for_frame(current,future_hours=24)
+    X=encoded(pd.DatetimeIndex(['2027-01-01 03:00'],tz='UTC'))
+    assert refreshed.future48_features(X).known48_jma2_cloud_cover_plus24h_value.iloc[0]==80.
+    np.testing.assert_array_equal(original,context.values)
