@@ -220,6 +220,7 @@ def run():
                         if isinstance(expert,PatchSolarExpert) else dict(own_training_positive_p99=expert.scales,
                             native_numeric_missing=getattr(expert,"imputer",None) is None,
                             imputation_strategy=getattr(getattr(expert,"imputer",None),"strategy",None),
+                            forecast_value_quality_policy=getattr(expert,'weather_quality_policy',None),
                             imputation_missing_indicators=getattr(getattr(expert,"imputer",None),"add_indicator",False)),
                 neural_parameter_shapes={k:list(v.shape) for k,v in expert.weights_numpy.items()}
                     if isinstance(expert,PatchSolarExpert) else None,

@@ -15,6 +15,7 @@ from scripts.solar_final_data import read
 from scripts.solar_residual_meta import ResidualMetaFeedbackModel
 from scripts.solar_spatial_residual import SpatialResidualExpert
 from scripts.solar_validation import macro_wape
+from scripts.solar_weather_quality import clean_weather_frame,POLICY
 
 
 def admission(trials, baseline, minimum_gain=.1):
@@ -40,7 +41,7 @@ def features_at(root,indices):
     result=pd.concat(parts,ignore_index=True)
     if len(result)!=len(indices):
         raise ValueError('Incomplete final residual design')
-    return result
+    return clean_weather_frame(result)
 
 
 def augment(root,report):
@@ -74,7 +75,7 @@ def augment(root,report):
                 max_km=100.,correlation=.4,day_timezone='Asia/Seoul')]
     trials=[]
     for item in specs:
-        spec=dict(item,family='lightgbm',leaves=15,iterations=200,maximum_rows=100000)
+        spec=dict(item,family='lightgbm',leaves=15,iterations=200,maximum_rows=100000,weather_quality_policy=POLICY)
         delta=np.zeros(len(frame))
         for start in pd.date_range('2025-04-01','2025-10-01',freq='QS',tz='Asia/Seoul'):
             train=past_rows(times,eligible,start)

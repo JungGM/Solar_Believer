@@ -55,7 +55,18 @@ class FrozenRegionalForecasts:
             interval_contract="same interval-end UTC hour and same fixed 24/48h lead per channel",
             frozen_source_bank_sha256=getattr(self,"source_bank_sha256",None),
             generation_observations_stored=False,historical_delivery_certified=False,
+            weather_quality_policy=getattr(self,'weather_quality_policy',None),
             outside_frozen_period="read-only fixed-lead DB refresh for all frozen weather locations; no weight updates")
+
+    def with_weather_quality(self):
+        from copy import copy
+        from scripts.solar_weather_quality import clean_forecast_cube,POLICY
+        if getattr(self,'weather_quality_policy',None)==POLICY:
+            return self
+        cleaned=copy(self)
+        cleaned.values=clean_forecast_cube(self.values,self.channels)
+        cleaned.weather_quality_policy=POLICY
+        return cleaned
 
     def for_frame(self,frame,future_hours=0):
         """Refresh only weather outside frozen bounds; never mutate fitted state."""
@@ -82,6 +93,9 @@ class FrozenRegionalForecasts:
         for location,index in bank.locations.items():
             if location in self.locations:
                 refreshed.values[self.locations[location]]=bank.values[index][:,columns]
+        if getattr(self,'weather_quality_policy',None):
+            from scripts.solar_weather_quality import clean_forecast_cube
+            refreshed.values=clean_forecast_cube(refreshed.values,self.channels)
         return refreshed
 
     def future48_summary(self):
@@ -90,6 +104,7 @@ class FrozenRegionalForecasts:
             assumed_prediction_origin_lead_hours=24,
             reference_constraint="target + offset - 48h <= target - 24h",
             actual_issuance_or_delivery_verified=False,uses_generation_or_actual_future_weather=False,
+            weather_quality_policy=getattr(self,'weather_quality_policy',None),
             features="own-location forecast values and differences from current 48h-lead forecast",
             frozen_source_bank_sha256=getattr(self,"source_bank_sha256",None))
 

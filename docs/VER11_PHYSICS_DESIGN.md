@@ -4,6 +4,8 @@ Ver10 최종 모델의 추론 검증·실제 DB 바이트 등록·Git 보고서 
 
 ## 새 가설
 
+예보 입력의 물리 범위 처리와 전량 사전 점검은 `reports/jma_gfs_latest_v10/VER11_WEATHER_INPUT_QC.md`를 따른다. 원본·정답·Ver10 입력은 보존하고 새 Ver11 특성에서만 범위 표식과 처리를 적용한다.
+
 월별 추가 점검 이전 XGBoost 후보의 2026년 OOF WAPE는 29.839%였고 실제 0 출력 구간 2.468%p, 양수 출력 구간 27.372%p로 분해됐다. 이는 격리 전 84개 실험의 진단이며 현재 정상 모집단 점수나 최종 Ver10 성적이 아니다. 근거는 `reports/jma_gfs_latest_v10/pre_monthly_contract_qc/strict_candidate_error_diagnostics.csv`에 보존한다. 정상 공통 227,320행으로 재계산한 기존 모델의 최저 WAPE도 약 25.49%이므로 데이터 제외만으로 10% 목표를 달성했다고 주장하지 않는다. 해당 비교는 `legacy_common_cohort_cv.json`을 따른다.
 
 새 입력은 아래 네 주제로 나눈다. 모든 전문가는 실제 기상 예보와 기존 과거 발전 상태도 함께 사용한다. 검증된 실제 경사각·설비용량·모듈 온도라고 표시하지 않는다.

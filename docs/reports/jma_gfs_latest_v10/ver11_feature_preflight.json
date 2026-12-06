@@ -1,0 +1,3147 @@
+{
+  "rows_checked": 2050474,
+  "snapshot_sha256": "586e3e90339cc8d70d7dc8c97139d1eda3a9180afa20164c7c7fe9c735aa9e82",
+  "frozen_weather_sha256": "ee1316015f142f77928c7b589a0e00c9ea3e0d4ef8da76113e52d0d019caf4b5",
+  "model_training_started": false,
+  "generation_labels_read": false,
+  "known_time_and_weekend_match": true,
+  "maximum_batch_rows": 32768,
+  "raw_broad_range_flags": {
+    "jma1_precipitation": 474,
+    "jma2_precipitation": 1440,
+    "gfs1_cloud_cover": 744,
+    "gfs2_cloud_cover": 747
+  },
+  "raw_broad_range_bounds": {
+    "temperature_2m": [
+      -80.0,
+      65.0
+    ],
+    "relative_humidity_2m": [
+      0.0,
+      100.0
+    ],
+    "cloud_cover": [
+      0.0,
+      100.0
+    ],
+    "cloud_cover_low": [
+      0.0,
+      100.0
+    ],
+    "cloud_cover_mid": [
+      0.0,
+      100.0
+    ],
+    "cloud_cover_high": [
+      0.0,
+      100.0
+    ],
+    "wind_speed_10m": [
+      0.0,
+      120.0
+    ],
+    "shortwave_radiation": [
+      0.0,
+      2000.0
+    ],
+    "direct_radiation": [
+      0.0,
+      2000.0
+    ],
+    "diffuse_radiation": [
+      0.0,
+      2000.0
+    ],
+    "direct_normal_irradiance": [
+      0.0,
+      2000.0
+    ],
+    "precipitation": [
+      0.0,
+      1000.0
+    ],
+    "snow_depth": [
+      0.0,
+      20.0
+    ]
+  },
+  "feature_statistics": {
+    "raw/jma1_temperature_2m": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -18.399999618530273,
+      "maximum": 37.900001525878906
+    },
+    "raw/jma1_relative_humidity_2m": {
+      "finite": 2035774,
+      "missing": 14700,
+      "infinite": 0,
+      "minimum": 10.0,
+      "maximum": 100.0
+    },
+    "raw/jma1_cloud_cover": {
+      "finite": 2035774,
+      "missing": 14700,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "raw/jma1_cloud_cover_low": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/jma1_cloud_cover_mid": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/jma1_cloud_cover_high": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/jma1_wind_speed_10m": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 43.33000183105469
+    },
+    "raw/jma1_precipitation": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -0.10000000149011612,
+      "maximum": 21.399999618530273
+    },
+    "raw/jma1_snow_depth": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/jma1_shortwave_radiation": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/jma1_direct_radiation": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/jma1_diffuse_radiation": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/jma1_direct_normal_irradiance": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/jma2_temperature_2m": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -18.0,
+      "maximum": 37.70000076293945
+    },
+    "raw/jma2_relative_humidity_2m": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 10.0,
+      "maximum": 100.0
+    },
+    "raw/jma2_cloud_cover": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "raw/jma2_cloud_cover_low": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/jma2_cloud_cover_mid": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/jma2_cloud_cover_high": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/jma2_wind_speed_10m": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 36.7599983215332
+    },
+    "raw/jma2_precipitation": {
+      "finite": 2035819,
+      "missing": 14655,
+      "infinite": 0,
+      "minimum": -0.10000000149011612,
+      "maximum": 24.5
+    },
+    "raw/jma2_snow_depth": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/jma2_shortwave_radiation": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/jma2_direct_radiation": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/jma2_diffuse_radiation": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/jma2_direct_normal_irradiance": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/gfs1_temperature_2m": {
+      "finite": 2024462,
+      "missing": 26012,
+      "infinite": 0,
+      "minimum": -19.0,
+      "maximum": 40.599998474121094
+    },
+    "raw/gfs1_relative_humidity_2m": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 8.0,
+      "maximum": 100.0
+    },
+    "raw/gfs1_cloud_cover": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": -1.0,
+      "maximum": 101.0
+    },
+    "raw/gfs1_cloud_cover_low": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/gfs1_cloud_cover_mid": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/gfs1_cloud_cover_high": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/gfs1_wind_speed_10m": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 21.219999313354492
+    },
+    "raw/gfs1_precipitation": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 58.70000076293945
+    },
+    "raw/gfs1_snow_depth": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/gfs1_shortwave_radiation": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1061.0
+    },
+    "raw/gfs1_direct_radiation": {
+      "finite": 1262696,
+      "missing": 787778,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 984.0
+    },
+    "raw/gfs1_diffuse_radiation": {
+      "finite": 1262696,
+      "missing": 787778,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 398.0
+    },
+    "raw/gfs1_direct_normal_irradiance": {
+      "finite": 1262696,
+      "missing": 787778,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1035.699951171875
+    },
+    "raw/gfs2_temperature_2m": {
+      "finite": 2023190,
+      "missing": 27284,
+      "infinite": 0,
+      "minimum": -18.5,
+      "maximum": 40.5
+    },
+    "raw/gfs2_relative_humidity_2m": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 9.0,
+      "maximum": 100.0
+    },
+    "raw/gfs2_cloud_cover": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": -1.0,
+      "maximum": 101.0
+    },
+    "raw/gfs2_cloud_cover_low": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/gfs2_cloud_cover_mid": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/gfs2_cloud_cover_high": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/gfs2_wind_speed_10m": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 20.3799991607666
+    },
+    "raw/gfs2_precipitation": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 67.5
+    },
+    "raw/gfs2_snow_depth": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "raw/gfs2_shortwave_radiation": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1055.0
+    },
+    "raw/gfs2_direct_radiation": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 977.0
+    },
+    "raw/gfs2_diffuse_radiation": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 404.0
+    },
+    "raw/gfs2_direct_normal_irradiance": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1033.9000244140625
+    },
+    "cleaned/jma1_temperature_2m": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -18.399999618530273,
+      "maximum": 37.900001525878906
+    },
+    "cleaned/jma1_relative_humidity_2m": {
+      "finite": 2035774,
+      "missing": 14700,
+      "infinite": 0,
+      "minimum": 10.0,
+      "maximum": 100.0
+    },
+    "cleaned/jma1_cloud_cover": {
+      "finite": 2035774,
+      "missing": 14700,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "cleaned/jma1_cloud_cover_low": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/jma1_cloud_cover_mid": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/jma1_cloud_cover_high": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/jma1_wind_speed_10m": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 43.33000183105469
+    },
+    "cleaned/jma1_precipitation": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 21.399999618530273
+    },
+    "cleaned/jma1_snow_depth": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/jma1_shortwave_radiation": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/jma1_direct_radiation": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/jma1_diffuse_radiation": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/jma1_direct_normal_irradiance": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/jma2_temperature_2m": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -18.0,
+      "maximum": 37.70000076293945
+    },
+    "cleaned/jma2_relative_humidity_2m": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 10.0,
+      "maximum": 100.0
+    },
+    "cleaned/jma2_cloud_cover": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "cleaned/jma2_cloud_cover_low": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/jma2_cloud_cover_mid": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/jma2_cloud_cover_high": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/jma2_wind_speed_10m": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 36.7599983215332
+    },
+    "cleaned/jma2_precipitation": {
+      "finite": 2035819,
+      "missing": 14655,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 24.5
+    },
+    "cleaned/jma2_snow_depth": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/jma2_shortwave_radiation": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/jma2_direct_radiation": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/jma2_diffuse_radiation": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/jma2_direct_normal_irradiance": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/gfs1_temperature_2m": {
+      "finite": 2024462,
+      "missing": 26012,
+      "infinite": 0,
+      "minimum": -19.0,
+      "maximum": 40.599998474121094
+    },
+    "cleaned/gfs1_relative_humidity_2m": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 8.0,
+      "maximum": 100.0
+    },
+    "cleaned/gfs1_cloud_cover": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "cleaned/gfs1_cloud_cover_low": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/gfs1_cloud_cover_mid": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/gfs1_cloud_cover_high": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/gfs1_wind_speed_10m": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 21.219999313354492
+    },
+    "cleaned/gfs1_precipitation": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 58.70000076293945
+    },
+    "cleaned/gfs1_snow_depth": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/gfs1_shortwave_radiation": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1061.0
+    },
+    "cleaned/gfs1_direct_radiation": {
+      "finite": 1262696,
+      "missing": 787778,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 984.0
+    },
+    "cleaned/gfs1_diffuse_radiation": {
+      "finite": 1262696,
+      "missing": 787778,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 398.0
+    },
+    "cleaned/gfs1_direct_normal_irradiance": {
+      "finite": 1262696,
+      "missing": 787778,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1035.699951171875
+    },
+    "cleaned/gfs2_temperature_2m": {
+      "finite": 2023190,
+      "missing": 27284,
+      "infinite": 0,
+      "minimum": -18.5,
+      "maximum": 40.5
+    },
+    "cleaned/gfs2_relative_humidity_2m": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 9.0,
+      "maximum": 100.0
+    },
+    "cleaned/gfs2_cloud_cover": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "cleaned/gfs2_cloud_cover_low": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/gfs2_cloud_cover_mid": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/gfs2_cloud_cover_high": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/gfs2_wind_speed_10m": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 20.3799991607666
+    },
+    "cleaned/gfs2_precipitation": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 67.5
+    },
+    "cleaned/gfs2_snow_depth": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "cleaned/gfs2_shortwave_radiation": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1055.0
+    },
+    "cleaned/gfs2_direct_radiation": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 977.0
+    },
+    "cleaned/gfs2_diffuse_radiation": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 404.0
+    },
+    "cleaned/gfs2_direct_normal_irradiance": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1033.9000244140625
+    },
+    "cleaned/forecast_qc_jma1_temperature_2m_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_temperature_2m_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_relative_humidity_2m_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_relative_humidity_2m_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_cloud_cover_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_cloud_cover_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_cloud_cover_low_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_cloud_cover_low_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_cloud_cover_mid_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_cloud_cover_mid_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_cloud_cover_high_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_cloud_cover_high_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_wind_speed_10m_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_wind_speed_10m_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_precipitation_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "cleaned/forecast_qc_jma1_precipitation_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_snow_depth_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_snow_depth_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_shortwave_radiation_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_shortwave_radiation_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_direct_radiation_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_direct_radiation_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_diffuse_radiation_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_diffuse_radiation_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_direct_normal_irradiance_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma1_direct_normal_irradiance_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_temperature_2m_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_temperature_2m_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_relative_humidity_2m_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_relative_humidity_2m_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_cloud_cover_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_cloud_cover_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_cloud_cover_low_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_cloud_cover_low_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_cloud_cover_mid_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_cloud_cover_mid_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_cloud_cover_high_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_cloud_cover_high_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_wind_speed_10m_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_wind_speed_10m_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_precipitation_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "cleaned/forecast_qc_jma2_precipitation_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_snow_depth_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_snow_depth_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_shortwave_radiation_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_shortwave_radiation_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_direct_radiation_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_direct_radiation_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_diffuse_radiation_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_diffuse_radiation_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_direct_normal_irradiance_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_jma2_direct_normal_irradiance_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_temperature_2m_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_temperature_2m_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_relative_humidity_2m_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_relative_humidity_2m_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_cloud_cover_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "cleaned/forecast_qc_gfs1_cloud_cover_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_cloud_cover_low_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_cloud_cover_low_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_cloud_cover_mid_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_cloud_cover_mid_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_cloud_cover_high_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_cloud_cover_high_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_wind_speed_10m_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_wind_speed_10m_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_precipitation_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_precipitation_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_snow_depth_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_snow_depth_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_shortwave_radiation_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_shortwave_radiation_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_direct_radiation_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_direct_radiation_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_diffuse_radiation_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_diffuse_radiation_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_direct_normal_irradiance_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_direct_normal_irradiance_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_past1h_shortwave_radiation_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_past1h_shortwave_radiation_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_past1h_cloud_cover_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "cleaned/forecast_qc_gfs1_past1h_cloud_cover_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_past1h_temperature_2m_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_past1h_temperature_2m_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_past3h_shortwave_radiation_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_past3h_shortwave_radiation_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_past3h_cloud_cover_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "cleaned/forecast_qc_gfs1_past3h_cloud_cover_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_past3h_temperature_2m_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs1_past3h_temperature_2m_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_temperature_2m_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_temperature_2m_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_relative_humidity_2m_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_relative_humidity_2m_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_cloud_cover_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "cleaned/forecast_qc_gfs2_cloud_cover_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_cloud_cover_low_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_cloud_cover_low_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_cloud_cover_mid_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_cloud_cover_mid_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_cloud_cover_high_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_cloud_cover_high_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_wind_speed_10m_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_wind_speed_10m_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_precipitation_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_precipitation_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_snow_depth_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_snow_depth_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_shortwave_radiation_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_shortwave_radiation_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_direct_radiation_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_direct_radiation_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_diffuse_radiation_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_diffuse_radiation_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_direct_normal_irradiance_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_direct_normal_irradiance_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_past1h_shortwave_radiation_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_past1h_shortwave_radiation_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_past1h_cloud_cover_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "cleaned/forecast_qc_gfs2_past1h_cloud_cover_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_past1h_temperature_2m_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_past1h_temperature_2m_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_past3h_shortwave_radiation_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_past3h_shortwave_radiation_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_past3h_cloud_cover_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "cleaned/forecast_qc_gfs2_past3h_cloud_cover_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_past3h_temperature_2m_clipped": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_gfs2_past3h_temperature_2m_invalid": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "cleaned/forecast_qc_any_adjusted": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "physics/gfs1_v11_cell_temperature_wind": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": -16.5,
+      "maximum": 72.54794311523438
+    },
+    "physics/gfs1_v11_thermal_efficiency": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.8098082542419434,
+      "maximum": 1.1660000085830688
+    },
+    "physics/gfs1_v11_thermal_radiation": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0306061506271362
+    },
+    "physics/gfs1_v11_direct_diffuse_balance": {
+      "finite": 1262696,
+      "missing": 787778,
+      "infinite": 0,
+      "minimum": -13.899999618530273,
+      "maximum": 1.0
+    },
+    "physics/gfs1_v11_radiation_closure": {
+      "finite": 1262696,
+      "missing": 787778,
+      "infinite": 0,
+      "minimum": -0.45085200667381287,
+      "maximum": 0.6269018650054932
+    },
+    "physics/gfs1_v11_sun_cloud_sensitivity": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": -0.0073499237187206745,
+      "maximum": 1.0274115800857544
+    },
+    "physics/gfs1_v11_poa_east20": {
+      "finite": 637651,
+      "missing": 1412823,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0655624866485596
+    },
+    "physics/gfs1_v11_poa_thermal_east20": {
+      "finite": 637651,
+      "missing": 1412823,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.025201439857483
+    },
+    "physics/gfs1_v11_poa_south20": {
+      "finite": 637651,
+      "missing": 1412823,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.1176114082336426
+    },
+    "physics/gfs1_v11_poa_thermal_south20": {
+      "finite": 637651,
+      "missing": 1412823,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.1066429615020752
+    },
+    "physics/gfs1_v11_poa_south35": {
+      "finite": 637651,
+      "missing": 1412823,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.1161309480667114
+    },
+    "physics/gfs1_v11_poa_thermal_south35": {
+      "finite": 637651,
+      "missing": 1412823,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.1263525485992432
+    },
+    "physics/gfs1_v11_poa_west20": {
+      "finite": 637651,
+      "missing": 1412823,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0599712133407593
+    },
+    "physics/gfs1_v11_poa_thermal_west20": {
+      "finite": 637651,
+      "missing": 1412823,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.032907247543335
+    },
+    "physics/gfs1_v11_poa_east_west_difference": {
+      "finite": 637651,
+      "missing": 1412823,
+      "infinite": 0,
+      "minimum": -0.5427731275558472,
+      "maximum": 0.5447695255279541
+    },
+    "physics/jma1_v11_layer_transmittance": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "physics/jma1_v11_layer_radiation_proxy": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "physics/gfs1_v11_layer_transmittance": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "physics/gfs1_v11_layer_radiation_proxy": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "physics/gfs2_v11_cell_temperature_wind": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": -15.600000381469727,
+      "maximum": 73.44525146484375
+    },
+    "physics/gfs2_v11_thermal_efficiency": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 0.8062189817428589,
+      "maximum": 1.1624000072479248
+    },
+    "physics/gfs2_v11_thermal_radiation": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0268548727035522
+    },
+    "physics/gfs2_v11_direct_diffuse_balance": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.9260663390159607
+    },
+    "physics/gfs2_v11_radiation_closure": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": -0.41391727328300476,
+      "maximum": 0.013266955502331257
+    },
+    "physics/gfs2_v11_sun_cloud_sensitivity": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": -0.0073499237187206745,
+      "maximum": 1.021601676940918
+    },
+    "physics/gfs2_v11_poa_east20": {
+      "finite": 637719,
+      "missing": 1412755,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0535446405410767
+    },
+    "physics/gfs2_v11_poa_thermal_east20": {
+      "finite": 637719,
+      "missing": 1412755,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0314891338348389
+    },
+    "physics/gfs2_v11_poa_south20": {
+      "finite": 637719,
+      "missing": 1412755,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.1113322973251343
+    },
+    "physics/gfs2_v11_poa_thermal_south20": {
+      "finite": 637719,
+      "missing": 1412755,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.10748291015625
+    },
+    "physics/gfs2_v11_poa_south35": {
+      "finite": 637719,
+      "missing": 1412755,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.1193689107894897
+    },
+    "physics/gfs2_v11_poa_thermal_south35": {
+      "finite": 637719,
+      "missing": 1412755,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.1431994438171387
+    },
+    "physics/gfs2_v11_poa_west20": {
+      "finite": 637719,
+      "missing": 1412755,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0548475980758667
+    },
+    "physics/gfs2_v11_poa_thermal_west20": {
+      "finite": 637719,
+      "missing": 1412755,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0282683372497559
+    },
+    "physics/gfs2_v11_poa_east_west_difference": {
+      "finite": 637719,
+      "missing": 1412755,
+      "infinite": 0,
+      "minimum": -0.5292051434516907,
+      "maximum": 0.5298675894737244
+    },
+    "physics/jma2_v11_layer_transmittance": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "physics/jma2_v11_layer_radiation_proxy": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "physics/gfs2_v11_layer_transmittance": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "physics/gfs2_v11_layer_radiation_proxy": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "physics/v11_poa_lead_disagreement": {
+      "finite": 637121,
+      "missing": 1413353,
+      "infinite": 0,
+      "minimum": -0.9393484592437744,
+      "maximum": 0.9526250958442688
+    },
+    "physics/v11_thermal_lead_disagreement": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": -0.8447282910346985,
+      "maximum": 0.8467729687690735
+    },
+    "physics/jma_v11_best_temperature_2m": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -18.399999618530273,
+      "maximum": 37.900001525878906
+    },
+    "physics/jma_v11_best_temperature_2m_uses48h": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "physics/jma_v11_best_cloud_cover": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "physics/jma_v11_best_cloud_cover_uses48h": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "physics/jma_v11_best_wind_speed_10m": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 43.33000183105469
+    },
+    "physics/jma_v11_best_wind_speed_10m_uses48h": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "physics/jma_v11_best_shortwave_radiation": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "physics/jma_v11_best_shortwave_radiation_uses48h": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "physics/jma_v11_best_direct_radiation": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "physics/jma_v11_best_direct_radiation_uses48h": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "physics/jma_v11_best_diffuse_radiation": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "physics/jma_v11_best_diffuse_radiation_uses48h": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "physics/jma_v11_best_direct_normal_irradiance": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "physics/jma_v11_best_direct_normal_irradiance_uses48h": {
+      "finite": 0,
+      "missing": 2050474,
+      "infinite": 0,
+      "minimum": null,
+      "maximum": null
+    },
+    "physics/gfs_v11_best_temperature_2m": {
+      "finite": 2024462,
+      "missing": 26012,
+      "infinite": 0,
+      "minimum": -19.0,
+      "maximum": 40.599998474121094
+    },
+    "physics/gfs_v11_best_temperature_2m_uses48h": {
+      "finite": 2024462,
+      "missing": 26012,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "physics/gfs_v11_best_cloud_cover": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "physics/gfs_v11_best_cloud_cover_uses48h": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "physics/gfs_v11_best_wind_speed_10m": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 21.219999313354492
+    },
+    "physics/gfs_v11_best_wind_speed_10m_uses48h": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "physics/gfs_v11_best_shortwave_radiation": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1061.0
+    },
+    "physics/gfs_v11_best_shortwave_radiation_uses48h": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "physics/gfs_v11_best_direct_radiation": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 984.0
+    },
+    "physics/gfs_v11_best_direct_radiation_uses48h": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "physics/gfs_v11_best_diffuse_radiation": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 398.0
+    },
+    "physics/gfs_v11_best_diffuse_radiation_uses48h": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "physics/gfs_v11_best_direct_normal_irradiance": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1035.699951171875
+    },
+    "physics/gfs_v11_best_direct_normal_irradiance_uses48h": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "calendar/calendar_weekday_sin": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -0.9749279022216797,
+      "maximum": 0.9749279022216797
+    },
+    "calendar/calendar_weekday_cos": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -0.9009688496589661,
+      "maximum": 1.0
+    },
+    "calendar/calendar_weekend": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "regional75/regional_jma1_temperature_2m_mean": {
+      "finite": 1992754,
+      "missing": 57720,
+      "infinite": 0,
+      "minimum": -18.399999618530273,
+      "maximum": 36.68000030517578
+    },
+    "regional75/regional_jma1_temperature_2m_std": {
+      "finite": 1992754,
+      "missing": 57720,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 7.4532880783081055
+    },
+    "regional75/regional_jma1_temperature_2m_minus_own": {
+      "finite": 1992754,
+      "missing": 57720,
+      "infinite": 0,
+      "minimum": -12.788521766662598,
+      "maximum": 12.377476692199707
+    },
+    "regional75/regional_jma1_temperature_2m_valid_neighbors": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 5.0
+    },
+    "regional75/regional_jma1_cloud_cover_mean": {
+      "finite": 1979008,
+      "missing": 71466,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "regional75/regional_jma1_cloud_cover_std": {
+      "finite": 1979008,
+      "missing": 71466,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 49.94865798950195
+    },
+    "regional75/regional_jma1_cloud_cover_minus_own": {
+      "finite": 1979008,
+      "missing": 71466,
+      "infinite": 0,
+      "minimum": -100.0,
+      "maximum": 100.0
+    },
+    "regional75/regional_jma1_cloud_cover_valid_neighbors": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 5.0
+    },
+    "regional75/regional_jma2_temperature_2m_mean": {
+      "finite": 1992754,
+      "missing": 57720,
+      "infinite": 0,
+      "minimum": -18.0,
+      "maximum": 36.68000030517578
+    },
+    "regional75/regional_jma2_temperature_2m_std": {
+      "finite": 1992754,
+      "missing": 57720,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 7.230581760406494
+    },
+    "regional75/regional_jma2_temperature_2m_minus_own": {
+      "finite": 1992754,
+      "missing": 57720,
+      "infinite": 0,
+      "minimum": -12.619559288024902,
+      "maximum": 12.168096542358398
+    },
+    "regional75/regional_jma2_temperature_2m_valid_neighbors": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 5.0
+    },
+    "regional75/regional_jma2_cloud_cover_mean": {
+      "finite": 1992754,
+      "missing": 57720,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "regional75/regional_jma2_cloud_cover_std": {
+      "finite": 1992754,
+      "missing": 57720,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 49.8770866394043
+    },
+    "regional75/regional_jma2_cloud_cover_minus_own": {
+      "finite": 1992754,
+      "missing": 57720,
+      "infinite": 0,
+      "minimum": -100.0,
+      "maximum": 100.0
+    },
+    "regional75/regional_jma2_cloud_cover_valid_neighbors": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 5.0
+    },
+    "regional75/regional_gfs1_temperature_2m_mean": {
+      "finite": 1966742,
+      "missing": 83732,
+      "infinite": 0,
+      "minimum": -19.0,
+      "maximum": 38.460357666015625
+    },
+    "regional75/regional_gfs1_temperature_2m_std": {
+      "finite": 1966742,
+      "missing": 83732,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 6.636850833892822
+    },
+    "regional75/regional_gfs1_temperature_2m_minus_own": {
+      "finite": 1966742,
+      "missing": 83732,
+      "infinite": 0,
+      "minimum": -12.40000057220459,
+      "maximum": 11.831425666809082
+    },
+    "regional75/regional_gfs1_temperature_2m_valid_neighbors": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 5.0
+    },
+    "regional75/regional_gfs1_cloud_cover_mean": {
+      "finite": 1206310,
+      "missing": 844164,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "regional75/regional_gfs1_cloud_cover_std": {
+      "finite": 1206310,
+      "missing": 844164,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 49.993648529052734
+    },
+    "regional75/regional_gfs1_cloud_cover_minus_own": {
+      "finite": 1206310,
+      "missing": 844164,
+      "infinite": 0,
+      "minimum": -100.0,
+      "maximum": 100.0
+    },
+    "regional75/regional_gfs1_cloud_cover_valid_neighbors": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 5.0
+    },
+    "regional75/regional_gfs1_shortwave_radiation_mean": {
+      "finite": 1206310,
+      "missing": 844164,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1060.6097412109375
+    },
+    "regional75/regional_gfs1_shortwave_radiation_std": {
+      "finite": 1206310,
+      "missing": 844164,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 403.4153137207031
+    },
+    "regional75/regional_gfs1_shortwave_radiation_minus_own": {
+      "finite": 1206310,
+      "missing": 844164,
+      "infinite": 0,
+      "minimum": -870.0,
+      "maximum": 855.4168701171875
+    },
+    "regional75/regional_gfs1_shortwave_radiation_valid_neighbors": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 5.0
+    },
+    "regional75/regional_gfs2_temperature_2m_mean": {
+      "finite": 1965470,
+      "missing": 85004,
+      "infinite": 0,
+      "minimum": -18.5,
+      "maximum": 38.29136276245117
+    },
+    "regional75/regional_gfs2_temperature_2m_std": {
+      "finite": 1965470,
+      "missing": 85004,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 6.399820327758789
+    },
+    "regional75/regional_gfs2_temperature_2m_minus_own": {
+      "finite": 1965470,
+      "missing": 85004,
+      "infinite": 0,
+      "minimum": -15.0,
+      "maximum": 11.374600410461426
+    },
+    "regional75/regional_gfs2_temperature_2m_valid_neighbors": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 5.0
+    },
+    "regional75/regional_gfs2_cloud_cover_mean": {
+      "finite": 1205038,
+      "missing": 845436,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "regional75/regional_gfs2_cloud_cover_std": {
+      "finite": 1205038,
+      "missing": 845436,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 49.993648529052734
+    },
+    "regional75/regional_gfs2_cloud_cover_minus_own": {
+      "finite": 1205038,
+      "missing": 845436,
+      "infinite": 0,
+      "minimum": -100.0,
+      "maximum": 100.0
+    },
+    "regional75/regional_gfs2_cloud_cover_valid_neighbors": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 5.0
+    },
+    "regional75/regional_gfs2_shortwave_radiation_mean": {
+      "finite": 1205038,
+      "missing": 845436,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1058.1923828125
+    },
+    "regional75/regional_gfs2_shortwave_radiation_std": {
+      "finite": 1205038,
+      "missing": 845436,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 414.80316162109375
+    },
+    "regional75/regional_gfs2_shortwave_radiation_minus_own": {
+      "finite": 1205038,
+      "missing": 845436,
+      "infinite": 0,
+      "minimum": -908.0,
+      "maximum": 786.0
+    },
+    "regional75/regional_gfs2_shortwave_radiation_valid_neighbors": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 5.0
+    },
+    "regional75/regional_neighbor_locations": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 5.0
+    },
+    "regional75/regional_nearest_distance_km": {
+      "finite": 1992754,
+      "missing": 57720,
+      "infinite": 0,
+      "minimum": 1.5839166641235352,
+      "maximum": 74.51922607421875
+    },
+    "regional150/regional_jma1_temperature_2m_mean": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -16.24362564086914,
+      "maximum": 36.68000030517578
+    },
+    "regional150/regional_jma1_temperature_2m_std": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 7.4532880783081055
+    },
+    "regional150/regional_jma1_temperature_2m_minus_own": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -12.788521766662598,
+      "maximum": 12.377476692199707
+    },
+    "regional150/regional_jma1_temperature_2m_valid_neighbors": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 3.0,
+      "maximum": 5.0
+    },
+    "regional150/regional_jma1_cloud_cover_mean": {
+      "finite": 2035774,
+      "missing": 14700,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "regional150/regional_jma1_cloud_cover_std": {
+      "finite": 2035774,
+      "missing": 14700,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 49.998531341552734
+    },
+    "regional150/regional_jma1_cloud_cover_minus_own": {
+      "finite": 2035774,
+      "missing": 14700,
+      "infinite": 0,
+      "minimum": -100.0,
+      "maximum": 100.0
+    },
+    "regional150/regional_jma1_cloud_cover_valid_neighbors": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 5.0
+    },
+    "regional150/regional_jma2_temperature_2m_mean": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -15.5625581741333,
+      "maximum": 36.68000030517578
+    },
+    "regional150/regional_jma2_temperature_2m_std": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 7.230581760406494
+    },
+    "regional150/regional_jma2_temperature_2m_minus_own": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -12.619559288024902,
+      "maximum": 12.168096542358398
+    },
+    "regional150/regional_jma2_temperature_2m_valid_neighbors": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 3.0,
+      "maximum": 5.0
+    },
+    "regional150/regional_jma2_cloud_cover_mean": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "regional150/regional_jma2_cloud_cover_std": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 49.998531341552734
+    },
+    "regional150/regional_jma2_cloud_cover_minus_own": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -100.0,
+      "maximum": 100.0
+    },
+    "regional150/regional_jma2_cloud_cover_valid_neighbors": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 3.0,
+      "maximum": 5.0
+    },
+    "regional150/regional_gfs1_temperature_2m_mean": {
+      "finite": 2024462,
+      "missing": 26012,
+      "infinite": 0,
+      "minimum": -15.034400939941406,
+      "maximum": 38.460357666015625
+    },
+    "regional150/regional_gfs1_temperature_2m_std": {
+      "finite": 2024462,
+      "missing": 26012,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 7.637712478637695
+    },
+    "regional150/regional_gfs1_temperature_2m_minus_own": {
+      "finite": 2024462,
+      "missing": 26012,
+      "infinite": 0,
+      "minimum": -10.151876449584961,
+      "maximum": 11.831425666809082
+    },
+    "regional150/regional_gfs1_temperature_2m_valid_neighbors": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 5.0
+    },
+    "regional150/regional_gfs1_cloud_cover_mean": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "regional150/regional_gfs1_cloud_cover_std": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 50.0
+    },
+    "regional150/regional_gfs1_cloud_cover_minus_own": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": -100.0,
+      "maximum": 100.0
+    },
+    "regional150/regional_gfs1_cloud_cover_valid_neighbors": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 5.0
+    },
+    "regional150/regional_gfs1_shortwave_radiation_mean": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1060.6097412109375
+    },
+    "regional150/regional_gfs1_shortwave_radiation_std": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 453.33367919921875
+    },
+    "regional150/regional_gfs1_shortwave_radiation_minus_own": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": -913.2842407226562,
+      "maximum": 855.4168701171875
+    },
+    "regional150/regional_gfs1_shortwave_radiation_valid_neighbors": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 5.0
+    },
+    "regional150/regional_gfs2_temperature_2m_mean": {
+      "finite": 2023190,
+      "missing": 27284,
+      "infinite": 0,
+      "minimum": -15.153589248657227,
+      "maximum": 38.29136276245117
+    },
+    "regional150/regional_gfs2_temperature_2m_std": {
+      "finite": 2023190,
+      "missing": 27284,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 7.8852033615112305
+    },
+    "regional150/regional_gfs2_temperature_2m_minus_own": {
+      "finite": 2023190,
+      "missing": 27284,
+      "infinite": 0,
+      "minimum": -10.653936386108398,
+      "maximum": 11.374600410461426
+    },
+    "regional150/regional_gfs2_temperature_2m_valid_neighbors": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 5.0
+    },
+    "regional150/regional_gfs2_cloud_cover_mean": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "regional150/regional_gfs2_cloud_cover_std": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 50.0
+    },
+    "regional150/regional_gfs2_cloud_cover_minus_own": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": -100.0,
+      "maximum": 100.0
+    },
+    "regional150/regional_gfs2_cloud_cover_valid_neighbors": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 5.0
+    },
+    "regional150/regional_gfs2_shortwave_radiation_mean": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1058.1923828125
+    },
+    "regional150/regional_gfs2_shortwave_radiation_std": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 440.6871643066406
+    },
+    "regional150/regional_gfs2_shortwave_radiation_minus_own": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": -858.495361328125,
+      "maximum": 775.842529296875
+    },
+    "regional150/regional_gfs2_shortwave_radiation_valid_neighbors": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 5.0
+    },
+    "regional150/regional_neighbor_locations": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 3.0,
+      "maximum": 5.0
+    },
+    "regional150/regional_nearest_distance_km": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 1.5839166641235352,
+      "maximum": 75.37146759033203
+    },
+    "known48/known48_jma2_temperature_2m_plus1h_value": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -18.0,
+      "maximum": 37.70000076293945
+    },
+    "known48/known48_jma2_temperature_2m_plus1h_change": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -3.0,
+      "maximum": 3.1000003814697266
+    },
+    "known48/known48_jma2_cloud_cover_plus1h_value": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "known48/known48_jma2_cloud_cover_plus1h_change": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -24.0,
+      "maximum": 24.0
+    },
+    "known48/known48_gfs2_temperature_2m_plus1h_value": {
+      "finite": 2023191,
+      "missing": 27283,
+      "infinite": 0,
+      "minimum": -18.5,
+      "maximum": 40.5
+    },
+    "known48/known48_gfs2_temperature_2m_plus1h_change": {
+      "finite": 2023138,
+      "missing": 27336,
+      "infinite": 0,
+      "minimum": -13.5,
+      "maximum": 7.600000381469727
+    },
+    "known48/known48_gfs2_cloud_cover_plus1h_value": {
+      "finite": 1262811,
+      "missing": 787663,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "known48/known48_gfs2_cloud_cover_plus1h_change": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": -100.0,
+      "maximum": 100.0
+    },
+    "known48/known48_gfs2_shortwave_radiation_plus1h_value": {
+      "finite": 1262811,
+      "missing": 787663,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1055.0
+    },
+    "known48/known48_gfs2_shortwave_radiation_plus1h_change": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": -900.0,
+      "maximum": 867.0
+    },
+    "known48/known48_jma2_temperature_2m_plus3h_value": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -18.0,
+      "maximum": 37.70000076293945
+    },
+    "known48/known48_jma2_temperature_2m_plus3h_change": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -8.600000381469727,
+      "maximum": 8.899999618530273
+    },
+    "known48/known48_jma2_cloud_cover_plus3h_value": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "known48/known48_jma2_cloud_cover_plus3h_change": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -67.0,
+      "maximum": 67.0
+    },
+    "known48/known48_gfs2_temperature_2m_plus3h_value": {
+      "finite": 2023193,
+      "missing": 27281,
+      "infinite": 0,
+      "minimum": -18.5,
+      "maximum": 40.5
+    },
+    "known48/known48_gfs2_temperature_2m_plus3h_change": {
+      "finite": 2023034,
+      "missing": 27440,
+      "infinite": 0,
+      "minimum": -14.600000381469727,
+      "maximum": 10.700000762939453
+    },
+    "known48/known48_gfs2_cloud_cover_plus3h_value": {
+      "finite": 1262917,
+      "missing": 787557,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "known48/known48_gfs2_cloud_cover_plus3h_change": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": -100.0,
+      "maximum": 100.0
+    },
+    "known48/known48_gfs2_shortwave_radiation_plus3h_value": {
+      "finite": 1262917,
+      "missing": 787557,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1055.0
+    },
+    "known48/known48_gfs2_shortwave_radiation_plus3h_change": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": -954.0,
+      "maximum": 915.0
+    },
+    "known48/known48_jma2_temperature_2m_plus6h_value": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -18.0,
+      "maximum": 37.70000076293945
+    },
+    "known48/known48_jma2_temperature_2m_plus6h_change": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -14.299999237060547,
+      "maximum": 15.100000381469727
+    },
+    "known48/known48_jma2_cloud_cover_plus6h_value": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "known48/known48_jma2_cloud_cover_plus6h_change": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -100.0,
+      "maximum": 100.0
+    },
+    "known48/known48_gfs2_temperature_2m_plus6h_value": {
+      "finite": 2023196,
+      "missing": 27278,
+      "infinite": 0,
+      "minimum": -18.5,
+      "maximum": 40.5
+    },
+    "known48/known48_gfs2_temperature_2m_plus6h_change": {
+      "finite": 2022878,
+      "missing": 27596,
+      "infinite": 0,
+      "minimum": -17.0,
+      "maximum": 16.799999237060547
+    },
+    "known48/known48_gfs2_cloud_cover_plus6h_value": {
+      "finite": 1263076,
+      "missing": 787398,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "known48/known48_gfs2_cloud_cover_plus6h_change": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": -100.0,
+      "maximum": 100.0
+    },
+    "known48/known48_gfs2_shortwave_radiation_plus6h_value": {
+      "finite": 1263076,
+      "missing": 787398,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1055.0
+    },
+    "known48/known48_gfs2_shortwave_radiation_plus6h_change": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": -1018.0,
+      "maximum": 1015.0
+    },
+    "known48/known48_jma2_temperature_2m_plus12h_value": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -18.0,
+      "maximum": 37.70000076293945
+    },
+    "known48/known48_jma2_temperature_2m_plus12h_change": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -18.5,
+      "maximum": 20.799999237060547
+    },
+    "known48/known48_jma2_cloud_cover_plus12h_value": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "known48/known48_jma2_cloud_cover_plus12h_change": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -100.0,
+      "maximum": 100.0
+    },
+    "known48/known48_gfs2_temperature_2m_plus12h_value": {
+      "finite": 2023202,
+      "missing": 27272,
+      "infinite": 0,
+      "minimum": -18.5,
+      "maximum": 40.5
+    },
+    "known48/known48_gfs2_temperature_2m_plus12h_change": {
+      "finite": 2022566,
+      "missing": 27908,
+      "infinite": 0,
+      "minimum": -19.299999237060547,
+      "maximum": 20.200000762939453
+    },
+    "known48/known48_gfs2_cloud_cover_plus12h_value": {
+      "finite": 1263394,
+      "missing": 787080,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "known48/known48_gfs2_cloud_cover_plus12h_change": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": -100.0,
+      "maximum": 100.0
+    },
+    "known48/known48_gfs2_shortwave_radiation_plus12h_value": {
+      "finite": 1263394,
+      "missing": 787080,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1055.0
+    },
+    "known48/known48_gfs2_shortwave_radiation_plus12h_change": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": -1055.0,
+      "maximum": 1055.0
+    },
+    "known48/known48_jma2_temperature_2m_plus24h_value": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -18.0,
+      "maximum": 37.70000076293945
+    },
+    "known48/known48_jma2_temperature_2m_plus24h_change": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -19.700000762939453,
+      "maximum": 17.0
+    },
+    "known48/known48_jma2_cloud_cover_plus24h_value": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "known48/known48_jma2_cloud_cover_plus24h_change": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": -100.0,
+      "maximum": 100.0
+    },
+    "known48/known48_gfs2_temperature_2m_plus24h_value": {
+      "finite": 2023214,
+      "missing": 27260,
+      "infinite": 0,
+      "minimum": -18.5,
+      "maximum": 40.5
+    },
+    "known48/known48_gfs2_temperature_2m_plus24h_change": {
+      "finite": 2021942,
+      "missing": 28532,
+      "infinite": 0,
+      "minimum": -20.600000381469727,
+      "maximum": 15.999999046325684
+    },
+    "known48/known48_gfs2_cloud_cover_plus24h_value": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "known48/known48_gfs2_cloud_cover_plus24h_change": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": -100.0,
+      "maximum": 100.0
+    },
+    "known48/known48_gfs2_shortwave_radiation_plus24h_value": {
+      "finite": 1264030,
+      "missing": 786444,
+      "infinite": 0,
+      "minimum": 0.0,
+      "maximum": 1055.0
+    },
+    "known48/known48_gfs2_shortwave_radiation_plus24h_change": {
+      "finite": 1262758,
+      "missing": 787716,
+      "infinite": 0,
+      "minimum": -1005.0,
+      "maximum": 996.0
+    },
+    "known48/known48_valid_forecast_values": {
+      "finite": 2050474,
+      "missing": 0,
+      "infinite": 0,
+      "minimum": 10.0,
+      "maximum": 25.0
+    }
+  },
+  "new_ver11_feature_weather_quality_policy": "physical_bounds_mild_overshoot_v1",
+  "raw_snapshot_changed": false,
+  "historical_actual_delivery_certified": false
+}

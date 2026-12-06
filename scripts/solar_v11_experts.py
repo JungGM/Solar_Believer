@@ -4,9 +4,11 @@ import pandas as pd
 
 from scripts.solar_physical_experts import PhysicalDirectExpert
 from scripts.solar_v11_features import new_physics_features,known_calendar_features
+from scripts.solar_weather_quality import POLICY
 
 
 class Ver11PhysicsExpert(PhysicalDirectExpert):
+    weather_quality_policy=POLICY
     def factor(self, X):
         response = self.spec.get("response", "raw")
         relative=super().factor(X)
@@ -43,6 +45,8 @@ class Ver11PhysicsExpert(PhysicalDirectExpert):
                     (column.startswith("revision_") and not column.startswith("revision_gfs_")))
                 if excluded:
                     X[column]=np.nan
+        from scripts.solar_weather_quality import clean_weather_frame
+        X=clean_weather_frame(X)
         extra = new_physics_features(X)
         theme = self.spec.get("engineering_theme", "all")
         terms = {"orientation": ("poa_", "radiation_closure"),

@@ -30,6 +30,37 @@
       "training_sample_median_plant_wape_pct": 20.0741134560956,
       "prediction_max": 32978356.0,
       "scope": "training-sample convergence diagnostic only; not validation or target score"
+    },
+    {
+      "name": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "sha256": "e9320976b7e8516759d43e9da37ed9419183a424defbf0b7ae140b400e4779b2",
+      "fitted_rows": 2050474,
+      "fitted_plants": 76,
+      "excluded_sources_present": false,
+      "reloaded_cpu_inference_verified": true,
+      "actual_training_epochs": 8,
+      "training_device": "CPU / PyTorch, 2 threads",
+      "batch_invariance_verified": true,
+      "sample_rows": 1024,
+      "full_training_loss": [
+        0.14207482386959333,
+        0.1294041599099459,
+        0.12455838504210363,
+        0.12073103032887134,
+        0.11800534480583819,
+        0.11575590545698618,
+        0.10933002954916345,
+        0.10788964560682009
+      ],
+      "admitted_for_final": true,
+      "rejection_reason": null,
+      "sanity_sample_rows": 8192,
+      "informative_positive_daylight_rows": 3504,
+      "meaningful_nonzero_fraction_on_positive_daylight": 0.9997146118721462,
+      "training_sample_macro_plant_wape_pct": 21.599118679582983,
+      "training_sample_median_plant_wape_pct": 20.934634302921108,
+      "prediction_max": 32116356.0,
+      "scope": "training-sample convergence diagnostic only; not validation or target score"
     }
   ],
   "verification_scope": "completed individual models; final stacking and its verification are separate"

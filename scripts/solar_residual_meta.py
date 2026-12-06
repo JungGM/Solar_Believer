@@ -37,6 +37,9 @@ class ResidualMetaFeedbackModel(FeedbackFinalModel):
             history=load_recorded_history(frame)
         output,weights=super().predict(frame,history=history)
         X=align_model_features(add_history(frame,multi_features(frame),history),self.feature_names)
+        if getattr(self.residual_meta,'spec',{}).get('weather_quality_policy'):
+            from scripts.solar_weather_quality import clean_weather_frame
+            X=clean_weather_frame(X)
         base=output.prediction_raw.to_numpy().copy()
         delta=self.residual_meta.predict(X,base[:,None],frame.scope_id.to_numpy())*self.residual_strength
         before=np.maximum(base+delta,0.)

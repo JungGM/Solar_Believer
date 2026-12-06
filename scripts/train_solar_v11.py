@@ -106,20 +106,21 @@ def train():
     paths=[Path(__file__),Path("scripts/solar_v11_experts.py"),Path("scripts/solar_v11_features.py"),
         Path("scripts/solar_physical_experts.py"),Path("scripts/solar_loss_reliability.py"),
         Path("scripts/run_solar_bounded_matrix.py"),Path("scripts/solar_regional_forecasts.py"),
-        Path("scripts/solar_specialist_selection.py"),
+        Path("scripts/solar_specialist_selection.py"),Path("scripts/solar_weather_quality.py"),
         SOURCE_REPORT/"weather_context_manifest.json",SOURCE/"snapshot/snapshot.json"]
     signature=hashlib.sha256(b"".join(p.read_bytes() for p in paths)).hexdigest()
     specs=configurations()
     regional_context=None
     if any(s.get("regional_radius_km") or s.get("future48_context") for s in specs):
         from scripts.solar_regional_forecasts import FrozenRegionalForecasts
-        regional_context=FrozenRegionalForecasts.from_frozen_root(SOURCE)
+        regional_context=FrozenRegionalForecasts.from_frozen_root(SOURCE).with_weather_quality()
     def new_expert(spec,maximum_rows):
         expert=Ver11PhysicsExpert(spec,threads=4,maximum_rows=maximum_rows)
         if spec.get("regional_radius_km") or spec.get("future48_context"):
             expert.regional_context=regional_context
         return expert
     save_json(REPORT/"physics_protocol.json",dict(configurations=specs,source_signature=signature,
+        weather_feature_quality_policy='physical_bounds_mild_overshoot_v1',raw_weather_and_labels_changed=False,
         selection_year=2025,common_evaluation_year=2026,full_training_rows=len(f),
         maximum_search_fit_rows=200000,final_subsampling=False,minimum_label_lag_hours=96,
         new_features="hypothetical plane-of-array irradiation, wind cooling, cloud layers, causal rolling-scale normalization, weekday, neighboring forecasts, stored-reference-constrained 48h forecast context",
@@ -250,7 +251,7 @@ def finalize():
     publisher.ADDITIONAL_SOURCE_PATHS=("scripts/train_solar_v11.py","scripts/finalize_solar_v11.py",
         "scripts/solar_v11_experts.py","scripts/solar_v11_features.py","scripts/solar_regional_forecasts.py",
         "scripts/solar_stable_architectures.py","scripts/train_solar_stable_architectures.py",
-        "scripts/augment_solar_residual_final.py","scripts/solar_spatial_residual.py")
+        "scripts/augment_solar_residual_final.py","scripts/solar_spatial_residual.py","scripts/solar_weather_quality.py")
     if not (REPORT/"db_registration.json").exists():
         publisher.publish()
 

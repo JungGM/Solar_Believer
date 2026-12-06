@@ -86,7 +86,8 @@ class FeedbackFinalModel(PhysicalEnsembleModel):
                 from copy import copy
                 original=expert.regional_context
                 future_hours=24 if getattr(expert,"spec",{}).get("future48_context") else 0
-                key=(getattr(original,"source_bank_sha256",id(original)),future_hours)
+                key=(getattr(original,"source_bank_sha256",id(original)),future_hours,
+                    getattr(original,'weather_quality_policy',None))
                 if key not in regional_contexts:
                     regional_contexts[key]=original.for_frame(frame,future_hours=24) if future_hours else original.for_frame(frame)
                 if regional_contexts[key] is not original:
