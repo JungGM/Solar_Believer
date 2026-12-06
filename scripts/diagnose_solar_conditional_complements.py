@@ -8,6 +8,7 @@ from scripts.solar_dataset import save_json
 from scripts.solar_evaluation_cohort import eligible_plants
 from scripts.solar_final_data import ROOT,REPORT,read
 from scripts.solar_specialist_selection import conditional_specialists,specialist_regimes
+from scripts.solar_pool_diagnostics import raw_convex_pool_diagnostics
 
 
 def main():
@@ -42,12 +43,18 @@ def main():
     baseline=(P[:,selected]*weights).sum(axis=1)
     extra,audit=conditional_specialists(P,frame.generation_raw,frame.scope_id,frame.target_start,eligible,
         specialist_regimes(X),names,existing=selected,baseline=baseline)
+    # Truth is used only to diagnose the existing pool's limitations. These
+    # values are never model features, weights, selection criteria or scores.
+    raw_pool=raw_convex_pool_diagnostics(P[eligible],frame.generation_raw.to_numpy()[eligible],
+        frame.scope_id.to_numpy()[eligible],names)
     save_json(REPORT/'conditional_complement_diagnostic_2025.json',dict(
         diagnostic_only=True,selection_year=2025,uses_2026_labels=False,
         source_snapshot_sha256=read(ROOT/'data_ready.json')['snapshot_sha256'],
-        global_greedy=greedy,conditional_extra_names=[names[i] for i in extra],conditional_audit=audit))
+        global_greedy=greedy,conditional_extra_names=[names[i] for i in extra],conditional_audit=audit,
+        raw_pool_hindsight_diagnostic=raw_pool))
     print(dict(global_members=greedy['selected'],conditional_extra_names=[names[i] for i in extra],
-        diagnostic_only=True,year=2025),flush=True)
+        diagnostic_only=True,year=2025,
+        raw_convex_hindsight_lower_bound_pct=raw_pool['raw_convex_hull_wape_lower_bound_pct']),flush=True)
 
 
 if __name__=='__main__':
