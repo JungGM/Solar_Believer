@@ -12,6 +12,9 @@ def specialist_regimes(X):
     result.update({f"sun_{value}":day&(state["sun"]==value) for value in range(3)})
     result["nwp_disagreement"]=day&(state["spread"]==2)
     result["past_high_zero_fraction"]=day&(state["history"]==1)
+    for key in ("temperature", "thermal", "wind", "aspect", "revision"):
+        # Unknown bucket is omitted: missing weather is not a physical regime.
+        result.update({f"{key}_{value}":day&(state[key]==value) for value in range(3)})
     return result
 
 

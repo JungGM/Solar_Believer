@@ -233,7 +233,13 @@ def run():
             experts=descriptions,meta_weight_method="conditional_error_lad",mode=model.mode,shrink=model.shrink,
             output_equation="max(0, weighted expert sum); optional past-30-day p99 ceiling; solar night = 0",
             output_ceiling_ratio=model.ceiling_ratio,ceiling_capacity_certified=False,
-            stack_input_features=["plant","forecast_cloud","solar_elevation","JMA_GFS_cloud_difference","past_zero_fraction"],weight_tables=dict(
+            stack_input_features=["plant","forecast_cloud","solar_elevation","JMA_GFS_cloud_difference","past_zero_fraction",
+                "forecast_temperature","forecast_wind_ms","forecast_module_temperature_proxy","solar_azimuth_sin","GFS_24h_48h_cloud_revision"],
+            condition_search_count=len(settings)*3,
+            additional_condition_contract=dict(temperature_cuts_c=[10,28],wind_cuts_ms=[2,6],
+                module_temperature_proxy="T + GFS_GHI / (25 + 6.84 * wind_ms)",module_temperature_cuts_c=[35,50],
+                azimuth_sin_cuts=[-.15,.15],gfs_cloud_revision_cuts_pct=[10,30],
+                module_temperature_measured=False,unknown_bucket=3),weight_tables=dict(
                 global_weights=dict(zip(model.names,map(float,final.global_weights))),
                 conditional_tables={key:dict(rows=n,weights=dict(zip(model.names,map(float,w))))
                     for key,(w,n) in final.tables.get(model.mode,{}).items()},audit=final.audit)))

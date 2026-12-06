@@ -1,0 +1,36 @@
+{
+  "models": [
+    {
+      "name": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "sha256": "c0fa27fa90f0825bbfc5f3cf16145cda52dc147e6d55b26cdff9ef5a5972ec4f",
+      "fitted_rows": 2050474,
+      "fitted_plants": 76,
+      "excluded_sources_present": false,
+      "reloaded_cpu_inference_verified": true,
+      "actual_training_epochs": 8,
+      "training_device": "AMD RX 5500 / DirectML",
+      "batch_invariance_verified": true,
+      "sample_rows": 1024,
+      "full_training_loss": [
+        0.04640835021304488,
+        0.04247223993098557,
+        0.041212368737750645,
+        0.04039345366128241,
+        0.039736383164125734,
+        0.039250549025019094,
+        0.03738717615919738,
+        0.036821619468206356
+      ],
+      "admitted_for_final": true,
+      "rejection_reason": null,
+      "sanity_sample_rows": 8192,
+      "informative_positive_daylight_rows": 3504,
+      "meaningful_nonzero_fraction_on_positive_daylight": 0.9997146118721462,
+      "training_sample_macro_plant_wape_pct": 20.676447123993768,
+      "training_sample_median_plant_wape_pct": 20.243230012359557,
+      "prediction_max": 31913108.0,
+      "scope": "training-sample convergence diagnostic only; not validation or target score"
+    }
+  ],
+  "verification_scope": "completed individual models; final stacking and its verification are separate"
+}

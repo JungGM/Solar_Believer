@@ -22,7 +22,36 @@ def conditions(X):
     spread = np.where(np.isfinite(spread), np.digitize(spread, [20, 40]), 3)
     state = X.state_history_zero_fraction7.to_numpy()
     state = np.where(np.isfinite(state), (state > .7).astype(int), 2)
-    return dict(cloud=cloud, sun=sun, spread=spread, history=state)
+    result = dict(cloud=cloud, sun=sun, spread=spread, history=state)
+    # New optional regimes preserve the four historical definitions above.
+    # Missing/invalid forecasts have their own bucket, never a fabricated zero.
+    def forecast(variable, lower, upper, sources=("gfs1", "jma1", "gfs2", "jma2")):
+        values = np.full(len(X), np.nan)
+        for prefix in sources:
+            column = f"{prefix}_{variable}"
+            if column in X:
+                candidate = X[column].to_numpy(dtype=float)
+                take = ~np.isfinite(values) & np.isfinite(candidate) & (candidate >= lower) & (candidate <= upper)
+                values[take] = candidate[take]
+        return values
+    def buckets(values, boundaries):
+        return np.where(np.isfinite(values), np.digitize(values, boundaries), len(boundaries)+1)
+    temperature = forecast("temperature_2m", -80, 65)
+    wind = forecast("wind_speed_10m", 0, 120)
+    ghi = forecast("shortwave_radiation", 0, 2000, ("gfs1", "gfs2"))
+    result["temperature"] = buckets(temperature, [10, 28])
+    result["wind"] = buckets(wind, [2, 6])
+    result["thermal"] = buckets(temperature + ghi/(25.+6.84*wind), [35, 50])
+    aspect = X["solar_azimuth_sin"].to_numpy(dtype=float) if "solar_azimuth_sin" in X else np.full(len(X), np.nan)
+    result["aspect"] = buckets(aspect, [-.15, .15])
+    revision = np.full(len(X), np.nan)
+    if "gfs2_cloud_cover" in X:
+        first = X.gfs1_cloud_cover.to_numpy(dtype=float)
+        second = X.gfs2_cloud_cover.to_numpy(dtype=float)
+        valid = np.isfinite(first) & np.isfinite(second) & (first >= 0) & (first <= 100) & (second >= 0) & (second <= 100)
+        revision[valid] = np.abs(first[valid]-second[valid])
+    result["revision"] = buckets(revision, [10, 30])
+    return result
 
 
 def condition_keys(plants, X, mode):
@@ -39,7 +68,9 @@ def condition_keys(plants, X, mode):
 
 
 class ContextErrorTables:
-    MODES = ("plant", "plant_cloud", "plant_cloud_sun", "plant_cloud_spread", "plant_cloud_history")
+    MODES = ("plant", "plant_cloud", "plant_cloud_sun", "plant_cloud_spread", "plant_cloud_history",
+             "plant_cloud_temperature", "plant_cloud_thermal", "plant_cloud_wind",
+             "plant_cloud_aspect", "plant_cloud_revision")
 
     def fit(self, P, y, plants, X, rows, full=False):
         plants, y, rows = np.asarray(plants), np.asarray(y), np.asarray(rows)
