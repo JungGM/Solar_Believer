@@ -1,0 +1,149 @@
+{
+  "candidates": [
+    {
+      "spec": {
+        "name": "전체기상_선형출력안정화_RESNET_W128_LR0.0001",
+        "architecture": "resnet",
+        "features": "full",
+        "width": 128,
+        "dropout": 0.1,
+        "learning_rate": 0.0001,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "output_activation": "linear during training; nonnegative inference clamp",
+        "seed": 20261205
+      },
+      "selection_wape_pct": 28.130429020573416
+    },
+    {
+      "spec": {
+        "name": "전체기상_선형출력안정화_RESNET_W128_LR0.0003",
+        "architecture": "resnet",
+        "features": "full",
+        "width": 128,
+        "dropout": 0.1,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "output_activation": "linear during training; nonnegative inference clamp",
+        "seed": 20261205
+      },
+      "selection_wape_pct": 27.887673392119726
+    },
+    {
+      "spec": {
+        "name": "전체기상_선형출력안정화_RESNET_W256_LR0.0001",
+        "architecture": "resnet",
+        "features": "full",
+        "width": 256,
+        "dropout": 0.1,
+        "learning_rate": 0.0001,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "output_activation": "linear during training; nonnegative inference clamp",
+        "seed": 20261205
+      },
+      "selection_wape_pct": 28.187693669280893
+    },
+    {
+      "spec": {
+        "name": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+        "architecture": "resnet",
+        "features": "full",
+        "width": 256,
+        "dropout": 0.1,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "output_activation": "linear during training; nonnegative inference clamp",
+        "seed": 20261205
+      },
+      "selection_wape_pct": 27.312751996780303
+    },
+    {
+      "spec": {
+        "name": "전체기상_선형출력안정화_MLP_W128_LR0.0001",
+        "architecture": "mlp",
+        "features": "full",
+        "width": 128,
+        "dropout": 0.1,
+        "learning_rate": 0.0001,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "output_activation": "linear during training; nonnegative inference clamp",
+        "seed": 20261205
+      },
+      "selection_wape_pct": 28.124588199315248
+    },
+    {
+      "spec": {
+        "name": "전체기상_선형출력안정화_MLP_W128_LR0.0003",
+        "architecture": "mlp",
+        "features": "full",
+        "width": 128,
+        "dropout": 0.1,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "output_activation": "linear during training; nonnegative inference clamp",
+        "seed": 20261205
+      },
+      "selection_wape_pct": 28.16290969684803
+    },
+    {
+      "spec": {
+        "name": "전체기상_선형출력안정화_MLP_W256_LR0.0001",
+        "architecture": "mlp",
+        "features": "full",
+        "width": 256,
+        "dropout": 0.1,
+        "learning_rate": 0.0001,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "output_activation": "linear during training; nonnegative inference clamp",
+        "seed": 20261205
+      },
+      "selection_wape_pct": 28.051005635750943
+    },
+    {
+      "spec": {
+        "name": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+        "architecture": "mlp",
+        "features": "full",
+        "width": 256,
+        "dropout": 0.1,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "output_activation": "linear during training; nonnegative inference clamp",
+        "seed": 20261205
+      },
+      "selection_wape_pct": 27.464918669250103
+    }
+  ],
+  "total": 8
+}

@@ -1,6 +1,28 @@
 {
   "models": [
     {
+      "name": "전체입력_새학습_대용량_LightGBM_L511",
+      "sha256": "00153a9209b59c5cf382e3339d860a1e76799a871e2e79fab4fc0405f5b3f45c",
+      "fitted_rows": 2050474,
+      "fitted_plants": 76,
+      "excluded_sources_present": false,
+      "reloaded_cpu_inference_verified": true,
+      "actual_training_epochs": null,
+      "training_device": "AMD RX 5500 / OpenCL",
+      "batch_invariance_verified": true,
+      "sample_rows": 1024,
+      "full_training_loss": null,
+      "admitted_for_final": true,
+      "rejection_reason": null,
+      "sanity_sample_rows": 8192,
+      "informative_positive_daylight_rows": 3504,
+      "meaningful_nonzero_fraction_on_positive_daylight": 0.9997146118721462,
+      "training_sample_macro_plant_wape_pct": 19.820369671155365,
+      "training_sample_median_plant_wape_pct": 19.820815566437727,
+      "prediction_max": 32351642.0,
+      "scope": "training-sample convergence diagnostic only; not validation or target score"
+    },
+    {
       "name": "발전소개별_기상발전이력_중앙값_LightGBM",
       "sha256": "9d21c8c7f5d36a1969ed568ae31bcf754e9e3342e14190b799b334068523b044",
       "fitted_rows": 2050474,
