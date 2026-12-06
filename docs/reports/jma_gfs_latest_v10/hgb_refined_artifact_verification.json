@@ -1,0 +1,27 @@
+{
+  "models": [
+    {
+      "name": "기상물리_HistGB_squared_error_L63_R10.0",
+      "sha256": "b865f9a53fa68a0e5e222e1e33a95241bf2ceb542448c53af65ce1b8cf67e0d1",
+      "fitted_rows": 2050474,
+      "fitted_plants": 76,
+      "excluded_sources_present": false,
+      "reloaded_cpu_inference_verified": true,
+      "actual_training_epochs": null,
+      "training_device": "CPU",
+      "batch_invariance_verified": true,
+      "sample_rows": 1024,
+      "full_training_loss": null,
+      "admitted_for_final": true,
+      "rejection_reason": null,
+      "sanity_sample_rows": 8192,
+      "informative_positive_daylight_rows": 3504,
+      "meaningful_nonzero_fraction_on_positive_daylight": 1.0,
+      "training_sample_macro_plant_wape_pct": 25.631301298186273,
+      "training_sample_median_plant_wape_pct": 24.78615381799448,
+      "prediction_max": 31267938.0,
+      "scope": "training-sample convergence diagnostic only; not validation or target score"
+    }
+  ],
+  "verification_scope": "completed individual models; final stacking and its verification are separate"
+}

@@ -10,13 +10,14 @@ def test_os_lock_prevents_other_training_process_and_releases_on_exit(tmp_path):
     path=tmp_path/'training.lock'
     child=[sys.executable,'-c',
         'import sys; from scripts.solar_worker_lock import worker_lock; '
-        'guard=worker_lock(sys.argv[1]); guard.__enter__(); print("acquired",flush=True)',str(path)]
+        'guard=worker_lock(sys.argv[1]); guard.__enter__(); print("acquired",flush=True); '
+        'import os; os._exit(0)',str(path)]
     with worker_lock(path):
         with pytest.raises(subprocess.TimeoutExpired):
             subprocess.run(child,capture_output=True,text=True,timeout=2,check=True)
     result=subprocess.run(child,capture_output=True,text=True,timeout=15,check=True)
     assert result.stdout.strip()=='acquired'
-    # The child did not explicitly release: OS process exit must release it.
+    # os._exit skips Python finalizers: OS process exit must release it.
     with worker_lock(path):
         pass
 

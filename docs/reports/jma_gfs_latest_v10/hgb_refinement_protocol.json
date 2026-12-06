@@ -1,0 +1,48 @@
+{
+  "configurations": [
+    {
+      "name": "기상물리_HistGB_squared_error_L31_R10.0",
+      "family": "hist_gradient_boosting",
+      "topic": "all",
+      "features": "compact",
+      "response": "raw",
+      "loss": "squared_error",
+      "leaves": 31,
+      "reg_lambda": 10.0
+    },
+    {
+      "name": "기상물리_HistGB_squared_error_L63_R10.0",
+      "family": "hist_gradient_boosting",
+      "topic": "all",
+      "features": "compact",
+      "response": "raw",
+      "loss": "squared_error",
+      "leaves": 63,
+      "reg_lambda": 10.0
+    },
+    {
+      "name": "기상물리_HistGB_absolute_error_L31_R0.0",
+      "family": "hist_gradient_boosting",
+      "topic": "all",
+      "features": "compact",
+      "response": "raw",
+      "loss": "absolute_error",
+      "leaves": 31,
+      "reg_lambda": 0.0
+    },
+    {
+      "name": "기상물리_HistGB_absolute_error_L63_R0.0",
+      "family": "hist_gradient_boosting",
+      "topic": "all",
+      "features": "compact",
+      "response": "raw",
+      "loss": "absolute_error",
+      "leaves": 63,
+      "reg_lambda": 0.0
+    }
+  ],
+  "source_signature": "e4999fbbf0ce2b12ef2a6bd49ad2c0715c9c2e27e85c89658a67d32bd577d747",
+  "reason": "Initial archived weighting run stalled; compare loss and regularization after training credibility correction",
+  "benchmark_year_not_used_to_select_changes": true,
+  "final_training_rows": 2050474
+}
