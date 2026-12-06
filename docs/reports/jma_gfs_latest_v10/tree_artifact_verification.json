@@ -1,0 +1,27 @@
+{
+  "models": [
+    {
+      "name": "물리기본특성_새학습_LightGBM_4",
+      "sha256": "b13583ee075dd693353ee58d19c7fd8e8de16c89b9560b2c80c14ae69ab40872",
+      "fitted_rows": 2050474,
+      "fitted_plants": 76,
+      "excluded_sources_present": false,
+      "reloaded_cpu_inference_verified": true,
+      "actual_training_epochs": null,
+      "training_device": "AMD RX 5500 / OpenCL",
+      "batch_invariance_verified": true,
+      "sample_rows": 1024,
+      "full_training_loss": null,
+      "admitted_for_final": true,
+      "rejection_reason": null,
+      "sanity_sample_rows": 8192,
+      "informative_positive_daylight_rows": 3504,
+      "meaningful_nonzero_fraction_on_positive_daylight": 0.9994292237442922,
+      "training_sample_macro_plant_wape_pct": 24.380709609757368,
+      "training_sample_median_plant_wape_pct": 23.523758398495914,
+      "prediction_max": 32412668.0,
+      "scope": "training-sample convergence diagnostic only; not validation or target score"
+    }
+  ],
+  "verification_scope": "completed individual models; final stacking and its verification are separate"
+}
