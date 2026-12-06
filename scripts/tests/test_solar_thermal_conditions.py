@@ -43,3 +43,18 @@ def test_physical_specialist_masks_exclude_night_and_unknown_weather():
     assert result['thermal_2'].tolist()==[True,False,False,False]
     assert all(not mask[-1] for mask in result.values())
     assert not any(name.endswith('_3') for name in result if name.startswith(('temperature','thermal','wind','aspect','revision')))
+
+
+def test_temperature_gate_learns_complementary_experts_with_unknown_plant_fallback():
+    X=pd.concat([inputs().iloc[[0]]]*240,ignore_index=True)
+    X['gfs1_temperature_2m']=np.repeat([5.,30.],120)
+    X['gfs1_cloud_cover']=20.
+    y=np.full(240,10.)
+    P=np.column_stack([np.repeat([10.,14.],120),np.repeat([14.,10.],120)])
+    plants=np.repeat('site',240)
+    fitted=ContextErrorTables().fit(P,y,plants,X,np.arange(240))
+    weights=fitted.weights(plants,X,'plant_cloud_temperature',1.)
+    assert np.mean(np.abs((P*weights).sum(axis=1)-y))<.1
+    np.testing.assert_allclose(weights.sum(axis=1),1.)
+    assert (weights>=0).all()
+    np.testing.assert_allclose(fitted.weights(['unseen'],X.iloc[[0]],'plant_cloud_temperature',1.)[0],fitted.global_weights)
