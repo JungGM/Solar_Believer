@@ -98,7 +98,7 @@ def publish():
         "scripts/finalize_solar_feedback.py","scripts/publish_solar_feedback.py","scripts/solar_physical_experts.py",
         "scripts/train_solar_strong_control.py",
         "scripts/train_solar_variety.py","scripts/solar_architecture_models.py","scripts/solar_diverse_experts.py",
-        "scripts/train_solar_hgb_refined.py",
+        "scripts/train_solar_hgb_refined.py","scripts/solar_worker_lock.py",
         "scripts/run_solar_bounded_matrix.py","scripts/run_amd_gpu.py",
         "scripts/solar_pool_diagnostics.py",
         "scripts/verify_solar_variety_artifacts.py","scripts/solar_common_comparison.py",

@@ -11,9 +11,15 @@ from threadpoolctl import threadpool_limits
 from scripts.solar_dataset import save_json
 from scripts.solar_diverse_experts import DiverseSolarExpert
 from scripts.solar_evaluation_cohort import evaluation_cohort
-from scripts.solar_final_data import ROOT,REPORT
+from scripts.solar_final_data import ROOT,REPORT,read
 from scripts.solar_validation import macro_wape
 from scripts.train_solar_variety import load_numeric
+
+
+def source_signature():
+    return hashlib.sha256(Path(__file__).read_bytes()+Path("scripts/solar_diverse_experts.py").read_bytes()+
+        Path("scripts/solar_loss_reliability.py").read_bytes()+
+        (ROOT/"snapshot/snapshot.json").read_bytes()).hexdigest()
 
 
 def main():
@@ -25,9 +31,7 @@ def main():
     f,X,scoring=load_numeric()
     y,plants,times=f.generation_raw.to_numpy(),f.scope_id.to_numpy(),f.target_start
     qualified,_=evaluation_cohort(f)
-    signature=hashlib.sha256(Path(__file__).read_bytes()+Path("scripts/solar_diverse_experts.py").read_bytes()+
-        Path("scripts/solar_loss_reliability.py").read_bytes()+
-        (ROOT/"snapshot/snapshot.json").read_bytes()).hexdigest()
+    signature=source_signature()
     specs=[dict(name=f"기상물리_HistGB_{loss}_L{leaves}_R{regularization}",family="hist_gradient_boosting",
         topic="all",features="compact",response="raw",loss=loss,leaves=leaves,reg_lambda=regularization)
         for loss,leaves,regularization in [("squared_error",31,10.),("squared_error",63,10.),
@@ -86,6 +90,19 @@ def main():
     save_json(output/"experts_complete.json",dict(selected=selected,source_signature=signature,full_training_rows=len(f)))
 
 
+def run_locked():
+    from scripts.solar_worker_lock import worker_lock
+    with worker_lock(ROOT/"hgb_refined/training.lock"):
+        marker=ROOT/"hgb_refined/experts_complete.json"
+        if marker.exists():
+            saved=read(marker)
+            if (saved.get('source_signature')==source_signature() and
+                saved.get('full_training_rows')==read(ROOT/'data_ready.json')['rows']):
+                print(dict(stage='hgb_already_completed_same_snapshot'),flush=True)
+                return
+        with threadpool_limits(limits=4):
+            main()
+
+
 if __name__=="__main__":
-    with threadpool_limits(limits=4):
-        main()
+    run_locked()
