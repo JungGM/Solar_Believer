@@ -46,8 +46,9 @@ class MonotonePhysicsExpert:
         # Every included GHI-dependent transform is nondecreasing in each
         # irradiance component on its documented physical validity interval.
         engineered=new_physics_features(X)
-        selected=[c for c in engineered if ('v11_poa_' in c and 'thermal' not in c and 'difference' not in c)
-            or c.endswith('v11_thermal_radiation')]
+        selected=[f'gfs{lead}_v11_poa_{orientation}' for lead in (1,2)
+            for orientation in ('east20','south20','south35','west20')]
+        selected += [f'gfs{lead}_v11_thermal_radiation' for lead in (1,2)]
         out=pd.concat([out,engineered[selected]],axis=1)
         if fitting:self.fitted_plants=sorted(set(plants))
         for p in self.fitted_plants:out[f'plant_{p}']=(plants==p).astype('float32')

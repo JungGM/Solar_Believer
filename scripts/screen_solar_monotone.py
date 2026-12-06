@@ -37,8 +37,13 @@ def direction_audit(model,X,plants):
     for c in radiation:after[c]=after[c]*1.05
     first=model.predict(before,plants[rows]);second=model.predict(after,plants[rows])
     delta=second-first;tolerance=1e-6*np.maximum(first,1.)
+    initial_features=model.matrix(before,plants[rows]);changed_features=model.matrix(after,plants[rows])
+    columns=[model.columns.index(c) for c in model.radiation_columns]
+    feature_delta=changed_features[:,columns]-initial_features[:,columns]
+    finite=np.isfinite(feature_delta)
     return dict(rows=len(rows),input_change='all finite GFS 24/48h radiation components times 1.05; ambient weather, geometry and history fixed',
         violations_beyond_relative_1e_minus6=int((delta < -tolerance).sum()),
+        decreasing_constrained_feature_cells=int(((feature_delta < -1e-6)&finite).sum()),
         minimum_prediction_delta_raw=float(delta.min()),accuracy_validation=False,
         interpretation='conditional response check, not a causal plant-operation certificate')
 
@@ -83,7 +88,8 @@ def main():
                 prediction=model.predict(X.iloc[valid],plants[valid])
                 if not np.isfinite(prediction).all() or (prediction<0).any():raise ValueError('Invalid physics predictions')
                 audit=direction_audit(model,X.iloc[valid],plants[valid])
-                if spec['monotone'] and audit.get('violations_beyond_relative_1e_minus6',0):raise ValueError('Constrained physical response failed')
+                if spec['monotone'] and (audit.get('violations_beyond_relative_1e_minus6',0) or
+                    audit.get('decreasing_constrained_feature_cells',0)):raise ValueError('Constrained physical response failed')
                 np.savez_compressed(path,indices=valid,predictions=prediction,source=signature)
                 save_json(path.with_suffix('.json'),dict(spec=spec,source_signature=signature,training_rows=len(train),
                     fitted_rows=model.fitted_rows,training_end=model.training_end,training_device='CPU',

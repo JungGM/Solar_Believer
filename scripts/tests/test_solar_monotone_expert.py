@@ -53,3 +53,20 @@ def test_unconstrained_control_uses_same_surrogate_and_feature_contract():
     for m in models:
         night=X.iloc[[0]].copy();night['solar_elevation']=-10.
         assert m.predict(night,['A'])[0]==0.
+
+
+def test_asymmetric_forecast_leads_cannot_introduce_a_decreasing_constraint():
+    X,y,plants,times=data()
+    X['gfs2_direct_normal_irradiance']=X.gfs1_direct_normal_irradiance*1.5
+    X['gfs2_diffuse_radiation']=X.gfs1_diffuse_radiation*1.3
+    X['gfs2_shortwave_radiation']=X.gfs1_shortwave_radiation*1.1
+    model=MonotonePhysicsExpert(dict(monotone=True,iterations=20,leaves=7,min_leaf=8),maximum_rows=0).fit(X,y,plants,times)
+    after=X.copy()
+    for c in after:
+        if c.startswith(('gfs1_','gfs2_')) and c.endswith(('shortwave_radiation','direct_normal_irradiance','diffuse_radiation')):
+            after[c]=after[c]*1.05
+    assert 'v11_poa_lead_disagreement' not in model.columns
+    positions=[model.columns.index(c) for c in model.radiation_columns]
+    delta=model.matrix(after,plants)[:,positions]-model.matrix(X,plants)[:,positions]
+    assert (delta[np.isfinite(delta)]>=-1e-6).all()
+    assert (model.predict(after,plants)-model.predict(X,plants)>=-1e-6).all()
