@@ -18,8 +18,10 @@ def isolated_collector_database(monkeypatch):
         if store.schema.startswith(prefix + "_"):
             store.close()
             TEST_STORES.remove(store)
+    owned_schemas=[schema for schema in TEST_SCHEMAS if schema.startswith(prefix + "_")]
+    if not owned_schemas:
+        return  # Pure model/unit tests created no database resources to clean.
     with connect_postgres() as conn:
-        for schema in list(TEST_SCHEMAS):
-            if schema.startswith(prefix + "_"):
-                conn.execute(sql.SQL("DROP SCHEMA IF EXISTS {} CASCADE").format(sql.Identifier(schema)))
-                TEST_SCHEMAS.remove(schema)
+        for schema in owned_schemas:
+            conn.execute(sql.SQL("DROP SCHEMA IF EXISTS {} CASCADE").format(sql.Identifier(schema)))
+            TEST_SCHEMAS.remove(schema)

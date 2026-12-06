@@ -1,0 +1,17 @@
+{
+  "verified_at": "2026-12-06T01:14:12.151597+00:00",
+  "windows_boot_kst": "2026-12-06T06:14:48+09:00",
+  "previous_heartbeat_kst": "2026-12-06T06:14:00.3882826+09:00",
+  "previous_supervisor_pid": 2768,
+  "new_supervisor_pid": 8084,
+  "run_id": "20261206_101010",
+  "snapshot_sha256": "586e3e90339cc8d70d7dc8c97139d1eda3a9180afa20164c7c7fe9c735aa9e82",
+  "normal_rows": 2050474,
+  "completed_ml_artifacts": 3,
+  "completed_neural_artifacts": 4,
+  "admitted_initial_neural_artifacts": 3,
+  "failed_neural_artifacts": 1,
+  "completed_artifacts_retrained": false,
+  "shared_postgres_restored": true,
+  "docker_db_backend_frontend_healthy": true
+}
