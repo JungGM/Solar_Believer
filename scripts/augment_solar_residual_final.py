@@ -70,7 +70,8 @@ def augment(root,report):
     if not np.isclose(baseline,choices[base_version]['best']['wape_pct'],rtol=1e-8,atol=1e-8):
         raise ValueError('Residual replay differs from the base selection score')
     specs=[dict(name='조건별스태킹_전체기상_과거OOF잔차',topic='all',sharing='global'),
-           dict(name='조건별스태킹_일사구름_근접오차지역잔차',topic='radiation',sharing='region',max_km=100.,correlation=.4)]
+           dict(name='조건별스태킹_일사구름_근접오차지역잔차',topic='radiation',sharing='region',
+                max_km=100.,correlation=.4,day_timezone='Asia/Seoul')]
     trials=[]
     for item in specs:
         spec=dict(item,family='lightgbm',leaves=15,iterations=200,maximum_rows=100000)

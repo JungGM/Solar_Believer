@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 
-def spatial_error_groups(frame, residual, max_km=100., minimum_correlation=.4, minimum_days=30):
+def spatial_error_groups(frame, residual, max_km=100., minimum_correlation=.4, minimum_days=30,day_timezone="UTC"):
     """Complete-link groups: EVERY pair must be near and have similar past errors."""
     sites = frame.groupby("scope_id")[["latitude", "longitude"]].first().sort_index()
     lat, lon = np.radians(sites.to_numpy()).T
@@ -16,7 +16,7 @@ def spatial_error_groups(frame, residual, max_km=100., minimum_correlation=.4, m
     h += np.cos(lat[:, None])*np.cos(lat)*np.sin((lon[:, None]-lon)/2)**2
     distance = 12742*np.arcsin(np.sqrt(np.clip(h, 0, 1)))
     daily = pd.DataFrame(dict(plant=frame.scope_id.to_numpy(),
-        day=pd.to_datetime(frame.target_start, utc=True).dt.floor("D").to_numpy(), residual=residual))
+        day=pd.to_datetime(frame.target_start, utc=True).dt.tz_convert(day_timezone).dt.floor("D").to_numpy(), residual=residual))
     # Hourly normalized errors are reduced to daily mean signed error. Missing
     # days stay absent; no artificial zero correlation from zero filling.
     pivot = daily.groupby(["day", "plant"]).residual.mean().unstack("plant").reindex(columns=sites.index)
@@ -36,7 +36,7 @@ def spatial_error_groups(frame, residual, max_km=100., minimum_correlation=.4, m
     audit = []
     for group, members in enumerate(clusters):
         pairs = [(a, b) for j, a in enumerate(members) for b in members[j+1:]]
-        audit.append(dict(group=group, members=[str(sites.index[i]) for i in members],
+        audit.append(dict(group=group, members=[str(sites.index[i]) for i in members],day_timezone=day_timezone,
             maximum_pair_distance_km=max((float(distance[a, b]) for a, b in pairs), default=0.),
             minimum_pair_correlation=min((float(correlation[a, b]) for a, b in pairs
                 if np.isfinite(correlation[a, b])), default=None),
@@ -159,7 +159,8 @@ class SpatialResidualExpert:
         sharing = self.spec["sharing"]
         if sharing == "region":
             self.groups, self.group_audit = spatial_error_groups(frame, residual,
-                self.spec.get("max_km", 100.), self.spec.get("correlation", .4))
+                self.spec.get("max_km", 100.), self.spec.get("correlation", .4),
+                day_timezone=self.spec.get("day_timezone","UTC"))
         elif sharing == "local":
             self.groups = {p: i for i, p in enumerate(sorted(set(plants)))}
         if sharing != "global":

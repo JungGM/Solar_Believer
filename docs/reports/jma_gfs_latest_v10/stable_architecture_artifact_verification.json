@@ -1,0 +1,36 @@
+{
+  "models": [
+    {
+      "name": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "sha256": "d4d2f3dd861ef8a1633fc1f9d52f56e1fb2d26199d8d69985dc6d38b488f774e",
+      "fitted_rows": 2050474,
+      "fitted_plants": 76,
+      "excluded_sources_present": false,
+      "reloaded_cpu_inference_verified": true,
+      "actual_training_epochs": 8,
+      "training_device": "CPU / PyTorch, 2 threads",
+      "batch_invariance_verified": true,
+      "sample_rows": 1024,
+      "full_training_loss": [
+        0.14396344039683825,
+        0.12930458905940553,
+        0.12392646985057135,
+        0.11970112669715324,
+        0.11634258947932863,
+        0.11340458473516106,
+        0.10521892464054167,
+        0.10287994155402677
+      ],
+      "admitted_for_final": true,
+      "rejection_reason": null,
+      "sanity_sample_rows": 8192,
+      "informative_positive_daylight_rows": 3504,
+      "meaningful_nonzero_fraction_on_positive_daylight": 0.9997146118721462,
+      "training_sample_macro_plant_wape_pct": 20.578993867262056,
+      "training_sample_median_plant_wape_pct": 20.0741134560956,
+      "prediction_max": 32978356.0,
+      "scope": "training-sample convergence diagnostic only; not validation or target score"
+    }
+  ],
+  "verification_scope": "completed individual models; final stacking and its verification are separate"
+}

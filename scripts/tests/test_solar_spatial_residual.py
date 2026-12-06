@@ -46,6 +46,21 @@ def test_missing_overlap_does_not_create_a_region():
     assert mapping["a"] != mapping["b"]
 
 
+def test_new_local_day_boundary_keeps_legacy_utc_default_and_separates_korean_days():
+    times=pd.to_datetime(['2025-01-01T14:00:00Z']*2+['2025-01-01T16:00:00Z']*2)
+    frame=pd.DataFrame(dict(scope_id=['a','b','a','b'],target_start=times,
+        latitude=[35.,35.01]*2,longitude=[127.,127.01]*2))
+    error=np.array([1.,2.,2.,4.])
+    legacy,_=spatial_error_groups(frame,error,minimum_days=2)
+    utc,_=spatial_error_groups(frame,error,minimum_days=2,day_timezone='UTC')
+    local,audit=spatial_error_groups(frame,error,minimum_days=2,day_timezone='Asia/Seoul')
+    assert legacy==utc
+    assert legacy['a']!=legacy['b']
+    assert local['a']==local['b']
+    assert audit[0]['minimum_common_days']==2
+    assert audit[0]['day_timezone']=='Asia/Seoul'
+
+
 def test_residual_predict_has_no_truth_dependency_and_is_batch_invariant(tmp_path):
     frame, X, P, _ = sample()
     model = SpatialResidualExpert(dict(name="test", sharing="local", family="lightgbm",
