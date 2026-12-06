@@ -1,0 +1,183 @@
+{
+  "version": "4.7.0",
+  "backend": "OpenCL",
+  "device_platform": 0,
+  "device_id": 0,
+  "target_device": "AMD gfx1012 / Radeon RX 5500",
+  "library": "C:\\Users\\jgm20\\Solar_Believer\\artifacts\\amd_gpu\\runtime\\lightgbm\\bin\\lib_lightgbm.dll",
+  "library_sha256": "2963e52cadfeff77d520bf0705492211f151c50ec0e292f801ac7373abc8d42e",
+  "source_url": "https://github.com/lightgbm-org/LightGBM/releases/download/v4.7.0/LightGBM-complete_source_code_tar_gz.tar.gz",
+  "source_sha256": "cfcad32ac96e4683240d736f328d17f1471aae3e5049a669ebec540d64706915",
+  "boost_compute_sha1_compatibility_patch": "https://github.com/boostorg/compute/issues/889",
+  "patched_header_sha256": "688ee313f1ad9d32876af48decad4f2599008f8aedcf2f30a350199ea015cb8d",
+  "toolchain_packages": [
+    {
+      "name": "mingw-w64-ucrt-x86_64-binutils",
+      "filename": "mingw-w64-ucrt-x86_64-binutils-2.47-5-any.pkg.tar.zst",
+      "sha256": "5a7d1127df76c2a06e37659cee57b18a3e4a59b2714e71469aa90049831a667d"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-boost",
+      "filename": "mingw-w64-ucrt-x86_64-boost-1.92.0-4-any.pkg.tar.zst",
+      "sha256": "2f9935335e17f9930cba7e93a8db95bf699df2dd1c250cffe6dce89c7ea70154"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-boost-libs",
+      "filename": "mingw-w64-ucrt-x86_64-boost-libs-1.92.0-4-any.pkg.tar.zst",
+      "sha256": "7191c0f22fd14c508e5e44d3f42d28652fc54bdf307408c55ed530f896cd1bb1"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-bzip2",
+      "filename": "mingw-w64-ucrt-x86_64-bzip2-1.0.8-4-any.pkg.tar.zst",
+      "sha256": "f03a2174034ddd2d96cecd34f617c5f8e2ef86c812b8d2bb3b8875257f2c8bfa"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-cc-libs",
+      "filename": "mingw-w64-ucrt-x86_64-cc-libs-16.2.0-7-any.pkg.tar.zst",
+      "sha256": "bf7dea230d49527d4634cb959a9e500b0f15f44e8ccfc690b99cba2299f17797"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-crt",
+      "filename": "mingw-w64-ucrt-x86_64-crt-14.0.0.r770.g7e515116e-1-any.pkg.tar.zst",
+      "sha256": "5b1834dfe1af7012c28d0f82fbc64da8ec604284482d753f201fb47a19472724"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-gcc",
+      "filename": "mingw-w64-ucrt-x86_64-gcc-16.2.0-7-any.pkg.tar.zst",
+      "sha256": "c7c5ac5a7413e9a3b5afa367288568058dcecce8fdd690059c5bbfa07def01b9"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-gcc-libs",
+      "filename": "mingw-w64-ucrt-x86_64-gcc-libs-16.2.0-7-any.pkg.tar.zst",
+      "sha256": "6bbbd0cf94d8dbfae242d87f540d6a69623208cb1c63183cace0e9e1bb702786"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-gettext-runtime",
+      "filename": "mingw-w64-ucrt-x86_64-gettext-runtime-1.0-1-any.pkg.tar.zst",
+      "sha256": "ba693dda4ac375af76ce481ff3a6e7481286546cc7dc6d56c7021dae34084157"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-gmp",
+      "filename": "mingw-w64-ucrt-x86_64-gmp-6.3.0-2-any.pkg.tar.zst",
+      "sha256": "e82a75968a556484a50084578238a84eb60fb93e34986fd6695c537975bd39ea"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-headers",
+      "filename": "mingw-w64-ucrt-x86_64-headers-14.0.0.r770.g7e515116e-1-any.pkg.tar.zst",
+      "sha256": "9d673b0f089157878637947180c4288e2cfacde0623d4b81e04c256628f3be47"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-icu",
+      "filename": "mingw-w64-ucrt-x86_64-icu-78.3-4-any.pkg.tar.zst",
+      "sha256": "db9282bbd0a2e74c31d66af6bd89eb68d647a09f721eef4c661768588dca4324"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-isl",
+      "filename": "mingw-w64-ucrt-x86_64-isl-0.28-1-any.pkg.tar.zst",
+      "sha256": "8594e01a253d5a72646c586cf5a1626c1b1c2be7c30060fe67abd9bebe3fe223"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libatomic",
+      "filename": "mingw-w64-ucrt-x86_64-libatomic-16.2.0-7-any.pkg.tar.zst",
+      "sha256": "2bd475941a4ca998979c5a8c9cc46867803461e5090a8b89d181d68520dc953f"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libgcc",
+      "filename": "mingw-w64-ucrt-x86_64-libgcc-16.2.0-7-any.pkg.tar.zst",
+      "sha256": "bc0ae31c582e0847964b4c8c4b55bb2404a9b7ddce7ebf0b176b6693b76e0c62"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libgomp",
+      "filename": "mingw-w64-ucrt-x86_64-libgomp-16.2.0-7-any.pkg.tar.zst",
+      "sha256": "ca3c10421830f19247c701bec9a2ac8f3d6514685c8c9d1733fd5c89fa2da3ef"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libiconv",
+      "filename": "mingw-w64-ucrt-x86_64-libiconv-1.19.1-1-any.pkg.tar.zst",
+      "sha256": "8a45dc317a285a036bddd79e01505d67b79e44ff49fc3f6e7177a5ea98d098cf"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libquadmath",
+      "filename": "mingw-w64-ucrt-x86_64-libquadmath-16.2.0-7-any.pkg.tar.zst",
+      "sha256": "3ad7b841a0579da5462a6f82c773a2fe9ef4b7cfb5ba98474ad9a32365b5a508"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libstdc++",
+      "filename": "mingw-w64-ucrt-x86_64-libstdc++-16.2.0-7-any.pkg.tar.zst",
+      "sha256": "4dd4b216b0e92ffa160127dd50620372609e98cb219ff1c5dcb9b3fbfe153253"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libwinpthread",
+      "filename": "mingw-w64-ucrt-x86_64-libwinpthread-14.0.0.r770.g7e515116e-1-any.pkg.tar.zst",
+      "sha256": "63f923c403ce5aedc095a31a28a2fe5ec19ac408e9f9e46468212afec8d7c09a"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-mpc",
+      "filename": "mingw-w64-ucrt-x86_64-mpc-1.4.1-1-any.pkg.tar.zst",
+      "sha256": "f06556e811c711ce91609484e31d358e4f495811ba29813bf2284a3b236d82ce"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-mpfr",
+      "filename": "mingw-w64-ucrt-x86_64-mpfr-4.2.2-3-any.pkg.tar.zst",
+      "sha256": "6b70a275d2ec75c70aa50a236c218e6b7ee9a5ab4c6d52cb0b580267b7d200fe"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-ninja",
+      "filename": "mingw-w64-ucrt-x86_64-ninja-1.13.2-1-any.pkg.tar.zst",
+      "sha256": "514685563a84a6ebddbbeee7bbafae5f3994e363c49364fc4507fabcaa049f2b"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-opencl-headers",
+      "filename": "mingw-w64-ucrt-x86_64-opencl-headers-2~2026.05.29-1-any.pkg.tar.zst",
+      "sha256": "f36c5b8467a20682e0ec134093140ef4688830f14d83cd18cd6a2c2bdc5cdabe"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-opencl-icd",
+      "filename": "mingw-w64-ucrt-x86_64-opencl-icd-2026.05.29-1-any.pkg.tar.zst",
+      "sha256": "4e0dab8d5cc3da24edb716d78b013c1a36fc111b06f0f286a949218665d71a98"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-tzdata",
+      "filename": "mingw-w64-ucrt-x86_64-tzdata-2026f-1-any.pkg.tar.zst",
+      "sha256": "dd8af2f770b3241d8c299343c12cd4d7e3b94c47195608158d28788a01575323"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-windows-default-manifest",
+      "filename": "mingw-w64-ucrt-x86_64-windows-default-manifest-20260815-1-any.pkg.tar.zst",
+      "sha256": "b39039f754a600cc0dec49df7d675a59a3cb2b63691d91b4ae60735ee7075eca"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-winpthreads",
+      "filename": "mingw-w64-ucrt-x86_64-winpthreads-14.0.0.r770.g7e515116e-1-any.pkg.tar.zst",
+      "sha256": "beaa49403cabb5db9243631aab42e323c0bdcd171185af6a0176bbcf20ddf103"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-xz",
+      "filename": "mingw-w64-ucrt-x86_64-xz-5.8.4-1-any.pkg.tar.zst",
+      "sha256": "a9d771f816d8c0c5bde152ffb27a687ede91079b8e77e5b8297efa3b5a835934"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-zlib",
+      "filename": "mingw-w64-ucrt-x86_64-zlib-1.4-2-any.pkg.tar.zst",
+      "sha256": "172541cf5e2391a402f092104988699b0163129d22be1d6b4b201bfb84af6fcf"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-zstd",
+      "filename": "mingw-w64-ucrt-x86_64-zstd-1.6.0-1-any.pkg.tar.zst",
+      "sha256": "d3595d9ea9f2f8dc40c497c7386a4a666479833d9b46cc3a4ea8b70cf524e0e5"
+    }
+  ],
+  "original_cpu_environment_unchanged": true,
+  "actual_gpu_training_probe_passed": true,
+  "probe_training_mae": 0.27560615134159816,
+  "probe_at": "2026-12-05T21:00:04.116046+00:00",
+  "global_model_device": "gpu",
+  "local_model_device": "cpu",
+  "max_bin_unchanged": 255,
+  "gpu_double_precision": false,
+  "cpu_cv_files_completed_before_gpu_switch": [],
+  "switch_time": "2026-12-05T21:00:04.119801+00:00",
+  "latest_resume_time": "2026-12-05T21:00:04.119801+00:00",
+  "runtime_factory_source_sha256": "ac026bd976e4cdcfef10fd7c000c9c313c890fc4bb6d8ebb5baca5436c4d0b69",
+  "cached_cpu_results_are_not_relabelled_as_gpu": true
+}

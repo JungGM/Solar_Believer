@@ -40,10 +40,13 @@ def convergence_sanity(X,labels,prediction,scales):
     nonzero=float((prediction[informative]/scale[informative]>1e-6).mean()) if count else None
     collapsed=count>=100 and nonzero<.01
     metric=macro_wape(labels.scope_id,labels.generation_raw,prediction)
-    return dict(admitted_for_final=not collapsed,
-        rejection_reason="full_fit_effectively_zero_on_positive_daylight" if collapsed else None,
+    unlearned=(metric["defined_wape_plants"]>=10 and metric["median_plant_wape_pct"]>=95.)
+    reason="full_fit_effectively_zero_on_positive_daylight" if collapsed else (
+        "full_fit_training_sample_median_wape_at_least_95pct" if unlearned else None)
+    return dict(admitted_for_final=reason is None,rejection_reason=reason,
         sanity_sample_rows=len(labels),informative_positive_daylight_rows=count,
         meaningful_nonzero_fraction_on_positive_daylight=nonzero,
         training_sample_macro_plant_wape_pct=metric["macro_plant_wape_pct"],
+        training_sample_median_plant_wape_pct=metric["median_plant_wape_pct"],
         prediction_max=float(prediction.max()),
         scope="training-sample convergence diagnostic only; not validation or target score")

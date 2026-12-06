@@ -1,0 +1,29 @@
+{
+  "candidates": [
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 63,
+        "features": "compact",
+        "name": "물리기본특성_새학습_LightGBM_0"
+      },
+      "selection_wape_pct": 24.589628420587548
+    },
+    {
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "iterations": 600,
+        "response": "raw",
+        "leaves": 127,
+        "features": "compact",
+        "name": "물리기본특성_새학습_LightGBM_1"
+      },
+      "selection_wape_pct": 24.44720839446314
+    }
+  ],
+  "total": 8
+}

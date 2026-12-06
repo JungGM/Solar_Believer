@@ -32,6 +32,16 @@ def test_spread_sample_uses_aligned_positions_without_selecting_by_labels(tmp_pa
     assert 'generation_raw' not in X
 
 
+def test_grossly_failed_full_fit_is_rejected_even_when_outputs_are_finite_and_nonzero():
+    X=pd.DataFrame(dict(solar_elevation=np.full(200,30.)))
+    labels=pd.DataFrame(dict(scope_id=np.repeat([f'P{i}' for i in range(10)],20),generation_raw=np.ones(200)))
+    scales={p:1. for p in labels.scope_id.unique()}
+    for values in (np.full(200,.001),np.full(200,100.)):
+        result=convergence_sanity(X,labels,values,scales)
+        assert not result['admitted_for_final']
+        assert result['rejection_reason']=='full_fit_training_sample_median_wape_at_least_95pct'
+
+
 def test_final_bundle_excludes_failed_model_by_binary_sha_without_changing_saved_oof(tmp_path,monkeypatch):
     import scripts.finalize_solar_feedback as engine
     folder=tmp_path/'architectures';folder.mkdir()

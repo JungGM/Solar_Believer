@@ -1,0 +1,51 @@
+{
+  "specs": [
+    {
+      "name": "전체입력_새학습_대용량_LightGBM_L511",
+      "family": "lightgbm",
+      "topic": "all",
+      "features": "full",
+      "leaves": 511,
+      "iterations": 600,
+      "response": "raw"
+    },
+    {
+      "name": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "family": "lightgbm",
+      "topic": "all",
+      "local": true,
+      "leaves": 15,
+      "iterations": 400,
+      "min_leaf": 20,
+      "response": "raw"
+    },
+    {
+      "name": "발전소개별_기상발전이력_Q35_LightGBM",
+      "family": "lightgbm",
+      "topic": "all",
+      "local": true,
+      "leaves": 15,
+      "iterations": 400,
+      "min_leaf": 20,
+      "response": "raw",
+      "quantile": 0.35
+    },
+    {
+      "name": "발전소개별_기상발전이력_Q65_LightGBM",
+      "family": "lightgbm",
+      "topic": "all",
+      "local": true,
+      "leaves": 15,
+      "iterations": 400,
+      "min_leaf": 20,
+      "response": "raw",
+      "quantile": 0.65
+    }
+  ],
+  "selection_origin": "strong Ver8 2025-only global/local settings",
+  "tuning_rows": 500000,
+  "final_training_rows": 2050474,
+  "final_subsampling": false,
+  "source_signature": "94cdc331ece0a3643fc18ff1e9c83ac6c23bdc596caa10ccd1591421b0a5acde",
+  "reason": "Retain a strong full-input control while testing feature reduction; no old fitted weights reused"
+}
