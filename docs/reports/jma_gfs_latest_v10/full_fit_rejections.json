@@ -1,0 +1,14 @@
+{
+  "models": [
+    {
+      "name": "전체기상_24시간문맥_RESNET_W256",
+      "sha256": "6ad04bf03d3ca988b533cc282db18391a4ada980e8c290293227c2e4ab8dee64",
+      "reason": "full_fit_effectively_zero_on_positive_daylight",
+      "artifact_preserved": "artifacts\\jma_gfs_latest_v10\\architectures\\full_expert1.joblib"
+    }
+  ],
+  "decision_uses_cv_error_scores": false,
+  "decision_uses_full_training_sample": true,
+  "strict_historical_pool_selection": false,
+  "reason": "full-training output convergence sanity"
+}

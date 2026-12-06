@@ -10,7 +10,17 @@
       "actual_training_epochs": null,
       "training_device": "CPU",
       "batch_invariance_verified": true,
-      "sample_rows": 1024
+      "sample_rows": 1024,
+      "full_training_loss": null,
+      "admitted_for_final": true,
+      "rejection_reason": null,
+      "sanity_sample_rows": 8192,
+      "informative_positive_daylight_rows": 3504,
+      "meaningful_nonzero_fraction_on_positive_daylight": 1.0,
+      "training_sample_macro_plant_wape_pct": 25.167135665631136,
+      "training_sample_median_plant_wape_pct": 24.305925364897078,
+      "prediction_max": 32390474.0,
+      "scope": "training-sample convergence diagnostic only; not validation or target score"
     },
     {
       "name": "물리기상_새학습_catboost_depth7",
@@ -22,7 +32,17 @@
       "actual_training_epochs": null,
       "training_device": "CPU",
       "batch_invariance_verified": true,
-      "sample_rows": 1024
+      "sample_rows": 1024,
+      "full_training_loss": null,
+      "admitted_for_final": true,
+      "rejection_reason": null,
+      "sanity_sample_rows": 8192,
+      "informative_positive_daylight_rows": 3504,
+      "meaningful_nonzero_fraction_on_positive_daylight": 0.997716894977169,
+      "training_sample_macro_plant_wape_pct": 27.265521530887888,
+      "training_sample_median_plant_wape_pct": 25.382445551650086,
+      "prediction_max": 32661078.0,
+      "scope": "training-sample convergence diagnostic only; not validation or target score"
     },
     {
       "name": "물리기상_새학습_random_forest_depth16",
@@ -34,7 +54,17 @@
       "actual_training_epochs": null,
       "training_device": "CPU",
       "batch_invariance_verified": true,
-      "sample_rows": 1024
+      "sample_rows": 1024,
+      "full_training_loss": null,
+      "admitted_for_final": true,
+      "rejection_reason": null,
+      "sanity_sample_rows": 8192,
+      "informative_positive_daylight_rows": 3504,
+      "meaningful_nonzero_fraction_on_positive_daylight": 1.0,
+      "training_sample_macro_plant_wape_pct": 27.96327899071872,
+      "training_sample_median_plant_wape_pct": 27.29720377524327,
+      "prediction_max": 30726276.0,
+      "scope": "training-sample convergence diagnostic only; not validation or target score"
     }
   ],
   "verification_scope": "completed individual models; final stacking and its verification are separate"

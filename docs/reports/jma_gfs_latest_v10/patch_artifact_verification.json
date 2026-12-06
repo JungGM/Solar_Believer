@@ -61,6 +61,37 @@
       "training_sample_median_plant_wape_pct": 20.99936620160623,
       "prediction_max": 33256434.0,
       "scope": "training-sample convergence diagnostic only; not validation or target score"
+    },
+    {
+      "name": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "sha256": "b10dddbdc0150b0489b8101898704ed3236536202f610dedf57337a93905c2f7",
+      "fitted_rows": 2050474,
+      "fitted_plants": 76,
+      "excluded_sources_present": false,
+      "reloaded_cpu_inference_verified": true,
+      "actual_training_epochs": 8,
+      "training_device": "AMD RX 5500 / DirectML",
+      "batch_invariance_verified": true,
+      "sample_rows": 1024,
+      "full_training_loss": [
+        0.046753739906802025,
+        0.04362945343054025,
+        0.042732718576222226,
+        0.04223083194167804,
+        0.04194356286863836,
+        0.041672876980180434,
+        0.039660161408351303,
+        0.0392625797574196
+      ],
+      "admitted_for_final": true,
+      "rejection_reason": null,
+      "sanity_sample_rows": 8192,
+      "informative_positive_daylight_rows": 3504,
+      "meaningful_nonzero_fraction_on_positive_daylight": 0.9988584474885844,
+      "training_sample_macro_plant_wape_pct": 22.644730439863114,
+      "training_sample_median_plant_wape_pct": 22.3845992283743,
+      "prediction_max": 31913098.0,
+      "scope": "training-sample convergence diagnostic only; not validation or target score"
     }
   ],
   "verification_scope": "completed individual models; final stacking and its verification are separate"

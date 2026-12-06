@@ -1,0 +1,1748 @@
+{
+  "diagnostic_only": true,
+  "target_labels_used": true,
+  "deployable_score": false,
+  "bound_applies_to": "raw nonnegative unit-sum expert mixtures before optional ceilings or other corrections",
+  "raw_convex_hull_wape_lower_bound_pct": 9.56997118210456,
+  "actual_below_every_expert_rows": 25548,
+  "actual_above_every_expert_rows": 20926,
+  "actual_bracketed_rows": 180846,
+  "rows": 227320,
+  "names": [
+    "24시간예보_과거발전_패치Transformer_5f614dec",
+    "24시간예보_과거발전_패치Transformer_84998b9a",
+    "24시간예보_과거발전_패치Transformer_eeba993d",
+    "전체기상_24시간문맥_GRU_W128",
+    "전체기상_24시간문맥_TCN_W128",
+    "전체기상_24시간문맥_MLP_W128",
+    "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+    "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+    "물리기본특성_새학습_LightGBM_4",
+    "물리기본특성_새학습_LightGBM_5",
+    "물리기본특성_새학습_LightGBM_3",
+    "물리기본특성_새학습_LightGBM_6",
+    "물리기본특성_새학습_LightGBM_7",
+    "전체입력_새학습_대용량_LightGBM_L511",
+    "발전소개별_기상발전이력_중앙값_LightGBM",
+    "발전소개별_기상발전이력_Q35_LightGBM",
+    "발전소개별_기상발전이력_Q65_LightGBM",
+    "물리기상_새학습_xgboost_depth7",
+    "물리기상_새학습_catboost_depth7",
+    "물리기상_새학습_random_forest_depth16",
+    "기상물리_HistGB_squared_error_L63_R10.0"
+  ],
+  "per_plant": [
+    {
+      "scope_id": "KOEN_85G1",
+      "rows": 7296,
+      "denominator": 3134779.2,
+      "absolute_error": 237163.05094384105,
+      "signed_error": -60292.06510678381,
+      "squared_error": 95426350.38183367,
+      "wape_pct": 7.5655424453448274,
+      "bias_pct": -1.9233273305751104,
+      "mean_absolute_actual_raw": 429.6572368421053,
+      "mae_raw": 32.505900622785234,
+      "rmse_raw": 114.36463402229711,
+      "nmae_mean_actual_pct": 7.565542445344828,
+      "nrmse_mean_actual_pct": 26.617644069690126
+    },
+    {
+      "scope_id": "KOEN_85S1",
+      "rows": 7296,
+      "denominator": 55728.44,
+      "absolute_error": 2759.8222411000056,
+      "signed_error": 1063.0261177927778,
+      "squared_error": 21202.568881444135,
+      "wape_pct": 4.952268969129595,
+      "bias_pct": 1.9075109904256744,
+      "mean_absolute_actual_raw": 7.638218201754387,
+      "mae_raw": 0.37826510979989114,
+      "rmse_raw": 1.7047151811614,
+      "nmae_mean_actual_pct": 4.952268969129596,
+      "nrmse_mean_actual_pct": 22.31823098179955
+    },
+    {
+      "scope_id": "KOEN_85S2",
+      "rows": 7296,
+      "denominator": 1090405.232,
+      "absolute_error": 80522.99725172858,
+      "signed_error": 17243.460875883615,
+      "squared_error": 11600002.626897343,
+      "wape_pct": 7.384685517698302,
+      "bias_pct": 1.5813809737739422,
+      "mean_absolute_actual_raw": 149.45247149122807,
+      "mae_raw": 11.036595018054904,
+      "rmse_raw": 39.87370864050635,
+      "nmae_mean_actual_pct": 7.384685517698303,
+      "nrmse_mean_actual_pct": 26.67985898302571
+    },
+    {
+      "scope_id": "KOEN_85S3",
+      "rows": 7296,
+      "denominator": 377997.81,
+      "absolute_error": 27929.267856357776,
+      "signed_error": 6050.191164545737,
+      "squared_error": 1314189.7026873266,
+      "wape_pct": 7.388738007862473,
+      "bias_pct": 1.6005889464136676,
+      "mean_absolute_actual_raw": 51.8089103618421,
+      "mae_raw": 3.8280246513648266,
+      "rmse_raw": 13.421053800916704,
+      "nmae_mean_actual_pct": 7.388738007862473,
+      "nrmse_mean_actual_pct": 25.904914245796366
+    },
+    {
+      "scope_id": "KOEN_85S5",
+      "rows": 7296,
+      "denominator": 1041200.647,
+      "absolute_error": 75533.83601957434,
+      "signed_error": 9709.915057782353,
+      "squared_error": 10209140.116049463,
+      "wape_pct": 7.254493765174768,
+      "bias_pct": 0.9325690572474599,
+      "mean_absolute_actual_raw": 142.7084220120614,
+      "mae_raw": 10.35277357724429,
+      "rmse_raw": 37.40693883390415,
+      "nmae_mean_actual_pct": 7.254493765174769,
+      "nrmse_mean_actual_pct": 26.212145230463413
+    },
+    {
+      "scope_id": "KOEN_9875",
+      "rows": 7296,
+      "denominator": 3907658.451,
+      "absolute_error": 371746.29930962116,
+      "signed_error": 188744.8167921651,
+      "squared_error": 243386430.85235816,
+      "wape_pct": 9.513275122970086,
+      "bias_pct": 4.830125743048599,
+      "mean_absolute_actual_raw": 535.5891517269737,
+      "mae_raw": 50.952069532568686,
+      "rmse_raw": 182.64415076211688,
+      "nmae_mean_actual_pct": 9.513275122970084,
+      "nrmse_mean_actual_pct": 34.10154036413775
+    },
+    {
+      "scope_id": "KOEN_9973",
+      "rows": 7296,
+      "denominator": 991088.849,
+      "absolute_error": 99951.06996990544,
+      "signed_error": 41905.82036348683,
+      "squared_error": 17228067.721254133,
+      "wape_pct": 10.084975738628803,
+      "bias_pct": 4.228260705966921,
+      "mean_absolute_actual_raw": 135.84002864583334,
+      "mae_raw": 13.699433932278707,
+      "rmse_raw": 48.593241727829415,
+      "nmae_mean_actual_pct": 10.084975738628803,
+      "nrmse_mean_actual_pct": 35.77240244443951
+    },
+    {
+      "scope_id": "KOEN_9978",
+      "rows": 7296,
+      "denominator": 2102509.62,
+      "absolute_error": 203466.86259329916,
+      "signed_error": 77207.24744935155,
+      "squared_error": 85570410.02895987,
+      "wape_pct": 9.67733325250132,
+      "bias_pct": 3.672147167124569,
+      "mean_absolute_actual_raw": 288.17291940789477,
+      "mae_raw": 27.887453754564028,
+      "rmse_raw": 108.29774003824056,
+      "nmae_mean_actual_pct": 9.677333252501318,
+      "nrmse_mean_actual_pct": 37.58081788558014
+    },
+    {
+      "scope_id": "KOEN_997J",
+      "rows": 7296,
+      "denominator": 901377.717,
+      "absolute_error": 89833.02095093907,
+      "signed_error": 31495.830011453523,
+      "squared_error": 13363656.893995766,
+      "wape_pct": 9.966190561036365,
+      "bias_pct": 3.494187776937637,
+      "mean_absolute_actual_raw": 123.54409498355263,
+      "mae_raw": 12.312639932968622,
+      "rmse_raw": 42.79768182858431,
+      "nmae_mean_actual_pct": 9.966190561036365,
+      "nrmse_mean_actual_pct": 34.64162478528978
+    },
+    {
+      "scope_id": "KOEN_C005",
+      "rows": 7296,
+      "denominator": 920883.024,
+      "absolute_error": 69296.36908741764,
+      "signed_error": 9711.738075806648,
+      "squared_error": 9811195.022395065,
+      "wape_pct": 7.52499147898481,
+      "bias_pct": 1.0546114786243088,
+      "mean_absolute_actual_raw": 126.2175197368421,
+      "mae_raw": 9.497857605183338,
+      "rmse_raw": 36.670644388498886,
+      "nmae_mean_actual_pct": 7.524991478984808,
+      "nrmse_mean_actual_pct": 29.053529545625317
+    },
+    {
+      "scope_id": "KOEN_K001",
+      "rows": 7296,
+      "denominator": 79915353.756,
+      "absolute_error": 5250850.783096477,
+      "signed_error": 1000067.211873211,
+      "squared_error": 49170656530.100044,
+      "wape_pct": 6.570515597201178,
+      "bias_pct": 1.251408102286135,
+      "mean_absolute_actual_raw": 10953.310547697369,
+      "mae_raw": 719.6889779463373,
+      "rmse_raw": 2596.035283940354,
+      "nmae_mean_actual_pct": 6.570515597201178,
+      "nrmse_mean_actual_pct": 23.700919211918983
+    },
+    {
+      "scope_id": "ewp:28fd28705871ceb8df40996c",
+      "rows": 4344,
+      "denominator": 692889984.0,
+      "absolute_error": 42989480.530044556,
+      "signed_error": 10161824.654067993,
+      "squared_error": 6064210309710.021,
+      "wape_pct": 6.204373208264554,
+      "bias_pct": 1.4665855891586959,
+      "mean_absolute_actual_raw": 159505.06077348065,
+      "mae_raw": 9896.28925645593,
+      "rmse_raw": 37363.04120999721,
+      "nmae_mean_actual_pct": 6.204373208264555,
+      "nrmse_mean_actual_pct": 23.42436097564197
+    },
+    {
+      "scope_id": "ewp:909a497e3f3a39e6df3c0b6c",
+      "rows": 4340,
+      "denominator": 622745280.0,
+      "absolute_error": 58741115.765319824,
+      "signed_error": 23092187.507995605,
+      "squared_error": 8286739391940.34,
+      "wape_pct": 9.432607143215895,
+      "bias_pct": 3.708127263203923,
+      "mean_absolute_actual_raw": 143489.69585253455,
+      "mae_raw": 13534.819300764937,
+      "rmse_raw": 43696.53254742624,
+      "nmae_mean_actual_pct": 9.432607143215895,
+      "nrmse_mean_actual_pct": 30.452732015219755
+    },
+    {
+      "scope_id": "ewp:c91d15a6c9f52b62901c2856",
+      "rows": 4344,
+      "denominator": 488565168.0,
+      "absolute_error": 29751652.58442688,
+      "signed_error": 8775031.179397583,
+      "squared_error": 3012231324044.2295,
+      "wape_pct": 6.0895975671411104,
+      "bias_pct": 1.7960820283851229,
+      "mean_absolute_actual_raw": 112468.96132596685,
+      "mae_raw": 6848.907132694954,
+      "rmse_raw": 26332.93407763847,
+      "nmae_mean_actual_pct": 6.0895975671411104,
+      "nrmse_mean_actual_pct": 23.413512285685808
+    },
+    {
+      "scope_id": "ewp:e94a736139259759f54a0441",
+      "rows": 3836,
+      "denominator": 278063184.0,
+      "absolute_error": 17047572.64572525,
+      "signed_error": 4471340.997714996,
+      "squared_error": 1162117503793.8901,
+      "wape_pct": 6.130826958280551,
+      "bias_pct": 1.6080305682304912,
+      "mean_absolute_actual_raw": 72487.79562043796,
+      "mae_raw": 4444.101315361118,
+      "rmse_raw": 17405.46867750778,
+      "nmae_mean_actual_pct": 6.13082695828055,
+      "nrmse_mean_actual_pct": 24.01158502411446
+    },
+    {
+      "scope_id": "komipo:3a04bf8d72c3844e4cedb740",
+      "rows": 2136,
+      "denominator": 314227.584,
+      "absolute_error": 27695.53301156278,
+      "signed_error": 7527.637957882359,
+      "squared_error": 4638431.3263345435,
+      "wape_pct": 8.813845257952524,
+      "bias_pct": 2.395600622344587,
+      "mean_absolute_actual_raw": 147.11029213483144,
+      "mae_raw": 12.966073507285946,
+      "rmse_raw": 46.599895347643255,
+      "nmae_mean_actual_pct": 8.813845257952524,
+      "nrmse_mean_actual_pct": 31.676842368671874
+    },
+    {
+      "scope_id": "komipo:4f55de4941618fcfbaf87a83",
+      "rows": 2160,
+      "denominator": 160291.5,
+      "absolute_error": 15939.636364173293,
+      "signed_error": 6445.552112860083,
+      "squared_error": 1674710.8478155422,
+      "wape_pct": 9.944155718907922,
+      "bias_pct": 4.021144048723784,
+      "mean_absolute_actual_raw": 74.20902777777778,
+      "mae_raw": 7.379461279709858,
+      "rmse_raw": 27.844731929233923,
+      "nmae_mean_actual_pct": 9.944155718907924,
+      "nrmse_mean_actual_pct": 37.522027660322145
+    },
+    {
+      "scope_id": "komipo:7298ac5263b586f1e695d724",
+      "rows": 2784,
+      "denominator": 422097.614,
+      "absolute_error": 53459.60548967689,
+      "signed_error": 26815.06850551742,
+      "squared_error": 15650776.516476288,
+      "wape_pct": 12.665223331415678,
+      "bias_pct": 6.352812149636416,
+      "mean_absolute_actual_raw": 151.61552227011495,
+      "mae_raw": 19.202444500602333,
+      "rmse_raw": 74.97790986100576,
+      "nmae_mean_actual_pct": 12.665223331415678,
+      "nrmse_mean_actual_pct": 49.45266074236563
+    },
+    {
+      "scope_id": "komipo:7de3df476aa2270c958fd5a3",
+      "rows": 2376,
+      "denominator": 242644.057,
+      "absolute_error": 19063.817966582836,
+      "signed_error": 11520.73622671181,
+      "squared_error": 2765417.260428835,
+      "wape_pct": 7.8567009644843,
+      "bias_pct": 4.747998516490272,
+      "mean_absolute_actual_raw": 102.12291961279462,
+      "mae_raw": 8.023492410177962,
+      "rmse_raw": 34.11592228533679,
+      "nmae_mean_actual_pct": 7.8567009644843,
+      "nrmse_mean_actual_pct": 33.40672438145073
+    },
+    {
+      "scope_id": "komipo:7fc927c6818983469a96126f",
+      "rows": 2688,
+      "denominator": 291421.214,
+      "absolute_error": 49714.13895799005,
+      "signed_error": 42370.88938799417,
+      "squared_error": 11607187.776679302,
+      "wape_pct": 17.059203849857703,
+      "bias_pct": 14.539397735126506,
+      "mean_absolute_actual_raw": 108.41563020833333,
+      "mae_raw": 18.49484336234749,
+      "rmse_raw": 65.71263359916745,
+      "nmae_mean_actual_pct": 17.059203849857703,
+      "nrmse_mean_actual_pct": 60.61177108217046
+    },
+    {
+      "scope_id": "komipo:82d40ae7828e406d86e4a601",
+      "rows": 2376,
+      "denominator": 351728.041,
+      "absolute_error": 38875.26619647437,
+      "signed_error": 4393.021249798108,
+      "squared_error": 6488887.74474479,
+      "wape_pct": 11.052649110928964,
+      "bias_pct": 1.2489823777792308,
+      "mean_absolute_actual_raw": 148.0336872895623,
+      "mae_raw": 16.361644022085173,
+      "rmse_raw": 52.25909835218002,
+      "nmae_mean_actual_pct": 11.052649110928966,
+      "nrmse_mean_actual_pct": 35.3021662224479
+    },
+    {
+      "scope_id": "komipo:85fd3de1301321d261b20f4e",
+      "rows": 2448,
+      "denominator": 344680.871,
+      "absolute_error": 43684.09741936688,
+      "signed_error": 12899.22023240666,
+      "squared_error": 8838432.821121607,
+      "wape_pct": 12.67378061701802,
+      "bias_pct": 3.74236614726631,
+      "mean_absolute_actual_raw": 140.80100939542484,
+      "mae_raw": 17.844811037323073,
+      "rmse_raw": 60.0871943400654,
+      "nmae_mean_actual_pct": 12.673780617018018,
+      "nrmse_mean_actual_pct": 42.67525822298392
+    },
+    {
+      "scope_id": "komipo:a518a79f3d68d714af25de76",
+      "rows": 2136,
+      "denominator": 159071.904,
+      "absolute_error": 25502.531363252223,
+      "signed_error": 10803.48243290478,
+      "squared_error": 3480957.4158312334,
+      "wape_pct": 16.032077772358985,
+      "bias_pct": 6.791571711434837,
+      "mean_absolute_actual_raw": 74.47186516853932,
+      "mae_raw": 11.939387342346546,
+      "rmse_raw": 40.369068747389704,
+      "nmae_mean_actual_pct": 16.032077772358985,
+      "nrmse_mean_actual_pct": 54.20714071821534
+    },
+    {
+      "scope_id": "komipo:c2146058fc2699f87f1c8946",
+      "rows": 2256,
+      "denominator": 476307.231,
+      "absolute_error": 32254.91251259804,
+      "signed_error": 14760.660144544601,
+      "squared_error": 7866855.120846097,
+      "wape_pct": 6.771871265712117,
+      "bias_pct": 3.0989788069256923,
+      "mean_absolute_actual_raw": 211.12909175531917,
+      "mae_raw": 14.29739029813743,
+      "rmse_raw": 59.051512856046365,
+      "nmae_mean_actual_pct": 6.771871265712117,
+      "nrmse_mean_actual_pct": 27.96938705371882
+    },
+    {
+      "scope_id": "komipo:d32c3659ac0fe8b3e43d1c47",
+      "rows": 2784,
+      "denominator": 218024.396,
+      "absolute_error": 19915.81800797814,
+      "signed_error": 11526.979423639475,
+      "squared_error": 2513099.7309785145,
+      "wape_pct": 9.13467408848051,
+      "bias_pct": 5.287013579727782,
+      "mean_absolute_actual_raw": 78.31336063218392,
+      "mae_raw": 7.153670261486401,
+      "rmse_raw": 30.044864268056873,
+      "nmae_mean_actual_pct": 9.13467408848051,
+      "nrmse_mean_actual_pct": 38.364927804808744
+    },
+    {
+      "scope_id": "komipo:ef47e7b6d5fbb67921490f8b",
+      "rows": 2376,
+      "denominator": 564178.868,
+      "absolute_error": 53501.12232079697,
+      "signed_error": 39040.79515882111,
+      "squared_error": 25438287.171491314,
+      "wape_pct": 9.483007137516,
+      "bias_pct": 6.919932201150984,
+      "mean_absolute_actual_raw": 237.44901851851853,
+      "mae_raw": 22.517307374072796,
+      "rmse_raw": 103.47149278739157,
+      "nmae_mean_actual_pct": 9.483007137516,
+      "nrmse_mean_actual_pct": 43.57629837047394
+    },
+    {
+      "scope_id": "komipo:f5a8ca1546bfb763f8a8aee2",
+      "rows": 2832,
+      "denominator": 759755.109,
+      "absolute_error": 68666.55581399801,
+      "signed_error": 26652.173037121564,
+      "squared_error": 25038812.50551124,
+      "wape_pct": 9.037985398265747,
+      "bias_pct": 3.5079952370707335,
+      "mean_absolute_actual_raw": 268.2751091101695,
+      "mae_raw": 24.24666518855862,
+      "rmse_raw": 94.02865837912836,
+      "nmae_mean_actual_pct": 9.037985398265745,
+      "nrmse_mean_actual_pct": 35.04934121208937
+    },
+    {
+      "scope_id": "kospo:02c0c7088b463720e8865795",
+      "rows": 7200,
+      "denominator": 141647.496,
+      "absolute_error": 11601.817852043458,
+      "signed_error": 4558.686300016709,
+      "squared_error": 399569.9048045161,
+      "wape_pct": 8.190626858693964,
+      "bias_pct": 3.2183317239979363,
+      "mean_absolute_actual_raw": 19.673263333333335,
+      "mae_raw": 1.6113635905615913,
+      "rmse_raw": 7.4495516718617605,
+      "nmae_mean_actual_pct": 8.190626858693964,
+      "nrmse_mean_actual_pct": 37.86637501689735
+    },
+    {
+      "scope_id": "kospo:070b176744d1488ed19b9acf",
+      "rows": 7104,
+      "denominator": 166739.387,
+      "absolute_error": 19443.143463462096,
+      "signed_error": 5838.958777395947,
+      "squared_error": 619556.3629769401,
+      "wape_pct": 11.660798215278373,
+      "bias_pct": 3.501847333405363,
+      "mean_absolute_actual_raw": 23.471197494369367,
+      "mae_raw": 2.736928978527885,
+      "rmse_raw": 9.338753978422481,
+      "nmae_mean_actual_pct": 11.660798215278373,
+      "nrmse_mean_actual_pct": 39.788144514836986
+    },
+    {
+      "scope_id": "kospo:30d0708fa7c0fce184d103cc",
+      "rows": 72,
+      "denominator": 0.0,
+      "absolute_error": 0.0005445789447549032,
+      "signed_error": 0.0005445789447549032,
+      "squared_error": 5.784335303199097e-08,
+      "wape_pct": null,
+      "bias_pct": null,
+      "mean_absolute_actual_raw": 0.0,
+      "mae_raw": 7.563596454929211e-06,
+      "rmse_raw": 2.8343957084749066e-05,
+      "nmae_mean_actual_pct": null,
+      "nrmse_mean_actual_pct": null
+    },
+    {
+      "scope_id": "kospo:333d8aafedf8ee742e19d2c6",
+      "rows": 7176,
+      "denominator": 559753.845,
+      "absolute_error": 65230.53151956497,
+      "signed_error": 19703.552030453066,
+      "squared_error": 8057998.188492464,
+      "wape_pct": 11.653431611455026,
+      "bias_pct": 3.520038711025391,
+      "mean_absolute_actual_raw": 78.00360158862875,
+      "mae_raw": 9.0900963656027,
+      "rmse_raw": 33.50984104046035,
+      "nmae_mean_actual_pct": 11.653431611455026,
+      "nrmse_mean_actual_pct": 42.95935105302287
+    },
+    {
+      "scope_id": "kospo:3ab5953d75e2096f8a892747",
+      "rows": 7200,
+      "denominator": 1200539.62,
+      "absolute_error": 121365.76188269988,
+      "signed_error": 37923.603071845915,
+      "squared_error": 29095654.910944786,
+      "wape_pct": 10.109267521108539,
+      "bias_pct": 3.1588797604069003,
+      "mean_absolute_actual_raw": 166.7416138888889,
+      "mae_raw": 16.85635581704165,
+      "rmse_raw": 63.569357257059515,
+      "nmae_mean_actual_pct": 10.109267521108539,
+      "nrmse_mean_actual_pct": 38.124470415297786
+    },
+    {
+      "scope_id": "kospo:5ea8487005414904ab5ebd06",
+      "rows": 7200,
+      "denominator": 242927.392,
+      "absolute_error": 25573.64783521917,
+      "signed_error": 12034.504839406038,
+      "squared_error": 1338616.1513135892,
+      "wape_pct": 10.527280445681141,
+      "bias_pct": 4.953951359839254,
+      "mean_absolute_actual_raw": 33.739915555555555,
+      "mae_raw": 3.551895532669329,
+      "rmse_raw": 13.635208465757506,
+      "nmae_mean_actual_pct": 10.527280445681141,
+      "nrmse_mean_actual_pct": 40.41269292244081
+    },
+    {
+      "scope_id": "kospo:6c84adb42035f9f69491a9b5",
+      "rows": 72,
+      "denominator": 7550.639999999999,
+      "absolute_error": 623.8544104003905,
+      "signed_error": -623.8544104003905,
+      "squared_error": 56151.99495785036,
+      "wape_pct": 8.26227194516479,
+      "bias_pct": -8.26227194516479,
+      "mean_absolute_actual_raw": 104.86999999999999,
+      "mae_raw": 8.664644588894312,
+      "rmse_raw": 27.92648955488378,
+      "nmae_mean_actual_pct": 8.262271945164787,
+      "nrmse_mean_actual_pct": 26.6296267329873
+    },
+    {
+      "scope_id": "kospo:8b3f71f1cd86edbccebb7bfb",
+      "rows": 7176,
+      "denominator": 1096984.32,
+      "absolute_error": 156507.64735323042,
+      "signed_error": 62974.35803848356,
+      "squared_error": 41343088.94501095,
+      "wape_pct": 14.267081534331357,
+      "bias_pct": 5.740679870290539,
+      "mean_absolute_actual_raw": 152.8684949832776,
+      "mae_raw": 21.809872819569456,
+      "rmse_raw": 75.90322799596714,
+      "nmae_mean_actual_pct": 14.267081534331357,
+      "nrmse_mean_actual_pct": 49.65262986612792
+    },
+    {
+      "scope_id": "kospo:90df5dadaa9e638bcf6e227a",
+      "rows": 7200,
+      "denominator": 1684306.8,
+      "absolute_error": 142726.65668987593,
+      "signed_error": 34605.68674764,
+      "squared_error": 41520705.490599364,
+      "wape_pct": 8.473910851032361,
+      "bias_pct": 2.054595204842728,
+      "mean_absolute_actual_raw": 233.9315,
+      "mae_raw": 19.823146762482768,
+      "rmse_raw": 75.93921682156153,
+      "nmae_mean_actual_pct": 8.473910851032361,
+      "nrmse_mean_actual_pct": 32.46215957302096
+    },
+    {
+      "scope_id": "kospo:916b948605a3e0c8c1ebfe7b",
+      "rows": 7200,
+      "denominator": 784753.411,
+      "absolute_error": 83517.2613712086,
+      "signed_error": 40729.667045120645,
+      "squared_error": 13785306.270614268,
+      "wape_pct": 10.642484658306074,
+      "bias_pct": 5.190122970376059,
+      "mean_absolute_actual_raw": 108.99352930555555,
+      "mae_raw": 11.599619634890084,
+      "rmse_raw": 43.756438051087386,
+      "nmae_mean_actual_pct": 10.642484658306074,
+      "nrmse_mean_actual_pct": 40.14590437604727
+    },
+    {
+      "scope_id": "kospo:9c448d1d39d37f94ac2807c5",
+      "rows": 7200,
+      "denominator": 383131.4,
+      "absolute_error": 41440.107560582364,
+      "signed_error": 21585.091016079394,
+      "squared_error": 3194924.7746043676,
+      "wape_pct": 10.81616060719178,
+      "bias_pct": 5.6338611286048055,
+      "mean_absolute_actual_raw": 53.212694444444445,
+      "mae_raw": 5.755570494525329,
+      "rmse_raw": 21.065126442259594,
+      "nmae_mean_actual_pct": 10.81616060719178,
+      "nrmse_mean_actual_pct": 39.58665627099973
+    },
+    {
+      "scope_id": "kospo:b50e35261208de47a21dbca2",
+      "rows": 72,
+      "denominator": 8452.486,
+      "absolute_error": 759.3710489654542,
+      "signed_error": -759.3710489654542,
+      "squared_error": 79536.45460555612,
+      "wape_pct": 8.983996530316102,
+      "bias_pct": -8.983996530316102,
+      "mean_absolute_actual_raw": 117.3956388888889,
+      "mae_raw": 10.546820124520197,
+      "rmse_raw": 33.236621077250376,
+      "nmae_mean_actual_pct": 8.983996530316102,
+      "nrmse_mean_actual_pct": 28.31163183898828
+    },
+    {
+      "scope_id": "kospo:b7bdf25d8db97b54e2228419",
+      "rows": 7200,
+      "denominator": 598633.803,
+      "absolute_error": 62917.502598896746,
+      "signed_error": 31072.901040615325,
+      "squared_error": 7552806.275929743,
+      "wape_pct": 10.510182065160919,
+      "bias_pct": 5.190635892075631,
+      "mean_absolute_actual_raw": 83.14358374999999,
+      "mae_raw": 8.738542027624549,
+      "rmse_raw": 32.388282937767926,
+      "nmae_mean_actual_pct": 10.51018206516092,
+      "nrmse_mean_actual_pct": 38.954639043650715
+    },
+    {
+      "scope_id": "kospo:d413ce39ce5748686dead7a7",
+      "rows": 7176,
+      "denominator": 2256053.469,
+      "absolute_error": 271894.2282107141,
+      "signed_error": 99104.23244961718,
+      "squared_error": 137151484.8301321,
+      "wape_pct": 12.051763486404946,
+      "bias_pct": 4.392813991839711,
+      "mean_absolute_actual_raw": 314.38872198996654,
+      "mae_raw": 37.88938520216195,
+      "rmse_raw": 138.24805878097303,
+      "nmae_mean_actual_pct": 12.051763486404948,
+      "nrmse_mean_actual_pct": 43.97360627503206
+    },
+    {
+      "scope_id": "kospo:db953f46bedfe20cae2e6630",
+      "rows": 7200,
+      "denominator": 136922.892,
+      "absolute_error": 12822.572260579325,
+      "signed_error": 4656.575617788054,
+      "squared_error": 319157.810312692,
+      "wape_pct": 9.364812613349802,
+      "bias_pct": 3.4008744263070736,
+      "mean_absolute_actual_raw": 19.01706833333333,
+      "mae_raw": 1.7809128139693506,
+      "rmse_raw": 6.657888077651993,
+      "nmae_mean_actual_pct": 9.364812613349802,
+      "nrmse_mean_actual_pct": 35.01006548933714
+    },
+    {
+      "scope_id": "kospo:e81035ae2ac56894b8f9934b",
+      "rows": 7200,
+      "denominator": 126769.314,
+      "absolute_error": 10244.622824316133,
+      "signed_error": 2657.814819336761,
+      "squared_error": 226643.67970985317,
+      "wape_pct": 8.081311242495273,
+      "bias_pct": 2.0965758474773803,
+      "mean_absolute_actual_raw": 17.606849166666667,
+      "mae_raw": 1.4228642811550185,
+      "rmse_raw": 5.610551563669183,
+      "nmae_mean_actual_pct": 8.081311242495273,
+      "nrmse_mean_actual_pct": 31.86573310510943
+    },
+    {
+      "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+      "rows": 7200,
+      "denominator": 197599.17,
+      "absolute_error": 23015.93794056482,
+      "signed_error": 8587.452050708484,
+      "squared_error": 873010.6356927202,
+      "wape_pct": 11.647790798192533,
+      "bias_pct": 4.345894798398436,
+      "mean_absolute_actual_raw": 27.44432916666667,
+      "mae_raw": 3.19665804730067,
+      "rmse_raw": 11.0114248478362,
+      "nmae_mean_actual_pct": 11.647790798192535,
+      "nrmse_mean_actual_pct": 40.12276919200654
+    }
+  ],
+  "error_correlation": [
+    {
+      "first": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "second": "24시간예보_과거발전_패치Transformer_84998b9a",
+      "normalized_signed_error_correlation": 0.9642009961359901
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "second": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "normalized_signed_error_correlation": 0.9725616424070876
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "second": "전체기상_24시간문맥_GRU_W128",
+      "normalized_signed_error_correlation": 0.9686493020152251
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "second": "전체기상_24시간문맥_TCN_W128",
+      "normalized_signed_error_correlation": 0.9595469578739222
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "second": "전체기상_24시간문맥_MLP_W128",
+      "normalized_signed_error_correlation": 0.931866259224877
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "second": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "normalized_signed_error_correlation": 0.9243640525730565
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "second": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "normalized_signed_error_correlation": 0.9314500036931834
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "second": "물리기본특성_새학습_LightGBM_4",
+      "normalized_signed_error_correlation": 0.9201575477665134
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "second": "물리기본특성_새학습_LightGBM_5",
+      "normalized_signed_error_correlation": 0.9131113051883926
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "second": "물리기본특성_새학습_LightGBM_3",
+      "normalized_signed_error_correlation": 0.9091033754731295
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "second": "물리기본특성_새학습_LightGBM_6",
+      "normalized_signed_error_correlation": 0.8790505989904249
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "second": "물리기본특성_새학습_LightGBM_7",
+      "normalized_signed_error_correlation": 0.8941985560393511
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "second": "전체입력_새학습_대용량_LightGBM_L511",
+      "normalized_signed_error_correlation": 0.9009404590084114
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "second": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "normalized_signed_error_correlation": 0.8624688573605989
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "second": "발전소개별_기상발전이력_Q35_LightGBM",
+      "normalized_signed_error_correlation": 0.840871379222525
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "second": "발전소개별_기상발전이력_Q65_LightGBM",
+      "normalized_signed_error_correlation": 0.8280502559725
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "second": "물리기상_새학습_xgboost_depth7",
+      "normalized_signed_error_correlation": 0.9127678442191675
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "second": "물리기상_새학습_catboost_depth7",
+      "normalized_signed_error_correlation": 0.8369031553176177
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "second": "물리기상_새학습_random_forest_depth16",
+      "normalized_signed_error_correlation": 0.8801047359336961
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_5f614dec",
+      "second": "기상물리_HistGB_squared_error_L63_R10.0",
+      "normalized_signed_error_correlation": 0.7437337190231506
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_84998b9a",
+      "second": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "normalized_signed_error_correlation": 0.966328277866299
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_84998b9a",
+      "second": "전체기상_24시간문맥_GRU_W128",
+      "normalized_signed_error_correlation": 0.9612541370177793
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_84998b9a",
+      "second": "전체기상_24시간문맥_TCN_W128",
+      "normalized_signed_error_correlation": 0.9612492073471236
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_84998b9a",
+      "second": "전체기상_24시간문맥_MLP_W128",
+      "normalized_signed_error_correlation": 0.9227295142572588
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_84998b9a",
+      "second": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "normalized_signed_error_correlation": 0.9051195361087645
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_84998b9a",
+      "second": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "normalized_signed_error_correlation": 0.9144814990665974
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_84998b9a",
+      "second": "물리기본특성_새학습_LightGBM_4",
+      "normalized_signed_error_correlation": 0.9068860720592079
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_84998b9a",
+      "second": "물리기본특성_새학습_LightGBM_5",
+      "normalized_signed_error_correlation": 0.9020540667251593
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_84998b9a",
+      "second": "물리기본특성_새학습_LightGBM_3",
+      "normalized_signed_error_correlation": 0.8948979849642518
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_84998b9a",
+      "second": "물리기본특성_새학습_LightGBM_6",
+      "normalized_signed_error_correlation": 0.853910727709854
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_84998b9a",
+      "second": "물리기본특성_새학습_LightGBM_7",
+      "normalized_signed_error_correlation": 0.894685831687267
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_84998b9a",
+      "second": "전체입력_새학습_대용량_LightGBM_L511",
+      "normalized_signed_error_correlation": 0.8891483409160643
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_84998b9a",
+      "second": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "normalized_signed_error_correlation": 0.8575514273796653
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_84998b9a",
+      "second": "발전소개별_기상발전이력_Q35_LightGBM",
+      "normalized_signed_error_correlation": 0.8267116803459635
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_84998b9a",
+      "second": "발전소개별_기상발전이력_Q65_LightGBM",
+      "normalized_signed_error_correlation": 0.8359554155634357
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_84998b9a",
+      "second": "물리기상_새학습_xgboost_depth7",
+      "normalized_signed_error_correlation": 0.8978094018371278
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_84998b9a",
+      "second": "물리기상_새학습_catboost_depth7",
+      "normalized_signed_error_correlation": 0.8226001853938575
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_84998b9a",
+      "second": "물리기상_새학습_random_forest_depth16",
+      "normalized_signed_error_correlation": 0.8574312093450192
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_84998b9a",
+      "second": "기상물리_HistGB_squared_error_L63_R10.0",
+      "normalized_signed_error_correlation": 0.7256996138045914
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "second": "전체기상_24시간문맥_GRU_W128",
+      "normalized_signed_error_correlation": 0.952007639668593
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "second": "전체기상_24시간문맥_TCN_W128",
+      "normalized_signed_error_correlation": 0.94740565069852
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "second": "전체기상_24시간문맥_MLP_W128",
+      "normalized_signed_error_correlation": 0.918614377251507
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "second": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "normalized_signed_error_correlation": 0.8965649009721688
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "second": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "normalized_signed_error_correlation": 0.9080231928566962
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "second": "물리기본특성_새학습_LightGBM_4",
+      "normalized_signed_error_correlation": 0.9101975129959858
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "second": "물리기본특성_새학습_LightGBM_5",
+      "normalized_signed_error_correlation": 0.9001254618458645
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "second": "물리기본특성_새학습_LightGBM_3",
+      "normalized_signed_error_correlation": 0.8887982855709072
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "second": "물리기본특성_새학습_LightGBM_6",
+      "normalized_signed_error_correlation": 0.85117283113138
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "second": "물리기본특성_새학습_LightGBM_7",
+      "normalized_signed_error_correlation": 0.9048225413264304
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "second": "전체입력_새학습_대용량_LightGBM_L511",
+      "normalized_signed_error_correlation": 0.8812210071359003
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "second": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "normalized_signed_error_correlation": 0.8566007150312066
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "second": "발전소개별_기상발전이력_Q35_LightGBM",
+      "normalized_signed_error_correlation": 0.824507485216849
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "second": "발전소개별_기상발전이력_Q65_LightGBM",
+      "normalized_signed_error_correlation": 0.8337684368487557
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "second": "물리기상_새학습_xgboost_depth7",
+      "normalized_signed_error_correlation": 0.896593787924839
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "second": "물리기상_새학습_catboost_depth7",
+      "normalized_signed_error_correlation": 0.8199578606189369
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "second": "물리기상_새학습_random_forest_depth16",
+      "normalized_signed_error_correlation": 0.8643893052963194
+    },
+    {
+      "first": "24시간예보_과거발전_패치Transformer_eeba993d",
+      "second": "기상물리_HistGB_squared_error_L63_R10.0",
+      "normalized_signed_error_correlation": 0.7466203192436244
+    },
+    {
+      "first": "전체기상_24시간문맥_GRU_W128",
+      "second": "전체기상_24시간문맥_TCN_W128",
+      "normalized_signed_error_correlation": 0.9708285468432487
+    },
+    {
+      "first": "전체기상_24시간문맥_GRU_W128",
+      "second": "전체기상_24시간문맥_MLP_W128",
+      "normalized_signed_error_correlation": 0.9309146031579957
+    },
+    {
+      "first": "전체기상_24시간문맥_GRU_W128",
+      "second": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "normalized_signed_error_correlation": 0.9295012142647676
+    },
+    {
+      "first": "전체기상_24시간문맥_GRU_W128",
+      "second": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "normalized_signed_error_correlation": 0.931551143782949
+    },
+    {
+      "first": "전체기상_24시간문맥_GRU_W128",
+      "second": "물리기본특성_새학습_LightGBM_4",
+      "normalized_signed_error_correlation": 0.9138244880267911
+    },
+    {
+      "first": "전체기상_24시간문맥_GRU_W128",
+      "second": "물리기본특성_새학습_LightGBM_5",
+      "normalized_signed_error_correlation": 0.9113501801252183
+    },
+    {
+      "first": "전체기상_24시간문맥_GRU_W128",
+      "second": "물리기본특성_새학습_LightGBM_3",
+      "normalized_signed_error_correlation": 0.9127318654027528
+    },
+    {
+      "first": "전체기상_24시간문맥_GRU_W128",
+      "second": "물리기본특성_새학습_LightGBM_6",
+      "normalized_signed_error_correlation": 0.8738841787362391
+    },
+    {
+      "first": "전체기상_24시간문맥_GRU_W128",
+      "second": "물리기본특성_새학습_LightGBM_7",
+      "normalized_signed_error_correlation": 0.887748924679653
+    },
+    {
+      "first": "전체기상_24시간문맥_GRU_W128",
+      "second": "전체입력_새학습_대용량_LightGBM_L511",
+      "normalized_signed_error_correlation": 0.9086360085747723
+    },
+    {
+      "first": "전체기상_24시간문맥_GRU_W128",
+      "second": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "normalized_signed_error_correlation": 0.8647173392122091
+    },
+    {
+      "first": "전체기상_24시간문맥_GRU_W128",
+      "second": "발전소개별_기상발전이력_Q35_LightGBM",
+      "normalized_signed_error_correlation": 0.8377235203946253
+    },
+    {
+      "first": "전체기상_24시간문맥_GRU_W128",
+      "second": "발전소개별_기상발전이력_Q65_LightGBM",
+      "normalized_signed_error_correlation": 0.8353230985131508
+    },
+    {
+      "first": "전체기상_24시간문맥_GRU_W128",
+      "second": "물리기상_새학습_xgboost_depth7",
+      "normalized_signed_error_correlation": 0.9118924447478487
+    },
+    {
+      "first": "전체기상_24시간문맥_GRU_W128",
+      "second": "물리기상_새학습_catboost_depth7",
+      "normalized_signed_error_correlation": 0.8314670459249066
+    },
+    {
+      "first": "전체기상_24시간문맥_GRU_W128",
+      "second": "물리기상_새학습_random_forest_depth16",
+      "normalized_signed_error_correlation": 0.8724788424436001
+    },
+    {
+      "first": "전체기상_24시간문맥_GRU_W128",
+      "second": "기상물리_HistGB_squared_error_L63_R10.0",
+      "normalized_signed_error_correlation": 0.711907151045132
+    },
+    {
+      "first": "전체기상_24시간문맥_TCN_W128",
+      "second": "전체기상_24시간문맥_MLP_W128",
+      "normalized_signed_error_correlation": 0.9230807513358135
+    },
+    {
+      "first": "전체기상_24시간문맥_TCN_W128",
+      "second": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "normalized_signed_error_correlation": 0.9104642772263514
+    },
+    {
+      "first": "전체기상_24시간문맥_TCN_W128",
+      "second": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "normalized_signed_error_correlation": 0.9167132881010784
+    },
+    {
+      "first": "전체기상_24시간문맥_TCN_W128",
+      "second": "물리기본특성_새학습_LightGBM_4",
+      "normalized_signed_error_correlation": 0.9034839598749977
+    },
+    {
+      "first": "전체기상_24시간문맥_TCN_W128",
+      "second": "물리기본특성_새학습_LightGBM_5",
+      "normalized_signed_error_correlation": 0.9022976557639507
+    },
+    {
+      "first": "전체기상_24시간문맥_TCN_W128",
+      "second": "물리기본특성_새학습_LightGBM_3",
+      "normalized_signed_error_correlation": 0.893805556409353
+    },
+    {
+      "first": "전체기상_24시간문맥_TCN_W128",
+      "second": "물리기본특성_새학습_LightGBM_6",
+      "normalized_signed_error_correlation": 0.8597191433636273
+    },
+    {
+      "first": "전체기상_24시간문맥_TCN_W128",
+      "second": "물리기본특성_새학습_LightGBM_7",
+      "normalized_signed_error_correlation": 0.8815222048142424
+    },
+    {
+      "first": "전체기상_24시간문맥_TCN_W128",
+      "second": "전체입력_새학습_대용량_LightGBM_L511",
+      "normalized_signed_error_correlation": 0.8860615748659889
+    },
+    {
+      "first": "전체기상_24시간문맥_TCN_W128",
+      "second": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "normalized_signed_error_correlation": 0.8411053651574864
+    },
+    {
+      "first": "전체기상_24시간문맥_TCN_W128",
+      "second": "발전소개별_기상발전이력_Q35_LightGBM",
+      "normalized_signed_error_correlation": 0.8095318884427587
+    },
+    {
+      "first": "전체기상_24시간문맥_TCN_W128",
+      "second": "발전소개별_기상발전이력_Q65_LightGBM",
+      "normalized_signed_error_correlation": 0.8169327278162921
+    },
+    {
+      "first": "전체기상_24시간문맥_TCN_W128",
+      "second": "물리기상_새학습_xgboost_depth7",
+      "normalized_signed_error_correlation": 0.897369116853161
+    },
+    {
+      "first": "전체기상_24시간문맥_TCN_W128",
+      "second": "물리기상_새학습_catboost_depth7",
+      "normalized_signed_error_correlation": 0.8210003383875677
+    },
+    {
+      "first": "전체기상_24시간문맥_TCN_W128",
+      "second": "물리기상_새학습_random_forest_depth16",
+      "normalized_signed_error_correlation": 0.866954432782111
+    },
+    {
+      "first": "전체기상_24시간문맥_TCN_W128",
+      "second": "기상물리_HistGB_squared_error_L63_R10.0",
+      "normalized_signed_error_correlation": 0.7037428798848127
+    },
+    {
+      "first": "전체기상_24시간문맥_MLP_W128",
+      "second": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "normalized_signed_error_correlation": 0.9322984878619278
+    },
+    {
+      "first": "전체기상_24시간문맥_MLP_W128",
+      "second": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "normalized_signed_error_correlation": 0.9536236594176606
+    },
+    {
+      "first": "전체기상_24시간문맥_MLP_W128",
+      "second": "물리기본특성_새학습_LightGBM_4",
+      "normalized_signed_error_correlation": 0.896761385071613
+    },
+    {
+      "first": "전체기상_24시간문맥_MLP_W128",
+      "second": "물리기본특성_새학습_LightGBM_5",
+      "normalized_signed_error_correlation": 0.8966843770266215
+    },
+    {
+      "first": "전체기상_24시간문맥_MLP_W128",
+      "second": "물리기본특성_새학습_LightGBM_3",
+      "normalized_signed_error_correlation": 0.9006011610819737
+    },
+    {
+      "first": "전체기상_24시간문맥_MLP_W128",
+      "second": "물리기본특성_새학습_LightGBM_6",
+      "normalized_signed_error_correlation": 0.8634102728919508
+    },
+    {
+      "first": "전체기상_24시간문맥_MLP_W128",
+      "second": "물리기본특성_새학습_LightGBM_7",
+      "normalized_signed_error_correlation": 0.8696095076693836
+    },
+    {
+      "first": "전체기상_24시간문맥_MLP_W128",
+      "second": "전체입력_새학습_대용량_LightGBM_L511",
+      "normalized_signed_error_correlation": 0.897434012359273
+    },
+    {
+      "first": "전체기상_24시간문맥_MLP_W128",
+      "second": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "normalized_signed_error_correlation": 0.8372621128725394
+    },
+    {
+      "first": "전체기상_24시간문맥_MLP_W128",
+      "second": "발전소개별_기상발전이력_Q35_LightGBM",
+      "normalized_signed_error_correlation": 0.8185295310359344
+    },
+    {
+      "first": "전체기상_24시간문맥_MLP_W128",
+      "second": "발전소개별_기상발전이력_Q65_LightGBM",
+      "normalized_signed_error_correlation": 0.8095008077432359
+    },
+    {
+      "first": "전체기상_24시간문맥_MLP_W128",
+      "second": "물리기상_새학습_xgboost_depth7",
+      "normalized_signed_error_correlation": 0.9065640361087755
+    },
+    {
+      "first": "전체기상_24시간문맥_MLP_W128",
+      "second": "물리기상_새학습_catboost_depth7",
+      "normalized_signed_error_correlation": 0.8191964679135256
+    },
+    {
+      "first": "전체기상_24시간문맥_MLP_W128",
+      "second": "물리기상_새학습_random_forest_depth16",
+      "normalized_signed_error_correlation": 0.8394134027049477
+    },
+    {
+      "first": "전체기상_24시간문맥_MLP_W128",
+      "second": "기상물리_HistGB_squared_error_L63_R10.0",
+      "normalized_signed_error_correlation": 0.6655040858319798
+    },
+    {
+      "first": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "second": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "normalized_signed_error_correlation": 0.9609253853531948
+    },
+    {
+      "first": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "second": "물리기본특성_새학습_LightGBM_4",
+      "normalized_signed_error_correlation": 0.8851224438717393
+    },
+    {
+      "first": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "second": "물리기본특성_새학습_LightGBM_5",
+      "normalized_signed_error_correlation": 0.8819920104544225
+    },
+    {
+      "first": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "second": "물리기본특성_새학습_LightGBM_3",
+      "normalized_signed_error_correlation": 0.9098980681170439
+    },
+    {
+      "first": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "second": "물리기본특성_새학습_LightGBM_6",
+      "normalized_signed_error_correlation": 0.8613755323488849
+    },
+    {
+      "first": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "second": "물리기본특성_새학습_LightGBM_7",
+      "normalized_signed_error_correlation": 0.8496004740379404
+    },
+    {
+      "first": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "second": "전체입력_새학습_대용량_LightGBM_L511",
+      "normalized_signed_error_correlation": 0.9091860453178973
+    },
+    {
+      "first": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "second": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "normalized_signed_error_correlation": 0.8456850557565667
+    },
+    {
+      "first": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "second": "발전소개별_기상발전이력_Q35_LightGBM",
+      "normalized_signed_error_correlation": 0.8260871602892574
+    },
+    {
+      "first": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "second": "발전소개별_기상발전이력_Q65_LightGBM",
+      "normalized_signed_error_correlation": 0.8150186274051733
+    },
+    {
+      "first": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "second": "물리기상_새학습_xgboost_depth7",
+      "normalized_signed_error_correlation": 0.9005403098247858
+    },
+    {
+      "first": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "second": "물리기상_새학습_catboost_depth7",
+      "normalized_signed_error_correlation": 0.825896264388562
+    },
+    {
+      "first": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "second": "물리기상_새학습_random_forest_depth16",
+      "normalized_signed_error_correlation": 0.8734538337932487
+    },
+    {
+      "first": "전체기상_선형출력안정화_RESNET_W256_LR0.0003",
+      "second": "기상물리_HistGB_squared_error_L63_R10.0",
+      "normalized_signed_error_correlation": 0.6875917999971927
+    },
+    {
+      "first": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "second": "물리기본특성_새학습_LightGBM_4",
+      "normalized_signed_error_correlation": 0.8919435624343236
+    },
+    {
+      "first": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "second": "물리기본특성_새학습_LightGBM_5",
+      "normalized_signed_error_correlation": 0.8896559592074208
+    },
+    {
+      "first": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "second": "물리기본특성_새학습_LightGBM_3",
+      "normalized_signed_error_correlation": 0.9187155173549538
+    },
+    {
+      "first": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "second": "물리기본특성_새학습_LightGBM_6",
+      "normalized_signed_error_correlation": 0.8718993552643828
+    },
+    {
+      "first": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "second": "물리기본특성_새학습_LightGBM_7",
+      "normalized_signed_error_correlation": 0.8517007012909198
+    },
+    {
+      "first": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "second": "전체입력_새학습_대용량_LightGBM_L511",
+      "normalized_signed_error_correlation": 0.9150450673545647
+    },
+    {
+      "first": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "second": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "normalized_signed_error_correlation": 0.8555992537171012
+    },
+    {
+      "first": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "second": "발전소개별_기상발전이력_Q35_LightGBM",
+      "normalized_signed_error_correlation": 0.84357051404727
+    },
+    {
+      "first": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "second": "발전소개별_기상발전이력_Q65_LightGBM",
+      "normalized_signed_error_correlation": 0.8223725356130606
+    },
+    {
+      "first": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "second": "물리기상_새학습_xgboost_depth7",
+      "normalized_signed_error_correlation": 0.9089469276781398
+    },
+    {
+      "first": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "second": "물리기상_새학습_catboost_depth7",
+      "normalized_signed_error_correlation": 0.834410736936065
+    },
+    {
+      "first": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "second": "물리기상_새학습_random_forest_depth16",
+      "normalized_signed_error_correlation": 0.8770817379133439
+    },
+    {
+      "first": "전체기상_선형출력안정화_MLP_W256_LR0.0003",
+      "second": "기상물리_HistGB_squared_error_L63_R10.0",
+      "normalized_signed_error_correlation": 0.6980385025481722
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_4",
+      "second": "물리기본특성_새학습_LightGBM_5",
+      "normalized_signed_error_correlation": 0.9879948108392974
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_4",
+      "second": "물리기본특성_새학습_LightGBM_3",
+      "normalized_signed_error_correlation": 0.9556991378200481
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_4",
+      "second": "물리기본특성_새학습_LightGBM_6",
+      "normalized_signed_error_correlation": 0.9507629349418472
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_4",
+      "second": "물리기본특성_새학습_LightGBM_7",
+      "normalized_signed_error_correlation": 0.9455392954553489
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_4",
+      "second": "전체입력_새학습_대용량_LightGBM_L511",
+      "normalized_signed_error_correlation": 0.9355026663307147
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_4",
+      "second": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "normalized_signed_error_correlation": 0.8576094403563784
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_4",
+      "second": "발전소개별_기상발전이력_Q35_LightGBM",
+      "normalized_signed_error_correlation": 0.845469080695087
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_4",
+      "second": "발전소개별_기상발전이력_Q65_LightGBM",
+      "normalized_signed_error_correlation": 0.8309525096772626
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_4",
+      "second": "물리기상_새학습_xgboost_depth7",
+      "normalized_signed_error_correlation": 0.9624695007048661
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_4",
+      "second": "물리기상_새학습_catboost_depth7",
+      "normalized_signed_error_correlation": 0.860742032235296
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_4",
+      "second": "물리기상_새학습_random_forest_depth16",
+      "normalized_signed_error_correlation": 0.8926367341217789
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_4",
+      "second": "기상물리_HistGB_squared_error_L63_R10.0",
+      "normalized_signed_error_correlation": 0.761977082447603
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_5",
+      "second": "물리기본특성_새학습_LightGBM_3",
+      "normalized_signed_error_correlation": 0.9506714085414827
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_5",
+      "second": "물리기본특성_새학습_LightGBM_6",
+      "normalized_signed_error_correlation": 0.95179532947722
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_5",
+      "second": "물리기본특성_새학습_LightGBM_7",
+      "normalized_signed_error_correlation": 0.9336302160109469
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_5",
+      "second": "전체입력_새학습_대용량_LightGBM_L511",
+      "normalized_signed_error_correlation": 0.9345509062870981
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_5",
+      "second": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "normalized_signed_error_correlation": 0.8504307905480003
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_5",
+      "second": "발전소개별_기상발전이력_Q35_LightGBM",
+      "normalized_signed_error_correlation": 0.8400790695613856
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_5",
+      "second": "발전소개별_기상발전이력_Q65_LightGBM",
+      "normalized_signed_error_correlation": 0.8233963598105865
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_5",
+      "second": "물리기상_새학습_xgboost_depth7",
+      "normalized_signed_error_correlation": 0.9595957984024971
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_5",
+      "second": "물리기상_새학습_catboost_depth7",
+      "normalized_signed_error_correlation": 0.8539057039078569
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_5",
+      "second": "물리기상_새학습_random_forest_depth16",
+      "normalized_signed_error_correlation": 0.885993745405974
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_5",
+      "second": "기상물리_HistGB_squared_error_L63_R10.0",
+      "normalized_signed_error_correlation": 0.7233368566239926
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_3",
+      "second": "물리기본특성_새학습_LightGBM_6",
+      "normalized_signed_error_correlation": 0.9211274354233339
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_3",
+      "second": "물리기본특성_새학습_LightGBM_7",
+      "normalized_signed_error_correlation": 0.9102683178899994
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_3",
+      "second": "전체입력_새학습_대용량_LightGBM_L511",
+      "normalized_signed_error_correlation": 0.9714202933234021
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_3",
+      "second": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "normalized_signed_error_correlation": 0.8960774875172789
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_3",
+      "second": "발전소개별_기상발전이력_Q35_LightGBM",
+      "normalized_signed_error_correlation": 0.875250860278519
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_3",
+      "second": "발전소개별_기상발전이력_Q65_LightGBM",
+      "normalized_signed_error_correlation": 0.8719931063974333
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_3",
+      "second": "물리기상_새학습_xgboost_depth7",
+      "normalized_signed_error_correlation": 0.9619372197292989
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_3",
+      "second": "물리기상_새학습_catboost_depth7",
+      "normalized_signed_error_correlation": 0.8776780839030676
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_3",
+      "second": "물리기상_새학습_random_forest_depth16",
+      "normalized_signed_error_correlation": 0.8875221744250091
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_3",
+      "second": "기상물리_HistGB_squared_error_L63_R10.0",
+      "normalized_signed_error_correlation": 0.7473039739540139
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_6",
+      "second": "물리기본특성_새학습_LightGBM_7",
+      "normalized_signed_error_correlation": 0.8440236889568375
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_6",
+      "second": "전체입력_새학습_대용량_LightGBM_L511",
+      "normalized_signed_error_correlation": 0.9030394831916249
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_6",
+      "second": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "normalized_signed_error_correlation": 0.8077977154377461
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_6",
+      "second": "발전소개별_기상발전이력_Q35_LightGBM",
+      "normalized_signed_error_correlation": 0.8486290427251029
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_6",
+      "second": "발전소개별_기상발전이력_Q65_LightGBM",
+      "normalized_signed_error_correlation": 0.7375593231475192
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_6",
+      "second": "물리기상_새학습_xgboost_depth7",
+      "normalized_signed_error_correlation": 0.9311119770158045
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_6",
+      "second": "물리기상_새학습_catboost_depth7",
+      "normalized_signed_error_correlation": 0.8184725146188807
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_6",
+      "second": "물리기상_새학습_random_forest_depth16",
+      "normalized_signed_error_correlation": 0.8745834107268732
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_6",
+      "second": "기상물리_HistGB_squared_error_L63_R10.0",
+      "normalized_signed_error_correlation": 0.7045976572283422
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_7",
+      "second": "전체입력_새학습_대용량_LightGBM_L511",
+      "normalized_signed_error_correlation": 0.8964928108849086
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_7",
+      "second": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "normalized_signed_error_correlation": 0.8467489115330339
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_7",
+      "second": "발전소개별_기상발전이력_Q35_LightGBM",
+      "normalized_signed_error_correlation": 0.7848096570978063
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_7",
+      "second": "발전소개별_기상발전이력_Q65_LightGBM",
+      "normalized_signed_error_correlation": 0.867313948446458
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_7",
+      "second": "물리기상_새학습_xgboost_depth7",
+      "normalized_signed_error_correlation": 0.9189076336562202
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_7",
+      "second": "물리기상_새학습_catboost_depth7",
+      "normalized_signed_error_correlation": 0.8326681680409183
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_7",
+      "second": "물리기상_새학습_random_forest_depth16",
+      "normalized_signed_error_correlation": 0.8585256991198239
+    },
+    {
+      "first": "물리기본특성_새학습_LightGBM_7",
+      "second": "기상물리_HistGB_squared_error_L63_R10.0",
+      "normalized_signed_error_correlation": 0.7634446521152517
+    },
+    {
+      "first": "전체입력_새학습_대용량_LightGBM_L511",
+      "second": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "normalized_signed_error_correlation": 0.898957805733208
+    },
+    {
+      "first": "전체입력_새학습_대용량_LightGBM_L511",
+      "second": "발전소개별_기상발전이력_Q35_LightGBM",
+      "normalized_signed_error_correlation": 0.877567764389619
+    },
+    {
+      "first": "전체입력_새학습_대용량_LightGBM_L511",
+      "second": "발전소개별_기상발전이력_Q65_LightGBM",
+      "normalized_signed_error_correlation": 0.8738009725334164
+    },
+    {
+      "first": "전체입력_새학습_대용량_LightGBM_L511",
+      "second": "물리기상_새학습_xgboost_depth7",
+      "normalized_signed_error_correlation": 0.9542678391610212
+    },
+    {
+      "first": "전체입력_새학습_대용량_LightGBM_L511",
+      "second": "물리기상_새학습_catboost_depth7",
+      "normalized_signed_error_correlation": 0.8648784381145322
+    },
+    {
+      "first": "전체입력_새학습_대용량_LightGBM_L511",
+      "second": "물리기상_새학습_random_forest_depth16",
+      "normalized_signed_error_correlation": 0.8817520211309938
+    },
+    {
+      "first": "전체입력_새학습_대용량_LightGBM_L511",
+      "second": "기상물리_HistGB_squared_error_L63_R10.0",
+      "normalized_signed_error_correlation": 0.7154114795023329
+    },
+    {
+      "first": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "second": "발전소개별_기상발전이력_Q35_LightGBM",
+      "normalized_signed_error_correlation": 0.9460987806537916
+    },
+    {
+      "first": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "second": "발전소개별_기상발전이력_Q65_LightGBM",
+      "normalized_signed_error_correlation": 0.9541363000815817
+    },
+    {
+      "first": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "second": "물리기상_새학습_xgboost_depth7",
+      "normalized_signed_error_correlation": 0.8717554004300997
+    },
+    {
+      "first": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "second": "물리기상_새학습_catboost_depth7",
+      "normalized_signed_error_correlation": 0.8215410439640723
+    },
+    {
+      "first": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "second": "물리기상_새학습_random_forest_depth16",
+      "normalized_signed_error_correlation": 0.8355656602087129
+    },
+    {
+      "first": "발전소개별_기상발전이력_중앙값_LightGBM",
+      "second": "기상물리_HistGB_squared_error_L63_R10.0",
+      "normalized_signed_error_correlation": 0.6955500928123761
+    },
+    {
+      "first": "발전소개별_기상발전이력_Q35_LightGBM",
+      "second": "발전소개별_기상발전이력_Q65_LightGBM",
+      "normalized_signed_error_correlation": 0.8803410992489087
+    },
+    {
+      "first": "발전소개별_기상발전이력_Q35_LightGBM",
+      "second": "물리기상_새학습_xgboost_depth7",
+      "normalized_signed_error_correlation": 0.8591477942939544
+    },
+    {
+      "first": "발전소개별_기상발전이력_Q35_LightGBM",
+      "second": "물리기상_새학습_catboost_depth7",
+      "normalized_signed_error_correlation": 0.7944688597997409
+    },
+    {
+      "first": "발전소개별_기상발전이력_Q35_LightGBM",
+      "second": "물리기상_새학습_random_forest_depth16",
+      "normalized_signed_error_correlation": 0.8250155389907827
+    },
+    {
+      "first": "발전소개별_기상발전이력_Q35_LightGBM",
+      "second": "기상물리_HistGB_squared_error_L63_R10.0",
+      "normalized_signed_error_correlation": 0.6737844228459753
+    },
+    {
+      "first": "발전소개별_기상발전이력_Q65_LightGBM",
+      "second": "물리기상_새학습_xgboost_depth7",
+      "normalized_signed_error_correlation": 0.8447133658636555
+    },
+    {
+      "first": "발전소개별_기상발전이력_Q65_LightGBM",
+      "second": "물리기상_새학습_catboost_depth7",
+      "normalized_signed_error_correlation": 0.8029216908636704
+    },
+    {
+      "first": "발전소개별_기상발전이력_Q65_LightGBM",
+      "second": "물리기상_새학습_random_forest_depth16",
+      "normalized_signed_error_correlation": 0.8033502935102206
+    },
+    {
+      "first": "발전소개별_기상발전이력_Q65_LightGBM",
+      "second": "기상물리_HistGB_squared_error_L63_R10.0",
+      "normalized_signed_error_correlation": 0.6832783139733334
+    },
+    {
+      "first": "물리기상_새학습_xgboost_depth7",
+      "second": "물리기상_새학습_catboost_depth7",
+      "normalized_signed_error_correlation": 0.8743443896871582
+    },
+    {
+      "first": "물리기상_새학습_xgboost_depth7",
+      "second": "물리기상_새학습_random_forest_depth16",
+      "normalized_signed_error_correlation": 0.9012254792406538
+    },
+    {
+      "first": "물리기상_새학습_xgboost_depth7",
+      "second": "기상물리_HistGB_squared_error_L63_R10.0",
+      "normalized_signed_error_correlation": 0.7429580262762517
+    },
+    {
+      "first": "물리기상_새학습_catboost_depth7",
+      "second": "물리기상_새학습_random_forest_depth16",
+      "normalized_signed_error_correlation": 0.8195205474470567
+    },
+    {
+      "first": "물리기상_새학습_catboost_depth7",
+      "second": "기상물리_HistGB_squared_error_L63_R10.0",
+      "normalized_signed_error_correlation": 0.7017394369262583
+    },
+    {
+      "first": "물리기상_새학습_random_forest_depth16",
+      "second": "기상물리_HistGB_squared_error_L63_R10.0",
+      "normalized_signed_error_correlation": 0.7446887769385114
+    }
+  ]
+}
