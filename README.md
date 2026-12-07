@@ -6,10 +6,10 @@ OneDrive 작업 폴더의 동명 저장소는 이전 복사본으로 실행 구�
 
 ## 다른 컴퓨터에서 접속
 
-**웹사이트: [Solar Believer HTTPS](https://dave-told-creativity-accepts.trycloudflare.com)** — 2026-12-03 KST 연결 확인.
+**웹사이트: [Solar Believer HTTPS](https://solar-believer.taild248cf.ts.net)** — 2026-12-07 KST 인터넷 공개 경로 연결 확인.
 
 DB와 서버는 기존 PC에 그대로 있으며, 서버 PC·인터넷·Docker·웹·터널이 실행 중이면 다른 컴퓨터의 브라우저에서 접속할 수 있습니다.
-현재는 임시 HTTPS 주소로, 터널 재시작 시 주소가 바뀔 수 있습니다.
+Tailscale Funnel 고정 주소를 사용합니다. 같은 기기 등록과 DNS 이름을 유지하면 터널 재시작 후에도 같은 주소를 사용합니다.
 현재 주소 확인·시작·중지는 [HTTPS 접속 안내](docs/HTTPS_ACCESS.md)를 확인하세요.
 같은 네트워크에서는 `http://<서버 IP>:3000`으로도 접속합니다. 웹 포트는 기본적으로 모든 인터페이스에서 수신하며, `.env`의 `WEB_BIND_ADDRESS=127.0.0.1`로 로컬 접속만 허용할 수 있습니다.
 

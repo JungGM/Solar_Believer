@@ -1,5 +1,43 @@
 # 다른 컴퓨터에서 HTTPS로 접속하기
 
+## 현재 고정 주소: Tailscale Funnel (2026-12-07)
+
+**https://solar-believer.taild248cf.ts.net**
+
+서버 기기 이름을 `solar-believer`로 설정하고, Tailscale Funnel이
+`http://127.0.0.1:3000`의 웹 프록시로 연결되도록 구성했다.
+방문자는 Tailscale 설치나 로그인 없이 접속한다. 서버와 PostgreSQL은 기존 PC에 있다.
+이 기기 등록과 네트워크 DNS 이름을 유지하면 터널 재시작 후에도 같은 주소를 사용한다.
+서버 PC의 전원·인터넷·Docker 및 Tailscale 서비스는 계속 실행되어야 한다.
+
+```powershell
+# 기존 컨테이너가 설치된 서버 PC에서 실행
+docker desktop start
+docker start solar-db-postgres solar-web-backend solar-web-frontend
+& 'C:\Program Files\Tailscale\tailscale.exe' funnel --bg --yes http://127.0.0.1:3000
+
+# 현재 주소와 공개 여부 확인
+& 'C:\Program Files\Tailscale\tailscale.exe' funnel status
+
+# 이 웹 프록시만 외부 공개 중지 (기존 비공개 TCP 전달은 유지)
+& 'C:\Program Files\Tailscale\tailscale.exe' funnel --https=443 off
+```
+
+`--bg` 설정은 Tailscale 서비스가 관리한다. 기기 이름을 다시 변경하면 새 주소로
+Funnel 명령을 다시 실행하고 공유 주소를 갱신한다. 기존 Tailscale 내부 DB 전달은
+여전히 `tailnet only`이며 인터넷에 공개하지 않았다. 기기 이름 변경에 따라
+그 비공개 연결의 기기 DNS 이름도 `solar-believer.taild248cf.ts.net`으로 바뀐다.
+
+검증: 공용 DNS가 반환한 Funnel 릴레이 IP로 HTTPS 인증서를 검증하며 접속해
+`/health/ready`와 `/api/v1/summary`의 정상 응답을 확인했다. 공개 API와 로컬 API의
+관측 행 수는 모두 4,199,043건으로 일치했다. 수집 중이므로 행 수는 바뀐다.
+홈 화면도 HTTP 200을 반환했다.
+
+참고: [Tailscale Funnel 공식 안내](https://tailscale.com/docs/features/tailscale-funnel).
+아래 Cloudflare 주소와 `https.ps1`은 이전 방식의 접속 기록 및 보조 경로다.
+
+## 이전 Cloudflare 임시 주소 기록
+
 2026-12-03 KST 접속 주소: **https://dave-told-creativity-accepts.trycloudflare.com**
 
 DB와 웹서버는 기존 Windows PC의 `C:/Users/jgm20/Solar_Believer`와 Docker에서 실행한다.
