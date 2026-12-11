@@ -1,0 +1,190 @@
+"""Physical invariants and causal evaluation of PV-only storage policies."""
+import numpy as np
+import pytest
+from fastapi.testclient import TestClient
+from pydantic import ValidationError
+
+from backend.app.ess import Battery, SimulationRequest, simulate
+from backend.app.main import app
+
+
+def battery(**overrides):
+    return Battery(**{**dict(capacity_kwh=20, charge_kw=10, discharge_kw=10,
+        charge_efficiency=1, discharge_efficiency=1, min_soc=0, max_soc=1,
+        degradation_krw_per_kwh=0), **overrides})
+
+
+def test_known_two_hour_arbitrage_and_policy():
+    result = simulate(SimulationRequest(battery=battery(), forecast_kwh=[10, 0],
+        prices_krw_kwh=[10, 100], uncertainty_fraction=0))
+    path = result["forecast"]
+    assert path["immediate_revenue_krw"] == 100
+    assert path["ess_net_krw"] == 1000
+    assert path["incremental_profit_krw"] == 900
+    assert path["initial_soc_pct"] == path["final_soc_pct"] == 0
+    assert path["series"][0]["charge_kwh"] == 10
+    assert result["expected_ess_net_krw"] == 1000
+
+
+def test_flat_price_does_not_cycle_lossy_battery():
+    result = simulate(SimulationRequest(battery=Battery(), forecast_kwh=[30] * 24,
+        prices_krw_kwh=[100] * 24))
+    assert result["forecast"]["charge_kwh"] == 0
+    assert result["forecast"]["incremental_profit_krw"] == 0
+
+
+def test_no_pv_no_free_initial_inventory():
+    result = simulate(SimulationRequest(forecast_kwh=[0] * 24, prices_krw_kwh=list(range(24))))
+    assert result["forecast"]["ess_net_krw"] == 0
+    assert result["forecast"]["discharge_kwh"] == 0
+    assert result["forecast"]["initial_soc_pct"] == result["forecast"]["final_soc_pct"] == 10
+
+
+def test_small_power_not_lost_in_large_soc_grid():
+    result = simulate(SimulationRequest(battery=battery(capacity_kwh=1e6, charge_kw=0.1, discharge_kw=0.1),
+        forecast_kwh=[0.1, 0], prices_krw_kwh=[1, 100], uncertainty_fraction=0))
+    assert result["forecast"]["incremental_profit_krw"] == pytest.approx(9.9)
+
+
+def test_realized_generation_never_enters_policy_training():
+    request = SimulationRequest(forecast_kwh=[10, 3, 0], prices_krw_kwh=[10, 20, 100], battery=battery())
+    first = simulate(request.model_copy(update={"actual_kwh": [2, 1, 0]}))
+    second = simulate(request.model_copy(update={"actual_kwh": [18, 8, 0]}))
+    assert first["policy"] == second["policy"]
+    assert first["forecast"] == second["forecast"]
+    assert first["expected_ess_net_krw"] == second["expected_ess_net_krw"]
+    assert first["actual"]["immediate_revenue_krw"] == 40
+    assert second["actual"]["immediate_revenue_krw"] == 340
+
+
+def test_random_forecast_and_actual_paths_obey_physics():
+    rng = np.random.default_rng(4)
+    b = Battery(capacity_kwh=123, charge_kw=13, discharge_kw=9,
+                charge_efficiency=0.93, discharge_efficiency=0.88, min_soc=0.15, max_soc=0.87)
+    forecasts = rng.uniform(0, 100, 24).tolist()
+    actuals = rng.uniform(0, 160, 24).tolist()
+    result = simulate(SimulationRequest(battery=b, forecast_kwh=forecasts,
+        actual_kwh=actuals, prices_krw_kwh=rng.uniform(-20, 200, 24).tolist()))
+    for name in ("forecast", "actual"):
+        path = result[name]
+        energy = b.capacity_kwh * b.min_soc
+        for row in path["series"]:
+            c, d = row["charge_kwh"], row["discharge_kwh"]
+            assert -1e-7 <= c <= min(b.charge_kw, row["generation_kwh"]) + 1e-7
+            assert -1e-7 <= d <= b.discharge_kw + 1e-7
+            assert c * d == 0
+            energy += c * b.charge_efficiency - d / b.discharge_efficiency
+            assert b.min_soc * b.capacity_kwh - 1e-7 <= energy <= b.max_soc * b.capacity_kwh + 1e-7
+            assert row["soc_pct"] == pytest.approx(energy / b.capacity_kwh * 100)
+            assert row["sold_kwh"] == pytest.approx(row["generation_kwh"] - c + d)
+            assert row["ess_net_krw"] == pytest.approx(row["sold_kwh"] * row["price_krw_kwh"]
+                - (c + d) * b.degradation_krw_per_kwh)
+        assert path["final_soc_pct"] == pytest.approx(path["initial_soc_pct"])
+        assert path["loss_kwh"] >= -1e-7
+        assert path["incremental_profit_krw"] == pytest.approx(path["ess_net_krw"] - path["immediate_revenue_krw"])
+
+
+@pytest.mark.parametrize("updates", [
+    {"forecast_kwh": [-1, 0]}, {"forecast_kwh": [float("nan"), 0]},
+    {"prices_krw_kwh": [1]}, {"actual_kwh": [1, 2, 3]},
+    {"prices_krw_kwh": [float("inf"), 1]}, {"uncertainty_fraction": 1.1},
+])
+def test_invalid_inputs_rejected(updates):
+    with pytest.raises(ValidationError):
+        SimulationRequest(**{**dict(forecast_kwh=[1, 0], prices_krw_kwh=[10, 100]), **updates})
+
+
+def test_api_computes_without_database_and_checks_soc():
+    with TestClient(app) as client:
+        request = {"forecast_kwh": [10, 0], "prices_krw_kwh": [10, 100], "battery": battery().model_dump()}
+        response = client.post("/api/v1/ess/simulate", json=request)
+        assert response.status_code == 200
+        assert response.json()["is_simulation"] is True
+        assert response.json()["actual"] is None
+        request["battery"]["min_soc"] = 0.9
+        request["battery"]["max_soc"] = 0.1
+        assert client.post("/api/v1/ess/simulate", json=request).status_code == 422
+
+
+def test_source_preserves_raw_units_and_requires_complete_model(factory):
+    from datetime import date
+
+    from backend.app.db import get_session
+    from backend.app.prediction_lab import ForecastExperiment, ForecastExperimentModel
+
+    with factory.begin() as session:
+        session.add(ForecastExperiment(id="ess-source", scope_id="plant", plant={"name": "시험 발전소"},
+            target_date=date(2026, 1, 1), input_mode="archive", status="completed",
+            configuration={"model_ids": ["model"]}))
+        session.flush()
+        session.add(ForecastExperimentModel(experiment_id="ess-source", model_id="model", definition={"revision": 1},
+            status="completed", predictions=[{"hour": f"{h:02d}:00", "prediction_raw": float(h)} for h in range(24)]))
+
+    def override():
+        with factory() as session:
+            yield session
+
+    app.dependency_overrides[get_session] = override
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/v1/ess/source/ess-source")
+            assert response.status_code == 200
+            result = response.json()
+            assert result["requires_kwh_conversion"] is True
+            assert result["series"][12]["model"] == 12
+            assert result["actual_hours"] == 0
+            assert all(p["actual"] is None for p in result["series"])
+            assert client.get("/api/v1/ess/source/missing").status_code == 404
+        with factory.begin() as session:
+            from sqlalchemy import select
+            row = session.scalar(select(ForecastExperimentModel))
+            row.predictions = row.predictions[:23]
+        with TestClient(app) as client:
+            assert client.get("/api/v1/ess/source/ess-source").status_code == 409
+    finally:
+        app.dependency_overrides.pop(get_session, None)
+
+
+def test_db_smp_region_time_revision_and_server_side_calculation(factory):
+    from datetime import datetime, timedelta, timezone
+
+    from backend.app.db import get_session
+    from backend.app.models import Observation, utcnow
+
+    start = datetime(2026, 1, 1, tzinfo=timezone(timedelta(hours=9))).astimezone(timezone.utc)
+    with factory.begin() as session:
+        for zone in ("land", "jeju"):
+            for h in range(24):
+                session.add(Observation(source="kpx_smp", record_key=f"{zone}-{h}", kind="market",
+                    scope_id=f"market:{zone}", observed_at=start + timedelta(hours=h),
+                    available_at=start - timedelta(hours=1),
+                    values={"smp_krw_kwh": (10 if h == 0 else 100) if zone == "land" else 200}))
+        session.add(Observation(source="kpx_smp", record_key="correction", kind="market", scope_id="market:land",
+            observed_at=start + timedelta(hours=12), available_at=start + timedelta(days=1), values={"smp_krw_kwh": -3}))
+        session.add(Observation(source="kpx_smp", record_key="future", kind="market", scope_id="market:land",
+            observed_at=start, available_at=utcnow() + timedelta(days=1), values={"smp_krw_kwh": 9999}))
+
+    def override():
+        with factory() as session:
+            yield session
+
+    app.dependency_overrides[get_session] = override
+    try:
+        with TestClient(app) as client:
+            data = client.get("/api/v1/ess/prices?target_date=2026-01-01&zone=land").json()
+            assert data["complete"] and data["hours"] == 24
+            assert data["prices_krw_kwh"][0] == 10  # KST midnight, not UTC midnight.
+            assert data["prices_krw_kwh"][12] == -3  # Latest available correction, negative prices allowed.
+            assert client.get("/api/v1/ess/prices?target_date=2026-01-01&zone=jeju").json()["prices_krw_kwh"] == [200] * 24
+            missing = client.get("/api/v1/ess/prices?target_date=2026-01-02&zone=land").json()
+            assert missing["hours"] == 0 and missing["prices_krw_kwh"] == [None] * 24
+            request = {"battery": battery().model_dump(), "forecast_kwh": [10] + [0] * 23,
+                       "prices_krw_kwh": [999] * 24, "market_date": "2026-01-01", "market_zone": "land"}
+            result = client.post("/api/v1/ess/simulate", json=request)
+            assert result.status_code == 200
+            assert result.json()["forecast"]["immediate_revenue_krw"] == 100
+            assert result.json()["price_source"]["source"] == "kpx_smp"
+            request["market_date"] = "2026-01-02"
+            assert client.post("/api/v1/ess/simulate", json=request).status_code == 409
+    finally:
+        app.dependency_overrides.pop(get_session, None)

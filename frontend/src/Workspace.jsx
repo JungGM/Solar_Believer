@@ -2,6 +2,7 @@ import React from "react";
 import RecordsPanel from "./components/RecordsPanel";
 import CollectionPanel from "./components/CollectionPanel";
 import ModelAnalysis from "./components/ModelAnalysis";
+import EssSimulator from "./components/EssSimulator";
 import PredictionLab, { PredictionOverview } from "./components/PredictionLab";
 import { Assets, Weather } from "./components/AssetWeather";
 import { useResource, ResourceState } from "./components/WorkspaceShared";
@@ -24,6 +25,12 @@ export const pages = [
     label: "예측 결과 · 비교",
     icon: "▥",
     description: "저장된 예측과 실제 발전량을 공통 시간 구간에서 비교하세요.",
+  },
+  {
+    id: "ess",
+    label: "ESS 운영 · 수익 비교",
+    icon: "▤",
+    description: "태양광 예측으로 ESS를 운영하고, 발전 즉시 판매와 수익을 비교하세요.",
   },
   {
     id: "plants",
@@ -61,6 +68,7 @@ export default function Workspace({ page, revision, navigate, onRefresh }) {
     {page === "plants" && <ResourceState resource={assets}><Assets data={assets.data} revision={revision}/></ResourceState>}
     {page === "weather" && <Weather revision={revision}/>}
     {page === "models" && <ModelAnalysis revision={revision}/>}
+    {page === "ess" && <EssSimulator revision={revision}/>}
     {page === "manage" && <Management revision={revision}/>}
   </div>;
 }
