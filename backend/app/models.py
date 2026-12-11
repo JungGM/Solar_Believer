@@ -27,7 +27,7 @@ def utcnow():
 
 
 class Observation(Base):
-    __tablename__ = "observations"
+    __tablename__ = "api_observations"
     __table_args__ = (UniqueConstraint("source", "record_key"),)
     id: Mapped[int] = mapped_column(primary_key=True)
     source: Mapped[str] = mapped_column(String(80))
@@ -43,7 +43,7 @@ class Observation(Base):
 
 
 class TrainingRun(Base):
-    __tablename__ = "training_runs"
+    __tablename__ = "model_training_runs"
     id: Mapped[int] = mapped_column(primary_key=True)
     status: Mapped[str] = mapped_column(String(30))
     cutoff_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
@@ -68,7 +68,7 @@ class ModelVersion(Base):
     )
     id: Mapped[int] = mapped_column(primary_key=True)
     version: Mapped[str] = mapped_column(String(100), unique=True)
-    training_run_id: Mapped[int | None] = mapped_column(ForeignKey("training_runs.id"))
+    training_run_id: Mapped[int | None] = mapped_column(ForeignKey("model_training_runs.id"))
     artifact_path: Mapped[str] = mapped_column(String(500))
     sha256: Mapped[str] = mapped_column(String(64))
     feature_schema: Mapped[dict] = mapped_column(JSON)
@@ -105,7 +105,7 @@ class Settlement(Base):
 
 
 class JobRun(Base):
-    __tablename__ = "job_runs"
+    __tablename__ = "ops_job_runs"
     id: Mapped[int] = mapped_column(primary_key=True)
     job_key: Mapped[str] = mapped_column(String(150), unique=True)
     job_type: Mapped[str] = mapped_column(String(30))
@@ -117,7 +117,7 @@ class JobRun(Base):
 
 
 class Plant(Base):
-    __tablename__ = "plants"
+    __tablename__ = "api_plants"
     __table_args__ = (
         CheckConstraint("capacity_kw > 0"),
         CheckConstraint("latitude IS NULL OR latitude BETWEEN -90 AND 90"),
@@ -153,7 +153,7 @@ class VppMembership(Base):
     )
     id: Mapped[int] = mapped_column(primary_key=True)
     portfolio_id: Mapped[int] = mapped_column(ForeignKey("vpp_portfolios.id"), index=True)
-    plant_id: Mapped[str] = mapped_column(ForeignKey("plants.id"), index=True)
+    plant_id: Mapped[str] = mapped_column(ForeignKey("api_plants.id"), index=True)
     valid_from: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     valid_to: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 

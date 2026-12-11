@@ -177,7 +177,7 @@ export default function KoreaMap({
           })}
           {mapped.map((plant) => {
             const [x, y] = projection([plant.longitude, plant.latitude]);
-            const displayStatus = plant.is_new ? "new" : plant.status;
+            const displayStatus = plant.status === "anomaly" ? "anomaly" : plant.is_new ? "new" : plant.status;
             const color = colorByStatus ? (generatorStates[displayStatus] || generatorStates.no_data).color : colors[0];
             const point = weatherPoints.find(p => p.scope_ids.includes(plant.id)
               && Math.abs(p.latitude - plant.latitude) < 0.00001
@@ -269,7 +269,7 @@ export default function KoreaMap({
         )}
       </div>
       {weatherContent}
-      {colorByStatus && <div className="generator-status-legend" aria-label="발전기 데이터 상태 색상">{Object.entries(generatorStates).filter(([key]) => ["new","recent","stale"].includes(key)).map(([key,state]) => <span key={key}><i style={{background:state.color}}/>{state.label}</span>)}</div>}
+      {colorByStatus && <div className="generator-status-legend" aria-label="발전기 데이터 상태 색상">{Object.entries(generatorStates).filter(([key]) => ["anomaly","new","recent","stale"].includes(key)).map(([key,state]) => <span key={key}><i style={{background:state.color}}/>{state.label}</span>)}</div>}
       <div className="map-credit">
         Natural Earth · 개략도
       </div>

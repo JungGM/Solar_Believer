@@ -34,9 +34,9 @@ def snapshot(directory):
         conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
         conn.execute("SET statement_timeout='20min'")
         stamp = conn.execute("SELECT now(),txid_current_snapshot()::text").fetchone()
-        locations = conn.execute("SELECT location_id,latitude,longitude,members FROM open_meteo_locations").fetchall()
+        locations = conn.execute("SELECT location_id,latitude,longitude,members FROM api_weather_locations").fetchall()
         registry = {(s, r): (scope, name, meta) for s, r, scope, name, meta in conn.execute(
-            "SELECT source,resource,scope_id,name,metadata FROM collector_resource_registry")}
+            "SELECT source,resource,scope_id,name,metadata FROM api_resources")}
         members = []
         for loc, lat, lon, items in locations:
             for item in items:
@@ -58,7 +58,7 @@ def snapshot(directory):
         # Preserve raw numeric unit per plant. Never sum different source units.
         generation_sql = """SELECT scope_id,observed_at AS target_start,
             (values->>'generation_raw')::double precision AS generation_raw
-            FROM public.observations WHERE kind='generation' AND NOT is_demo
+            FROM public.api_observations WHERE kind='generation' AND NOT is_demo
             AND observed_at >= %s AND observed_at < %s AND scope_id = ANY(%s)
             AND values->>'generation_raw' IS NOT NULL"""
         # COPY keeps millions of JSON source records out of Python memory.
@@ -88,7 +88,7 @@ def snapshot(directory):
             value_sql = ",".join(f"(variables->>'{v}')::real AS jma{lead}_{v}" for v in WEATHER)
             sql = """SELECT DISTINCT ON (location_id,target_at)
                 location_id,target_at AS target_end,reference_at,request_id,""" + value_sql + """
-                FROM public.open_meteo_hourly WHERE model='jma_gsm'
+                FROM public.api_weather_hourly WHERE model='jma_gsm'
                 AND mode='historical_fixed_lead' AND lead_days=%s
                 AND target_at > %s::timestamptz AND target_at <= %s::timestamptz
                 AND location_id=ANY(%s)
@@ -107,7 +107,7 @@ def snapshot(directory):
             if not ((frame.target_end - ref) == pd.Timedelta(days=lead)).all():
                 raise ValueError("Invalid fixed-lead forecast reference")
             value_columns = [f"jma{lead}_{v}" for v in WEATHER]
-            units = conn.execute("SELECT units FROM open_meteo_hourly WHERE model='jma_gsm' "
+            units = conn.execute("SELECT units FROM api_weather_hourly WHERE model='jma_gsm' "
                                  "AND mode='historical_fixed_lead' AND lead_days=%s LIMIT 1", (lead,)).fetchone()[0]
             weather.append(dict(lead=lead, rows=len(frame),
                                 units=units,

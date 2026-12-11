@@ -7,6 +7,7 @@ import "./workspace.css";
 function currentPage() {
   const value = new URLSearchParams(window.location.search).get("page");
   if (value === "portfolios") return "models";
+  if (value === "results") return "forecast";
   return pages.some((p) => p.id === value) ? value : "home";
 }
 
@@ -98,7 +99,7 @@ function App() {
         />
         <footer>
           <span>SOLAR BELIEVER · ENERGY WORKSPACE</span>
-          <span>한국 표준시 KST · 예측 실험과 실측 비교</span>
+          <span>한국 표준시 KST · 자동 발전량 예측과 실측 비교</span>
         </footer>
       </main>
     </div>

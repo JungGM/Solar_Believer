@@ -52,12 +52,12 @@ def test_raw_weather_paging_date_and_grid_coordinates(factory, client):
 
 def test_latest_weather_at_exact_registered_location_with_source(factory, client):
     with factory.begin() as db:
-        db.execute(text("CREATE TABLE open_meteo_locations (location_id TEXT,latitude FLOAT,"
+        db.execute(text("CREATE TABLE api_weather_locations (location_id TEXT,latitude FLOAT,"
                         "longitude FLOAT,members TEXT)"))
-        db.execute(text("CREATE TABLE open_meteo_hourly (request_id TEXT,location_id TEXT,model TEXT,"
+        db.execute(text("CREATE TABLE api_weather_hourly (request_id TEXT,location_id TEXT,model TEXT,"
             "mode TEXT,lead_days INT,target_at TIMESTAMP,received_at TIMESTAMP,reference_at TIMESTAMP,"
             "variables TEXT,units TEXT,missing_variables TEXT)"))
-        db.execute(text("INSERT INTO open_meteo_locations VALUES ('exact',35,127,:members),"
+        db.execute(text("INSERT INTO api_weather_locations VALUES ('exact',35,127,:members),"
                         "('nearby',35.1,127.1,'[]')"),
                    {"members": json.dumps([{"scope_id": "plant:a"}])})
         for request, mode, lead, received, value in [
@@ -66,7 +66,7 @@ def test_latest_weather_at_exact_registered_location_with_source(factory, client
             ("archive", "historical_fixed_lead", 1, datetime(2026, 1, 2, tzinfo=timezone.utc), 999),
             ("future", "live_forecast", None, datetime(2099, 1, 1, tzinfo=timezone.utc), 888),
         ]:
-            db.execute(text("INSERT INTO open_meteo_hourly VALUES "
+            db.execute(text("INSERT INTO api_weather_hourly VALUES "
                 "(:request,'exact','gfs_global',:mode,:lead,:target,:received,:reference,"
                 ":variables,:units,'[]')"),
                 {"request": request, "mode": mode, "lead": lead,

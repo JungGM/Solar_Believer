@@ -57,7 +57,7 @@ def freeze_inputs(run, definitions):
     first = datetime.combine(run.target_date, datetime.min.time(), KST)
     end = first + timedelta(days=1)
     with connect_postgres() as conn:
-        locations = conn.execute("SELECT location_id,latitude,longitude,members FROM open_meteo_locations "
+        locations = conn.execute("SELECT location_id,latitude,longitude,members FROM api_weather_locations "
                                  "WHERE members @> %s::jsonb", (json.dumps([{"scope_id": run.scope_id}]),)).fetchall()
     if len(locations) != 1:
         raise ValueError("발전소의 검증된 예보 좌표 연결이 없거나 중복됩니다.")
@@ -83,7 +83,7 @@ def freeze_inputs(run, definitions):
                     condition, extra = "mode='live_forecast'", ()
                     received_cutoff = cutoff - timedelta(days=lead - 1)
                 rows = conn.execute("""SELECT DISTINCT ON (target_at) target_at,variables,request_id,
-                    reference_at,received_at FROM open_meteo_hourly WHERE location_id=%s AND model=%s
+                    reference_at,received_at FROM api_weather_hourly WHERE location_id=%s AND model=%s
                     AND target_at>%s AND target_at<=%s AND received_at<=%s AND """ + condition +
                     " ORDER BY target_at,received_at DESC,request_id DESC",
                     (location_id, model, first - timedelta(hours=3), end, received_cutoff, *extra)).fetchall()

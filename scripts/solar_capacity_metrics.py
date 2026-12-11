@@ -62,7 +62,7 @@ def capacity_contract_audit(scopes, contract_path=None):
         conn.execute("SET TRANSACTION READ ONLY")
         stamp = str(conn.execute("SELECT now()").fetchone()[0])
         registry = conn.execute("SELECT r.source,r.scope_id,r.name,r.metadata,p.capacity_kw "
-            "FROM collector_resource_registry r LEFT JOIN public.plants p ON p.id=r.scope_id AND NOT p.is_demo "
+            "FROM api_resources r LEFT JOIN public.api_plants p ON p.id=r.scope_id AND NOT p.is_demo "
             "WHERE r.scope_id=ANY(%s)", (scopes,)).fetchall()
     records = [dict(source=s, scope_id=p, name=n, capacity_raw=m.get("capacity_raw"),
                     registered_capacity_kw=float(cap) if cap is not None else None,

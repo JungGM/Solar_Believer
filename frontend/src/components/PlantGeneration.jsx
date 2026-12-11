@@ -1,6 +1,8 @@
 import React from "react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Empty, ResourceState, dateLabel, fmt, time, useResource } from "./WorkspaceShared";
+import { QualityNotice } from "./GenerationQuality";
+import { ForecastDetail } from "./AutoForecast";
 
 const number = value => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value) : null;
 
@@ -19,8 +21,9 @@ export default function PlantGeneration({ plant, revision, date }) {
   const latest = chart.at(-1);
   const values = chart.filter(r => r.value !== null);
   const targetDate = date || resource.data?.source_dates?.[plant.source] || "";
-  return <section className="plant-generation" aria-label="선택 발전기 발전량">
+  return <><section className="plant-generation" aria-label="선택 발전기 발전량">
     <h3>발전량 · 시간대별 추이</h3>
+    <QualityNotice quality={plant.data_quality}/>
     <ResourceState resource={resource}>
       {rows.length ? <>
         <p className="workspace-note">{targetDate} · {resource.data.records[0]?.provider} · {rows.length}개 기록</p>
@@ -34,5 +37,5 @@ export default function PlantGeneration({ plant, revision, date }) {
         <details className="generation-records"><summary>발전량 원본 기록 보기</summary><div className="table-wrap"><table><thead><tr><th>대상 시각</th><th>발전량 · {unit}</th><th>수신 시각</th></tr></thead><tbody>{rows.map((r,i) => <tr key={r.id}><td>{time(r.target_at)}</td><td>{fmt(chart[i].value)}</td><td>{time(r.received_at)}</td></tr>)}</tbody></table></div></details>
       </> : <Empty title="선택한 날짜에 수집된 발전량이 없습니다">{date ? dateLabel(`${date}T00:00:00+09:00`) : "저장된 발전량을 수신하면 표시됩니다."}</Empty>}
     </ResourceState>
-  </section>;
+  </section><ForecastDetail key={plant.id} scopeId={plant.id} revision={revision} showDate quality={plant.data_quality}/></>;
 }

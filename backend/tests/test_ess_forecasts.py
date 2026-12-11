@@ -105,7 +105,7 @@ def test_collector_only_plant_uses_linked_coordinates_for_jeju(factory):
     from sqlalchemy import Column, Float, JSON, MetaData, Table
     from backend.app.ess_forecasts import plant_catalog
 
-    locations = Table("open_meteo_locations", MetaData(), Column("latitude", Float),
+    locations = Table("api_weather_locations", MetaData(), Column("latitude", Float),
                       Column("longitude", Float), Column("members", JSON))
     with factory.begin() as session:
         locations.create(session.connection())

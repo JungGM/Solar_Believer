@@ -3,6 +3,7 @@ import { useResource, Panel, ResourceState, Empty, time, fmt } from "./Workspace
 import Pagination from "./Pagination";
 import DateNavigator from "./DateNavigator";
 import { generationApiPages } from "./AssetWeather";
+import { QualityBadge, QualityNotice } from "./GenerationQuality";
 import { weatherMetrics as weatherNames } from "./WeatherMetrics";
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid, Legend } from "recharts";
 
@@ -41,7 +42,7 @@ function List({ resource }) {
     <tbody>{rows.map((r, i) => <tr key={`${r.id || r.request_id || r.task_id || r.dataset}-${r.row_number || i}`}>
       <td>{r.provider || (r.model ? `Open-Meteo · ${r.model === "gfs_global" ? "NOAA GFS" : "JMA GSM"}` : r.variable ? "기상청 API Hub" : r.dataset || r.source)}<ApiSite row={r}/><span className="cell-subtitle">{r.mode === "historical_fixed_lead" ? `${r.lead_days}일 선행 과거 예보` : r.kind === "weather_forecast" ? "기상예보" : r.kind === "market" ? "SMP" : r.mode === "live_forecast" ? "최신 예보" : ""}</span></td>
       <td>{r.target_at ? time(r.target_at) : `보관 행 ${r.row_number}`}<span className="cell-subtitle">{r.scope_id || r.location_id || r.variable}</span></td>
-      <td><Values row={r} /></td>
+      <td><Values row={r} /><QualityBadge quality={r.data_quality}/></td>
       <td>{r.issued_at || r.reference_at ? time(r.issued_at || r.reference_at) : "기준 시각 미제공"}<span className="cell-subtitle">수신 {time(r.received_at)}</span></td>
     </tr>)}</tbody>
   </table></div> : <Empty title="아직 수신된 자료가 없습니다">수신되면 자동으로 이 목록에 표시됩니다.</Empty>}</ResourceState>;
@@ -93,8 +94,8 @@ export default function CollectionPanel({ revision }) {
       {tab === "plants" ? <ResourceState resource={resource}>
         <label className="filter-field"><span>발전사</span><select aria-label="발전소 정보 발전사" value={provider} onChange={e => {setProvider(e.target.value); setPlant(null);setOffset(0);}}><option value="">전체 발전사</option>{Object.entries(providers).filter(([key]) => resource.data?.plants.some(p => p.source === key)).map(([key,label]) => <option key={key} value={key}>{label}</option>)}</select></label>
         {paging}
-        <div className="table-wrap"><table><thead><tr><th>발전소</th><th>발전사</th><th>용량</th><th>위치</th><th>최근 실측</th></tr></thead><tbody>{plants.slice(offset,offset+size).map(p => <tr key={`${p.source}-${p.id}`}><td><button className="text-button" onClick={() => setPlant(p)}>{p.name}</button><span className="cell-subtitle">{p.id}</span></td><td>{providers[p.source] || p.source}</td><td>{p.capacity_kw == null ? "미확인" : `${fmt(p.capacity_kw)} kW`}</td><td>{p.latitude == null ? "위치 미확보" : `${p.latitude}, ${p.longitude}`}</td><td>{time(p.last_seen)}</td></tr>)}</tbody></table></div>
-        {plant && <><h3>{plant.name} · 최신 발전량</h3><List resource={generation} /><Pagination page={Math.floor(generationOffset/size)} size={size} total={generation.data?.total || 0} loading={generation.loading} onPage={p => setGenerationOffset(p*size)}/></>}
+        <div className="table-wrap"><table><thead><tr><th>발전소</th><th>발전사</th><th>용량</th><th>위치</th><th>최근 실측</th><th>데이터 상태</th></tr></thead><tbody>{plants.slice(offset,offset+size).map(p => <tr key={`${p.source}-${p.id}`}><td><button className="text-button" onClick={() => setPlant(p)}>{p.name}</button><span className="cell-subtitle">{p.id}</span></td><td>{providers[p.source] || p.source}</td><td>{p.capacity_kw == null ? "미확인" : `${fmt(p.capacity_kw)} kW`}</td><td>{p.latitude == null ? "위치 미확보" : `${p.latitude}, ${p.longitude}`}</td><td>{time(p.last_seen)}</td><td><QualityBadge quality={p.data_quality}/>{!["anomaly","hold"].includes(p.data_quality?.status) && "—"}</td></tr>)}</tbody></table></div>
+        {plant && <><h3>{plant.name} · 최신 발전량</h3><QualityNotice quality={plant.data_quality}/><List resource={generation} /><Pagination page={Math.floor(generationOffset/size)} size={size} total={generation.data?.total || 0} loading={generation.loading} onPage={p => setGenerationOffset(p*size)}/></>}
       </ResourceState> : <>
         {paging}
         <List resource={resource} />

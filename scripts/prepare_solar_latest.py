@@ -76,7 +76,7 @@ def generation(mapping):
         with path.open("wb") as stream, conn.cursor() as cursor:
             with cursor.copy("""COPY (SELECT scope_id,observed_at AS target_start,
                 values->>'generation_raw' AS generation_raw,source AS observation_source,collected_at
-                FROM observations WHERE kind='generation' AND NOT is_demo AND scope_id=ANY(%s)
+                FROM api_observations WHERE kind='generation' AND NOT is_demo AND scope_id=ANY(%s)
                 AND observed_at>=%s AND observed_at<%s AND values->>'generation_raw' IS NOT NULL
                 ORDER BY observed_at,scope_id) TO STDOUT WITH (FORMAT CSV,HEADER)""",
                 (mapping.scope_id.tolist(),pd.Timestamp("2022-01-01",tz="Asia/Seoul").to_pydatetime(),

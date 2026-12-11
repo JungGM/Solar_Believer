@@ -26,7 +26,7 @@ def forecast_frame(start, end_exclusive, model_directory):
         for lead in (1, 2):
             columns = ",".join(f"(variables->>'{v}')::real AS jma{lead}_{v}" for v in WEATHER)
             query = """SELECT DISTINCT ON (location_id,target_at) location_id,target_at AS target_end,
-                reference_at,""" + columns + """ FROM open_meteo_hourly
+                reference_at,""" + columns + """ FROM api_weather_hourly
                 WHERE model='jma_gsm' AND mode='historical_fixed_lead' AND lead_days=%s
                 AND target_at>%s AND target_at<=%s AND location_id=ANY(%s)
                 ORDER BY location_id,target_at,received_at,request_id"""

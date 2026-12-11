@@ -35,7 +35,7 @@ def forecast_context(frame, lead):
 def read_gfs(conn, locations, first, last, lead):
     columns = ",".join(f"(variables->>'{v}')::real AS gfs{lead}_{v}" for v in WEATHER)
     query = """SELECT DISTINCT ON (location_id,target_at) location_id,target_at AS target_end,
-        reference_at,request_id,"""+columns+""" FROM open_meteo_hourly
+        reference_at,request_id,"""+columns+""" FROM api_weather_hourly
         WHERE model='gfs_global' AND mode='historical_fixed_lead' AND lead_days=%s
         AND target_at>%s AND target_at<=%s AND location_id=ANY(%s)
         ORDER BY location_id,target_at,received_at,request_id"""
@@ -73,7 +73,7 @@ def snapshot_gfs(directory, jma_directory):
             numeric = [f"gfs{lead}_{v}" for v in WEATHER]
             weather[numeric] = weather[numeric].astype("float32")
             weather = forecast_context(weather, lead)
-            units = conn.execute("SELECT units FROM open_meteo_hourly WHERE model='gfs_global' "
+            units = conn.execute("SELECT units FROM api_weather_hourly WHERE model='gfs_global' "
                 "AND mode='historical_fixed_lead' AND lead_days=%s LIMIT 1", (lead,)).fetchone()[0]
             records.append(dict(model="gfs_global", lead=lead, rows=len(weather), units=units,
                 non_null_by_year=weather.groupby(weather.target_end.dt.tz_convert("Asia/Seoul").dt.year)[numeric]

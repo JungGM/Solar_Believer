@@ -1,0 +1,19 @@
+{
+  "verified_at": "2026-12-11T11:25:44.385545+00:00",
+  "start": "2026-11-01",
+  "end": "2026-12-09",
+  "days": 39,
+  "models": 20,
+  "plants": 25,
+  "hourly_values": 468000,
+  "states": {
+    "completed": 780
+  },
+  "exclusion_violations": 0,
+  "retrospective": true,
+  "ui_verified": [
+    "multiple model curves and common-hour metrics",
+    "date changes retain 140% map zoom and selection",
+    "previous/next plant navigation"
+  ]
+}

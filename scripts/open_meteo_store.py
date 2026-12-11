@@ -13,34 +13,34 @@ from scripts.postgres_store import connect_postgres
 
 UTC = timezone.utc
 DDL = """
-CREATE TABLE IF NOT EXISTS public.open_meteo_locations(
+CREATE TABLE IF NOT EXISTS public.api_weather_locations(
  location_id TEXT PRIMARY KEY,latitude DOUBLE PRECISION NOT NULL,longitude DOUBLE PRECISION NOT NULL,
  members JSONB NOT NULL,updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
-CREATE TABLE IF NOT EXISTS public.open_meteo_tasks(
+CREATE TABLE IF NOT EXISTS public.api_weather_tasks(
  task_id TEXT PRIMARY KEY,location_id TEXT NOT NULL,model TEXT NOT NULL,lead_days INTEGER NOT NULL,
  start_date DATE NOT NULL,end_date DATE NOT NULL,state TEXT NOT NULL DEFAULT 'pending',
  attempts INTEGER NOT NULL DEFAULT 0,due_at TIMESTAMPTZ NOT NULL DEFAULT now(),
  request_id TEXT,error TEXT,coverage JSONB);
-CREATE INDEX IF NOT EXISTS open_meteo_tasks_due ON public.open_meteo_tasks(state,due_at,start_date);
-CREATE TABLE IF NOT EXISTS public.open_meteo_calls(
+CREATE INDEX IF NOT EXISTS open_meteo_tasks_due ON public.api_weather_tasks(state,due_at,start_date);
+CREATE TABLE IF NOT EXISTS public.api_weather_calls(
  id BIGSERIAL PRIMARY KEY,at TIMESTAMPTZ NOT NULL,cost DOUBLE PRECISION NOT NULL,
  mode TEXT NOT NULL,status TEXT NOT NULL);
-CREATE INDEX IF NOT EXISTS open_meteo_calls_at ON public.open_meteo_calls(at);
-CREATE TABLE IF NOT EXISTS public.open_meteo_requests(
+CREATE INDEX IF NOT EXISTS open_meteo_calls_at ON public.api_weather_calls(at);
+CREATE TABLE IF NOT EXISTS public.api_weather_requests(
  request_id TEXT PRIMARY KEY,task_id TEXT,location_id TEXT NOT NULL,model TEXT NOT NULL,
  mode TEXT NOT NULL,lead_days INTEGER,requested_at TIMESTAMPTZ NOT NULL,received_at TIMESTAMPTZ NOT NULL,
  model_initialised_at TIMESTAMPTZ,provider_available_at TIMESTAMPTZ,
  params JSONB NOT NULL,metadata JSONB NOT NULL,body_gzip BYTEA NOT NULL,sha256 TEXT NOT NULL,
  coverage JSONB NOT NULL);
-CREATE INDEX IF NOT EXISTS open_meteo_requests_live ON public.open_meteo_requests(mode,model,received_at);
-CREATE TABLE IF NOT EXISTS public.open_meteo_hourly(
- request_id TEXT NOT NULL REFERENCES public.open_meteo_requests(request_id),
+CREATE INDEX IF NOT EXISTS open_meteo_requests_live ON public.api_weather_requests(mode,model,received_at);
+CREATE TABLE IF NOT EXISTS public.api_weather_hourly(
+ request_id TEXT NOT NULL REFERENCES public.api_weather_requests(request_id),
  location_id TEXT NOT NULL,model TEXT NOT NULL,mode TEXT NOT NULL,lead_days INTEGER,
  target_at TIMESTAMPTZ NOT NULL,reference_at TIMESTAMPTZ,
  received_at TIMESTAMPTZ NOT NULL,variables JSONB NOT NULL,units JSONB NOT NULL,
  missing_variables JSONB NOT NULL,PRIMARY KEY(request_id,target_at));
-CREATE INDEX IF NOT EXISTS open_meteo_hourly_target ON public.open_meteo_hourly(location_id,model,target_at);
-CREATE TABLE IF NOT EXISTS public.open_meteo_state(
+CREATE INDEX IF NOT EXISTS open_meteo_hourly_target ON public.api_weather_hourly(location_id,model,target_at);
+CREATE TABLE IF NOT EXISTS public.api_weather_state(
  key TEXT PRIMARY KEY,document JSONB NOT NULL,updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
 """
 
@@ -107,9 +107,9 @@ class Store:
 
     def state(self, key, document=None):
         if document is None:
-            row = self.query("SELECT document FROM public.open_meteo_state WHERE key=%s", (key,)).fetchone()
+            row = self.query("SELECT document FROM public.api_weather_state WHERE key=%s", (key,)).fetchone()
             return row[0] if row else None
-        self.query("""INSERT INTO public.open_meteo_state(key,document) VALUES(%s,%s)
+        self.query("""INSERT INTO public.api_weather_state(key,document) VALUES(%s,%s)
             ON CONFLICT(key) DO UPDATE SET document=excluded.document,updated_at=now()""", (key, Jsonb(document)))
         self.conn.commit()
 
@@ -127,7 +127,7 @@ class Store:
         available = datetime.fromtimestamp(available, UTC) if available else None
         lead = task.get("lead_days", 0)
         mode = task["mode"]
-        self.query("""INSERT INTO public.open_meteo_requests VALUES
+        self.query("""INSERT INTO public.api_weather_requests VALUES
             (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING""",
             (request_id, task.get("task_id"), task["location_id"], task["model"], mode, lead or None,
              requested, received, initialised, available, Jsonb(params), Jsonb(metadata), gzip.compress(body),
@@ -138,7 +138,7 @@ class Store:
             from psycopg import sql
 
             namespace = os.environ.get("COLLECTOR_SERVICE_SCHEMA", "public")
-            statement = sql.SQL("""INSERT INTO {}.open_meteo_hourly VALUES
+            statement = sql.SQL("""INSERT INTO {}.api_weather_hourly VALUES
                 (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING""").format(sql.Identifier(namespace))
             cursor.executemany(statement, [
                 (request_id, task["location_id"], task["model"], mode, lead or None, target,
@@ -150,7 +150,7 @@ class Store:
             # Keep each received forecast version. Metadata refers to the provider's
             # current run, not a guarantee that every seamless value is from that run.
             for target, values, missing in rows:
-                self.query("""INSERT INTO public.observations(source,record_key,kind,scope_id,observed_at,
+                self.query("""INSERT INTO public.api_observations(source,record_key,kind,scope_id,observed_at,
                     issued_at,available_at,"values",is_demo,collected_at)
                     VALUES(%s,%s,'weather_forecast',%s,%s,NULL,%s,%s,false,%s)
                     ON CONFLICT(source,record_key) DO NOTHING""",
@@ -163,7 +163,7 @@ class Store:
         if task.get("task_id"):
             counts = coverage["non_null_hours"].values()
             state = "complete" if all(n == len(rows) for n in counts) else "partial" if any(counts) else "unavailable"
-            self.query("""UPDATE public.open_meteo_tasks SET state=%s,request_id=%s,coverage=%s,
+            self.query("""UPDATE public.api_weather_tasks SET state=%s,request_id=%s,coverage=%s,
                 error=NULL,due_at=%s WHERE task_id=%s""",
                 (state, request_id, Jsonb(coverage), received, task["task_id"]))
         self.conn.commit()

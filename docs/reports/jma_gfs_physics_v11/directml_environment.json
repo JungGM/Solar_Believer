@@ -1,0 +1,8 @@
+{
+  "numpy": "1.26.4",
+  "pandas": "2.3.3",
+  "torch": "2.4.1",
+  "torch-directml": "0.2.5.dev240914",
+  "pyarrow": "18.1.0",
+  "joblib": "1.6.0"
+}

@@ -1,0 +1,13 @@
+{
+  "original_scored_rows": 239680,
+  "removed_scored_rows": 12360,
+  "retained_scored_rows": 227320,
+  "removed_scored_scope_ids": [
+    "KOEN_85M1",
+    "komipo:59aaf30eec3d6679cc95df3e",
+    "komipo:91a9eb0ef03500e07c8e3ab1"
+  ],
+  "reason": "source-only monthly time-contract quarantine; no prediction errors used",
+  "primary_population_unchanged": false,
+  "retained_actuals_unchanged": true
+}

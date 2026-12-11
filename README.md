@@ -15,6 +15,10 @@ Tailscale Funnel 고정 주소를 사용합니다. 같은 기기 등록과 DNS �
 
 ## 필요한 문서 바로 찾기
 
+**2026-12-12 최신 인계:** [PPT·실제 SQL 구조·현재 코드 상태](docs/HANDOFF_20261212.md),
+[최신 상태](docs/STATUS.md), [편집 가능한 PowerPoint](docs/presentations/10team_solar_believer.pptx).
+실행 DB와 0008 이름 개편 코드의 적용 상태를 먼저 확인하세요.
+
 | 알고 싶은 내용 | 문서 |
 |---|---|
 | 전체 구조·Docker·내 PC 저장 위치 | [현재 시스템 구조](docs/현재_시스템_구조.md) |
@@ -35,9 +39,11 @@ Tailscale Funnel 고정 주소를 사용합니다. 같은 기기 등록과 DNS �
 ## 현재 구현
 
 - 발전사 5곳의 발전량, Open-Meteo 경유 GFS/JMA 예보와 원천 이력을 PostgreSQL에 저장합니다.
-- 학습된 최종 모델 8개가 호스트 `artifacts/`와 DB `model_artifact_blobs`에 있습니다. DB 장부와 실제 파일·바이너리의 해시를 확인했습니다.
+- 등록 모델 20개가 DB `model_versions`·`model_artifact_blobs`에 있습니다. 호스트 파일은 해시 확인 후 DB 바이트에서 복원할 수 있습니다.
 - 웹은 예측 요청을 DB 큐에 넣고, 모델 환경을 갖춘 별도 호스트 Python 실행기가 추론합니다. 결과는 `forecast_experiment_models`에 저장합니다.
 - 기존 `jobs.py` 예약 추론·월별 재학습은 아직 실제 모델에 연결되지 않았습니다. 운영 `predictions` 0행과 웹 실험 결과를 혼동하지 않습니다.
+- 별도의 호스트 자동예측 실행기가 입력 동결·모델별 추론·시간별 결과 저장을 수행합니다. 현재 웹의 발전량 예측은 이 저장 결과를 조회합니다. [자동예측](docs/AUTO_FORECAST.md)을 참고하세요.
+- [ESS 운영 시뮬레이터](docs/ESS_SIMULATOR.md)는 저장 예측과 SMP를 사용한 모의계산입니다. 실제 ESS 운전·확정 정산 엔진은 아닙니다.
 - 기상 입력은 GFS/JMA를 사용합니다. 미사용 기상청 관측·예보 자료는 사용자 요청에 따라 백업 후 정리했습니다. 결과는 [변경 근거](docs/구조_변경전후와_확인근거.md)에 기록합니다.
 - 발전량 실측·SMP·기존 VPP/정산 스키마·모델·예측 실험은 보존합니다. 실제 정산 엔진은 미구현입니다.
 

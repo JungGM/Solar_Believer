@@ -173,14 +173,14 @@ def test_latest_lists_need_no_date_or_source_and_show_each_forecast_provider(fac
 
 def test_unregistered_resource_uses_exact_location_identity(factory, client):
     with factory.begin() as db:
-        db.execute(text("CREATE TABLE collector_resource_registry (source TEXT,resource TEXT,"
+        db.execute(text("CREATE TABLE api_resources (source TEXT,resource TEXT,"
                         "scope_id TEXT,name TEXT,metadata TEXT)"))
-        db.execute(text("CREATE TABLE collector_resource_locations (source TEXT,resource TEXT,"
+        db.execute(text("CREATE TABLE api_location_points (source TEXT,resource TEXT,"
                         "latitude FLOAT,longitude FLOAT,status TEXT,provenance TEXT)"))
-        db.execute(text("INSERT INTO collector_resource_registry VALUES "
+        db.execute(text("INSERT INTO api_resources VALUES "
             "('kospo','plant:1','raw:one','발전기 1','{}'),"
             "('kospo','plant:21','raw:other','발전기 21','{}')"))
-        db.execute(text("INSERT INTO collector_resource_locations VALUES "
+        db.execute(text("INSERT INTO api_location_points VALUES "
             "('kospo','plant:1',35.1,128.2,'provider_coordinates',"
             "'{\"coordinate_source\":\"https://example.com/official\"}')"))
     response = client.get("/api/v1/workspace/plants")

@@ -45,21 +45,21 @@ def test_snapshot_is_stored_with_locations_raw_values_and_no_duplicates(tmp_path
     with connect_postgres() as conn:
         from scripts.postgres_ingest import ensure_service_tables
         ensure_service_tables(conn)
-        execute(conn, 'CREATE TABLE public.plants (LIKE "public".plants INCLUDING ALL)')
+        execute(conn, 'CREATE TABLE public.api_plants (LIKE "public".plants INCLUDING ALL)')
     first = collect(tmp_path, Session())
     second = collect(tmp_path, Session())
     assert first["stored_hourly_rows"] == second["stored_hourly_rows"] == 24
     assert first["stored_daily_rows"] == second["stored_daily_rows"] == 1
     with connect_postgres() as conn:
-        plant = execute(conn, "SELECT latitude,longitude,capacity_kw FROM public.plants").fetchone()
+        plant = execute(conn, "SELECT latitude,longitude,capacity_kw FROM public.api_plants").fetchone()
         assert plant[0:2] == (37.05075, 126.5103)
         assert float(plant[2]) == 700
-        values = execute(conn, """SELECT "values" FROM public.observations
+        values = execute(conn, """SELECT "values" FROM public.api_observations
             WHERE ("values"->>'provider_hour')::int=12""").fetchone()[0]
         assert values["generation_raw"] == 503760
         assert "generation_kwh" not in values
         assert values["provider_documented_unit"] == "Wh"
-        receipt_count = execute(conn, "SELECT count(distinct collected_at) FROM public.observations").fetchone()[0]
+        receipt_count = execute(conn, "SELECT count(distinct collected_at) FROM public.api_observations").fetchone()[0]
         assert receipt_count == 1
 
 

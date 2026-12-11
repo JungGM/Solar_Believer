@@ -9,11 +9,11 @@ def test_received_data_is_atomically_visible_in_postgres_service_tables_and_idem
     job = Download(tmp_path, "koen", "key", 0)
     row = dict(dgenYmd="20261122", ippt="NEW1", hogi="1", qhorGen01="1.5")
     job.save_records([row], "one", {"fetched_at_utc": "2026-11-22T01:00:00+00:00"}, date.min, date.max)
-    assert execute(job.db.connection, "SELECT count(*) FROM public.observations").fetchone()[0] == 24
+    assert execute(job.db.connection, "SELECT count(*) FROM public.api_observations").fetchone()[0] == 24
     job.save_records([row], "two", {"fetched_at_utc": "2026-11-22T02:00:00+00:00"}, date.min, date.max)
-    assert execute(job.db.connection, "SELECT count(*) FROM public.observations").fetchone()[0] == 24
+    assert execute(job.db.connection, "SELECT count(*) FROM public.api_observations").fetchone()[0] == 24
     assert (
-        execute(job.db.connection, "SELECT min(collected_at) FROM public.observations").fetchone()[0].hour
+        execute(job.db.connection, "SELECT min(collected_at) FROM public.api_observations").fetchone()[0].hour
         == 1
     )
     job.save_records(
@@ -26,7 +26,7 @@ def test_received_data_is_atomically_visible_in_postgres_service_tables_and_idem
     assert (
         execute(
             job.db.connection,
-            "SELECT (\"values\"->>'generation_raw')::float FROM public.observations ORDER BY observed_at LIMIT 1",
+            "SELECT (\"values\"->>'generation_raw')::float FROM public.api_observations ORDER BY observed_at LIMIT 1",
         ).fetchone()[0]
         == 2.5
     )
@@ -62,7 +62,7 @@ def test_forecast_grid_body_and_issue_target_times_are_stored_in_postgres(tmp_pa
         {"fetched_at_utc": "2026-11-22T00:00:00+00:00"},
     )
     result = execute(
-        job.db.connection, "SELECT body_gzip,issued_at,target_at FROM public.weather_forecast_grids"
+        job.db.connection, "SELECT body_gzip,issued_at,target_at FROM public.api_weather_kma_grids"
     ).fetchone()
     assert gzip.decompress(bytes(result[0])) == b"original-grid"
     assert result[1] < result[2]
@@ -89,5 +89,5 @@ def test_forecast_targets_on_different_days_are_not_collapsed(tmp_path):
         date.max,
     )
     assert job.count() == 2
-    assert execute(job.db.connection, "SELECT count(*) FROM public.observations").fetchone()[0] == 2
+    assert execute(job.db.connection, "SELECT count(*) FROM public.api_observations").fetchone()[0] == 2
     job.close()

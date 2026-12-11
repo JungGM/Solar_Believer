@@ -3,7 +3,7 @@ import RecordsPanel from "./components/RecordsPanel";
 import CollectionPanel from "./components/CollectionPanel";
 import ModelAnalysis from "./components/ModelAnalysis";
 import EssSimulator from "./components/EssSimulator";
-import PredictionLab, { PredictionOverview } from "./components/PredictionLab";
+import AutoForecast, { AutoForecastOverview } from "./components/AutoForecast";
 import { Assets, Weather } from "./components/AssetWeather";
 import { useResource, ResourceState } from "./components/WorkspaceShared";
 
@@ -12,19 +12,13 @@ export const pages = [
     id: "home",
     label: "홈 · 운영 현황",
     icon: "◫",
-    description: "예측을 실행하고 저장된 결과를 실측과 비교하세요.",
+    description: "전체 발전소 자동 예측과 실측 수집 현황을 확인하세요.",
   },
   {
     id: "forecast",
-    label: "발전량 예측 · 실행",
+    label: "발전량 예측",
     icon: "☀",
-    description: "같은 발전소와 예보로 여러 모델을 실행하고 결과를 저장하세요.",
-  },
-  {
-    id: "results",
-    label: "예측 결과 · 비교",
-    icon: "▥",
-    description: "저장된 예측과 실제 발전량을 공통 시간 구간에서 비교하세요.",
+    description: "자동 저장된 발전소별 시간대별 예측과 실측을 확인하세요.",
   },
   {
     id: "ess",
@@ -63,8 +57,8 @@ export default function Workspace({ page, revision, navigate, onRefresh }) {
   const assets = useResource(page === "plants" ? "workspace/plants" : null, revision);
   return <div className="workspace-content">
     <div className="page-title"><div><span className="eyebrow">SOLAR OPERATIONS</span><h1>{info.label}</h1>{info.description && <p>{info.description}</p>}</div><div className="page-actions"><button className="button secondary" onClick={onRefresh}>새로고침</button></div></div>
-    {page === "home" && <PredictionOverview navigate={navigate} revision={revision}/>}
-    {["forecast","results"].includes(page) && <PredictionLab key={page} view={page} revision={revision} navigate={navigate}/>}
+    {page === "home" && <AutoForecastOverview navigate={navigate} revision={revision}/>}
+    {page === "forecast" && <AutoForecast revision={revision}/>}
     {page === "plants" && <ResourceState resource={assets}><Assets data={assets.data} revision={revision}/></ResourceState>}
     {page === "weather" && <Weather revision={revision}/>}
     {page === "models" && <ModelAnalysis revision={revision}/>}

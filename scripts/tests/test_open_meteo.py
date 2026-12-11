@@ -54,13 +54,13 @@ def test_postgres_snapshot_replay_and_revision_do_not_overwrite():
     first, _ = store.save(task, {}, body, ['temperature_2m'], at, at)
     second, _ = store.save(task, {}, body, ['temperature_2m'], at, at + timedelta(hours=1))
     assert first == second
-    assert store.query('SELECT count(*) FROM public.open_meteo_hourly').fetchone()[0] == 24
-    raw = store.query('SELECT body_gzip,received_at FROM public.open_meteo_requests').fetchone()
+    assert store.query('SELECT count(*) FROM public.api_weather_hourly').fetchone()[0] == 24
+    raw = store.query('SELECT body_gzip,received_at FROM public.api_weather_requests').fetchone()
     assert gzip.decompress(raw[0]) == body and raw[1] == at
     revised = response_document()
     revised['hourly']['temperature_2m_previous_day1'][0] = 5
     store.save(task, {}, json.dumps(revised).encode(), ['temperature_2m'], at, at + timedelta(hours=1))
-    assert store.query('SELECT count(*) FROM public.open_meteo_requests').fetchone()[0] == 2
+    assert store.query('SELECT count(*) FROM public.api_weather_requests').fetchone()[0] == 2
     store.close()
 
 
@@ -70,7 +70,7 @@ def test_missing_fields_are_saved_once_and_next_period_is_selected(monkeypatch):
     for task_id,start,end in [('partial','2022-01-01','2022-01-01'),
                               ('unavailable','2022-02-01','2022-02-01'),
                               ('next','2022-03-01','2022-03-01')]:
-        store.query("""INSERT INTO public.open_meteo_tasks(task_id,location_id,model,lead_days,start_date,end_date)
+        store.query("""INSERT INTO public.api_weather_tasks(task_id,location_id,model,lead_days,start_date,end_date)
             VALUES(%s,'loc','gfs_global',1,%s,%s)""",(task_id,start,end))
     for task_id,month,empty in [('partial',1,False),('unavailable',2,True)]:
         body = response_document()
@@ -81,14 +81,14 @@ def test_missing_fields_are_saved_once_and_next_period_is_selected(monkeypatch):
         task = {'task_id':task_id,'location_id':'loc','model':'gfs_global','mode':'historical_fixed_lead',
                 'lead_days':1,'start_date':date(2022,month,1),'end_date':date(2022,month,1)}
         store.save(task,{},json.dumps(body).encode(),['temperature_2m'],at,at)
-    assert store.query("SELECT state FROM public.open_meteo_tasks WHERE task_id='partial'").fetchone()[0] == 'partial'
-    assert store.query("SELECT state FROM public.open_meteo_tasks WHERE task_id='unavailable'").fetchone()[0] == 'unavailable'
+    assert store.query("SELECT state FROM public.api_weather_tasks WHERE task_id='partial'").fetchone()[0] == 'partial'
+    assert store.query("SELECT state FROM public.api_weather_tasks WHERE task_id='unavailable'").fetchone()[0] == 'unavailable'
     collector = Collector(parser().parse_args(['--no-live']),store=store)
     collector.locations = [{'location_id':'loc'}]
     fetched = []
     monkeypatch.setattr(collector,'fetch',lambda task,location: fetched.append(task['task_id']))
     assert collector.history_one() and fetched == ['next']
-    assert store.query('SELECT count(*) FROM public.open_meteo_hourly').fetchone()[0] == 48
+    assert store.query('SELECT count(*) FROM public.api_weather_hourly').fetchone()[0] == 48
     store.close()
 
 
@@ -97,7 +97,7 @@ def test_history_quota_reserves_budget_for_live():
     args = parser().parse_args([])
     collector = Collector(args, store=store)
     at = datetime.now(UTC)
-    store.query("INSERT INTO public.open_meteo_calls(at,cost,mode,status) VALUES(%s,8499,'historical_fixed_lead','received')",
+    store.query("INSERT INTO public.api_weather_calls(at,cost,mode,status) VALUES(%s,8499,'historical_fixed_lead','received')",
                 (at - timedelta(hours=2),))
     store.conn.commit()
     with pytest.raises(QuotaWait):
@@ -110,7 +110,7 @@ def test_no_live_uses_full_history_budget_and_never_calls_live_endpoint(monkeypa
     store = Store()
     collector = Collector(parser().parse_args(['--no-live']),store=store)
     at = datetime.now(UTC)
-    store.query("INSERT INTO public.open_meteo_calls(at,cost,mode,status) VALUES(%s,8499,'historical_fixed_lead','received')",
+    store.query("INSERT INTO public.api_weather_calls(at,cost,mode,status) VALUES(%s,8499,'historical_fixed_lead','received')",
                 (at-timedelta(hours=2),))
     store.conn.commit()
     assert collector.reserve(2,'historical_fixed_lead',at)
@@ -135,7 +135,7 @@ def test_no_live_does_not_fall_back_when_history_waits(tmp_path,monkeypatch,quot
 
 def test_http_failure_is_checkpointed_and_retried_without_fake_success(monkeypatch):
     store = Store()
-    store.query("""INSERT INTO public.open_meteo_tasks(task_id,location_id,model,lead_days,start_date,end_date)
+    store.query("""INSERT INTO public.api_weather_tasks(task_id,location_id,model,lead_days,start_date,end_date)
         VALUES('test','loc','gfs_global',1,'2022-01-01','2022-01-01')""")
     store.conn.commit()
     collector = Collector(parser().parse_args([]), store=store)
@@ -143,9 +143,9 @@ def test_http_failure_is_checkpointed_and_retried_without_fake_success(monkeypat
     task = {'task_id': 'test', 'location_id': 'loc', 'model': 'gfs_global', 'lead_days': 1,
             'start_date': date(2022, 1, 1), 'end_date': date(2022, 1, 1), 'mode': 'historical_fixed_lead'}
     assert collector.fetch(task, {'latitude': 35, 'longitude': 127}) is None
-    row = store.query('SELECT state,attempts,error,due_at FROM public.open_meteo_tasks').fetchone()
+    row = store.query('SELECT state,attempts,error,due_at FROM public.api_weather_tasks').fetchone()
     assert row[:3] == ('error', 1, 'Timeout') and row[3] > datetime.now(UTC)
-    assert store.query('SELECT count(*) FROM public.open_meteo_requests').fetchone()[0] == 0
+    assert store.query('SELECT count(*) FROM public.api_weather_requests').fetchone()[0] == 0
     store.close()
 
 
@@ -224,15 +224,15 @@ def test_seed_resumes_and_only_adds_new_days(monkeypatch):
         {'location_id': 'loc', 'latitude': 35, 'longitude': 127, 'members': []}])
     collector.seed(date(2022, 2, 1))
     collector.seed(date(2022, 2, 1))
-    assert store.query('SELECT count(*) FROM public.open_meteo_tasks').fetchone()[0] == 2
+    assert store.query('SELECT count(*) FROM public.api_weather_tasks').fetchone()[0] == 2
     collector.seed(date(2022, 2, 2))
-    assert store.query('SELECT start_date,end_date FROM public.open_meteo_tasks ORDER BY start_date DESC LIMIT 1').fetchone() == (date(2022, 2, 2), date(2022, 2, 2))
+    assert store.query('SELECT start_date,end_date FROM public.api_weather_tasks ORDER BY start_date DESC LIMIT 1').fetchone() == (date(2022, 2, 2), date(2022, 2, 2))
     store.close()
 
 
 def test_jma_entire_backlog_precedes_earlier_gfs_and_waits_for_jma_retry(monkeypatch):
     store = Store()
-    store.query("""INSERT INTO public.open_meteo_tasks(task_id,location_id,model,lead_days,start_date,end_date)
+    store.query("""INSERT INTO public.api_weather_tasks(task_id,location_id,model,lead_days,start_date,end_date)
         VALUES('gfs','loc','gfs_global',1,'2022-01-01','2022-01-31'),
               ('jma','loc','jma_gsm',1,'2026-11-01','2026-11-23')""")
     store.conn.commit()
@@ -241,10 +241,10 @@ def test_jma_entire_backlog_precedes_earlier_gfs_and_waits_for_jma_retry(monkeyp
     fetched = []
     monkeypatch.setattr(collector,'fetch',lambda task,location: fetched.append(task['task_id']))
     assert collector.history_one() and fetched == ['jma']
-    store.query("UPDATE public.open_meteo_tasks SET state='error',due_at=now()+interval '1 hour' WHERE task_id='jma'")
+    store.query("UPDATE public.api_weather_tasks SET state='error',due_at=now()+interval '1 hour' WHERE task_id='jma'")
     store.conn.commit()
     assert not collector.history_one() and fetched == ['jma']
-    store.query("UPDATE public.open_meteo_tasks SET state='partial' WHERE task_id='jma'")
+    store.query("UPDATE public.api_weather_tasks SET state='partial' WHERE task_id='jma'")
     store.conn.commit()
     assert collector.history_one() and fetched == ['jma','gfs']
     store.close()
@@ -252,7 +252,7 @@ def test_jma_entire_backlog_precedes_earlier_gfs_and_waits_for_jma_retry(monkeyp
 
 def test_jma_cutoff_skips_existing_later_tasks_without_limiting_gfs(monkeypatch):
     store = Store()
-    store.query("""INSERT INTO public.open_meteo_tasks(task_id,location_id,model,lead_days,start_date,end_date)
+    store.query("""INSERT INTO public.api_weather_tasks(task_id,location_id,model,lead_days,start_date,end_date)
         VALUES('june','loc','jma_gsm',1,'2024-06-01','2024-06-30'),
               ('july','loc','jma_gsm',1,'2024-07-01','2024-07-31'),
               ('gfs','loc','gfs_global',1,'2025-01-01','2025-01-31')""")
@@ -262,10 +262,10 @@ def test_jma_cutoff_skips_existing_later_tasks_without_limiting_gfs(monkeypatch)
     fetched = []
     monkeypatch.setattr(collector, 'fetch', lambda task, location: fetched.append(task['task_id']))
     assert collector.history_one() and fetched == ['june']
-    store.query("UPDATE public.open_meteo_tasks SET state='partial' WHERE task_id='june'")
+    store.query("UPDATE public.api_weather_tasks SET state='partial' WHERE task_id='june'")
     store.conn.commit()
     assert collector.history_one() and fetched == ['june', 'gfs']
-    assert store.query("SELECT state FROM public.open_meteo_tasks WHERE task_id='july'").fetchone()[0] == 'pending'
+    assert store.query("SELECT state FROM public.api_weather_tasks WHERE task_id='july'").fetchone()[0] == 'pending'
     store.close()
 
 
@@ -278,7 +278,7 @@ def test_jma_cutoff_limits_seed_but_keeps_gfs_range(monkeypatch):
     monkeypatch.setattr(module, 'known_locations', lambda s: [
         {'location_id': 'loc', 'latitude': 35, 'longitude': 127, 'members': []}])
     collector.seed(date(2024, 8, 1))
-    assert dict(store.query('SELECT model,max(end_date) FROM public.open_meteo_tasks GROUP BY model').fetchall()) == {
+    assert dict(store.query('SELECT model,max(end_date) FROM public.api_weather_tasks GROUP BY model').fetchall()) == {
         'jma_gsm': date(2024, 6, 30), 'gfs_global': date(2024, 7, 31)}
     store.close()
 
@@ -291,7 +291,7 @@ def test_weather_only_handoff_keeps_registered_coordinates(tmp_path, monkeypatch
               'latitude': 35, 'longitude': 127, 'coordinate_source': 'registered metadata'}
     from psycopg.types.json import Jsonb
 
-    store.query("INSERT INTO public.open_meteo_locations VALUES('saved',35,127,%s,now())", (Jsonb([member]),))
+    store.query("INSERT INTO public.api_weather_locations VALUES('saved',35,127,%s,now())", (Jsonb([member]),))
     store.conn.commit()
     monkeypatch.setattr(module, 'ROOT', tmp_path)
     locations = module.known_locations(store)
@@ -325,7 +325,7 @@ def test_two_model_workers_share_atomic_provider_quota():
     from concurrent.futures import ThreadPoolExecutor
     at = datetime.now(UTC)
     stores = [Store(), Store()]
-    stores[0].query("INSERT INTO public.open_meteo_calls(at,cost,mode,status) VALUES(%s,300,'live_forecast','received')", (at,))
+    stores[0].query("INSERT INTO public.api_weather_calls(at,cost,mode,status) VALUES(%s,300,'live_forecast','received')", (at,))
     stores[0].conn.commit()
     workers = [Collector(parser().parse_args(['--models', model]), store=store)
                for model, store in zip(['jma_gsm','gfs_global'], stores)]
@@ -338,7 +338,7 @@ def test_two_model_workers_share_atomic_provider_quota():
     try:
         with ThreadPoolExecutor(max_workers=2) as pool:
             assert sorted(pool.map(claim, workers)) == ['reserved','waiting']
-        assert stores[0].query('SELECT sum(cost) FROM public.open_meteo_calls').fetchone()[0] == 400
+        assert stores[0].query('SELECT sum(cost) FROM public.api_weather_calls').fetchone()[0] == 400
     finally:
         for store in stores:
             store.close()

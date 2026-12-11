@@ -13,7 +13,7 @@ from .models import Observation, utcnow
 
 
 class AutoForecastInput(Base):
-    __tablename__ = "auto_forecast_inputs"
+    __tablename__ = "forecast_auto_inputs"
     sha256: Mapped[str] = mapped_column(String(64), primary_key=True)
     target_date: Mapped[date] = mapped_column(Date, index=True)
     cutoff_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
@@ -21,10 +21,10 @@ class AutoForecastInput(Base):
 
 
 class AutoForecastRun(Base):
-    __tablename__ = "auto_forecast_runs"
+    __tablename__ = "forecast_auto_runs"
     __table_args__ = (UniqueConstraint("input_sha256", "model_sha256", "model_id"),)
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
-    input_sha256: Mapped[str] = mapped_column(ForeignKey("auto_forecast_inputs.sha256"))
+    input_sha256: Mapped[str] = mapped_column(ForeignKey("forecast_auto_inputs.sha256"))
     model_id: Mapped[str] = mapped_column(String(100))
     model_sha256: Mapped[str] = mapped_column(String(64))
     target_date: Mapped[date] = mapped_column(Date, index=True)
@@ -36,17 +36,17 @@ class AutoForecastRun(Base):
 
 
 class AutoForecastOutput(Base):
-    __tablename__ = "auto_forecast_outputs"
+    __tablename__ = "forecast_auto_outputs"
     __table_args__ = (UniqueConstraint("run_id", "scope_id"),)
     id: Mapped[int] = mapped_column(primary_key=True)
-    run_id: Mapped[str] = mapped_column(ForeignKey("auto_forecast_runs.id"), index=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("forecast_auto_runs.id"), index=True)
     scope_id: Mapped[str] = mapped_column(String(100), index=True)
     source: Mapped[str] = mapped_column(String(100))
     predictions: Mapped[list] = mapped_column(JSON)
 
 
 class AutoForecastWorker(Base):
-    __tablename__ = "auto_forecast_workers"
+    __tablename__ = "forecast_auto_workers"
     id: Mapped[str] = mapped_column(String(30), primary_key=True)
     heartbeat_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     state: Mapped[dict] = mapped_column(JSON)
@@ -126,8 +126,8 @@ def status(session: DB, selected: date | None = Query(None, alias="date"), model
         latest_runs.setdefault(run.model_id, run)
     items = []
     linked = set()
-    if has_table(session,"open_meteo_locations"):
-        for members in session.execute(text("SELECT members FROM open_meteo_locations")).scalars():
+    if has_table(session,"api_weather_locations"):
+        for members in session.execute(text("SELECT members FROM api_weather_locations")).scalars():
             linked.update(m.get("scope_id") for m in members)
     for plant in plants(session)["plants"]:
         if any(kind in plant["name"] for kind in ("연료전지","풍력","소수력")):

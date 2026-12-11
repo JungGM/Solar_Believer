@@ -10,6 +10,7 @@ from psycopg import sql
 from psycopg.types.json import Jsonb
 
 from backend.app.config import get_settings
+from scripts.db_layout import COLLECTOR_PATH_SCHEMAS
 
 TEST_SCHEMAS = set()
 TEST_STORES = []
@@ -22,8 +23,16 @@ def schema_name(directory):
         logical = directory.relative_to(root).as_posix()
     except ValueError:
         logical = str(directory)
-    prefix = os.environ.get("COLLECTOR_TEST_PREFIX", "collector")
-    return prefix + "_" + hashlib.sha256(logical.encode()).hexdigest()[:20]
+    test_prefix = os.environ.get("COLLECTOR_TEST_PREFIX")
+    digest = hashlib.sha256(logical.encode()).hexdigest()[:20]
+    if test_prefix:
+        return test_prefix + "_" + digest
+    if logical in COLLECTOR_PATH_SCHEMAS:
+        return COLLECTOR_PATH_SCHEMAS[logical]
+    # Custom collection directories remain isolated and have readable API names.
+    import re
+    label = re.sub(r"[^a-z0-9]+", "_", directory.name.lower()).strip("_")[:24] or "custom"
+    return f"api_custom_{label}_{digest}"
 
 
 def connect_postgres():
@@ -58,10 +67,10 @@ def persist_runtime_state(path, document):
     ):
         return
     with connect_postgres() as conn:
-        conn.execute("""CREATE TABLE IF NOT EXISTS public.collector_runtime_state(
+        conn.execute("""CREATE TABLE IF NOT EXISTS public.ops_collector_state(
             name TEXT PRIMARY KEY,document JSONB NOT NULL,updated_at TIMESTAMPTZ DEFAULT now())""")
         conn.execute(
-            """INSERT INTO public.collector_runtime_state(name,document) VALUES(%s,%s)
+            """INSERT INTO public.ops_collector_state(name,document) VALUES(%s,%s)
             ON CONFLICT(name) DO UPDATE SET document=excluded.document,updated_at=now()""",
             (relative.as_posix(), Jsonb(document)),
         )
@@ -70,10 +79,10 @@ def persist_runtime_state(path, document):
 def restore_runtime_state(destination=None):
     root = Path(destination) if destination is not None else Path(__file__).resolve().parents[1] / "data"
     with connect_postgres() as conn:
-        exists = conn.execute("SELECT to_regclass('public.collector_runtime_state')").fetchone()[0]
+        exists = conn.execute("SELECT to_regclass('public.ops_collector_state')").fetchone()[0]
         if not exists:
             return 0
-        rows = conn.execute("SELECT name,document FROM public.collector_runtime_state").fetchall()
+        rows = conn.execute("SELECT name,document FROM public.ops_collector_state").fetchall()
     for name, document in rows:
         target = (root / name).resolve()
         if not target.is_relative_to(root.resolve()):

@@ -51,10 +51,10 @@ def weather_map(
               "archive_api": "https://previous-runs-api.open-meteo.com/v1/forecast",
               "points": [], "hourly": [], "selected_location_id": None,
               "note": "수집된 기상모델 예보입니다. 실제 관측과 구분하며, 좌표가 연결되지 않은 발전기에 인근 도시 값을 대입하지 않습니다."}
-    if not has_table(session, "open_meteo_locations") or not has_table(session, "open_meteo_hourly"):
+    if not has_table(session, "api_weather_locations") or not has_table(session, "api_weather_hourly"):
         return result
     locations = session.execute(text(
-        "SELECT location_id,latitude,longitude,members FROM open_meteo_locations ORDER BY location_id"
+        "SELECT location_id,latitude,longitude,members FROM api_weather_locations ORDER BY location_id"
     )).mappings().all()
     params = {"target": target, "model": model, "now": datetime.now(UTC)}
     # Prefer live snapshots; archived 24h and 48h leads are distinct, with 24h preferred.
@@ -63,7 +63,7 @@ def weather_map(
         row_number() OVER(PARTITION BY location_id,target_at ORDER BY
             CASE WHEN mode='live_forecast' THEN 0 ELSE 1 END,
             COALESCE(lead_days,0),received_at DESC,request_id DESC) AS rank
-        FROM open_meteo_hourly WHERE model=:model AND received_at<=:now """
+        FROM api_weather_hourly WHERE model=:model AND received_at<=:now """
     rows = session.execute(text("SELECT * FROM (" + ranked +
         " AND target_at=:target) ranked WHERE rank=1"), params).mappings().all()
     weather = {r.location_id: {k: document(r[k]) if k in ("variables", "units", "missing_variables")

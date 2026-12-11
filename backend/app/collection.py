@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 
 from .dashboard import KST, UTC, aware, period_bounds
 from .db import get_session
+from .generation_quality import generation_quality
 from .models import Observation
 
 router = APIRouter(prefix="/api/v1/collection", tags=["Collected data"])
@@ -90,9 +91,9 @@ def publication_status(poll, now):
 def summary(session: Session = Depends(get_session)):
     now = datetime.now(UTC)
     states = {}
-    if has_table(session, "collector_runtime_state"):
+    if has_table(session, "ops_collector_state"):
         states = {r.name: document(r.document) for r in session.execute(text(
-            "SELECT name,document FROM collector_runtime_state WHERE name LIKE :pattern"
+            "SELECT name,document FROM ops_collector_state WHERE name LIKE :pattern"
         ), {"pattern": "continuous_collection/%status.json"})}
     rows = session.execute(select(
         Observation.source, Observation.kind, func.count().label("rows"),
@@ -112,20 +113,20 @@ def summary(session: Session = Depends(get_session)):
                         "unpublished_ranges": [e for e in poll.get("errors", [])
                                                if e.get("code") == "NO_DATA_YET"]})
     datasets = []
-    if has_table(session, "source_dataset_rows"):
+    if has_table(session, "api_dataset_rows"):
         datasets = [dict(r) for r in session.execute(text(
-            "SELECT dataset,count(*) AS rows FROM source_dataset_rows GROUP BY dataset ORDER BY dataset"
+            "SELECT dataset,count(*) AS rows FROM api_dataset_rows GROUP BY dataset ORDER BY dataset"
         )).mappings()]
     weather = []
     weather_status = {}
-    if has_table(session, "open_meteo_state"):
-        stored_status = session.execute(text("SELECT document FROM open_meteo_state WHERE key='status'")).scalar()
+    if has_table(session, "api_weather_state"):
+        stored_status = session.execute(text("SELECT document FROM api_weather_state WHERE key='status'")).scalar()
         weather_status = document(stored_status) if stored_status else {}
-    if has_table(session, "open_meteo_hourly"):
+    if has_table(session, "api_weather_hourly"):
         weather = [dict(r) for r in session.execute(text(
             "SELECT model,mode,count(*) AS rows,min(target_at) AS first_target,"
             "max(target_at) AS last_target,max(received_at) AS last_received "
-            "FROM open_meteo_hourly WHERE received_at<=:now GROUP BY model,mode ORDER BY model,mode"
+            "FROM api_weather_hourly WHERE received_at<=:now GROUP BY model,mode ORDER BY model,mode"
         ),{"now":now}).mappings()]
         for row in weather:
             if row["mode"] != "historical_fixed_lead":
@@ -136,10 +137,10 @@ def summary(session: Session = Depends(get_session)):
                 "label":"Open-Meteo · "+("NOAA GFS" if row["model"] == "gfs_global" else "JMA GSM")+" · 과거 예보",
                 "publication_state":state or "collected","publication_label":label})
     grids = None
-    if has_table(session, "weather_forecast_grids"):
+    if has_table(session, "api_weather_kma_grids"):
         grids = dict(session.execute(text(
             "SELECT count(*) AS rows,min(target_at) AS first_target,max(target_at) AS last_target,"
-            "max(received_at) AS last_received FROM weather_forecast_grids"
+            "max(received_at) AS last_received FROM api_weather_kma_grids"
         )).mappings().one())
     return {"as_of": now, "sources": sources, "datasets": datasets,
             "weather_archives": weather, "weather_status": weather_status, "forecast_grids": grids, "refresh_seconds": 60}
@@ -189,6 +190,7 @@ def records(source: str | None = None, selected_date: date | None = Query(None, 
             "has_more": len(rows) > limit, "records": [
         {"id": r.id, "source": r.source, "scope_id": r.scope_id, "kind": r.kind,
          "provider": LABELS.get(r.source, r.source),
+         "data_quality": generation_quality(r.source, r.scope_id) if r.kind == "generation" else None,
          "target_at": r.observed_at, "issued_at": r.issued_at,
          "received_at": r.collected_at, "values": generation_display(r.source,r.values) if r.kind == "generation" else r.values} for r in rows[:limit]]}
 
@@ -210,6 +212,7 @@ def generation_map(selected_date: date = Query(alias="date"), hour: int = Query(
     unique = {}
     for row in rows:
         unique.setdefault((row.source,row.scope_id), {"source":row.source,"scope_id":row.scope_id,
+            "data_quality": generation_quality(row.source, row.scope_id),
             "target_at":row.observed_at,"values":generation_display(row.source,row.values)})
     return {"date":selected_date,"hour":hour,"records":list(unique.values())}
 
@@ -249,12 +252,12 @@ def generation_activity(selected_date: date = Query(alias="date"), session: Sess
 def dataset_rows(dataset: str | None = None, offset: int = Query(0, ge=0),
                  limit: int = Query(25, ge=1, le=100),
                  session: Session = Depends(get_session)):
-    if not has_table(session, "source_dataset_rows"):
+    if not has_table(session, "api_dataset_rows"):
         return {"records": [], "has_more": False}
-    rows = session.execute(text("SELECT dataset,row_number,payload FROM source_dataset_rows "
+    rows = session.execute(text("SELECT dataset,row_number,payload FROM api_dataset_rows "
         "WHERE (CAST(:dataset AS TEXT) IS NULL OR dataset=:dataset) ORDER BY row_number,dataset LIMIT :count OFFSET :offset"),
         {"dataset": dataset, "offset": offset, "count": limit + 1}).mappings().all()
-    total = session.execute(text("SELECT count(*) FROM source_dataset_rows WHERE "
+    total = session.execute(text("SELECT count(*) FROM api_dataset_rows WHERE "
         "CAST(:dataset AS TEXT) IS NULL OR dataset=:dataset"), {"dataset": dataset}).scalar()
     return {"records": [{"dataset": r.dataset, "row_number": r.row_number, "values": document(r.payload)}
                          for r in rows[:limit]], "has_more": len(rows) > limit, "total": total}
@@ -265,11 +268,11 @@ def weather_archive(selected_date: date | None = Query(None, alias="date"), mode
                     location_id: str | None = None, offset: int = Query(0, ge=0),
                     limit: int = Query(25, ge=1, le=100),
                     session: Session = Depends(get_session)):
-    if not has_table(session, "open_meteo_hourly"):
+    if not has_table(session, "api_weather_hourly"):
         return {"records": [], "locations": [], "has_more": False}
     if selected_date is None:
         _, latest_end = period_bounds("day",datetime.now(KST).date())
-        latest = session.execute(text("SELECT max(target_at) FROM open_meteo_hourly "
+        latest = session.execute(text("SELECT max(target_at) FROM api_weather_hourly "
             "WHERE received_at<=:now AND target_at<:latest_end"), {"now": datetime.now(UTC),"latest_end":latest_end}).scalar()
         if latest is None:
             return {"records": [], "locations": [], "has_more": False}
@@ -279,17 +282,17 @@ def weather_archive(selected_date: date | None = Query(None, alias="date"), mode
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from None
     locations = [dict(r) for r in session.execute(text(
-        "SELECT location_id,latitude,longitude,members FROM open_meteo_locations ORDER BY location_id"
+        "SELECT location_id,latitude,longitude,members FROM api_weather_locations ORDER BY location_id"
     )).mappings()]
     rows = session.execute(text("SELECT request_id,location_id,model,mode,lead_days,target_at,"
-        "reference_at,received_at,variables,units,missing_variables FROM open_meteo_hourly "
+        "reference_at,received_at,variables,units,missing_variables FROM api_weather_hourly "
         "WHERE target_at>=:start AND target_at<:end AND received_at<=:now "
         "AND (CAST(:model AS TEXT) IS NULL OR model=:model) "
         "AND (CAST(:location AS TEXT) IS NULL OR location_id=:location) "
         "ORDER BY target_at DESC,location_id,model,received_at DESC,request_id LIMIT :count OFFSET :offset"),
         {"start": start, "end": end, "now": datetime.now(UTC), "model": model,
          "location": location_id, "offset": offset, "count": limit + 1}).mappings().all()
-    total = session.execute(text("SELECT count(*) FROM open_meteo_hourly WHERE target_at>=:start "
+    total = session.execute(text("SELECT count(*) FROM api_weather_hourly WHERE target_at>=:start "
         "AND target_at<:end AND received_at<=:now AND (CAST(:model AS TEXT) IS NULL OR model=:model) "
         "AND (CAST(:location AS TEXT) IS NULL OR location_id=:location)"),
         {"start": start, "end": end, "now": datetime.now(UTC), "model": model, "location": location_id}).scalar()
@@ -302,10 +305,10 @@ def weather_archive(selected_date: date | None = Query(None, alias="date"), mode
 def forecast_grids(selected_date: date | None = Query(None, alias="date"), offset: int = Query(0, ge=0),
                    limit: int = Query(25, ge=1, le=100),
                    session: Session = Depends(get_session)):
-    if not has_table(session, "weather_forecast_grids"):
+    if not has_table(session, "api_weather_kma_grids"):
         return {"records": [], "has_more": False}
     if selected_date is None:
-        latest = session.execute(text("SELECT max(target_at) FROM weather_forecast_grids "
+        latest = session.execute(text("SELECT max(target_at) FROM api_weather_kma_grids "
             "WHERE received_at<=:now"), {"now": datetime.now(UTC)}).scalar()
         if latest is None:
             return {"records": [], "has_more": False}
@@ -315,9 +318,9 @@ def forecast_grids(selected_date: date | None = Query(None, alias="date"), offse
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from None
     rows = session.execute(text("SELECT task_id,issued_at,target_at,variable,received_at,metadata "
-        "FROM weather_forecast_grids WHERE target_at>=:start AND target_at<:end "
+        "FROM api_weather_kma_grids WHERE target_at>=:start AND target_at<:end "
         "AND received_at<=:now ORDER BY target_at,issued_at,variable,task_id LIMIT :count OFFSET :offset"),
         {"start": start, "end": end, "now": datetime.now(UTC), "offset": offset, "count": limit + 1}).mappings().all()
-    total = session.execute(text("SELECT count(*) FROM weather_forecast_grids WHERE target_at>=:start "
+    total = session.execute(text("SELECT count(*) FROM api_weather_kma_grids WHERE target_at>=:start "
         "AND target_at<:end AND received_at<=:now"), {"start": start, "end": end, "now": datetime.now(UTC)}).scalar()
     return {"date": selected_date, "records": [dict(r) for r in rows[:limit]], "has_more": len(rows) > limit, "total": total}

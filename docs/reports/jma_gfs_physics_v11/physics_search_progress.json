@@ -1,0 +1,261 @@
+{
+  "candidates": [
+    {
+      "spec": {
+        "name": "경사면일사_방향_raw_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "all",
+        "engineering_theme": "orientation",
+        "response": "raw",
+        "leaves": 31,
+        "learning_rate": 0.04,
+        "iterations": 600,
+        "reg_lambda": 10.0,
+        "min_leaf": 50
+      },
+      "selection_wape_pct": 24.648388846235456
+    },
+    {
+      "spec": {
+        "name": "경사면일사_방향_raw_LightGBM_L127",
+        "family": "lightgbm",
+        "topic": "all",
+        "engineering_theme": "orientation",
+        "response": "raw",
+        "leaves": 127,
+        "learning_rate": 0.02,
+        "iterations": 600,
+        "reg_lambda": 10.0,
+        "min_leaf": 50
+      },
+      "selection_wape_pct": 24.357759873988062
+    },
+    {
+      "spec": {
+        "name": "경사면일사_방향_adaptive_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "all",
+        "engineering_theme": "orientation",
+        "response": "adaptive",
+        "leaves": 31,
+        "learning_rate": 0.04,
+        "iterations": 600,
+        "reg_lambda": 10.0,
+        "min_leaf": 50
+      },
+      "selection_wape_pct": 24.579001241835346
+    },
+    {
+      "spec": {
+        "name": "경사면일사_방향_adaptive_LightGBM_L127",
+        "family": "lightgbm",
+        "topic": "all",
+        "engineering_theme": "orientation",
+        "response": "adaptive",
+        "leaves": 127,
+        "learning_rate": 0.02,
+        "iterations": 600,
+        "reg_lambda": 10.0,
+        "min_leaf": 50
+      },
+      "selection_wape_pct": 24.161150921220877
+    },
+    {
+      "spec": {
+        "name": "경사면일사_방향_adaptive_clear_ratio_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "all",
+        "engineering_theme": "orientation",
+        "response": "adaptive_clear_ratio",
+        "leaves": 31,
+        "learning_rate": 0.04,
+        "iterations": 600,
+        "reg_lambda": 10.0,
+        "min_leaf": 50
+      },
+      "selection_wape_pct": 24.8558855611088
+    },
+    {
+      "spec": {
+        "name": "경사면일사_방향_adaptive_clear_ratio_LightGBM_L127",
+        "family": "lightgbm",
+        "topic": "all",
+        "engineering_theme": "orientation",
+        "response": "adaptive_clear_ratio",
+        "leaves": 127,
+        "learning_rate": 0.02,
+        "iterations": 600,
+        "reg_lambda": 10.0,
+        "min_leaf": 50
+      },
+      "selection_wape_pct": 24.733781256460727
+    },
+    {
+      "spec": {
+        "name": "온도풍속_냉각_raw_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "all",
+        "engineering_theme": "cooling",
+        "response": "raw",
+        "leaves": 31,
+        "learning_rate": 0.04,
+        "iterations": 600,
+        "reg_lambda": 10.0,
+        "min_leaf": 50
+      },
+      "selection_wape_pct": 24.72128245499403
+    },
+    {
+      "spec": {
+        "name": "온도풍속_냉각_raw_LightGBM_L127",
+        "family": "lightgbm",
+        "topic": "all",
+        "engineering_theme": "cooling",
+        "response": "raw",
+        "leaves": 127,
+        "learning_rate": 0.02,
+        "iterations": 600,
+        "reg_lambda": 10.0,
+        "min_leaf": 50
+      },
+      "selection_wape_pct": 24.421011378613812
+    },
+    {
+      "spec": {
+        "name": "온도풍속_냉각_adaptive_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "all",
+        "engineering_theme": "cooling",
+        "response": "adaptive",
+        "leaves": 31,
+        "learning_rate": 0.04,
+        "iterations": 600,
+        "reg_lambda": 10.0,
+        "min_leaf": 50
+      },
+      "selection_wape_pct": 24.457489589671635
+    },
+    {
+      "spec": {
+        "name": "온도풍속_냉각_adaptive_LightGBM_L127",
+        "family": "lightgbm",
+        "topic": "all",
+        "engineering_theme": "cooling",
+        "response": "adaptive",
+        "leaves": 127,
+        "learning_rate": 0.02,
+        "iterations": 600,
+        "reg_lambda": 10.0,
+        "min_leaf": 50
+      },
+      "selection_wape_pct": 24.2547081907714
+    },
+    {
+      "spec": {
+        "name": "온도풍속_냉각_adaptive_clear_ratio_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "all",
+        "engineering_theme": "cooling",
+        "response": "adaptive_clear_ratio",
+        "leaves": 31,
+        "learning_rate": 0.04,
+        "iterations": 600,
+        "reg_lambda": 10.0,
+        "min_leaf": 50
+      },
+      "selection_wape_pct": 24.845258590807315
+    },
+    {
+      "spec": {
+        "name": "온도풍속_냉각_adaptive_clear_ratio_LightGBM_L127",
+        "family": "lightgbm",
+        "topic": "all",
+        "engineering_theme": "cooling",
+        "response": "adaptive_clear_ratio",
+        "leaves": 127,
+        "learning_rate": 0.02,
+        "iterations": 600,
+        "reg_lambda": 10.0,
+        "min_leaf": 50
+      },
+      "selection_wape_pct": 24.73296738424364
+    },
+    {
+      "spec": {
+        "name": "다층구름_투과_raw_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "all",
+        "engineering_theme": "cloud_layers",
+        "response": "raw",
+        "leaves": 31,
+        "learning_rate": 0.04,
+        "iterations": 600,
+        "reg_lambda": 10.0,
+        "min_leaf": 50
+      },
+      "selection_wape_pct": 24.83767695146403
+    },
+    {
+      "spec": {
+        "name": "다층구름_투과_raw_LightGBM_L127",
+        "family": "lightgbm",
+        "topic": "all",
+        "engineering_theme": "cloud_layers",
+        "response": "raw",
+        "leaves": 127,
+        "learning_rate": 0.02,
+        "iterations": 600,
+        "reg_lambda": 10.0,
+        "min_leaf": 50
+      },
+      "selection_wape_pct": 24.41233686173343
+    },
+    {
+      "spec": {
+        "name": "다층구름_투과_adaptive_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "all",
+        "engineering_theme": "cloud_layers",
+        "response": "adaptive",
+        "leaves": 31,
+        "learning_rate": 0.04,
+        "iterations": 600,
+        "reg_lambda": 10.0,
+        "min_leaf": 50
+      },
+      "selection_wape_pct": 24.57251353081575
+    },
+    {
+      "spec": {
+        "name": "다층구름_투과_adaptive_LightGBM_L127",
+        "family": "lightgbm",
+        "topic": "all",
+        "engineering_theme": "cloud_layers",
+        "response": "adaptive",
+        "leaves": 127,
+        "learning_rate": 0.02,
+        "iterations": 600,
+        "reg_lambda": 10.0,
+        "min_leaf": 50
+      },
+      "selection_wape_pct": 24.17376369926002
+    },
+    {
+      "spec": {
+        "name": "다층구름_투과_adaptive_clear_ratio_LightGBM_L31",
+        "family": "lightgbm",
+        "topic": "all",
+        "engineering_theme": "cloud_layers",
+        "response": "adaptive_clear_ratio",
+        "leaves": 31,
+        "learning_rate": 0.04,
+        "iterations": 600,
+        "reg_lambda": 10.0,
+        "min_leaf": 50
+      },
+      "selection_wape_pct": 24.884911062075375
+    }
+  ],
+  "initial_total": 45,
+  "total_upper_bound": 60
+}

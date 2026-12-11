@@ -1,0 +1,6519 @@
+{
+  "captured_at_utc": "2026-12-11T12:26:24.106371+00:00",
+  "database": "solar_believer",
+  "database_user": "solar",
+  "postgres_version": "PostgreSQL 17.7 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "database_bytes": 33666313363,
+  "alembic_versions": [
+    "0007"
+  ],
+  "columns": [
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_ae283100f9caac1589e5",
+      "table": "blocks",
+      "column": "source",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_ae283100f9caac1589e5",
+      "table": "blocks",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_ae283100f9caac1589e5",
+      "table": "blocks",
+      "column": "reason",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_ae283100f9caac1589e5",
+      "table": "calls",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_ae283100f9caac1589e5",
+      "table": "calls",
+      "column": "source",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_ae283100f9caac1589e5",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_ae283100f9caac1589e5",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_ae283100f9caac1589e5",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_ae283100f9caac1589e5",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_ae283100f9caac1589e5",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "calls",
+      "column": "bytes",
+      "type": "bigint",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "calls",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "observations",
+      "column": "tm",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "observations",
+      "column": "stn",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "observations",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "observations",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "settings",
+      "column": "key",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "settings",
+      "column": "value",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "tasks",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "tasks",
+      "column": "kind",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "tasks",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "tasks",
+      "column": "params",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "tasks",
+      "column": "priority",
+      "type": "integer",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "tasks",
+      "column": "state",
+      "type": "text",
+      "nullable": "YES",
+      "default": "'pending'::text"
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "tasks",
+      "column": "attempts",
+      "type": "integer",
+      "nullable": "YES",
+      "default": "0"
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "tasks",
+      "column": "due",
+      "type": "double precision",
+      "nullable": "YES",
+      "default": "0"
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "tasks",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "tasks",
+      "column": "summary",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "tasks",
+      "column": "error",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "tasks",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "alembic_version",
+      "column": "version_num",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_inputs",
+      "column": "sha256",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_inputs",
+      "column": "target_date",
+      "type": "date",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_inputs",
+      "column": "cutoff_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_inputs",
+      "column": "payload",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_outputs",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('auto_forecast_outputs_id_seq'::regclass)"
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_outputs",
+      "column": "run_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_outputs",
+      "column": "scope_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_outputs",
+      "column": "source",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_outputs",
+      "column": "predictions",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_runs",
+      "column": "id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_runs",
+      "column": "input_sha256",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_runs",
+      "column": "model_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_runs",
+      "column": "model_sha256",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_runs",
+      "column": "target_date",
+      "type": "date",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_runs",
+      "column": "status",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_runs",
+      "column": "created_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_runs",
+      "column": "finished_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_runs",
+      "column": "error",
+      "type": "character varying",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_runs",
+      "column": "coverage",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_workers",
+      "column": "id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_workers",
+      "column": "heartbeat_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_workers",
+      "column": "state",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_location_sources",
+      "column": "sha256",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_location_sources",
+      "column": "name",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_location_sources",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_location_sources",
+      "column": "received_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": "now()"
+    },
+    {
+      "schema": "public",
+      "table": "collector_migrations",
+      "column": "namespace",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_migrations",
+      "column": "object_name",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_migrations",
+      "column": "row_count",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_migrations",
+      "column": "migrated_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": "now()"
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_location_audits",
+      "column": "source",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_location_audits",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_location_audits",
+      "column": "document",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_location_audits",
+      "column": "updated_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": "now()"
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_locations",
+      "column": "source",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_locations",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_locations",
+      "column": "scope_id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_locations",
+      "column": "latitude",
+      "type": "double precision",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_locations",
+      "column": "longitude",
+      "type": "double precision",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_locations",
+      "column": "status",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_locations",
+      "column": "provenance",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_locations",
+      "column": "updated_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": "now()"
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_registry",
+      "column": "source",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_registry",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_registry",
+      "column": "scope_id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_registry",
+      "column": "name",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_registry",
+      "column": "first_delivery_date",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_registry",
+      "column": "last_delivery_date",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_registry",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_runtime_state",
+      "column": "name",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_runtime_state",
+      "column": "document",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_runtime_state",
+      "column": "updated_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": "now()"
+    },
+    {
+      "schema": "public",
+      "table": "collector_training_locations",
+      "column": "source",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_training_locations",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_training_locations",
+      "column": "scope_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_training_locations",
+      "column": "name",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_training_locations",
+      "column": "latitude",
+      "type": "double precision",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_training_locations",
+      "column": "longitude",
+      "type": "double precision",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_training_locations",
+      "column": "coordinate_status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_training_locations",
+      "column": "coordinate_provenance",
+      "type": "jsonb",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "collector_training_locations",
+      "column": "weather_join_eligible",
+      "type": "boolean",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiment_models",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('forecast_experiment_models_id_seq'::regclass)"
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiment_models",
+      "column": "experiment_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiment_models",
+      "column": "model_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiment_models",
+      "column": "definition",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiment_models",
+      "column": "artifact_sha256",
+      "type": "character varying",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiment_models",
+      "column": "status",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiment_models",
+      "column": "predictions",
+      "type": "json",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiment_models",
+      "column": "error",
+      "type": "character varying",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiments",
+      "column": "id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiments",
+      "column": "scope_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiments",
+      "column": "plant",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiments",
+      "column": "target_date",
+      "type": "date",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiments",
+      "column": "input_mode",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiments",
+      "column": "status",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiments",
+      "column": "configuration",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiments",
+      "column": "input_snapshot",
+      "type": "json",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiments",
+      "column": "input_sha256",
+      "type": "character varying",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiments",
+      "column": "cutoff_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiments",
+      "column": "created_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiments",
+      "column": "started_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiments",
+      "column": "finished_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiments",
+      "column": "error",
+      "type": "character varying",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "job_runs",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('job_runs_id_seq'::regclass)"
+    },
+    {
+      "schema": "public",
+      "table": "job_runs",
+      "column": "job_key",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "job_runs",
+      "column": "job_type",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "job_runs",
+      "column": "status",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "job_runs",
+      "column": "message",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "job_runs",
+      "column": "row_count",
+      "type": "integer",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "job_runs",
+      "column": "started_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "job_runs",
+      "column": "finished_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_analysis_catalog",
+      "column": "id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_analysis_catalog",
+      "column": "definition",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_analysis_catalog",
+      "column": "next_variants",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_analysis_variants",
+      "column": "id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_analysis_variants",
+      "column": "family",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_analysis_variants",
+      "column": "definition",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_analysis_variants",
+      "column": "revision",
+      "type": "integer",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_artifact_blobs",
+      "column": "sha256",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_artifact_blobs",
+      "column": "content",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_artifact_blobs",
+      "column": "size_bytes",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_artifact_blobs",
+      "column": "artifact_format",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_artifact_blobs",
+      "column": "manifest",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_artifact_blobs",
+      "column": "created_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": "now()"
+    },
+    {
+      "schema": "public",
+      "table": "model_versions",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('model_versions_id_seq'::regclass)"
+    },
+    {
+      "schema": "public",
+      "table": "model_versions",
+      "column": "version",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_versions",
+      "column": "training_run_id",
+      "type": "integer",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_versions",
+      "column": "artifact_path",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_versions",
+      "column": "sha256",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_versions",
+      "column": "feature_schema",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_versions",
+      "column": "metrics",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_versions",
+      "column": "status",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_versions",
+      "column": "active",
+      "type": "boolean",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_versions",
+      "column": "approved_by",
+      "type": "character varying",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_versions",
+      "column": "approved_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "model_versions",
+      "column": "created_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "observations",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('observations_id_seq'::regclass)"
+    },
+    {
+      "schema": "public",
+      "table": "observations",
+      "column": "source",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "observations",
+      "column": "record_key",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "observations",
+      "column": "kind",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "observations",
+      "column": "scope_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "observations",
+      "column": "observed_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "observations",
+      "column": "issued_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "observations",
+      "column": "available_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "observations",
+      "column": "values",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "observations",
+      "column": "is_demo",
+      "type": "boolean",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "observations",
+      "column": "collected_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": "nextval('open_meteo_calls_id_seq'::regclass)"
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_calls",
+      "column": "at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_calls",
+      "column": "cost",
+      "type": "double precision",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_calls",
+      "column": "mode",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_calls",
+      "column": "status",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_hourly",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_hourly",
+      "column": "location_id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_hourly",
+      "column": "model",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_hourly",
+      "column": "mode",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_hourly",
+      "column": "lead_days",
+      "type": "integer",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_hourly",
+      "column": "target_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_hourly",
+      "column": "reference_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_hourly",
+      "column": "received_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_hourly",
+      "column": "variables",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_hourly",
+      "column": "units",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_hourly",
+      "column": "missing_variables",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_locations",
+      "column": "location_id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_locations",
+      "column": "latitude",
+      "type": "double precision",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_locations",
+      "column": "longitude",
+      "type": "double precision",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_locations",
+      "column": "members",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_locations",
+      "column": "updated_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": "now()"
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_requests",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_requests",
+      "column": "task_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_requests",
+      "column": "location_id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_requests",
+      "column": "model",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_requests",
+      "column": "mode",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_requests",
+      "column": "lead_days",
+      "type": "integer",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_requests",
+      "column": "requested_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_requests",
+      "column": "received_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_requests",
+      "column": "model_initialised_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_requests",
+      "column": "provider_available_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_requests",
+      "column": "params",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_requests",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_requests",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_requests",
+      "column": "sha256",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_requests",
+      "column": "coverage",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_state",
+      "column": "key",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_state",
+      "column": "document",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_state",
+      "column": "updated_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": "now()"
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_tasks",
+      "column": "task_id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_tasks",
+      "column": "location_id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_tasks",
+      "column": "model",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_tasks",
+      "column": "lead_days",
+      "type": "integer",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_tasks",
+      "column": "start_date",
+      "type": "date",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_tasks",
+      "column": "end_date",
+      "type": "date",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_tasks",
+      "column": "state",
+      "type": "text",
+      "nullable": "NO",
+      "default": "'pending'::text"
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_tasks",
+      "column": "attempts",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "0"
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_tasks",
+      "column": "due_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": "now()"
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_tasks",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_tasks",
+      "column": "error",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_tasks",
+      "column": "coverage",
+      "type": "jsonb",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "plants",
+      "column": "id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "plants",
+      "column": "name",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "plants",
+      "column": "capacity_kw",
+      "type": "numeric",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "plants",
+      "column": "latitude",
+      "type": "double precision",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "plants",
+      "column": "longitude",
+      "type": "double precision",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "plants",
+      "column": "smp_zone",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "plants",
+      "column": "generation_source",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "plants",
+      "column": "is_demo",
+      "type": "boolean",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "prediction_lab_workers",
+      "column": "id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "prediction_lab_workers",
+      "column": "heartbeat_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "prediction_lab_workers",
+      "column": "job_id",
+      "type": "character varying",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "predictions",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('predictions_id_seq'::regclass)"
+    },
+    {
+      "schema": "public",
+      "table": "predictions",
+      "column": "model_version_id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "predictions",
+      "column": "scope_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "predictions",
+      "column": "target_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "predictions",
+      "column": "cutoff_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "predictions",
+      "column": "generation_kwh",
+      "type": "numeric",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "predictions",
+      "column": "created_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "settlements",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('settlements_id_seq'::regclass)"
+    },
+    {
+      "schema": "public",
+      "table": "settlements",
+      "column": "prediction_id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "settlements",
+      "column": "rule_version",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "settlements",
+      "column": "amount_krw",
+      "type": "numeric",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "settlements",
+      "column": "is_simulation",
+      "type": "boolean",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "settlements",
+      "column": "details",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "settlements",
+      "column": "created_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "source_dataset_rows",
+      "column": "dataset",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "source_dataset_rows",
+      "column": "row_number",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "source_dataset_rows",
+      "column": "payload",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "training_runs",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('training_runs_id_seq'::regclass)"
+    },
+    {
+      "schema": "public",
+      "table": "training_runs",
+      "column": "status",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "training_runs",
+      "column": "cutoff_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "training_runs",
+      "column": "data_snapshot",
+      "type": "character varying",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "training_runs",
+      "column": "metrics",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "training_runs",
+      "column": "note",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "training_runs",
+      "column": "created_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "vpp_memberships",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('vpp_memberships_id_seq'::regclass)"
+    },
+    {
+      "schema": "public",
+      "table": "vpp_memberships",
+      "column": "portfolio_id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "vpp_memberships",
+      "column": "plant_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "vpp_memberships",
+      "column": "valid_from",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "vpp_memberships",
+      "column": "valid_to",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "vpp_portfolios",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('vpp_portfolios_id_seq'::regclass)"
+    },
+    {
+      "schema": "public",
+      "table": "vpp_portfolios",
+      "column": "slug",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "vpp_portfolios",
+      "column": "name",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "vpp_portfolios",
+      "column": "version",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "vpp_portfolios",
+      "column": "target_capacity_kw",
+      "type": "numeric",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "vpp_portfolios",
+      "column": "is_demo",
+      "type": "boolean",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "vpp_settlements",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('vpp_settlements_id_seq'::regclass)"
+    },
+    {
+      "schema": "public",
+      "table": "vpp_settlements",
+      "column": "portfolio_id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "vpp_settlements",
+      "column": "model_version_id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "vpp_settlements",
+      "column": "target_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "vpp_settlements",
+      "column": "rule_version",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "vpp_settlements",
+      "column": "amount_krw",
+      "type": "numeric",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "vpp_settlements",
+      "column": "loss_krw",
+      "type": "numeric",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "vpp_settlements",
+      "column": "is_simulation",
+      "type": "boolean",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "vpp_settlements",
+      "column": "details",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "weather_forecast_grids",
+      "column": "task_id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "weather_forecast_grids",
+      "column": "issued_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "weather_forecast_grids",
+      "column": "target_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "weather_forecast_grids",
+      "column": "variable",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "weather_forecast_grids",
+      "column": "received_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "weather_forecast_grids",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "weather_forecast_grids",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "web_assets",
+      "column": "path",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "web_assets",
+      "column": "content",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "web_assets",
+      "column": "content_type",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "web_assets",
+      "column": "sha256",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    }
+  ],
+  "foreign_keys": [
+    {
+      "schema": "public",
+      "table": "auto_forecast_outputs",
+      "column": "run_id",
+      "referenced_schema": "public",
+      "referenced_table": "auto_forecast_runs",
+      "referenced_column": "id"
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_runs",
+      "column": "input_sha256",
+      "referenced_schema": "public",
+      "referenced_table": "auto_forecast_inputs",
+      "referenced_column": "sha256"
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiment_models",
+      "column": "experiment_id",
+      "referenced_schema": "public",
+      "referenced_table": "forecast_experiments",
+      "referenced_column": "id"
+    },
+    {
+      "schema": "public",
+      "table": "model_versions",
+      "column": "training_run_id",
+      "referenced_schema": "public",
+      "referenced_table": "training_runs",
+      "referenced_column": "id"
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_hourly",
+      "column": "request_id",
+      "referenced_schema": "public",
+      "referenced_table": "open_meteo_requests",
+      "referenced_column": "request_id"
+    },
+    {
+      "schema": "public",
+      "table": "predictions",
+      "column": "model_version_id",
+      "referenced_schema": "public",
+      "referenced_table": "model_versions",
+      "referenced_column": "id"
+    },
+    {
+      "schema": "public",
+      "table": "settlements",
+      "column": "prediction_id",
+      "referenced_schema": "public",
+      "referenced_table": "predictions",
+      "referenced_column": "id"
+    },
+    {
+      "schema": "public",
+      "table": "vpp_memberships",
+      "column": "plant_id",
+      "referenced_schema": "public",
+      "referenced_table": "plants",
+      "referenced_column": "id"
+    },
+    {
+      "schema": "public",
+      "table": "vpp_memberships",
+      "column": "portfolio_id",
+      "referenced_schema": "public",
+      "referenced_table": "vpp_portfolios",
+      "referenced_column": "id"
+    },
+    {
+      "schema": "public",
+      "table": "vpp_settlements",
+      "column": "model_version_id",
+      "referenced_schema": "public",
+      "referenced_table": "model_versions",
+      "referenced_column": "id"
+    },
+    {
+      "schema": "public",
+      "table": "vpp_settlements",
+      "column": "portfolio_id",
+      "referenced_schema": "public",
+      "referenced_table": "vpp_portfolios",
+      "referenced_column": "id"
+    }
+  ],
+  "table_estimates": [
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_0608af7ee96d11834a6c",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_1594a67251fd9813f9de",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "calls",
+      "estimated_rows": 44
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "raw_responses",
+      "estimated_rows": 44
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "records",
+      "estimated_rows": 5906
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "requests",
+      "estimated_rows": 44
+    },
+    {
+      "schema": "collector_175a84630353eff8e8a7",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "calls",
+      "estimated_rows": 5
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "raw_responses",
+      "estimated_rows": 5
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "records",
+      "estimated_rows": 65
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "requests",
+      "estimated_rows": 4
+    },
+    {
+      "schema": "collector_1fa5ade7e050aa5f97d2",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_2f911a0c315566f5ec78",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_388fc859035b79f1b386",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_5335406269cf3a3964d1",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_6c0d95519e1c85c1b672",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_78f68a7c174d4c3024a9",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_7c22670c007270acdbe1",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "calls",
+      "estimated_rows": 9
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "raw_responses",
+      "estimated_rows": 9
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "records",
+      "estimated_rows": 144
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "requests",
+      "estimated_rows": 3
+    },
+    {
+      "schema": "collector_94265ecb81fe2ae0754d",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_a5071eac0b210936e0d1",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "calls",
+      "estimated_rows": 29
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "raw_responses",
+      "estimated_rows": 29
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "records",
+      "estimated_rows": 45
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "requests",
+      "estimated_rows": 3
+    },
+    {
+      "schema": "collector_a816e31de3878372bd19",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_ae283100f9caac1589e5",
+      "table": "blocks",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_ae283100f9caac1589e5",
+      "table": "calls",
+      "estimated_rows": 296
+    },
+    {
+      "schema": "collector_ae283100f9caac1589e5",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_b1ed7a4606ab60d0eef2",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "calls",
+      "estimated_rows": 151
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "raw_responses",
+      "estimated_rows": 150
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "requests",
+      "estimated_rows": 912
+    },
+    {
+      "schema": "collector_c5cf40e1cb825a71101d",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_dda31b4676408df87828",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_ef65b7002b17f3f40fab",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "observations",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "settings",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_f4866e64c967937a22ed",
+      "table": "tasks",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "calls",
+      "estimated_rows": 59
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "raw_responses",
+      "estimated_rows": 59
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "requests",
+      "estimated_rows": 40
+    },
+    {
+      "schema": "collector_fd26c812fa42f9062b85",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "collector_fe44e34a2b484db5ff1e",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "alembic_version",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_inputs",
+      "estimated_rows": 58
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_outputs",
+      "estimated_rows": 28329
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_runs",
+      "estimated_rows": 1040
+    },
+    {
+      "schema": "public",
+      "table": "auto_forecast_workers",
+      "estimated_rows": 2
+    },
+    {
+      "schema": "public",
+      "table": "collector_location_sources",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "collector_migrations",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_location_audits",
+      "estimated_rows": 61
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_locations",
+      "estimated_rows": 123
+    },
+    {
+      "schema": "public",
+      "table": "collector_resource_registry",
+      "estimated_rows": 137
+    },
+    {
+      "schema": "public",
+      "table": "collector_runtime_state",
+      "estimated_rows": 43
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiment_models",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "forecast_experiments",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "job_runs",
+      "estimated_rows": 2
+    },
+    {
+      "schema": "public",
+      "table": "model_analysis_catalog",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "model_analysis_variants",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "model_artifact_blobs",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "model_versions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "observations",
+      "estimated_rows": 29496
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_calls",
+      "estimated_rows": 496
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_hourly",
+      "estimated_rows": 44640
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_locations",
+      "estimated_rows": 85
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_requests",
+      "estimated_rows": 496
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_state",
+      "estimated_rows": 519
+    },
+    {
+      "schema": "public",
+      "table": "open_meteo_tasks",
+      "estimated_rows": 248
+    },
+    {
+      "schema": "public",
+      "table": "plants",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "prediction_lab_workers",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "predictions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "settlements",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "source_dataset_rows",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "training_runs",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "vpp_memberships",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "vpp_portfolios",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "vpp_settlements",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "weather_forecast_grids",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "web_assets",
+      "estimated_rows": 15
+    }
+  ],
+  "exact_counts": {
+    "auto_forecast_inputs": 58,
+    "auto_forecast_runs": 1039,
+    "auto_forecast_outputs": 28304,
+    "auto_forecast_workers": 2,
+    "forecast_experiments": 5,
+    "forecast_experiment_models": 28,
+    "model_versions": 20,
+    "model_artifact_blobs": 20,
+    "open_meteo_locations": 85,
+    "collector_resource_registry": 137
+  },
+  "models": [
+    {
+      "version": "Ver2_1",
+      "status": "candidate",
+      "active": false,
+      "bytes": 64875494,
+      "sha256": "585c28674393439fa74b303744b351c0fdbc576664012c2757f2a012ed0b4127"
+    },
+    {
+      "version": "Ver2_2",
+      "status": "candidate",
+      "active": false,
+      "bytes": 67588365,
+      "sha256": "0c02cd8479304bee3db5ac49e328c6fcb57225d34aceb4d904c223a3ed063d15"
+    },
+    {
+      "version": "Ver3_1",
+      "status": "candidate",
+      "active": false,
+      "bytes": 72083940,
+      "sha256": "1eed850643a32b8e74e80f7d3db99d237a6623c1709470ab7f00e31e9094db89"
+    },
+    {
+      "version": "Ver3_2",
+      "status": "candidate",
+      "active": false,
+      "bytes": 74273956,
+      "sha256": "e0242f027349d59185b7dc726f36da9fd61fbf120d7970bd593321189c06f960"
+    },
+    {
+      "version": "Ver4_1",
+      "status": "candidate",
+      "active": false,
+      "bytes": 151147230,
+      "sha256": "7ec4ac14c27e74e830c7b4fbe0ac787dc675cbe5a9fead77f83da9ee1a46a8fb"
+    },
+    {
+      "version": "Ver4_2",
+      "status": "candidate",
+      "active": false,
+      "bytes": 153390513,
+      "sha256": "8db735d4715199152dd57c495846fe6bbdc616bb73d063adb8252c4a64271a59"
+    },
+    {
+      "version": "Ver1_1",
+      "status": "candidate",
+      "active": false,
+      "bytes": 42620128,
+      "sha256": "ebe7b12d1655124223c646f4c4d24f028b072c3a09d6c6af454cba7cc3ce29d8"
+    },
+    {
+      "version": "Ver1_2",
+      "status": "candidate",
+      "active": false,
+      "bytes": 43769503,
+      "sha256": "0ac248b4c6e6eebfa08a8fd5b044402d1956d391d93d55c79e282c420b3897da"
+    },
+    {
+      "version": "Ver5_1",
+      "status": "candidate",
+      "active": false,
+      "bytes": 82789596,
+      "sha256": "1770bd5a61f47d830d36e765cfcf2acc584b457ce40500a3c8764fc8a46ae155"
+    },
+    {
+      "version": "Ver5_2",
+      "status": "candidate",
+      "active": false,
+      "bytes": 84771654,
+      "sha256": "02b5f5907a0a36518ef5e2bfa3b39b2dafe1fea15f96514f009f12fbc80b7313"
+    },
+    {
+      "version": "Ver6_1",
+      "status": "candidate",
+      "active": false,
+      "bytes": 232599686,
+      "sha256": "f791ec7791e719fba96c801fa566b9d23a242a404ad16f765a05946d89054425"
+    },
+    {
+      "version": "Ver6_2",
+      "status": "candidate",
+      "active": false,
+      "bytes": 232577333,
+      "sha256": "f2a2b250994f53652535cbdfbeecdb20825ae898ffb05b0764bc419c8a1874c0"
+    },
+    {
+      "version": "Ver6_3",
+      "status": "candidate",
+      "active": false,
+      "bytes": 232575098,
+      "sha256": "15374cf4a5b634535d6e3889cf5ba24ab8e3d596369d319df8ac2162248c1abd"
+    },
+    {
+      "version": "Ver8_1",
+      "status": "candidate",
+      "active": false,
+      "bytes": 102076024,
+      "sha256": "40cf27f418df2f69bc3857b7539f822edd0e535066fc6c72e5f8dd2e2eb9ff38"
+    },
+    {
+      "version": "Ver8_2",
+      "status": "candidate",
+      "active": false,
+      "bytes": 334705477,
+      "sha256": "ae04f664a8daff6c530c9ddb188f3538506c3c3773c86efb72ffd5a3313f0113"
+    },
+    {
+      "version": "Ver9_1",
+      "status": "candidate",
+      "active": false,
+      "bytes": 1535221,
+      "sha256": "9ed2662a9836713659e49724d2b573fd4668406cb8f18b352488bef3a8f2bfbf"
+    },
+    {
+      "version": "Ver9_2",
+      "status": "candidate",
+      "active": false,
+      "bytes": 336203323,
+      "sha256": "f0374dcaf4b043091778310c098d4d742083a50a38f90991ef39c637b7f00b8f"
+    },
+    {
+      "version": "Ver10_1",
+      "status": "candidate",
+      "active": false,
+      "bytes": 47001960,
+      "sha256": "161c5c5aee4e3692636879291a11f3d114367bc73dd9bc488e9bebb13bd7caf7"
+    },
+    {
+      "version": "Ver10_2",
+      "status": "candidate",
+      "active": false,
+      "bytes": 91125289,
+      "sha256": "bab0f3c9b621a5873e87e304fa31fb437edcec453ea8016240956fe4b10f5296"
+    },
+    {
+      "version": "Ver10_3",
+      "status": "candidate",
+      "active": false,
+      "bytes": 135553422,
+      "sha256": "502b219e53d1696d451dd07ad810fe2835bc95d69f90463516dac134c46769db"
+    }
+  ],
+  "auto_forecast_runs_by_day": [
+    {
+      "date": "2026-11-01",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-02",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-03",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-04",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-05",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-06",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-07",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-08",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-09",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-10",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-11",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-12",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-13",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-14",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-15",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-16",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-17",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-18",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-19",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-20",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-21",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-22",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-23",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-24",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-25",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-26",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-27",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-28",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-29",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-30",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-12-01",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-12-02",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-12-03",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-12-04",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-12-05",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-12-06",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-12-07",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-12-08",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-12-09",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-12-10",
+      "status": "completed",
+      "runs": 85,
+      "models": 20
+    },
+    {
+      "date": "2026-12-10",
+      "status": "waiting",
+      "runs": 1,
+      "models": 1
+    },
+    {
+      "date": "2026-12-11",
+      "status": "completed",
+      "runs": 84,
+      "models": 20
+    },
+    {
+      "date": "2026-12-11",
+      "status": "waiting",
+      "runs": 2,
+      "models": 2
+    },
+    {
+      "date": "2026-12-12",
+      "status": "completed",
+      "runs": 84,
+      "models": 20
+    },
+    {
+      "date": "2026-12-12",
+      "status": "interrupted",
+      "runs": 1,
+      "models": 1
+    },
+    {
+      "date": "2026-12-12",
+      "status": "waiting",
+      "runs": 2,
+      "models": 2
+    }
+  ]
+}

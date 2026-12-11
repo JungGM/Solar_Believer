@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from .dashboard import KST, UTC, aware, period_bounds
 from .db import get_session
+from .generation_quality import annotate_generation_quality
 from .models import Observation, Plant, VppMembership, VppPortfolio
 from .collection import PROVIDERS, document, has_table, publication_status
 from sqlalchemy import text
@@ -72,14 +73,14 @@ def plants(session: Session = Depends(get_session)):
         })
     # Expose source resources even when capacity/technology is not yet verified.
     # Do not manufacture Plant rows or VPP membership to make data visible.
-    if has_table(session, "collector_resource_registry"):
+    if has_table(session, "api_resources"):
         from scripts.postgres_ingest import SERVICE_SOURCES, numeric
 
         known_items = {(p["id"], p["source"]): p for p in items}
         coordinates = {}
         location_links = {}
-        if has_table(session, "collector_resource_locations"):
-            for point in session.execute(text("SELECT * FROM collector_resource_locations")):
+        if has_table(session, "api_location_points"):
+            for point in session.execute(text("SELECT * FROM api_location_points")):
                 provenance = document(point.provenance)
                 location_links[(point.source, point.resource)] = {
                     "latitude": point.latitude, "longitude": point.longitude,
@@ -90,12 +91,12 @@ def plants(session: Session = Depends(get_session)):
                         and provenance.get("weather_join_eligible", True)
                         and point.status in {"provider_coordinates", "provider_coordinates_corrected", "site_representative"}),
                 }
-        if has_table(session, "open_meteo_locations"):
-            for row in session.execute(text("SELECT latitude,longitude,members FROM open_meteo_locations")):
+        if has_table(session, "api_weather_locations"):
+            for row in session.execute(text("SELECT latitude,longitude,members FROM api_weather_locations")):
                 for member in document(row.members):
                     coordinates[(member.get("source"), member.get("resource_id"))] = (
                         row.latitude, row.longitude, member.get("coordinate_source"))
-        for row in session.execute(text("SELECT * FROM collector_resource_registry ORDER BY source,resource")):
+        for row in session.execute(text("SELECT * FROM api_resources ORDER BY source,resource")):
             metadata = document(row.metadata)
             known = location_links.get((row.source, row.resource)) or metadata.get("location_metadata") or metadata.get("provider_metadata") or {}
             source = SERVICE_SOURCES.get(row.source, row.source)
@@ -125,11 +126,12 @@ def plants(session: Session = Depends(get_session)):
                 item["weather_join_eligible"] = known.get("weather_join_eligible", False)
             item["provider_resource"] = row.resource
     polls = {}
-    if has_table(session, "collector_runtime_state"):
+    if has_table(session, "ops_collector_state"):
         polls = {r.name: document(r.document) for r in session.execute(text(
-            "SELECT name,document FROM collector_runtime_state WHERE name LIKE :pattern"
+            "SELECT name,document FROM ops_collector_state WHERE name LIKE :pattern"
         ), {"pattern": "continuous_collection/%_status.json"})}
     for item in items:
+        annotate_generation_quality(item)
         item["location_status"] = "linked" if item["latitude"] is not None and item["longitude"] is not None else "missing"
         item.setdefault("coordinate_source", "등록 발전기 좌표" if item["location_status"] == "linked" else None)
         provider = PROVIDERS.get(item["source"])
@@ -171,9 +173,9 @@ def weather(
     rows = session.scalars(query.order_by(Observation.observed_at,
                                          Observation.scope_id, Observation.id).limit(offset + limit + 1)).all()
     positions = {}
-    if has_table(session, "open_meteo_locations"):
+    if has_table(session, "api_weather_locations"):
         positions = {"weatherloc:" + r.location_id: (r.latitude, r.longitude)
-                     for r in session.execute(text("SELECT location_id,latitude,longitude FROM open_meteo_locations"))}
+                     for r in session.execute(text("SELECT location_id,latitude,longitude FROM api_weather_locations"))}
     from .weather_map import grid_coordinates
 
     for scope in scopes:
@@ -190,14 +192,14 @@ def weather(
                      "latitude": positions.get(r.scope_id, (None, None))[0],
                      "longitude": positions.get(r.scope_id, (None, None))[1]}
                     for r in rows]
-    if kind in (None,"weather_forecast") and has_table(session,"open_meteo_hourly"):
+    if kind in (None,"weather_forecast") and has_table(session,"api_weather_hourly"):
         archive_filter = "mode='historical_fixed_lead' AND received_at<=:now AND target_at>=:start AND target_at<:end"
         params = {"now":now,"start":start,"end":end,"count":offset+limit+1}
         if scope_id:
             archive_filter += " AND location_id=:location"
             params["location"] = scope_id.removeprefix("weatherloc:")
-        total += session.execute(text("SELECT count(*) FROM open_meteo_hourly WHERE "+archive_filter),params).scalar()
-        archive = session.execute(text("SELECT * FROM open_meteo_hourly WHERE "+archive_filter+
+        total += session.execute(text("SELECT count(*) FROM api_weather_hourly WHERE "+archive_filter),params).scalar()
+        archive = session.execute(text("SELECT * FROM api_weather_hourly WHERE "+archive_filter+
             " ORDER BY target_at,location_id,request_id,model,lead_days LIMIT :count"),params).mappings()
         def stamp(value):
             return aware(datetime.fromisoformat(value) if isinstance(value,str) else value)

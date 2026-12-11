@@ -33,8 +33,8 @@ def eligibility(session, now):
         .group_by(Observation.source,Observation.scope_id)).all()
     recent = {(source,scope):(last,positive) for source,scope,last,positive in rows}
     states = {}
-    if has_table(session,"collector_resource_registry"):
-        for source,scope,metadata in session.execute(text("SELECT source,scope_id,metadata FROM collector_resource_registry")):
+    if has_table(session,"api_resources"):
+        for source,scope,metadata in session.execute(text("SELECT source,scope_id,metadata FROM api_resources")):
             state = metadata.get("operational_status") or metadata.get("operation_status")
             states[(SOURCES.get(source,source),scope)] = state
     return {key:exclusion_reason(*key,*recent.get(key,(None,None)),now,states.get(key))

@@ -145,7 +145,7 @@ def load_recorded_history(frame):
         conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
         conn.execute("SET statement_timeout='1min'")
         rows = conn.execute("""SELECT scope_id,observed_at,(values->>'generation_raw')::double precision,collected_at
-            FROM observations WHERE kind='generation' AND NOT is_demo AND scope_id=ANY(%s)
+            FROM api_observations WHERE kind='generation' AND NOT is_demo AND scope_id=ANY(%s)
             AND observed_at >= %s AND observed_at <= %s AND collected_at <= %s
             AND values->>'generation_raw' IS NOT NULL""",(frame.scope_id.unique().tolist(),
                 (first-pd.Timedelta(days=40)).to_pydatetime(),(last-pd.Timedelta(hours=LAG_HOURS)).to_pydatetime(),

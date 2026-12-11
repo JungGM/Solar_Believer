@@ -5,6 +5,7 @@ import Pagination from "./Pagination";
 import DateNavigator, { clampQueryDate } from "./DateNavigator";
 import PlantGeneration from "./PlantGeneration";
 import { statusStyle } from "./GeneratorStatus";
+import { QualityBadge } from "./GenerationQuality";
 import {
   useResource,
   Panel,
@@ -18,6 +19,7 @@ import {
 } from "./WorkspaceShared";
 
 const stateLabels = {
+  anomaly: "이상데이터",
   stale: "장기 미수집",
   recent: "최근 실측 있음",
 };
@@ -70,9 +72,11 @@ export function Assets({ data, revision }) {
         ? !Number.isFinite(p.latitude) || !Number.isFinite(p.longitude)
         : p.status === status)),
   );
+  const matchesStatus = p => !status || (status === "location_missing"
+    ? !Number.isFinite(p.latitude) || !Number.isFinite(p.longitude) : p.status === status);
   const excludedPlants = activity.loading || activity.error ? [] : allPlants.filter(p => !activeIds.has(`${p.source}:${p.id}`)
-    && (!provider || p.source === provider) && `${p.name} ${p.id}`.toLowerCase().includes(search.toLowerCase()));
-  const filteredNewPlants = newPlants.filter(p => (!provider || p.source === provider)
+    && matchesStatus(p) && (!provider || p.source === provider) && `${p.name} ${p.id}`.toLowerCase().includes(search.toLowerCase()));
+  const filteredNewPlants = newPlants.filter(p => matchesStatus(p) && (!provider || p.source === provider)
     && `${p.name} ${p.id}`.toLowerCase().includes(search.toLowerCase()));
   const listedPlants = listView === "excluded" ? excludedPlants : listView === "new" ? filteredNewPlants : filtered;
   function showNewPlants() {
@@ -172,6 +176,7 @@ export function Assets({ data, revision }) {
                 {newRecords.has(`${focused.source}:${focused.id}`) && <><dt>발전기 분류</dt><dd><span className="status-pill generator-state" style={statusStyle("new")}>신규 발전기</span></dd></>}
                 {stateLabels[focused.status] && <><dt>데이터 상태</dt>
                 <dd><span className="status-pill generator-state" style={statusStyle(focused.status)}>{stateLabels[focused.status]}</span></dd></>}
+                {focused.status === "anomaly" && <><dt>수집 상태</dt><dd>{stateLabels[focused.collection_status] || "실측 미등록"}</dd></>}
                 <dt>위도 / 경도</dt>
                 <dd>
                   {focused.latitude ?? "미등록"} /{" "}
@@ -225,11 +230,13 @@ export function Assets({ data, revision }) {
                     <td>{dateLabel(listView === "new" ? newRecords.get(`${p.source}:${p.id}`)?.first_seen : p.first_seen)}</td>
                     <td>{dateLabel(p.last_seen)}</td>
                     <td>
-                      <span
+                      {p.status === "anomaly" ? <QualityBadge quality={p.data_quality}/> : <span
                         className="status-pill generator-state" style={statusStyle(p.status)}
                       >
                         {listView === "excluded" ? "운영 제외" : p.publication_state === "not_published" ? p.publication_label : stateLabels[p.status] || "—"}
-                      </span>
+                      </span>}
+                      {p.status === "anomaly" && <span className="cell-subtitle">{listView === "excluded" ? "운영 제외" : stateLabels[p.collection_status] || "실측 미등록"}</span>}
+                      {p.data_quality?.status === "hold" && <QualityBadge quality={p.data_quality}/>}
                     </td>
                   </tr>
                 ))}

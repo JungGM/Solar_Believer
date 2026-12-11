@@ -83,7 +83,7 @@ def audit():
         conn.execute("SET statement_timeout='180s'")
         registry = conn.execute("""SELECT source,resource,name,
             coalesce((metadata->>'is_solar_by_name')::boolean,false)
-            FROM public.collector_resource_registry WHERE source=ANY(%s)""", (list(SOURCES),)).fetchall()
+            FROM public.api_resources WHERE source=ANY(%s)""", (list(SOURCES),)).fetchall()
         services = {SERVICE_SOURCES.get(source, source): source for source in SOURCES}
         rows = conn.execute("""SELECT source,\"values\"->>'source_resource',
             (observed_at AT TIME ZONE 'Asia/Seoul')::date,
@@ -91,7 +91,7 @@ def audit():
                         THEN 1::bigint << extract(hour FROM observed_at AT TIME ZONE 'Asia/Seoul')::int
                         ELSE 0 END),
             bool_or(jsonb_typeof(\"values\"::jsonb->'generation_raw')='number')
-            FROM public.observations WHERE kind='generation' AND NOT is_demo
+            FROM public.api_observations WHERE kind='generation' AND NOT is_demo
             AND source=ANY(%s) AND available_at<=now() AND observed_at<now()
             GROUP BY 1,2,3""", (list(services),)).fetchall()
     daily = [(services[s], r, d, mask, bool(valid)) for s, r, d, mask, valid in rows]
@@ -169,7 +169,7 @@ def execute_task(task, args, key):
                 if (resource,str(day)) not in targets:
                     continue
                 prior = job.db.connection.execute("""SELECT extract(hour FROM observed_at AT TIME ZONE
-                    'Asia/Seoul')::int,\"values\"->>'generation_raw' FROM public.observations
+                    'Asia/Seoul')::int,\"values\"->>'generation_raw' FROM public.api_observations
                     WHERE source=%s AND kind='generation' AND NOT is_demo
                     AND \"values\"->>'source_resource'=%s AND observed_at>=%s AND observed_at<%s""",
                     (SERVICE_SOURCES[source],resource,datetime.combine(day,datetime.min.time(),KST),

@@ -82,7 +82,7 @@ def build_bank():
                 columns=[c for c in CONTEXT_COLUMNS if c.startswith(f"{model}{lead}_")]
                 expressions=",".join("(variables->>'"+c.split("_",1)[1]+"')::real AS "+c for c in columns)
                 rows=conn.execute("SELECT DISTINCT ON (location_id,target_at) location_id,target_at AS target_end,reference_at,"+
-                    expressions+" FROM open_meteo_hourly WHERE model=%s AND mode='historical_fixed_lead' AND lead_days=%s "
+                    expressions+" FROM api_weather_hourly WHERE model=%s AND mode='historical_fixed_lead' AND lead_days=%s "
                     "AND target_at>%s AND target_at<=%s AND location_id=ANY(%s) "
                     "ORDER BY location_id,target_at,received_at,request_id",(
                         "jma_gsm" if model=="jma" else "gfs_global",lead,start.to_pydatetime(),end.to_pydatetime(),grid.location_id.unique().tolist())).fetchall()

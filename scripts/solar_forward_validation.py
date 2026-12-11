@@ -41,7 +41,7 @@ def read_labels(frame, first, last):
         conn.execute("SET statement_timeout='5min'")
         stamp = conn.execute("SELECT now(),txid_current_snapshot()::text").fetchone()
         rows = conn.execute("""SELECT scope_id,observed_at,
-            (values->>'generation_raw')::double precision FROM observations
+            (values->>'generation_raw')::double precision FROM api_observations
             WHERE kind='generation' AND NOT is_demo AND scope_id=ANY(%s)
             AND observed_at >= %s AND observed_at < %s AND values->>'generation_raw' IS NOT NULL""",
             (frame.scope_id.unique().tolist(), first.to_pydatetime(), last.to_pydatetime())).fetchall()

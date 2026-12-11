@@ -12,6 +12,7 @@ from sqlalchemy import JSON, Date, DateTime, ForeignKey, String, UniqueConstrain
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from .db import Base, get_session
+from .generation_quality import generation_quality
 from .model_analysis import ModelAnalysisCatalog, ModelAnalysisVariant
 from .model_artifacts import ModelArtifactBlob
 from .models import ModelVersion, Observation, utcnow
@@ -20,7 +21,7 @@ KST = timezone(timedelta(hours=9))
 
 
 class ForecastExperiment(Base):
-    __tablename__ = "forecast_experiments"
+    __tablename__ = "forecast_lab_runs"
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
     scope_id: Mapped[str] = mapped_column(String(100), index=True)
     plant: Mapped[dict] = mapped_column(JSON)
@@ -38,10 +39,10 @@ class ForecastExperiment(Base):
 
 
 class ForecastExperimentModel(Base):
-    __tablename__ = "forecast_experiment_models"
+    __tablename__ = "forecast_lab_models"
     __table_args__ = (UniqueConstraint("experiment_id", "model_id"),)
     id: Mapped[int] = mapped_column(primary_key=True)
-    experiment_id: Mapped[str] = mapped_column(ForeignKey("forecast_experiments.id"), index=True)
+    experiment_id: Mapped[str] = mapped_column(ForeignKey("forecast_lab_runs.id"), index=True)
     model_id: Mapped[str] = mapped_column(String(100))
     definition: Mapped[dict] = mapped_column(JSON)
     artifact_sha256: Mapped[str | None] = mapped_column(String(64))
@@ -51,7 +52,7 @@ class ForecastExperimentModel(Base):
 
 
 class PredictionLabWorker(Base):
-    __tablename__ = "prediction_lab_workers"
+    __tablename__ = "forecast_lab_workers"
     id: Mapped[str] = mapped_column(String(100), primary_key=True)
     heartbeat_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     job_id: Mapped[str | None] = mapped_column(String(36))
@@ -70,7 +71,8 @@ def iso(value):
 
 
 def experiment_header(row):
-    return {"id": row.id, "scope_id": row.scope_id, "plant": row.plant,
+    return {"id": row.id, "scope_id": row.scope_id,
+            "plant": {**row.plant, "data_quality": generation_quality(row.plant.get("source"), row.scope_id)},
             "target_date": row.target_date.isoformat(), "input_mode": row.input_mode,
             "status": row.status, "cutoff_at": iso(row.cutoff_at), "created_at": iso(row.created_at),
             "started_at": iso(row.started_at), "finished_at": iso(row.finished_at),
@@ -113,6 +115,8 @@ def available_configuration(session):
         choices.append({"id": row.id, "family": row.family, "revision": row.revision,
                         "weighting_mode": definition.get("weighting_mode", "dynamic"),
                         "scope_ids": sorted(supported), "source_version": source or definition.get("evaluation_key")})
+    for plant in plants.values():
+        plant["data_quality"] = generation_quality(plant.get("source"), plant["id"])
     return choices, sorted(plants.values(), key=lambda p: (p["name"], p["id"]))
 
 
@@ -135,15 +139,15 @@ def availability(scope_id: str, target_date: date, input_mode: Literal["live", "
     from .collection import has_table
     from sqlalchemy import text
 
-    if not has_table(session, "open_meteo_locations"):
+    if not has_table(session, "api_weather_locations"):
         return {"coverage": {}, "latest_archive_date": None}
-    locations = session.execute(text("SELECT location_id FROM open_meteo_locations WHERE members @> CAST(:member AS jsonb)"),
+    locations = session.execute(text("SELECT location_id FROM api_weather_locations WHERE members @> CAST(:member AS jsonb)"),
                                 {"member": json.dumps([{"scope_id": scope_id}])}).scalars().all()
     if len(locations) != 1:
         return {"coverage": {}, "latest_archive_date": None, "error": "예보 좌표 연결을 확인하세요."}
     first = datetime.combine(target_date, time.min, KST)
     mode = "live_forecast" if input_mode == "live" else "historical_fixed_lead"
-    rows = session.execute(text("SELECT model,count(DISTINCT target_at) FROM open_meteo_hourly "
+    rows = session.execute(text("SELECT model,count(DISTINCT target_at) FROM api_weather_hourly "
         "WHERE location_id=:location AND target_at>:first AND target_at<=:last AND mode=:mode "
         "AND (lead_days=1 OR lead_days IS NULL) GROUP BY model"),
         {"location": locations[0], "first": first, "last": first + timedelta(days=1), "mode": mode}).all()
@@ -152,7 +156,7 @@ def availability(scope_id: str, target_date: date, input_mode: Literal["live", "
     latest = session.execute(text("""WITH complete_inputs AS (
         SELECT ((target_at AT TIME ZONE 'Asia/Seoul') - interval '1 hour')::date AS day,
                model,lead_days
-        FROM open_meteo_hourly WHERE location_id=:location AND mode='historical_fixed_lead'
+        FROM api_weather_hourly WHERE location_id=:location AND mode='historical_fixed_lead'
           AND model IN ('jma_gsm','gfs_global') AND lead_days IN (1,2)
         GROUP BY day,model,lead_days HAVING count(DISTINCT target_at)=24
     ), complete_days AS (

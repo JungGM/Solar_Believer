@@ -1,0 +1,38 @@
+{
+  "checked_at": "2026-12-12 KST",
+  "targeted_auto_forecast_ess_quality_worker": {
+    "passed": 36,
+    "postgres_isolated_schemas": true
+  },
+  "backend_and_database_domain_regression": {
+    "passed": 156,
+    "failed": 12,
+    "failed_tests": [
+      "backend/tests/test_dashboard.py::test_portfolio_model_and_error_aggregate_before_absolute[sqlite]",
+      "backend/tests/test_dashboard.py::test_portfolio_model_and_error_aggregate_before_absolute[postgres]",
+      "backend/tests/test_dashboard.py::test_independent_vpp_errors_do_not_cancel[sqlite]",
+      "backend/tests/test_dashboard.py::test_independent_vpp_errors_do_not_cancel[postgres]",
+      "backend/tests/test_dashboard.py::test_forecast_cutoff_revisions_and_canonical_meter_source[sqlite]",
+      "backend/tests/test_dashboard.py::test_forecast_cutoff_revisions_and_canonical_meter_source[postgres]",
+      "backend/tests/test_dashboard.py::test_collector_kst_timestamps_are_normalized_for_period_queries[sqlite]",
+      "backend/tests/test_dashboard.py::test_collector_kst_timestamps_are_normalized_for_period_queries[postgres]",
+      "backend/tests/test_workspace.py::test_day_ahead_excludes_same_day_and_late_inserted_forecasts[sqlite]",
+      "backend/tests/test_workspace.py::test_day_ahead_excludes_same_day_and_late_inserted_forecasts[postgres]",
+      "backend/tests/test_workspace.py::test_vpp_reduction_uses_same_complete_hours[sqlite]",
+      "backend/tests/test_workspace.py::test_vpp_reduction_uses_same_complete_hours[postgres]"
+    ]
+  },
+  "frontend_build": "passed 2026-12-12 (Vite 7.3.8)",
+  "production_migration_applied_by_handoff": false,
+  "production_revision_at_snapshot": "0007",
+  "working_migration_head": "0008",
+  "pptx": {
+    "slides": 11,
+    "bytes": 334771,
+    "editable_text_runs": 446,
+    "embedded_images": 1,
+    "package_integrity": "pass"
+  },
+  "full_database_data_in_git": false,
+  "modified_python_ruff": "passed 2026-12-12"
+}

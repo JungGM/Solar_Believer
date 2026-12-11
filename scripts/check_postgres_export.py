@@ -23,7 +23,7 @@ def main():
         schemas = [
             r[0]
             for r in conn.execute(
-                "SELECT schemaname FROM pg_tables WHERE tablename='raw_responses' AND schemaname LIKE 'collector_%'"
+                "SELECT schemaname FROM pg_tables WHERE tablename='raw_responses' AND (schemaname LIKE 'collector_%' OR schemaname LIKE 'api_%')"
             )
         ]
         for schema in schemas:

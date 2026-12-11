@@ -14,6 +14,7 @@ from .weather_map import router as weather_map_router
 from .model_analysis import router as model_analysis_router
 from .prediction_lab import router as prediction_lab_router
 from .ess import router as ess_router
+from .auto_forecast import router as auto_forecast_router
 from .models import JobRun, ModelVersion, Observation, Plant, Prediction, Settlement, TrainingRun
 from .schemas import (
     JobRunRead,
@@ -32,6 +33,7 @@ app.include_router(weather_map_router)
 app.include_router(model_analysis_router)
 app.include_router(prediction_lab_router)
 app.include_router(ess_router)
+app.include_router(auto_forecast_router)
 DB = Annotated[Session, Depends(get_session)]
 Limit = Annotated[int, Query(ge=1, le=500)]
 Offset = Annotated[int, Query(ge=0)]

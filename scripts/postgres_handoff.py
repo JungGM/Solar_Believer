@@ -16,12 +16,12 @@ ROOT = Path(__file__).resolve().parents[1]
 def snapshot_counts():
     with connect_postgres() as conn:
         observations = conn.execute(
-            "SELECT source,count(*) FROM public.observations GROUP BY source ORDER BY source"
+            "SELECT source,count(*) FROM public.api_observations GROUP BY source ORDER BY source"
         ).fetchall()
         datasets = conn.execute(
-            "SELECT dataset,count(*) FROM public.source_dataset_rows GROUP BY dataset ORDER BY dataset"
+            "SELECT dataset,count(*) FROM public.api_dataset_rows GROUP BY dataset ORDER BY dataset"
         ).fetchall()
-        grids = conn.execute("SELECT count(*) FROM public.weather_forecast_grids").fetchone()[0]
+        grids = conn.execute("SELECT count(*) FROM public.api_weather_kma_grids").fetchone()[0]
         size = conn.execute("SELECT pg_database_size(current_database())").fetchone()[0]
     return dict(
         observations=dict(observations),
@@ -53,7 +53,7 @@ def export_backup(output, chunk_mb):
         "compose",
         "exec",
         "-T",
-        "db",
+        "db-postgres",
         "pg_dump",
         "-U",
         config.postgres_user,
@@ -109,7 +109,7 @@ def restore_backup(manifest_path, state_output=None):
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     with connect_postgres() as conn:
         existing = conn.execute(
-            "SELECT count(*) FROM pg_tables WHERE schemaname='public' OR schemaname LIKE 'collector_%'"
+            "SELECT count(*) FROM pg_tables WHERE schemaname='public' OR (schemaname LIKE 'collector_%' OR schemaname LIKE 'api_%')"
         ).fetchone()[0]
     if existing:
         raise ValueError("Restore requires a new empty database. Existing tables were preserved.")
@@ -133,7 +133,7 @@ def restore_backup(manifest_path, state_output=None):
         "compose",
         "exec",
         "-T",
-        "db",
+        "db-postgres",
         "pg_restore",
         "-U",
         config.postgres_user,

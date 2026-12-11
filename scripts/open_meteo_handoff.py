@@ -11,8 +11,8 @@ from backend.app.config import get_settings
 from scripts.collect_open_meteo import ROOT
 from scripts.postgres_store import connect_postgres
 
-TABLES = ('open_meteo_locations', 'open_meteo_tasks', 'open_meteo_calls',
-          'open_meteo_requests', 'open_meteo_hourly', 'open_meteo_state')
+TABLES = ('api_weather_locations', 'api_weather_tasks', 'api_weather_calls',
+          'api_weather_requests', 'api_weather_hourly', 'api_weather_state')
 
 
 def counts():
@@ -29,7 +29,7 @@ def export(output):
             raise ValueError('Stop the Open-Meteo collector before exporting')
         command = ['docker', 'compose', 'exec', '-T', 'db-postgres', 'pg_dump', '-U', config.postgres_user,
                    '-d', config.postgres_db, '-Fc', '-Z6', '--no-owner', '--no-acl',
-                   '--table=public.open_meteo_*']
+                   '--table=public.api_weather_*']
         archive = output / 'open_meteo.dump'
         if archive.exists():
             raise ValueError('Choose a new export directory; existing backup was preserved')
@@ -38,7 +38,7 @@ def export(output):
         result = {'created_at_utc': datetime.now(timezone.utc).isoformat(), 'file': archive.name,
                   'bytes': archive.stat().st_size, 'sha256': hashlib.sha256(archive.read_bytes()).hexdigest(),
                   'tables': counts(), 'scope': 'Open-Meteo only; generation/SMP/credentials are excluded',
-                  'restore_rule': 'Existing public.open_meteo_* tables must be absent; never delete destination tables.'}
+                  'restore_rule': 'Existing public.api_weather_* tables must be absent; never delete destination tables.'}
         (output / 'manifest.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
     return result
 
@@ -54,9 +54,9 @@ def restore(manifest_path):
     if set(manifest['tables']) != set(TABLES):
         raise ValueError('Unexpected handoff table list')
     with connect_postgres() as conn:
-        if conn.execute("SELECT count(*) FROM pg_tables WHERE schemaname='public' AND left(tablename,11)='open_meteo_'").fetchone()[0]:
+        if conn.execute("SELECT count(*) FROM pg_tables WHERE schemaname='public' AND left(tablename,12)='api_weather_'").fetchone()[0]:
             raise ValueError('Destination already has Open-Meteo tables; existing data was preserved')
-        if not conn.execute("SELECT to_regclass('public.observations')").fetchone()[0]:
+        if not conn.execute("SELECT to_regclass('public.api_observations')").fetchone()[0]:
             raise ValueError('Run the project database migrations before restoring')
         config = get_settings()
         command = ['docker', 'compose', 'exec', '-T', 'db-postgres', 'pg_restore', '-U', config.postgres_user,

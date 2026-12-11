@@ -44,27 +44,27 @@ def ensure_service_tables(conn):
         TEST_SCHEMAS.add(namespace)
         execute(
             conn,
-            """CREATE TABLE IF NOT EXISTS public.observations(
+            """CREATE TABLE IF NOT EXISTS public.api_observations(
             id BIGSERIAL PRIMARY KEY,source TEXT,record_key TEXT,kind TEXT,scope_id TEXT,
             observed_at TIMESTAMPTZ,issued_at TIMESTAMPTZ,available_at TIMESTAMPTZ,
             "values" JSON,is_demo BOOLEAN,collected_at TIMESTAMPTZ,UNIQUE(source,record_key))""",
         )
     execute(
         conn,
-        """CREATE TABLE IF NOT EXISTS public.collector_resource_registry(
+        """CREATE TABLE IF NOT EXISTS public.api_resources(
         source TEXT NOT NULL,resource TEXT NOT NULL,scope_id TEXT NOT NULL,name TEXT,
         first_delivery_date TEXT,last_delivery_date TEXT,metadata JSONB NOT NULL,
         PRIMARY KEY(source,resource))""",
     )
     execute(
         conn,
-        """CREATE TABLE IF NOT EXISTS public.collector_migrations(
+        """CREATE TABLE IF NOT EXISTS public.ops_ingestion_history(
         namespace TEXT NOT NULL,object_name TEXT NOT NULL,row_count BIGINT NOT NULL,
         migrated_at TIMESTAMPTZ DEFAULT now(),PRIMARY KEY(namespace,object_name))""",
     )
     execute(
         conn,
-        """CREATE TABLE IF NOT EXISTS public.weather_forecast_grids(
+        """CREATE TABLE IF NOT EXISTS public.api_weather_kma_grids(
         task_id TEXT PRIMARY KEY,issued_at TIMESTAMPTZ NOT NULL,target_at TIMESTAMPTZ NOT NULL,
         variable TEXT NOT NULL,received_at TIMESTAMPTZ NOT NULL,body_gzip BYTEA NOT NULL,
         metadata JSONB NOT NULL)""",
@@ -211,21 +211,21 @@ def ingest_daily_records(conn, source, records):
                 count += 1
     execute(
         conn,
-        """INSERT INTO public.observations(source,record_key,kind,scope_id,observed_at,
+        """INSERT INTO public.api_observations(source,record_key,kind,scope_id,observed_at,
         issued_at,available_at,"values",is_demo,collected_at)
         SELECT source,record_key,kind,scope_id,observed_at,issued_at,available_at,"values"::json,
         is_demo,collected_at FROM pg_temp.collector_obs_stage
         ON CONFLICT(source,record_key) DO UPDATE SET
         available_at=excluded.available_at,"values"=excluded."values",collected_at=excluded.collected_at
-        WHERE observations."values"::jsonb IS DISTINCT FROM excluded."values"::jsonb""",
+        WHERE api_observations."values"::jsonb IS DISTINCT FROM excluded."values"::jsonb""",
     )
     for resource, (scope, name, first, last, metadata) in registry.items():
         execute(
             conn,
-            """INSERT INTO public.collector_resource_registry VALUES(%s,%s,%s,%s,%s,%s,%s)
+            """INSERT INTO public.api_resources VALUES(%s,%s,%s,%s,%s,%s,%s)
             ON CONFLICT(source,resource) DO UPDATE SET name=excluded.name,
-            first_delivery_date=least(collector_resource_registry.first_delivery_date,excluded.first_delivery_date),
-            last_delivery_date=greatest(collector_resource_registry.last_delivery_date,excluded.last_delivery_date),
+            first_delivery_date=least(api_resources.first_delivery_date,excluded.first_delivery_date),
+            last_delivery_date=greatest(api_resources.last_delivery_date,excluded.last_delivery_date),
             metadata=excluded.metadata""",
             (source, resource, scope, name, first, last, Jsonb(metadata)),
         )
@@ -238,7 +238,7 @@ def ingest_forecast_grid(conn, task_id, params, compressed, metadata):
     target = datetime.strptime(params["tmef"], "%Y%m%d%H").replace(tzinfo=KST)
     execute(
         conn,
-        """INSERT INTO public.weather_forecast_grids VALUES(%s,%s,%s,%s,%s,%s,%s)
+        """INSERT INTO public.api_weather_kma_grids VALUES(%s,%s,%s,%s,%s,%s,%s)
         ON CONFLICT(task_id) DO UPDATE SET received_at=excluded.received_at,
         body_gzip=excluded.body_gzip,metadata=excluded.metadata""",
         (

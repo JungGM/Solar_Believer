@@ -28,7 +28,7 @@ export function moneyNote(data) {
   if (!data?.settlement?.rule_version) return "정산 엔진·규칙 연결 대기";
   return `${data.settlement.is_simulation ? "시뮬레이션 · " : ""}저장된 구간 합계 · 지급 확정 아님`;
 }
-export function useResource(url, revision) {
+export function useResource(url, revision, { keepPreviousData = false } = {}) {
   const [state, set] = useState({
     url: null,
     loading: true,
@@ -40,17 +40,19 @@ export function useResource(url, revision) {
     let controller;
     let active = true;
     let busy = false;
-    set({ url, loading: true, data: null, error: "" });
+    set(previous => ({ url, loading: !keepPreviousData || !previous.data,
+      refreshing: keepPreviousData && Boolean(previous.data),
+      data: keepPreviousData ? previous.data : null, error: "" }));
     async function refresh() {
       if (busy || document.hidden) return;
       busy = true;
       controller = new AbortController();
       try {
         const data = await getJson(url, controller.signal);
-        if (active) set({ url, data, loading: false, error: "" });
+        if (active) set({ url, data, loading: false, refreshing: false, error: "" });
       } catch (err) {
         if (active && err.name !== "AbortError")
-          set((previous) => ({ ...previous, loading: false, error: err.message }));
+          set((previous) => ({ ...previous, loading: false, refreshing: false, error: err.message }));
       } finally {
         busy = false;
       }
@@ -67,10 +69,13 @@ export function useResource(url, revision) {
       document.removeEventListener("visibilitychange", focus);
       window.removeEventListener("focus", focus);
     };
-  }, [url, revision]);
-  return state.url === url && url
+  }, [url, revision, keepPreviousData]);
+  const visible = state.url === url && url
     ? state
+    : keepPreviousData && url && state.data
+    ? { ...state, loading: false, refreshing: true, error: "" }
     : { loading: Boolean(url), data: null, error: "" };
+  return { ...visible, keepPreviousData };
 }
 export function Panel({ title, eyebrow, action, children, className = "" }) {
   return (
@@ -96,7 +101,7 @@ export function Empty({ title, children }) {
   );
 }
 export function ResourceState({ resource, children }) {
-  if (resource.error)
+  if (resource.error && !(resource.keepPreviousData && resource.data))
     return (
       <div className="error" role="alert">
         {resource.error} · API와 DB 연결 상태를 확인한 후 새로고침해 주세요.
@@ -108,7 +113,7 @@ export function ResourceState({ resource, children }) {
         기록을 조회하고 있습니다…
       </div>
     );
-  return children;
+  return <>{resource.error && <p className="error" role="alert">{resource.error} · 이전 조회 자료를 유지하고 있습니다.</p>}{children}</>;
 }
 export function Stat({ label, value, unit, note, accent = "neutral" }) {
   return (

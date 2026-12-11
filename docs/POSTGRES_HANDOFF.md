@@ -1,5 +1,9 @@
 # PostgreSQL 적재와 다른 PC에서 자동수집 이어받기
 
+> **2026-12-12:** [최신 인계](HANDOFF_20261212.md)와 [실제 DB·이름 개편 대응](db/README.md)을 먼저 확인한다.
+> 아래 2026-11-22 백업과 이전 Compose 서비스 이름은 과거 기록이다. 최신 전체 DB 백업이 아닌
+> 구조 SQL만으로 현재 수집값·모델 바이트·자동예측 결과를 복원할 수 없다.
+
 현재 수집기는 **PostgreSQL만** 사용한다. 새 SQLite DB를 만들거나 SQLite로 대체하지 않는다.
 기존 SQLite 파일은 이전 원본 보존용이며 `scripts/migrate_collected_data.py`에서 읽기 전용으로만 접근한다.
 API 응답 저장, 일별 원천 레코드, 서비스 시간별 관측값을 PostgreSQL에 저장한다.

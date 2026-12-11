@@ -76,17 +76,17 @@ def plant_metadata(rows):
 
 def register_plants(conn, metadata):
     for item in metadata:
-        execute(conn, """UPDATE public.collector_resource_registry
+        execute(conn, """UPDATE public.api_resources
             SET metadata=metadata || %s WHERE source='ewp' AND resource=%s""",
             (Jsonb({"location_metadata": item}), item["resource"]))
         if item["smp_zone"] is None:
             continue
-        execute(conn, """INSERT INTO public.plants
+        execute(conn, """INSERT INTO public.api_plants
             (id,name,capacity_kw,latitude,longitude,smp_zone,generation_source,is_demo)
             VALUES(%s,%s,%s,%s,%s,%s,'ewp_solar',false)
             ON CONFLICT(id) DO UPDATE SET name=excluded.name,capacity_kw=excluded.capacity_kw,
             latitude=excluded.latitude,longitude=excluded.longitude
-            WHERE plants.generation_source='ewp_solar'""",
+            WHERE api_plants.generation_source='ewp_solar'""",
             tuple(item[k] for k in ("scope_id", "name", "capacity_kw", "latitude", "longitude", "smp_zone")))
 
 
@@ -160,7 +160,7 @@ def collect(output=ROOT / "data/continuous_collection", session=None):
         register_plants(job.db.connection, metadata)
         job.db.commit()
         count = execute(job.db.connection,
-            "SELECT count(*) FROM public.observations WHERE source='ewp_solar'").fetchone()[0]
+            "SELECT count(*) FROM public.api_observations WHERE source='ewp_solar'").fetchone()[0]
         report = dict(source="ewp", state="complete", database="PostgreSQL",
                       advertised_rows=advertised, snapshot_daily_rows=len(rows),
                       stored_daily_rows=job.count(), stored_hourly_rows=count,

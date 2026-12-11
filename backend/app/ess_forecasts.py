@@ -26,13 +26,13 @@ def plant_catalog(session):
         "smp_zone": p.smp_zone, "capacity_kw": float(p.capacity_kw)}
         for p in session.scalars(select(Plant).where(~Plant.is_demo))}
     registered = set(plants)
-    if has_table(session, "collector_resource_registry"):
-        for scope, name in session.execute(text("SELECT scope_id,name FROM collector_resource_registry")):
+    if has_table(session, "api_resources"):
+        for scope, name in session.execute(text("SELECT scope_id,name FROM api_resources")):
             plants.setdefault(scope, {"id": scope, "name": name or scope, "smp_zone": "land"})
     # Collector-only plants do not necessarily have a Plant row. Resolve their
     # market region from the same scope-qualified forecast coordinates.
-    if has_table(session, "open_meteo_locations"):
-        for lat, lon, members in session.execute(text("SELECT latitude,longitude,members FROM open_meteo_locations")):
+    if has_table(session, "api_weather_locations"):
+        for lat, lon, members in session.execute(text("SELECT latitude,longitude,members FROM api_weather_locations")):
             for member in document(members):
                 scope = member.get("scope_id")
                 if scope and scope not in registered:

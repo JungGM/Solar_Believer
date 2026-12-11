@@ -19,14 +19,14 @@ def emit(**values):
 
 def finished(conn, namespace, name):
     return conn.execute(
-        "SELECT row_count FROM public.collector_migrations WHERE namespace=%s AND object_name=%s",
+        "SELECT row_count FROM public.ops_ingestion_history WHERE namespace=%s AND object_name=%s",
         (namespace, name),
     ).fetchone()
 
 
 def mark(conn, namespace, name, count):
     conn.execute(
-        """INSERT INTO public.collector_migrations(namespace,object_name,row_count) VALUES(%s,%s,%s)
+        """INSERT INTO public.ops_ingestion_history(namespace,object_name,row_count) VALUES(%s,%s,%s)
         ON CONFLICT(namespace,object_name) DO UPDATE SET row_count=excluded.row_count,migrated_at=now()""",
         (namespace, name, count),
     )
@@ -148,7 +148,7 @@ def project_records(store, source):
 def supplementary_csvs():
     with connect_postgres() as conn:
         ensure_service_tables(conn)
-        conn.execute("""CREATE TABLE IF NOT EXISTS public.source_dataset_rows(
+        conn.execute("""CREATE TABLE IF NOT EXISTS public.api_dataset_rows(
             dataset TEXT,row_number BIGINT,payload JSONB NOT NULL,PRIMARY KEY(dataset,row_number))""")
         conn.commit()
         paths = list((ROOT / "data/raw").glob("*.csv")) + list(
@@ -179,7 +179,7 @@ def supplementary_csvs():
                         for row in rows:
                             copy.write_row(row)
                     conn.execute(
-                        "INSERT INTO public.source_dataset_rows SELECT * FROM pg_temp.source_rows_stage ON CONFLICT DO NOTHING"
+                        "INSERT INTO public.api_dataset_rows SELECT * FROM pg_temp.source_rows_stage ON CONFLICT DO NOTHING"
                     )
                     conn.commit()
                     if count % 100000 == 0:
@@ -198,7 +198,7 @@ def known_plant_metadata():
         count = 0
         for row in csv.DictReader(stream):
             conn.execute(
-                """INSERT INTO public.plants(id,name,capacity_kw,latitude,longitude,
+                """INSERT INTO public.api_plants(id,name,capacity_kw,latitude,longitude,
                 smp_zone,generation_source,is_demo) VALUES(%s,%s,%s,%s,%s,%s,%s,false)
                 ON CONFLICT(id) DO NOTHING""",
                 (
