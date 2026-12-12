@@ -2,7 +2,7 @@
 
 편집 파일: [10team_solar_believer.pptx](10team_solar_believer.pptx)
 
-- 11장 초안, 채팅에서 2026-12-08까지 수정한 내용을 12월 11일 내보냈다.
+- 12장, 2026-12-13 최신 코드·DB 검증 자료를 반영해 내보냈다.
 - 텍스트·도형·표를 편집할 수 있으며 Docker 캡처는 PPTX 내부에 포함한다.
 - 글꼴은 맑은 고딕, 코드 부분은 Consolas다.
 - 다른 PC에서는 PPTX만 내려받아 PowerPoint에서 수정하면 된다.
@@ -11,5 +11,15 @@
 `10team_solar_believer.source.json`과 `assets/docker-containers.png`는 원본 구조·이미지 백업이다.
 JSON과 PowerPoint 수정 내용은 자동 동기화되지 않으므로 이후 최신 커밋의 PPTX를 기준으로 편집한다.
 
-현재 PostgreSQL 장은 주제별 연결 틀만 잡은 상태다. 이후 추가된 자동예측·ESS 및 DB 이름 개편은
-PPT에 자동 반영하지 않았다. 시스템 최신 상태는 [STATUS](../STATUS.md)를 따른다.
+PostgreSQL 장은 요청대로 주제별 연결 틀만 유지했다. 자동예측 입력·실행·결과 보관,
+호스트 실행기, 최신 API·웹 메뉴와 확률분포 기반 ESS 장을 반영했다.
+Docker 캡처에서는 setup 행과 로그 부분을 잘라냈다. 원본 캡처도 자산 폴더에 보존한다.
+
+반영 기준은 코드 커밋 `b2a8d7e`, [자동예측](../AUTO_FORECAST.md),
+[DB 구조](../DB_STRUCTURE.md), [DB 적용 검증](../DB_REFACTOR_VALIDATION.md),
+[ESS](../ESS_SIMULATOR.md) 및 관련 검증 보고서다.
+ESS 수치 예시는 저장 예측의 과거 재계산이며 상대 오차 30% 가정을 명시했다.
+점검 시 Docker 엔진이 꺼져 있어 현재 실행 상태를 새로 검증한 자료는 아니다.
+
+내보낸 12장 PPTX의 패키지·글꼴·배치 검사 및 Artifact Tool 재가져오기를 통과했다.
+PowerPoint에서 직접 실행해 확인한 결과는 아니다.
