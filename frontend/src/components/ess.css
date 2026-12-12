@@ -2,6 +2,13 @@
   display: grid;
   gap: 22px;
 }
+.ess-calculation-status {display:flex;align-items:center;gap:16px;padding:22px;border:1px solid #9ab4a0;border-radius:12px;background:#f0f6f1;color:#304d39}
+.ess-calculation-status p {margin:6px 0 0;font-size:13px;line-height:1.6}
+.ess-spinner {width:26px;height:26px;flex:none;border:3px solid #d4e2d7;border-top-color:#3c6b4a;border-radius:50%;animation:ess-spin .8s linear infinite}
+.ess-distribution-hour {max-width:220px;margin:16px 0}
+.ess-distribution-chart {height:220px!important}
+@keyframes ess-spin {to {transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce) {.ess-spinner {animation:none}}
 .ess-field-label {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ess-field-label small {font-size:12px;font-weight:400;color:#6a776e}
 .ess-selection {

@@ -1,0 +1,323 @@
+{
+  "verified_at_utc": "2026-12-12T00:25:48.734068+00:00",
+  "plant": "경기도안산공단태양광",
+  "forecast_id": "25285",
+  "model": "Ver1_1",
+  "target_date": "2026-12-09",
+  "algorithm": "pv_sdp_v2_distribution",
+  "calibration": {
+    "kind": "assumed",
+    "sample_count": 0,
+    "as_of": "2026-12-09T00:00:00+09:00",
+    "label": "사전 예측 오차 표본 부족 · 기본 상대 표준편차 가정",
+    "empirical_width": false
+  },
+  "relative_sigma": 0.3,
+  "noon_distribution": {
+    "hour_index": 12,
+    "hour": "12:00",
+    "forecast_kwh": 29846.3298247037,
+    "sigma_kwh": 8953.89894741111,
+    "p10_kwh": 18371.446610920844,
+    "p50_kwh": 29846.3298247037,
+    "p90_kwh": 41321.21303848655,
+    "expected_kwh": 29846.329824703695,
+    "scenarios": [
+      {
+        "label": "매우 낮음",
+        "generation_kwh": 4265.309024702881,
+        "probability": 0.011257411327720693
+      },
+      {
+        "label": "낮음",
+        "generation_kwh": 17708.189998749178,
+        "probability": 0.2220759220056126
+      },
+      {
+        "label": "중앙",
+        "generation_kwh": 29846.3298247037,
+        "probability": 0.5333333333333333
+      },
+      {
+        "label": "높음",
+        "generation_kwh": 41984.46965065822,
+        "probability": 0.2220759220056126
+      },
+      {
+        "label": "매우 높음",
+        "generation_kwh": 55427.350624704515,
+        "probability": 0.011257411327720693
+      }
+    ]
+  },
+  "actual_comparison": {
+    "hours": 24,
+    "mae_kwh": 5316.122204035069,
+    "bias_kwh": -5316.122204035069,
+    "rmse_kwh": 9701.136440474478,
+    "interval_hours": 11,
+    "interval_coverage_pct": 0.0,
+    "rows": [
+      {
+        "hour": "00:00",
+        "forecast_kwh": 0.0,
+        "p10_kwh": 0.0,
+        "p90_kwh": 0.0,
+        "actual_kwh": 0.0,
+        "error_kwh": 0.0,
+        "inside_interval": true
+      },
+      {
+        "hour": "01:00",
+        "forecast_kwh": 0.0,
+        "p10_kwh": 0.0,
+        "p90_kwh": 0.0,
+        "actual_kwh": 0.0,
+        "error_kwh": 0.0,
+        "inside_interval": true
+      },
+      {
+        "hour": "02:00",
+        "forecast_kwh": 0.0,
+        "p10_kwh": 0.0,
+        "p90_kwh": 0.0,
+        "actual_kwh": 0.0,
+        "error_kwh": 0.0,
+        "inside_interval": true
+      },
+      {
+        "hour": "03:00",
+        "forecast_kwh": 0.0,
+        "p10_kwh": 0.0,
+        "p90_kwh": 0.0,
+        "actual_kwh": 0.0,
+        "error_kwh": 0.0,
+        "inside_interval": true
+      },
+      {
+        "hour": "04:00",
+        "forecast_kwh": 0.0,
+        "p10_kwh": 0.0,
+        "p90_kwh": 0.0,
+        "actual_kwh": 0.0,
+        "error_kwh": 0.0,
+        "inside_interval": true
+      },
+      {
+        "hour": "05:00",
+        "forecast_kwh": 0.0,
+        "p10_kwh": 0.0,
+        "p90_kwh": 0.0,
+        "actual_kwh": 0.0,
+        "error_kwh": 0.0,
+        "inside_interval": true
+      },
+      {
+        "hour": "06:00",
+        "forecast_kwh": 0.0,
+        "p10_kwh": 0.0,
+        "p90_kwh": 0.0,
+        "actual_kwh": 0.0,
+        "error_kwh": 0.0,
+        "inside_interval": true
+      },
+      {
+        "hour": "07:00",
+        "forecast_kwh": 77.38476530996067,
+        "p10_kwh": 47.632995170276196,
+        "p90_kwh": 107.13653544964515,
+        "actual_kwh": 0.0,
+        "error_kwh": -77.38476530996067,
+        "inside_interval": false
+      },
+      {
+        "hour": "08:00",
+        "forecast_kwh": 1390.511600445937,
+        "p10_kwh": 855.9079049081114,
+        "p90_kwh": 1925.1152959837623,
+        "actual_kwh": 0.0,
+        "error_kwh": -1390.511600445937,
+        "inside_interval": false
+      },
+      {
+        "hour": "09:00",
+        "forecast_kwh": 10566.376927655077,
+        "p10_kwh": 6503.969859523865,
+        "p90_kwh": 14628.783995786289,
+        "actual_kwh": 1200.0,
+        "error_kwh": -9366.376927655077,
+        "inside_interval": false
+      },
+      {
+        "hour": "10:00",
+        "forecast_kwh": 21478.897707291733,
+        "p10_kwh": 13221.00321240612,
+        "p90_kwh": 29736.79220217735,
+        "actual_kwh": 2880.0,
+        "error_kwh": -18598.897707291733,
+        "inside_interval": false
+      },
+      {
+        "hour": "11:00",
+        "forecast_kwh": 27646.338371653568,
+        "p10_kwh": 17017.275905123053,
+        "p90_kwh": 38275.40083818408,
+        "actual_kwh": 5280.0,
+        "error_kwh": -22366.338371653568,
+        "inside_interval": false
+      },
+      {
+        "hour": "12:00",
+        "forecast_kwh": 29846.3298247037,
+        "p10_kwh": 18371.446610920844,
+        "p90_kwh": 41321.21303848655,
+        "actual_kwh": 12000.0,
+        "error_kwh": -17846.3298247037,
+        "inside_interval": false
+      },
+      {
+        "hour": "13:00",
+        "forecast_kwh": 29392.613143626575,
+        "p10_kwh": 18092.168326728144,
+        "p90_kwh": 40693.05796052501,
+        "actual_kwh": 8160.0,
+        "error_kwh": -21232.613143626575,
+        "inside_interval": false
+      },
+      {
+        "hour": "14:00",
+        "forecast_kwh": 22385.375684797356,
+        "p10_kwh": 13778.971708550533,
+        "p90_kwh": 30991.77966104418,
+        "actual_kwh": 2640.0,
+        "error_kwh": -19745.375684797356,
+        "inside_interval": false
+      },
+      {
+        "hour": "15:00",
+        "forecast_kwh": 12783.794179714918,
+        "p10_kwh": 7868.8667463308375,
+        "p90_kwh": 17698.721613099,
+        "actual_kwh": 480.0,
+        "error_kwh": -12303.794179714918,
+        "inside_interval": false
+      },
+      {
+        "hour": "16:00",
+        "forecast_kwh": 3170.902219586265,
+        "p10_kwh": 1951.7998084763772,
+        "p90_kwh": 4390.004630696152,
+        "actual_kwh": 0.0,
+        "error_kwh": -3170.902219586265,
+        "inside_interval": false
+      },
+      {
+        "hour": "17:00",
+        "forecast_kwh": 1488.408472056588,
+        "p10_kwh": 916.166809796398,
+        "p90_kwh": 2060.650134316778,
+        "actual_kwh": 0.0,
+        "error_kwh": -1488.408472056588,
+        "inside_interval": false
+      },
+      {
+        "hour": "18:00",
+        "forecast_kwh": 0.0,
+        "p10_kwh": 0.0,
+        "p90_kwh": 0.0,
+        "actual_kwh": 0.0,
+        "error_kwh": 0.0,
+        "inside_interval": true
+      },
+      {
+        "hour": "19:00",
+        "forecast_kwh": 0.0,
+        "p10_kwh": 0.0,
+        "p90_kwh": 0.0,
+        "actual_kwh": 0.0,
+        "error_kwh": 0.0,
+        "inside_interval": true
+      },
+      {
+        "hour": "20:00",
+        "forecast_kwh": 0.0,
+        "p10_kwh": 0.0,
+        "p90_kwh": 0.0,
+        "actual_kwh": 0.0,
+        "error_kwh": 0.0,
+        "inside_interval": true
+      },
+      {
+        "hour": "21:00",
+        "forecast_kwh": 0.0,
+        "p10_kwh": 0.0,
+        "p90_kwh": 0.0,
+        "actual_kwh": 0.0,
+        "error_kwh": 0.0,
+        "inside_interval": true
+      },
+      {
+        "hour": "22:00",
+        "forecast_kwh": 0.0,
+        "p10_kwh": 0.0,
+        "p90_kwh": 0.0,
+        "actual_kwh": 0.0,
+        "error_kwh": 0.0,
+        "inside_interval": true
+      },
+      {
+        "hour": "23:00",
+        "forecast_kwh": 0.0,
+        "p10_kwh": 0.0,
+        "p90_kwh": 0.0,
+        "actual_kwh": 0.0,
+        "error_kwh": 0.0,
+        "inside_interval": true
+      }
+    ],
+    "updated_at": "2026-12-12T00:25:48.374781+00:00"
+  },
+  "dispatch": {
+    "status": "cycling",
+    "reason_code": "cycling",
+    "message": "가격과 발전량을 반영해 충전·방전하는 경로입니다.",
+    "round_trip_efficiency": 0.9025,
+    "best_pair": {
+      "charge_hour": 7,
+      "discharge_hour": 9,
+      "charge_price_krw_kwh": 152.72,
+      "discharge_price_krw_kwh": 192.02,
+      "net_margin_per_charged_kwh": 1.5530499999999918,
+      "break_even_sale_price_krw_kwh": 190.29916897506925
+    },
+    "min_soc_pct": 10.0,
+    "max_soc_pct": 33.75,
+    "charge_hours": [
+      7
+    ],
+    "discharge_hours": [
+      9,
+      10
+    ]
+  },
+  "charge_kwh": 50.0,
+  "discharge_kwh": 45.12499999999999,
+  "probability_sum_verified": true,
+  "frontend_bundle_verified": true,
+  "asset_paths": [
+    "/assets/index-Cu8E58jk.js"
+  ],
+  "server_tests_passed": 52,
+  "browser_validation_tests_passed": 9,
+  "actual_browser_verified": [
+    "probability table",
+    "actual comparison table",
+    "calculating status",
+    "validated completion status",
+    "SOC and dispatch results"
+  ],
+  "browser_console_errors": [],
+  "final_ready": {
+    "status": "ready"
+  }
+}

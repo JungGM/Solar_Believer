@@ -31,6 +31,71 @@ def test_flat_price_does_not_cycle_lossy_battery():
         prices_krw_kwh=[100] * 24))
     assert result["forecast"]["charge_kwh"] == 0
     assert result["forecast"]["incremental_profit_krw"] == 0
+    assert result["forecast"]["dispatch"]["reason_code"] == "not_profitable"
+
+
+def test_cheap_night_without_pv_does_not_create_grid_charging():
+    result = simulate(SimulationRequest(forecast_kwh=[0, 50000, 0],
+        prices_krw_kwh=[100, 181, 190.49]))["forecast"]
+    assert result["charge_kwh"] == result["discharge_kwh"] == 0
+    diagnostics = result["dispatch"]
+    assert diagnostics["status"] == "idle"
+    assert diagnostics["reason_code"] == "not_profitable"
+    assert diagnostics["best_pair"]["charge_hour"] == 1  # The cheap night hour has no PV.
+    assert diagnostics["best_pair"]["break_even_sale_price_krw_kwh"] == pytest.approx(
+        (181 + 1.9025 * 10) / 0.9025)
+    assert diagnostics["min_soc_pct"] == diagnostics["max_soc_pct"] == 10
+
+
+def test_dispatch_reports_soc_peak_even_when_initial_and_final_are_equal():
+    result = simulate(SimulationRequest(forecast_kwh=[50, 0], prices_krw_kwh=[10, 100]))["forecast"]
+    assert result["initial_soc_pct"] == result["final_soc_pct"] == 10
+    assert result["dispatch"]["status"] == "cycling"
+    assert result["dispatch"]["max_soc_pct"] == pytest.approx(33.75)
+    assert result["dispatch"]["charge_hours"] == [0]
+    assert result["dispatch"]["discharge_hours"] == [1]
+
+
+def test_deterministic_sdp_matches_independent_linear_program():
+    from scipy.optimize import linprog
+
+    b = battery(capacity_kwh=20, charge_kw=10, discharge_kw=10)
+    pv, prices = [10, 10, 0, 0], [10, 20, 100, 80]
+    n = len(pv)
+    # Independent energy-balance formulation: [charge, discharge, stored energy].
+    objective = np.array(prices + [-p for p in prices] + [0]*n, dtype=float)
+    equations = np.zeros((n, 3*n))
+    for h in range(n):
+        equations[h, h] = -b.charge_efficiency
+        equations[h, n+h] = 1/b.discharge_efficiency
+        equations[h, 2*n+h] = 1
+        if h:
+            equations[h, 2*n+h-1] = -1
+    bounds = ([(0, min(b.charge_kw, value)) for value in pv] + [(0,b.discharge_kw)]*n
+              + [(0,b.capacity_kwh*(b.max_soc-b.min_soc))]*(n-1) + [(0,0)])
+    optimum = linprog(objective, A_eq=equations, b_eq=np.zeros(n), bounds=bounds, method="highs")
+    assert optimum.success
+    result = simulate(SimulationRequest(battery=b, forecast_kwh=pv, prices_krw_kwh=prices,
+        uncertainty_fraction=0))["forecast"]
+    assert result["incremental_profit_krw"] == pytest.approx(-optimum.fun)
+
+
+def test_sdp_expected_value_uses_the_displayed_probability_distribution():
+    request = SimulationRequest(battery=battery(), forecast_kwh=[10, 0], prices_krw_kwh=[10, 100])
+    result = simulate(request)
+    # Current PV is observed before acting. With two hours and lossless storage,
+    # the analytic action is to carry min(PV, 10) into the expensive second hour.
+    scenarios = result["distribution"]["hours"][0]["scenarios"]
+    expected = sum(s["probability"] * (s["generation_kwh"] * 10 + min(s["generation_kwh"], 10) * 90)
+                   for s in scenarios)
+    assert result["expected_ess_net_krw"] == pytest.approx(expected)
+    assert len({row["pv_scenario"] for row in result["policy"] if row["hour_index"] == 0}) == 5
+
+
+@pytest.mark.parametrize("generation,code", [([0, 0], "no_pv"), ([0, 10], "no_later_sale")])
+def test_dispatch_explains_missing_pv_or_remaining_sale_window(generation, code):
+    result = simulate(SimulationRequest(forecast_kwh=generation, prices_krw_kwh=[10, 100]))["forecast"]
+    assert result["dispatch"]["reason_code"] == code
 
 
 def test_no_pv_no_free_initial_inventory():

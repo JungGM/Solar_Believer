@@ -3,7 +3,7 @@ from datetime import datetime, time, timedelta, timezone
 from typing import Annotated
 
 import numpy as np
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
@@ -135,6 +135,7 @@ def load_forecast(identifier: int, session):
     series = [{"hour": f"{h:02d}:00", "forecast_kwh": points[first + timedelta(hours=h)],
         "actual_kwh": actual.get(first + timedelta(hours=h))} for h in range(24)]
     return {"key": str(output.id), "run_id": run.id, "scope_id": output.scope_id, "plant": plant,
+            "source": output.source, "model_sha256": run.model_sha256,
             "target_date": run.target_date.isoformat(), "model_id": run.model_id, "unit": "kWh",
             "cutoff_at": aware(inputs.cutoff_at).isoformat(), "series": series,
             "actual_hours": sum(r["actual_kwh"] is not None for r in series),
@@ -143,5 +144,11 @@ def load_forecast(identifier: int, session):
 
 
 @router.get("/{identifier}")
-def forecast_detail(identifier: int, session: DB):
-    return load_forecast(identifier, session)
+def forecast_detail(identifier: int, session: DB, uncertainty_fraction: float = Query(0.3, ge=0, le=1)):
+    from .ess_distribution import saved_distribution, compare_actuals
+
+    saved = load_forecast(identifier, session)
+    saved["distribution"] = saved_distribution(session, saved, uncertainty_fraction)
+    saved["comparison"] = compare_actuals(saved["series"], saved["distribution"])
+    saved["comparison"]["updated_at"] = utcnow().isoformat()
+    return saved

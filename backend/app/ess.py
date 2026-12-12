@@ -17,6 +17,7 @@ from .db import get_session
 from .prediction_lab import experiment_detail
 from .models import Observation, Plant, utcnow
 from .ess_forecasts import router as forecasts_router, load_forecast
+from .ess_distribution import centred_distribution, saved_distribution, compare_actuals
 
 router = APIRouter(prefix="/api/v1/ess", tags=["ESS simulation"])
 router.include_router(forecasts_router)
@@ -134,7 +135,47 @@ def choose_action(energy, pv, price, next_values, grid, battery, remaining):
             "wear": float(wear[best]), "value": float(rewards[best])}
 
 
-def simulate(request: SimulationRequest):
+def dispatch_diagnostics(rows, battery):
+    """Explain physical dispatch and the best PV-to-later-sale price spread.
+
+    Prices at charging times are foregone immediate-sale revenue, not grid
+    purchase prices. The spread screen includes both conversion losses and wear.
+    """
+    round_trip = battery.charge_efficiency * battery.discharge_efficiency
+    pairs = []
+    for i, row in enumerate(rows):
+        if row["generation_kwh"] <= 1e-8:
+            continue
+        charge_price = row["price_krw_kwh"]
+        for later in rows[i + 1:]:
+            sale_price = later["price_krw_kwh"]
+            margin = round_trip * sale_price - charge_price - (1 + round_trip) * battery.degradation_krw_per_kwh
+            pairs.append({"charge_hour": row["hour_index"], "discharge_hour": later["hour_index"],
+                "charge_price_krw_kwh": charge_price, "discharge_price_krw_kwh": sale_price,
+                "net_margin_per_charged_kwh": margin,
+                "break_even_sale_price_krw_kwh":
+                    (charge_price + (1 + round_trip) * battery.degradation_krw_per_kwh) / round_trip})
+    best = max(pairs, key=lambda pair: pair["net_margin_per_charged_kwh"], default=None)
+    active = any(row["charge_kwh"] > 1e-8 or row["discharge_kwh"] > 1e-8 for row in rows)
+    if active:
+        code, message = "cycling", "가격과 발전량을 반영해 충전·방전하는 경로입니다."
+    elif not any(row["generation_kwh"] > 1e-8 for row in rows):
+        code, message = "no_pv", "충전할 태양광 발전량이 없어 대기합니다."
+    elif best is None:
+        code, message = "no_later_sale", "태양광 발전 이후 같은 날 안에 방전할 시간이 없어 대기합니다."
+    elif best["net_margin_per_charged_kwh"] <= 1e-8:
+        code, message = "not_profitable", "저장 손실·열화비용을 넘는 이후 판매 가격차가 없어 즉시 판매합니다."
+    else:
+        code, message = "policy_idle", "현재 예보·가격·배터리 설정에서 정책이 대기를 선택했습니다."
+    soc = [battery.min_soc * 100, *(row["soc_pct"] for row in rows)]
+    return {"status": "cycling" if active else "idle", "reason_code": code, "message": message,
+        "round_trip_efficiency": round_trip, "best_pair": best,
+        "min_soc_pct": min(soc), "max_soc_pct": max(soc),
+        "charge_hours": [row["hour_index"] for row in rows if row["charge_kwh"] > 1e-8],
+        "discharge_hours": [row["hour_index"] for row in rows if row["discharge_kwh"] > 1e-8]}
+
+
+def simulate(request: SimulationRequest, distribution=None):
     b = request.battery
     n = len(request.forecast_kwh)
     usable = b.capacity_kwh * (b.max_soc - b.min_soc)
@@ -144,20 +185,21 @@ def simulate(request: SimulationRequest):
         np.minimum(usable, np.arange(n + 1) * b.discharge_kw / b.discharge_efficiency))))
     values = np.full((n + 1, len(grid)), -np.inf)
     values[n, 0] = 0.0
-    multipliers = (1 - request.uncertainty_fraction, 1.0, 1 + request.uncertainty_fraction)
-    weights = (0.25, 0.5, 0.25)
+    distribution = distribution or centred_distribution(request.forecast_kwh, request.uncertainty_fraction)
     policy = []
     for t in range(n - 1, -1, -1):
         for i, energy in enumerate(grid):
-            actions = [choose_action(energy, request.forecast_kwh[t] * factor,
+            scenarios = distribution["hours"][t]["scenarios"]
+            actions = [choose_action(energy, scenario["generation_kwh"],
                        request.prices_krw_kwh[t], values[t + 1], grid, b, n - t - 1)
-                       for factor in multipliers]
+                       for scenario in scenarios]
             if any(a is None for a in actions):
                 continue
-            values[t, i] = sum(w * a["value"] for w, a in zip(weights, actions))
-            for label, action in zip(("낮음", "중앙", "높음"), actions):
+            values[t, i] = sum(s["probability"] * a["value"] for s, a in zip(scenarios, actions))
+            for scenario, action in zip(scenarios, actions):
                 policy.append({"hour_index": t, "soc_pct": round(100 * (b.min_soc + energy / b.capacity_kwh), 3),
-                    "pv_scenario": label, "charge_kwh": round(action["charge"], 6),
+                    "pv_scenario": scenario["label"], "scenario_probability": scenario["probability"],
+                    "scenario_generation_kwh": scenario["generation_kwh"], "charge_kwh": round(action["charge"], 6),
                     "discharge_kwh": round(action["discharge"], 6),
                     "action": "충전" if action["charge"] > 1e-8 else "방전" if action["discharge"] > 1e-8 else "대기"})
 
@@ -186,11 +228,12 @@ def simulate(request: SimulationRequest):
             "charge_kwh": sum(r["charge_kwh"] for r in rows),
             "discharge_kwh": sum(r["discharge_kwh"] for r in rows),
             "loss_kwh": sum(r["charge_kwh"] - r["discharge_kwh"] for r in rows),
-            "initial_soc_pct": b.min_soc * 100, "final_soc_pct": rows[-1]["soc_pct"]}
+            "initial_soc_pct": b.min_soc * 100, "final_soc_pct": rows[-1]["soc_pct"],
+            "dispatch": dispatch_diagnostics(rows, b)}
 
-    return {"algorithm": "pv_sdp_v1", "is_simulation": True, "interval_hours": 1,
+    return {"algorithm": "pv_sdp_v2_distribution", "is_simulation": True, "interval_hours": 1,
         "battery": b.model_dump(), "uncertainty_fraction": request.uncertainty_fraction,
-        "scenario_weights": weights, "soc_steps": request.soc_steps,
+        "distribution": distribution, "soc_steps": request.soc_steps,
         "expected_ess_net_krw": float(values[0, 0]),
         "forecast": replay(request.forecast_kwh),
         "actual": replay(request.actual_kwh) if request.actual_kwh is not None else None,
@@ -199,7 +242,8 @@ def simulate(request: SimulationRequest):
             "각 시간 발전량을 확인한 후 충·방전 결정 · 미래 실측은 정책 계산에 사용하지 않음",
             "시작·종료 SOC는 설정한 최소 SOC로 동일 · 송전 한도 및 출력제한은 미반영",
             "가격은 입력된 확정값 또는 가정값 · SMP 예측 모델은 포함하지 않음",
-            "발전량은 시간별 독립 3점 분포(25%/50%/25%)를 가정 · 실측으로 보정한 확률이 아님",
+            "발전량은 예측 중심의 0하한 정규분포를 5점 이산근사 · 시간별 오차 독립 가정",
+            distribution["calibration"]["label"],
             "열화비용은 AC측 충전량+방전량에 적용 · 설치비·세금·수수료·REC 미포함",
             "예측 경로 수익은 중앙 예측 경로 재현값 · 실제 수익 또는 확률적 기대수익과 다름"]}
 
@@ -221,7 +265,12 @@ def simulate_endpoint(request: SimulationRequest, session: DB):
         if len(request.forecast_kwh) != 24:
             raise HTTPException(422, "DB SMP 연결 시 발전량은 24시간이어야 합니다.")
         request = request.model_copy(update={"prices_krw_kwh": market["prices_krw_kwh"]})
-    result = simulate(request)
+    distribution = saved_distribution(session, saved, request.uncertainty_fraction) if saved else None
+    result = simulate(request, distribution)
+    comparison_series = saved["series"] if saved else [{"hour": f"{h:02d}:00",
+        "actual_kwh": request.actual_kwh[h] if request.actual_kwh is not None else None}
+        for h in range(len(request.forecast_kwh))]
+    result["comparison"] = compare_actuals(comparison_series, result["distribution"])
     result["price_source"] = market or {"source": "manual", "label": "수동 입력 또는 가상 가격"}
     result["forecast_source"] = {k: v for k, v in saved.items() if k != "series"} if saved else None
     return result
