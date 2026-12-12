@@ -22,7 +22,6 @@ class Settings(BaseSettings):
     model_artifact_dir: str = "artifacts"
     collection_lookback_days: int = Field(default=2, ge=1, le=31)
     data_go_kr_api_key: str = ""
-    kma_apihub_key: str = ""
 
     @property
     def database_url(self) -> URL:

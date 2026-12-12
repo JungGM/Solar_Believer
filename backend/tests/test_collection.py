@@ -114,8 +114,7 @@ def test_generation_activity_uses_calendar_months_and_historical_records(factory
 
 
 def test_optional_collectors_do_not_break_clean_database(client):
-    for path in ["datasets?dataset=missing", "weather-archive?date=2026-01-01",
-                 "forecast-grids?date=2026-01-01"]:
+    for path in ["datasets?dataset=missing", "weather-archive?date=2026-01-01"]:
         result = client.get("/api/v1/collection/" + path)
         assert result.status_code == 200
         assert result.json()["records"] == []

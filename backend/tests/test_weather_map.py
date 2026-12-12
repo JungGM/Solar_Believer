@@ -8,7 +8,6 @@ from sqlalchemy import text
 from backend.app.db import get_session
 from backend.app.main import app
 from backend.app.models import Observation
-from backend.app.weather_map import grid_coordinates
 
 
 @pytest.fixture
@@ -31,23 +30,21 @@ def test_weather_map_empty_and_validation(client):
         assert client.get("/api/v1/workspace/weather-map?" + query).status_code == 422
 
 
-def test_raw_weather_paging_date_and_grid_coordinates(factory, client):
+def test_raw_weather_paging_preserves_unknown_location(factory, client):
     at = datetime(2026, 1, 1, 3, tzinfo=timezone.utc)
     with factory.begin() as db:
         for i in range(3):
-            db.add(Observation(source="kma", record_key=str(i), kind="weather_forecast",
-                scope_id="grid:60:127", observed_at=at, available_at=at, issued_at=at,
-                collected_at=at, values={"category":"TMP","value_raw":str(i)},is_demo=False))
+            db.add(Observation(source="open_meteo_gfs_global", record_key=str(i), kind="weather_forecast",
+                scope_id="weatherloc:unknown", observed_at=at, available_at=at, issued_at=at,
+                collected_at=at, values={"variables":{"temperature_2m":i}},is_demo=False))
     first = client.get("/api/v1/workspace/weather?date=2026-01-01&limit=1").json()
     second = client.get("/api/v1/workspace/weather?date=2026-01-01&limit=1&offset=1").json()
     assert first["total"] == second["total"] == 3
     assert first["records"][0]["id"] != second["records"][0]["id"]
     assert first["has_more"]
-    assert 37.5 < first["records"][0]["latitude"] < 37.7
-    assert 126.9 < first["records"][0]["longitude"] < 127.1
+    assert first["records"][0]["latitude"] is None
+    assert first["records"][0]["longitude"] is None
     assert client.get("/api/v1/workspace/weather?date=2026-01-02&limit=1").json()["total"] == 0
-    lat, lon = grid_coordinates(60,127)
-    assert abs(lat - 37.579871) < 0.0001 and abs(lon - 126.989352) < 0.0001
 
 
 def test_latest_weather_at_exact_registered_location_with_source(factory, client):

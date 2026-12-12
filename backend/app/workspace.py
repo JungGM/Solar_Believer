@@ -176,15 +176,6 @@ def weather(
     if has_table(session, "api_weather_locations"):
         positions = {"weatherloc:" + r.location_id: (r.latitude, r.longitude)
                      for r in session.execute(text("SELECT location_id,latitude,longitude FROM api_weather_locations"))}
-    from .weather_map import grid_coordinates
-
-    for scope in scopes:
-        if scope.startswith("grid:"):
-            try:
-                _, nx, ny = scope.split(":")
-                positions[scope] = grid_coordinates(int(nx), int(ny))
-            except (ValueError, ZeroDivisionError):
-                pass
     records = [{"id": r.id, "scope_id": r.scope_id, "source": r.source,
                      "kind": r.kind, "target_at": aware(r.observed_at),
                      "issued_at": aware(r.issued_at) if r.issued_at else None,

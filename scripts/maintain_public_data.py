@@ -147,18 +147,6 @@ class ManagedDownload(Download):
         self.calls_this_cycle += 1
 
 
-def forecast_issues(current, days=3):
-    """KMA archive accepts today and two previous calendar dates, not 72h."""
-    result = []
-    for offset in range(days):
-        day = current.date() - timedelta(days=offset)
-        for hour in (2, 5, 8, 11, 14, 17, 20, 23):
-            issue = datetime.combine(day, datetime.min.time(), KST).replace(hour=hour)
-            if issue + timedelta(minutes=20) <= current:
-                result.append(issue)
-    # Recover the newest issue first, then the oldest before it expires.
-    result.sort()
-    return [result[-1], *result[:-1]] if result else []
 
 
 def month_params(source, left, right):
@@ -257,45 +245,7 @@ def live_source(source, args, key, current):
             requested_end_kst=str(current.date()),
             collection_target_end_kst=str(current.date()),
         )
-        if source == "forecast":
-            job.cache_seconds = None  # Nonempty published issues are immutable.
-            issues = forecast_issues(current)
-            if args.forecast_max_issues:
-                issues = issues[: args.forecast_max_issues]
-            status.update(
-                grid_scope="configured regional representative grids; not verified plant grids",
-                planned_issues=len(issues),
-                completed_issues=0,
-            )
-            for issue in issues:
-                for nx, ny in REGION_GRIDS:
-                    params = dict(
-                        base_date=issue.strftime("%Y%m%d"),
-                        base_time=issue.strftime("%H%M"),
-                        nx=nx,
-                        ny=ny,
-                        dataType="JSON",
-                    )
-                    for rows, rid, metadata in job.pages(params, size=1000):
-                        if not rows:
-                            status["errors"].append(
-                                {"issue": issue.isoformat(), "grid": [nx, ny], "code": "NO_DATA_YET"}
-                            )
-                        for row in rows:
-                            if (
-                                str(row.get("baseDate")) != params["base_date"]
-                                or str(row.get("baseTime")).zfill(4) != params["base_time"]
-                            ):
-                                raise APIError(
-                                    "WRONG_FORECAST_ISSUE", "Returned issue differs from requested issue"
-                                )
-                        job.save_records(rows, rid, metadata, date.min, date.max)
-                status["completed_issues"] += 1
-                status["stored_records"] = job.count()
-                status["updated_at_utc"] = now()
-                dump(path, status)
-                emit(source=source, phase="live_forecast", issue=issue.isoformat(), records=job.count())
-        elif source == "smp":
+        if source == "smp":
             status["requested_end_kst"] = str(current.date() + timedelta(days=1))
             status["requested_start_kst"] = str(current.date())
             for offset in range(2):
@@ -437,8 +387,6 @@ def reserve_live_calls(source, args, current):
 
 
 def _collect_queue(source, args, key, current, *, history):
-    if source == "forecast":
-        return {"source": source, "state": "historical_archive_unavailable"}
     phase = "backfill" if history else "bridge"
     output = args.history_output if history else args.output / "live"
     job = ManagedDownload(
@@ -662,12 +610,6 @@ def main():
     parser.add_argument("--lookback-days", type=int, default=2)
     parser.add_argument("--sources", default="koen,kospo,komipo,iwest,smp")
     parser.add_argument("--backfill-calls-per-cycle", type=int, default=20)
-    parser.add_argument(
-        "--forecast-max-issues",
-        type=int,
-        default=0,
-        help="0 recovers every issue still inside KMA's three-day window",
-    )
     parser.add_argument("--iwest-daily-limit", type=int, default=100)
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--recover-missing", action="store_true", help="Drain existing missing archives after latest polling; no separate historical collector")
@@ -679,7 +621,6 @@ def main():
         or args.backfill_calls_per_cycle < 1
         or args.history_start > args.history_end
         or args.iwest_daily_limit < 11
-        or args.forecast_max_issues < 0
     ):
         parser.error("Invalid interval, dates, lookback or budget")
     args.sources = list(dict.fromkeys(args.sources.split(",")))

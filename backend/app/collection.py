@@ -19,13 +19,13 @@ LABELS = {"ewp_solar": "동서발전", "koen_solar": "남동발전", "kospo_sola
           "open_meteo_gfs_global": "Open-Meteo · NOAA GFS",
           "open_meteo_jma_gsm": "Open-Meteo · JMA GSM",
           "komipo_solar": "중부발전", "iwest_generation": "서부발전",
-          "kpx_smp": "전력거래소 SMP", "kma_vilage_forecast": "기상청 단기예보"}
+          "kpx_smp": "전력거래소 SMP"}
 PROVIDERS = {"ewp_solar": "ewp", "koen_solar": "koen", "kospo_solar": "kospo", "komipo_solar": "komipo",
-             "iwest_generation": "iwest", "kpx_smp": "smp", "kma_vilage_forecast": "forecast"}
+             "iwest_generation": "iwest", "kpx_smp": "smp"}
 
 
-def has_table(session, name):
-    return inspect(session.connection()).has_table(name)
+def has_table(session, name, schema=None):
+    return inspect(session.connection()).has_table(name, schema=schema)
 
 
 def document(value):
@@ -136,14 +136,8 @@ def summary(session: Session = Depends(get_session)):
             sources.append({**row,"source":"open_meteo_archive_"+row["model"],"kind":"weather_archive",
                 "label":"Open-Meteo · "+("NOAA GFS" if row["model"] == "gfs_global" else "JMA GSM")+" · 과거 예보",
                 "publication_state":state or "collected","publication_label":label})
-    grids = None
-    if has_table(session, "api_weather_kma_grids"):
-        grids = dict(session.execute(text(
-            "SELECT count(*) AS rows,min(target_at) AS first_target,max(target_at) AS last_target,"
-            "max(received_at) AS last_received FROM api_weather_kma_grids"
-        )).mappings().one())
     return {"as_of": now, "sources": sources, "datasets": datasets,
-            "weather_archives": weather, "weather_status": weather_status, "forecast_grids": grids, "refresh_seconds": 60}
+            "weather_archives": weather, "weather_status": weather_status, "refresh_seconds": 60}
 
 
 @router.get("/records")
@@ -182,7 +176,7 @@ def records(source: str | None = None, selected_date: date | None = Query(None, 
             period_bounds("day", selected_date)
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from None
-    # Interleave sources so a large KMA grid feed cannot hide all other forecasts.
+    # Interleave sources so a large forecast feed cannot hide other providers.
     combined = [stream[i] for i in range(max((len(s) for s in streams), default=0))
                 for stream in streams if i < len(stream)]
     rows = combined[offset:offset + limit + 1]
@@ -299,28 +293,3 @@ def weather_archive(selected_date: date | None = Query(None, alias="date"), mode
     return {"date": selected_date, "records": [dict(r) for r in rows[:limit]], "locations": locations,
             "has_more": len(rows) > limit, "total": total,
             "note": "고정 선행시간 과거 예보와 실시간 예보를 구분합니다. 결측은 0으로 채우지 않습니다."}
-
-
-@router.get("/forecast-grids")
-def forecast_grids(selected_date: date | None = Query(None, alias="date"), offset: int = Query(0, ge=0),
-                   limit: int = Query(25, ge=1, le=100),
-                   session: Session = Depends(get_session)):
-    if not has_table(session, "api_weather_kma_grids"):
-        return {"records": [], "has_more": False}
-    if selected_date is None:
-        latest = session.execute(text("SELECT max(target_at) FROM api_weather_kma_grids "
-            "WHERE received_at<=:now"), {"now": datetime.now(UTC)}).scalar()
-        if latest is None:
-            return {"records": [], "has_more": False}
-        selected_date = latest.astimezone(KST).date()
-    try:
-        start, end = period_bounds("day", selected_date)
-    except ValueError as exc:
-        raise HTTPException(422, str(exc)) from None
-    rows = session.execute(text("SELECT task_id,issued_at,target_at,variable,received_at,metadata "
-        "FROM api_weather_kma_grids WHERE target_at>=:start AND target_at<:end "
-        "AND received_at<=:now ORDER BY target_at,issued_at,variable,task_id LIMIT :count OFFSET :offset"),
-        {"start": start, "end": end, "now": datetime.now(UTC), "offset": offset, "count": limit + 1}).mappings().all()
-    total = session.execute(text("SELECT count(*) FROM api_weather_kma_grids WHERE target_at>=:start "
-        "AND target_at<:end AND received_at<=:now"), {"start": start, "end": end, "now": datetime.now(UTC)}).scalar()
-    return {"date": selected_date, "records": [dict(r) for r in rows[:limit]], "has_more": len(rows) > limit, "total": total}

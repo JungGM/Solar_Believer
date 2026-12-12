@@ -11,6 +11,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from psycopg.types.json import Jsonb
+from backend.app.storage_layout import DOMAIN_SCHEMAS, fact_table
 
 ROOT = Path(__file__).resolve().parents[1]
 KST = timezone(timedelta(hours=9))
@@ -21,7 +22,6 @@ SERVICE_SOURCES = {
     "komipo": "komipo_solar",
     "iwest": "iwest_generation",
     "smp": "kpx_smp",
-    "forecast": "kma_vilage_forecast",
 }
 
 
@@ -29,11 +29,25 @@ def execute(conn, statement, params=()):
     namespace = os.environ.get("COLLECTOR_SERVICE_SCHEMA", "public")
     if not re.fullmatch(r"[a-z0-9_]+", namespace):
         raise ValueError("Invalid service schema")
-    return conn.execute(statement.replace("public.", f'"{namespace}".'), params)
+    if namespace != "public":
+        for schema in ("public", *DOMAIN_SCHEMAS):
+            statement = statement.replace(schema + ".", f'"{namespace}".')
+    return conn.execute(statement, params)
+
+
+def observation_table(kind):
+    if os.environ.get("COLLECTOR_SERVICE_SCHEMA", "public") != "public":
+        return "public.api_observations"
+    return ".".join(fact_table(kind))
 
 
 def ensure_service_tables(conn):
     namespace = os.environ.get("COLLECTOR_SERVICE_SCHEMA", "public")
+    if namespace == "public":
+        required = ("api_location.api_resources", "api_generation.measurements", "api_market.prices")
+        if not all(conn.execute("SELECT to_regclass(%s)", (name,)).fetchone()[0] for name in required):
+            raise RuntimeError("Run Alembic upgrade head before starting collectors")
+        return
     if namespace != "public":
         from scripts.postgres_store import TEST_SCHEMAS
 
@@ -44,32 +58,24 @@ def ensure_service_tables(conn):
         TEST_SCHEMAS.add(namespace)
         execute(
             conn,
-            """CREATE TABLE IF NOT EXISTS public.api_observations(
+            """CREATE TABLE IF NOT EXISTS api_data.api_observations(
             id BIGSERIAL PRIMARY KEY,source TEXT,record_key TEXT,kind TEXT,scope_id TEXT,
             observed_at TIMESTAMPTZ,issued_at TIMESTAMPTZ,available_at TIMESTAMPTZ,
             "values" JSON,is_demo BOOLEAN,collected_at TIMESTAMPTZ,UNIQUE(source,record_key))""",
         )
     execute(
         conn,
-        """CREATE TABLE IF NOT EXISTS public.api_resources(
+        """CREATE TABLE IF NOT EXISTS api_location.api_resources(
         source TEXT NOT NULL,resource TEXT NOT NULL,scope_id TEXT NOT NULL,name TEXT,
         first_delivery_date TEXT,last_delivery_date TEXT,metadata JSONB NOT NULL,
         PRIMARY KEY(source,resource))""",
     )
     execute(
         conn,
-        """CREATE TABLE IF NOT EXISTS public.ops_ingestion_history(
+        """CREATE TABLE IF NOT EXISTS ops.ops_ingestion_history(
         namespace TEXT NOT NULL,object_name TEXT NOT NULL,row_count BIGINT NOT NULL,
         migrated_at TIMESTAMPTZ DEFAULT now(),PRIMARY KEY(namespace,object_name))""",
     )
-    execute(
-        conn,
-        """CREATE TABLE IF NOT EXISTS public.api_weather_kma_grids(
-        task_id TEXT PRIMARY KEY,issued_at TIMESTAMPTZ NOT NULL,target_at TIMESTAMPTZ NOT NULL,
-        variable TEXT NOT NULL,received_at TIMESTAMPTZ NOT NULL,body_gzip BYTEA NOT NULL,
-        metadata JSONB NOT NULL)""",
-    )
-
 
 @lru_cache
 def koen_metadata():
@@ -98,6 +104,8 @@ def numeric(value):
 
 
 def ingest_daily_records(conn, source, records):
+    if source not in SERVICE_SOURCES:
+        raise ValueError("Unsupported collection source")
     if not records:
         return 0
     ensure_service_tables(conn)
@@ -114,36 +122,6 @@ def ingest_daily_records(conn, source, records):
             received = datetime.fromisoformat(fetched)
             if received.utcoffset() is None:
                 raise ValueError("Received timestamp must include its timezone")
-            if source == "forecast":
-                issued = datetime.strptime(
-                    row["baseDate"] + str(row["baseTime"]).zfill(4), "%Y%m%d%H%M"
-                ).replace(tzinfo=KST)
-                target = datetime.strptime(
-                    row["fcstDate"] + str(row["fcstTime"]).zfill(4), "%Y%m%d%H%M"
-                ).replace(tzinfo=KST)
-                values = {
-                    "category": row["category"],
-                    "value_raw": row.get("fcstValue"),
-                    "nx": int(row["nx"]),
-                    "ny": int(row["ny"]),
-                    "grid_mapping_status": "representative_grid",
-                }
-                copy.write_row(
-                    (
-                        SERVICE_SOURCES[source],
-                        hashlib.sha256((day + ":" + resource).encode()).hexdigest(),
-                        "weather_forecast",
-                        f"grid:{row['nx']}:{row['ny']}",
-                        target,
-                        issued,
-                        received,
-                        json.dumps(values, ensure_ascii=False),
-                        False,
-                        received,
-                    )
-                )
-                count += 1
-                continue
             base = datetime.fromisoformat(day).replace(tzinfo=KST)
             if source == "smp":
                 scope = "market:jeju" if "제주" in row["areaName"] else "market:land"
@@ -211,18 +189,18 @@ def ingest_daily_records(conn, source, records):
                 count += 1
     execute(
         conn,
-        """INSERT INTO public.api_observations(source,record_key,kind,scope_id,observed_at,
+        f"""INSERT INTO {observation_table('market' if source == 'smp' else 'generation')} AS current_observation(source,record_key,kind,scope_id,observed_at,
         issued_at,available_at,"values",is_demo,collected_at)
         SELECT source,record_key,kind,scope_id,observed_at,issued_at,available_at,"values"::json,
         is_demo,collected_at FROM pg_temp.collector_obs_stage
         ON CONFLICT(source,record_key) DO UPDATE SET
         available_at=excluded.available_at,"values"=excluded."values",collected_at=excluded.collected_at
-        WHERE api_observations."values"::jsonb IS DISTINCT FROM excluded."values"::jsonb""",
+        WHERE current_observation."values"::jsonb IS DISTINCT FROM excluded."values"::jsonb""",
     )
     for resource, (scope, name, first, last, metadata) in registry.items():
         execute(
             conn,
-            """INSERT INTO public.api_resources VALUES(%s,%s,%s,%s,%s,%s,%s)
+            """INSERT INTO api_location.api_resources VALUES(%s,%s,%s,%s,%s,%s,%s)
             ON CONFLICT(source,resource) DO UPDATE SET name=excluded.name,
             first_delivery_date=least(api_resources.first_delivery_date,excluded.first_delivery_date),
             last_delivery_date=greatest(api_resources.last_delivery_date,excluded.last_delivery_date),
@@ -230,24 +208,3 @@ def ingest_daily_records(conn, source, records):
             (source, resource, scope, name, first, last, Jsonb(metadata)),
         )
     return count
-
-
-def ingest_forecast_grid(conn, task_id, params, compressed, metadata):
-    ensure_service_tables(conn)
-    issued = datetime.strptime(params["tmfc"], "%Y%m%d%H").replace(tzinfo=KST)
-    target = datetime.strptime(params["tmef"], "%Y%m%d%H").replace(tzinfo=KST)
-    execute(
-        conn,
-        """INSERT INTO public.api_weather_kma_grids VALUES(%s,%s,%s,%s,%s,%s,%s)
-        ON CONFLICT(task_id) DO UPDATE SET received_at=excluded.received_at,
-        body_gzip=excluded.body_gzip,metadata=excluded.metadata""",
-        (
-            task_id,
-            issued,
-            target,
-            params["vars"],
-            datetime.fromisoformat(metadata["fetched_at_utc"]),
-            compressed,
-            Jsonb(metadata),
-        ),
-    )

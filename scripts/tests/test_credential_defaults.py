@@ -5,15 +5,15 @@ from pathlib import Path
 
 from dotenv import dotenv_values
 
-from collector_credentials import DATA_GO_KR_API_KEY, KMA_APIHUB_KEY, get_api_key
+from collector_credentials import DATA_GO_KR_API_KEY, get_api_key
 
 
 def digest(value):
     return hashlib.sha256(value.encode()).hexdigest()
 
 
-def test_both_collectors_have_builtin_keys_without_environment_or_env_file(tmp_path):
-    for name, expected in (("DATA_GO_KR_API_KEY", DATA_GO_KR_API_KEY), ("KMA_APIHUB_KEY", KMA_APIHUB_KEY)):
+def test_generation_collectors_have_builtin_key_without_environment_or_env_file(tmp_path):
+    for name, expected in (("DATA_GO_KR_API_KEY", DATA_GO_KR_API_KEY),):
         assert bool(expected)
         assert digest(get_api_key(name, tmp_path / "missing.env", environment={})) == digest(expected)
 
@@ -43,6 +43,8 @@ def test_fresh_pc_initialization_populates_keys_without_manual_input(tmp_path):
     values = dotenv_values(tmp_path / ".env")
     assert bool(values["POSTGRES_PASSWORD"])
     assert digest(values["DATA_GO_KR_API_KEY"]) == digest(DATA_GO_KR_API_KEY)
-    assert digest(values["KMA_APIHUB_KEY"]) == digest(KMA_APIHUB_KEY)
     assert DATA_GO_KR_API_KEY.encode() not in result.stdout
-    assert KMA_APIHUB_KEY.encode() not in result.stdout
+
+
+def test_retired_weather_key_has_no_builtin_default(tmp_path):
+    assert get_api_key("KMA_APIHUB_KEY", tmp_path / "missing.env", environment={}) == ""

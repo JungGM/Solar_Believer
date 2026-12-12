@@ -2,7 +2,7 @@ import gzip
 from datetime import date
 
 from scripts.collect_public_history import Download
-from scripts.postgres_ingest import execute, ingest_forecast_grid
+from scripts.postgres_ingest import execute
 
 
 def test_received_data_is_atomically_visible_in_postgres_service_tables_and_idempotent(tmp_path):
@@ -51,43 +51,11 @@ def test_other_pc_can_resume_response_from_postgres_without_local_raw_file(tmp_p
     job.close()
 
 
-def test_forecast_grid_body_and_issue_target_times_are_stored_in_postgres(tmp_path):
-    job = Download(tmp_path, "koen", "key", 0)
-    body = gzip.compress(b"original-grid")
-    ingest_forecast_grid(
-        job.db.connection,
-        "forecast:test",
-        {"tmfc": "2026112108", "tmef": "2026112206", "vars": "TMP"},
-        body,
-        {"fetched_at_utc": "2026-11-22T00:00:00+00:00"},
-    )
-    result = execute(
-        job.db.connection, "SELECT body_gzip,issued_at,target_at FROM public.api_weather_kma_grids"
-    ).fetchone()
-    assert gzip.decompress(bytes(result[0])) == b"original-grid"
-    assert result[1] < result[2]
-    job.close()
 
 
-def test_forecast_targets_on_different_days_are_not_collapsed(tmp_path):
-    job = Download(tmp_path, "forecast", "key", 0)
-    row = dict(
-        baseDate="20261121",
-        baseTime="0800",
-        nx=60,
-        ny=127,
-        fcstDate="20261122",
-        fcstTime="0600",
-        category="TMP",
-        fcstValue="5",
-    )
-    job.save_records(
-        [row, dict(row, fcstDate="20261123", fcstValue="6")],
-        "r",
-        {"fetched_at_utc": "2026-11-22T01:00:00+00:00"},
-        date.min,
-        date.max,
-    )
-    assert job.count() == 2
-    assert execute(job.db.connection, "SELECT count(*) FROM public.api_observations").fetchone()[0] == 2
-    job.close()
+
+
+def test_retired_forecast_source_cannot_recreate_database_storage(tmp_path):
+    import pytest
+    with pytest.raises(ValueError, match="Unsupported collection source"):
+        Download(tmp_path, "forecast", "key", 0)

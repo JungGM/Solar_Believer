@@ -4,17 +4,20 @@ import hashlib
 from datetime import timezone
 from pathlib import Path
 
-from sqlalchemy import select
+from sqlalchemy import select, text, MetaData
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 
 from .contracts import ConfigurationRequired
 from .models import ModelVersion, Observation, utcnow
+from .storage_layout import fact_table
 
 
 def store_records(session, records):
     count = 0
     insert = pg_insert if session.bind.dialect.name == "postgresql" else sqlite_insert
+    production_facts = (session.bind.dialect.name == "postgresql" and
+                        session.scalar(text("SELECT current_schema()")) == "public")
     for record in records:
         for timestamp in (record.observed_at, record.available_at, record.issued_at):
             if timestamp is not None and timestamp.utcoffset() is None:
@@ -25,11 +28,15 @@ def store_records(session, records):
         for field in ("observed_at", "available_at", "issued_at"):
             if values[field] is not None:
                 values[field] = values[field].astimezone(timezone.utc)
+        table = Observation.__table__
+        if production_facts:
+            schema, name = fact_table(record.kind, record.is_demo)
+            table = table.to_metadata(MetaData(), schema=schema, name=name)
         result = session.execute(
-            insert(Observation)
+            insert(table)
             .values(**values)
             .on_conflict_do_nothing(index_elements=["source", "record_key"])
-            .returning(Observation.id)
+            .returning(table.c.id)
         )
         # psycopg may report rowcount=-1 through SQLAlchemy ORM execution.
         count += len(result.scalars().all())

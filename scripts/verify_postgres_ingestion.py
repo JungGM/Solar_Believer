@@ -29,7 +29,7 @@ def verify():
                 sql.SQL("SELECT count(*),min(day),max(day) FROM ({}) t").format(union)
             ).fetchone()
             actual = conn.execute(
-                "SELECT count(*) FROM public.api_observations WHERE source=%s", (service,)
+                "SELECT count(*) FROM api_data.api_observations WHERE source=%s", (service,)
             ).fetchone()[0]
             expected = raw[0] * (1 if source in ("smp", "forecast") else 24)
             item = dict(
@@ -45,36 +45,28 @@ def verify():
         datasets = {
             name: count
             for name, count in conn.execute(
-                "SELECT dataset,count(*) FROM public.api_dataset_rows GROUP BY dataset"
+                "SELECT dataset,count(*) FROM api_data.api_dataset_rows GROUP BY dataset"
             )
         }
         expected = {
             name: count
             for name, count in conn.execute(
-                "SELECT object_name,row_count FROM public.ops_ingestion_history WHERE namespace='source_datasets'"
+                "SELECT object_name,row_count FROM ops.ops_ingestion_history WHERE namespace='source_datasets'"
             )
         }
         report.update(
             source_datasets=datasets,
             source_dataset_total=sum(datasets.values()),
             source_datasets_match=datasets == expected,
-            weather_forecast_grids=conn.execute(
-                "SELECT count(*) FROM public.api_weather_kma_grids"
-            ).fetchone()[0],
-            weather_grid_payloads_present=conn.execute(
-                "SELECT count(*) FROM public.api_weather_kma_grids WHERE octet_length(body_gzip)>0"
-            ).fetchone()[0],
             registered_source_resource_keys=conn.execute(
-                "SELECT count(*) FROM public.api_resources"
+                "SELECT count(*) FROM api_location.api_resources"
             ).fetchone()[0],
             runtime_state_files=conn.execute(
-                "SELECT count(*) FROM public.ops_collector_state"
+                "SELECT count(*) FROM ops.ops_collector_state"
             ).fetchone()[0],
         )
-        report["passed"] &= (
-            report["source_datasets_match"]
-            and report["api_weather_kma_grids"] == report["weather_grid_payloads_present"]
-        )
+        report["passed"] &= report["source_datasets_match"]
+
     return report
 
 

@@ -1,7 +1,6 @@
 """Weather on registered map points; no nearest-city or representative-grid substitution."""
 
 from datetime import date, datetime, timedelta
-import math
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -15,19 +14,6 @@ from .db import get_session
 router = APIRouter(prefix="/api/v1/workspace", tags=["Weather map"])
 
 
-def grid_coordinates(nx, ny):
-    """Inverse of the project's KMA Lambert grid projection (grid centre)."""
-    re = 6371.00877 / 5
-    lat1, lat2, olon, olat = map(math.radians, (30, 60, 126, 38))
-    sn = math.log(math.cos(lat1) / math.cos(lat2)) / math.log(
-        math.tan(math.pi / 4 + lat2 / 2) / math.tan(math.pi / 4 + lat1 / 2))
-    sf = math.tan(math.pi / 4 + lat1 / 2) ** sn * math.cos(lat1) / sn
-    ro = re * sf / math.tan(math.pi / 4 + olat / 2) ** sn
-    x, y = nx - 43, ro - ny + 136
-    ra = math.hypot(x, y)
-    lat = 2 * math.atan((re * sf / ra) ** (1 / sn)) - math.pi / 2
-    lon = olon + math.atan2(x, y) / sn
-    return math.degrees(lat), math.degrees(lon)
 
 
 @router.get("/weather-map")

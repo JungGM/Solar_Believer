@@ -1,0 +1,6679 @@
+{
+  "captured_at_utc": "2026-12-12T18:20:28.158346+00:00",
+  "database": "solar_believer",
+  "database_user": "solar",
+  "postgres_version": "PostgreSQL 17.7 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "database_bytes": 33929120915,
+  "alembic_versions": [
+    "0010"
+  ],
+  "columns": [
+    {
+      "schema": "api_data",
+      "table": "api_dataset_rows",
+      "column": "dataset",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_data",
+      "table": "api_dataset_rows",
+      "column": "row_number",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_data",
+      "table": "api_dataset_rows",
+      "column": "payload",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_data",
+      "table": "api_observations",
+      "column": "id",
+      "type": "integer",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_data",
+      "table": "api_observations",
+      "column": "source",
+      "type": "character varying",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_data",
+      "table": "api_observations",
+      "column": "record_key",
+      "type": "character varying",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_data",
+      "table": "api_observations",
+      "column": "kind",
+      "type": "character varying",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_data",
+      "table": "api_observations",
+      "column": "scope_id",
+      "type": "character varying",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_data",
+      "table": "api_observations",
+      "column": "observed_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_data",
+      "table": "api_observations",
+      "column": "issued_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_data",
+      "table": "api_observations",
+      "column": "available_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_data",
+      "table": "api_observations",
+      "column": "values",
+      "type": "json",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_data",
+      "table": "api_observations",
+      "column": "is_demo",
+      "type": "boolean",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_data",
+      "table": "api_observations",
+      "column": "collected_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation",
+      "table": "measurements",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('observations_id_seq'::regclass)"
+    },
+    {
+      "schema": "api_generation",
+      "table": "measurements",
+      "column": "source",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation",
+      "table": "measurements",
+      "column": "record_key",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation",
+      "table": "measurements",
+      "column": "kind",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation",
+      "table": "measurements",
+      "column": "scope_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation",
+      "table": "measurements",
+      "column": "observed_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation",
+      "table": "measurements",
+      "column": "issued_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation",
+      "table": "measurements",
+      "column": "available_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation",
+      "table": "measurements",
+      "column": "values",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation",
+      "table": "measurements",
+      "column": "is_demo",
+      "type": "boolean",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation",
+      "table": "measurements",
+      "column": "collected_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation",
+      "table": "measurements",
+      "column": "raw_value",
+      "type": "double precision",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation",
+      "table": "measurements",
+      "column": "value_unit",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_audits",
+      "column": "source",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_audits",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_audits",
+      "column": "document",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_audits",
+      "column": "updated_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": "now()"
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_points",
+      "column": "source",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_points",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_points",
+      "column": "scope_id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_points",
+      "column": "latitude",
+      "type": "double precision",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_points",
+      "column": "longitude",
+      "type": "double precision",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_points",
+      "column": "status",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_points",
+      "column": "provenance",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_points",
+      "column": "updated_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": "now()"
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_sources",
+      "column": "sha256",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_sources",
+      "column": "name",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_sources",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_sources",
+      "column": "received_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": "now()"
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_training",
+      "column": "source",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_training",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_training",
+      "column": "scope_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_training",
+      "column": "name",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_training",
+      "column": "latitude",
+      "type": "double precision",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_training",
+      "column": "longitude",
+      "type": "double precision",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_training",
+      "column": "coordinate_status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_training",
+      "column": "coordinate_provenance",
+      "type": "jsonb",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_training",
+      "column": "weather_join_eligible",
+      "type": "boolean",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_plants",
+      "column": "id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_plants",
+      "column": "name",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_plants",
+      "column": "capacity_kw",
+      "type": "numeric",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_plants",
+      "column": "latitude",
+      "type": "double precision",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_plants",
+      "column": "longitude",
+      "type": "double precision",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_plants",
+      "column": "smp_zone",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_plants",
+      "column": "generation_source",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_plants",
+      "column": "is_demo",
+      "type": "boolean",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_resources",
+      "column": "source",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_resources",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_resources",
+      "column": "scope_id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_resources",
+      "column": "name",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_resources",
+      "column": "first_delivery_date",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_resources",
+      "column": "last_delivery_date",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_resources",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "api_resources",
+      "column": "service_source",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "assets",
+      "column": "scope_id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "assets",
+      "column": "name",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "providers",
+      "column": "api_source",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "providers",
+      "column": "service_source",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "providers",
+      "column": "name",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "providers",
+      "column": "kind",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "weather_members",
+      "column": "location_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "weather_members",
+      "column": "scope_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "weather_members",
+      "column": "source",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_location",
+      "table": "weather_members",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market",
+      "table": "prices",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('observations_id_seq'::regclass)"
+    },
+    {
+      "schema": "api_market",
+      "table": "prices",
+      "column": "source",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market",
+      "table": "prices",
+      "column": "record_key",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market",
+      "table": "prices",
+      "column": "kind",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market",
+      "table": "prices",
+      "column": "scope_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market",
+      "table": "prices",
+      "column": "observed_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market",
+      "table": "prices",
+      "column": "issued_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market",
+      "table": "prices",
+      "column": "available_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market",
+      "table": "prices",
+      "column": "values",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market",
+      "table": "prices",
+      "column": "is_demo",
+      "type": "boolean",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market",
+      "table": "prices",
+      "column": "collected_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market",
+      "table": "prices",
+      "column": "price_krw_kwh",
+      "type": "double precision",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "records",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "records",
+      "column": "resource",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "records",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "records",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "records",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "requests",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "requests",
+      "column": "status",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "requests",
+      "column": "path",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "requests",
+      "column": "metadata",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "revisions",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "revisions",
+      "column": "resource",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "revisions",
+      "column": "payload",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "revisions",
+      "column": "fetched",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "revisions",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_usage",
+      "table": "blocks",
+      "column": "source",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_usage",
+      "table": "blocks",
+      "column": "day",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_usage",
+      "table": "blocks",
+      "column": "reason",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_usage",
+      "table": "calls",
+      "column": "id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_usage",
+      "table": "calls",
+      "column": "source",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_usage",
+      "table": "calls",
+      "column": "at",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_usage",
+      "table": "calls",
+      "column": "day",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_usage",
+      "table": "raw_responses",
+      "column": "path",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_usage",
+      "table": "raw_responses",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_usage",
+      "table": "raw_responses",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_calls",
+      "column": "id",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": "nextval('open_meteo_calls_id_seq'::regclass)"
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_calls",
+      "column": "at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_calls",
+      "column": "cost",
+      "type": "double precision",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_calls",
+      "column": "mode",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_calls",
+      "column": "status",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_hourly",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_hourly",
+      "column": "location_id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_hourly",
+      "column": "model",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_hourly",
+      "column": "mode",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_hourly",
+      "column": "lead_days",
+      "type": "integer",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_hourly",
+      "column": "target_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_hourly",
+      "column": "reference_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_hourly",
+      "column": "received_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_hourly",
+      "column": "variables",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_hourly",
+      "column": "units",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_hourly",
+      "column": "missing_variables",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_locations",
+      "column": "location_id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_locations",
+      "column": "latitude",
+      "type": "double precision",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_locations",
+      "column": "longitude",
+      "type": "double precision",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_locations",
+      "column": "members",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_locations",
+      "column": "updated_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": "now()"
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_requests",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_requests",
+      "column": "task_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_requests",
+      "column": "location_id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_requests",
+      "column": "model",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_requests",
+      "column": "mode",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_requests",
+      "column": "lead_days",
+      "type": "integer",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_requests",
+      "column": "requested_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_requests",
+      "column": "received_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_requests",
+      "column": "model_initialised_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_requests",
+      "column": "provider_available_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_requests",
+      "column": "params",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_requests",
+      "column": "metadata",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_requests",
+      "column": "body_gzip",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_requests",
+      "column": "sha256",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_requests",
+      "column": "coverage",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_state",
+      "column": "key",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_state",
+      "column": "document",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_state",
+      "column": "updated_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": "now()"
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_tasks",
+      "column": "task_id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_tasks",
+      "column": "location_id",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_tasks",
+      "column": "model",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_tasks",
+      "column": "lead_days",
+      "type": "integer",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_tasks",
+      "column": "start_date",
+      "type": "date",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_tasks",
+      "column": "end_date",
+      "type": "date",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_tasks",
+      "column": "state",
+      "type": "text",
+      "nullable": "NO",
+      "default": "'pending'::text"
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_tasks",
+      "column": "attempts",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "0"
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_tasks",
+      "column": "due_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": "now()"
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_tasks",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_tasks",
+      "column": "error",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_tasks",
+      "column": "coverage",
+      "type": "jsonb",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "service_forecasts",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('observations_id_seq'::regclass)"
+    },
+    {
+      "schema": "api_weather",
+      "table": "service_forecasts",
+      "column": "source",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "service_forecasts",
+      "column": "record_key",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "service_forecasts",
+      "column": "kind",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "service_forecasts",
+      "column": "scope_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "service_forecasts",
+      "column": "observed_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "service_forecasts",
+      "column": "issued_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "service_forecasts",
+      "column": "available_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "service_forecasts",
+      "column": "values",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "service_forecasts",
+      "column": "is_demo",
+      "type": "boolean",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "service_forecasts",
+      "column": "collected_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "api_weather",
+      "table": "service_forecasts",
+      "column": "request_id",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_inputs",
+      "column": "sha256",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_inputs",
+      "column": "target_date",
+      "type": "date",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_inputs",
+      "column": "cutoff_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_inputs",
+      "column": "payload",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_outputs",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('auto_forecast_outputs_id_seq'::regclass)"
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_outputs",
+      "column": "run_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_outputs",
+      "column": "scope_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_outputs",
+      "column": "source",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_outputs",
+      "column": "predictions",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_runs",
+      "column": "id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_runs",
+      "column": "input_sha256",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_runs",
+      "column": "model_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_runs",
+      "column": "model_sha256",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_runs",
+      "column": "target_date",
+      "type": "date",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_runs",
+      "column": "status",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_runs",
+      "column": "created_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_runs",
+      "column": "finished_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_runs",
+      "column": "error",
+      "type": "character varying",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_runs",
+      "column": "coverage",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_workers",
+      "column": "id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_workers",
+      "column": "heartbeat_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_workers",
+      "column": "state",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_models",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('forecast_experiment_models_id_seq'::regclass)"
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_models",
+      "column": "experiment_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_models",
+      "column": "model_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_models",
+      "column": "definition",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_models",
+      "column": "artifact_sha256",
+      "type": "character varying",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_models",
+      "column": "status",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_models",
+      "column": "predictions",
+      "type": "json",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_models",
+      "column": "error",
+      "type": "character varying",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_runs",
+      "column": "id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_runs",
+      "column": "scope_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_runs",
+      "column": "plant",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_runs",
+      "column": "target_date",
+      "type": "date",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_runs",
+      "column": "input_mode",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_runs",
+      "column": "status",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_runs",
+      "column": "configuration",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_runs",
+      "column": "input_snapshot",
+      "type": "json",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_runs",
+      "column": "input_sha256",
+      "type": "character varying",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_runs",
+      "column": "cutoff_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_runs",
+      "column": "created_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_runs",
+      "column": "started_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_runs",
+      "column": "finished_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_runs",
+      "column": "error",
+      "type": "character varying",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_workers",
+      "column": "id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_workers",
+      "column": "heartbeat_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_workers",
+      "column": "job_id",
+      "type": "character varying",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "predictions",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('predictions_id_seq'::regclass)"
+    },
+    {
+      "schema": "forecast",
+      "table": "predictions",
+      "column": "model_version_id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "predictions",
+      "column": "scope_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "predictions",
+      "column": "target_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "predictions",
+      "column": "cutoff_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "predictions",
+      "column": "generation_kwh",
+      "type": "numeric",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "forecast",
+      "table": "predictions",
+      "column": "created_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_analysis_catalog",
+      "column": "id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_analysis_catalog",
+      "column": "definition",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_analysis_catalog",
+      "column": "next_variants",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_analysis_variants",
+      "column": "id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_analysis_variants",
+      "column": "family",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_analysis_variants",
+      "column": "definition",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_analysis_variants",
+      "column": "revision",
+      "type": "integer",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_artifact_blobs",
+      "column": "sha256",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_artifact_blobs",
+      "column": "content",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_artifact_blobs",
+      "column": "size_bytes",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_artifact_blobs",
+      "column": "artifact_format",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_artifact_blobs",
+      "column": "manifest",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_artifact_blobs",
+      "column": "created_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": "now()"
+    },
+    {
+      "schema": "models",
+      "table": "model_training_runs",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('training_runs_id_seq'::regclass)"
+    },
+    {
+      "schema": "models",
+      "table": "model_training_runs",
+      "column": "status",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_training_runs",
+      "column": "cutoff_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_training_runs",
+      "column": "data_snapshot",
+      "type": "character varying",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_training_runs",
+      "column": "metrics",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_training_runs",
+      "column": "note",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_training_runs",
+      "column": "created_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_versions",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('model_versions_id_seq'::regclass)"
+    },
+    {
+      "schema": "models",
+      "table": "model_versions",
+      "column": "version",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_versions",
+      "column": "training_run_id",
+      "type": "integer",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_versions",
+      "column": "artifact_path",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_versions",
+      "column": "sha256",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_versions",
+      "column": "feature_schema",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_versions",
+      "column": "metrics",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_versions",
+      "column": "status",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_versions",
+      "column": "active",
+      "type": "boolean",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_versions",
+      "column": "approved_by",
+      "type": "character varying",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_versions",
+      "column": "approved_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "models",
+      "table": "model_versions",
+      "column": "created_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "demo_observations",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('observations_id_seq'::regclass)"
+    },
+    {
+      "schema": "ops",
+      "table": "demo_observations",
+      "column": "source",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "demo_observations",
+      "column": "record_key",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "demo_observations",
+      "column": "kind",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "demo_observations",
+      "column": "scope_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "demo_observations",
+      "column": "observed_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "demo_observations",
+      "column": "issued_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "demo_observations",
+      "column": "available_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "demo_observations",
+      "column": "values",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "demo_observations",
+      "column": "is_demo",
+      "type": "boolean",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "demo_observations",
+      "column": "collected_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "ops_collector_state",
+      "column": "name",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "ops_collector_state",
+      "column": "document",
+      "type": "jsonb",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "ops_collector_state",
+      "column": "updated_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": "now()"
+    },
+    {
+      "schema": "ops",
+      "table": "ops_database_catalog",
+      "column": "schema_name",
+      "type": "name",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "ops_database_catalog",
+      "column": "relation_name",
+      "type": "name",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "ops_database_catalog",
+      "column": "domain",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "ops_database_catalog",
+      "column": "relation_type",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "ops_database_catalog",
+      "column": "estimated_rows",
+      "type": "bigint",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "ops_database_catalog",
+      "column": "total_bytes",
+      "type": "bigint",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "ops_database_catalog",
+      "column": "description",
+      "type": "text",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "ops_ingestion_history",
+      "column": "namespace",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "ops_ingestion_history",
+      "column": "object_name",
+      "type": "text",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "ops_ingestion_history",
+      "column": "row_count",
+      "type": "bigint",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "ops_ingestion_history",
+      "column": "migrated_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": "now()"
+    },
+    {
+      "schema": "ops",
+      "table": "ops_job_runs",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('job_runs_id_seq'::regclass)"
+    },
+    {
+      "schema": "ops",
+      "table": "ops_job_runs",
+      "column": "job_key",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "ops_job_runs",
+      "column": "job_type",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "ops_job_runs",
+      "column": "status",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "ops_job_runs",
+      "column": "message",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "ops_job_runs",
+      "column": "row_count",
+      "type": "integer",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "ops_job_runs",
+      "column": "started_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "ops",
+      "table": "ops_job_runs",
+      "column": "finished_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "public",
+      "table": "alembic_version",
+      "column": "version_num",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "settlements",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('settlements_id_seq'::regclass)"
+    },
+    {
+      "schema": "settlement",
+      "table": "settlements",
+      "column": "prediction_id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "settlements",
+      "column": "rule_version",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "settlements",
+      "column": "amount_krw",
+      "type": "numeric",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "settlements",
+      "column": "is_simulation",
+      "type": "boolean",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "settlements",
+      "column": "details",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "settlements",
+      "column": "created_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_memberships",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('vpp_memberships_id_seq'::regclass)"
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_memberships",
+      "column": "portfolio_id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_memberships",
+      "column": "plant_id",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_memberships",
+      "column": "valid_from",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_memberships",
+      "column": "valid_to",
+      "type": "timestamp with time zone",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_portfolios",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('vpp_portfolios_id_seq'::regclass)"
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_portfolios",
+      "column": "slug",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_portfolios",
+      "column": "name",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_portfolios",
+      "column": "version",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_portfolios",
+      "column": "target_capacity_kw",
+      "type": "numeric",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_portfolios",
+      "column": "is_demo",
+      "type": "boolean",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_settlements",
+      "column": "id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": "nextval('vpp_settlements_id_seq'::regclass)"
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_settlements",
+      "column": "portfolio_id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_settlements",
+      "column": "model_version_id",
+      "type": "integer",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_settlements",
+      "column": "target_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_settlements",
+      "column": "rule_version",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_settlements",
+      "column": "amount_krw",
+      "type": "numeric",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_settlements",
+      "column": "loss_krw",
+      "type": "numeric",
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_settlements",
+      "column": "is_simulation",
+      "type": "boolean",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_settlements",
+      "column": "details",
+      "type": "json",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "web",
+      "table": "web_assets",
+      "column": "path",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "web",
+      "table": "web_assets",
+      "column": "content",
+      "type": "bytea",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "web",
+      "table": "web_assets",
+      "column": "content_type",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "schema": "web",
+      "table": "web_assets",
+      "column": "sha256",
+      "type": "character varying",
+      "nullable": "NO",
+      "default": null
+    }
+  ],
+  "foreign_keys": [
+    {
+      "schema": "api_generation",
+      "table": "measurements",
+      "column": "source",
+      "referenced_schema": "api_location",
+      "referenced_table": "api_resources",
+      "referenced_column": "service_source",
+      "constraint": "measurements_asset_fk"
+    },
+    {
+      "schema": "api_generation",
+      "table": "measurements",
+      "column": "scope_id",
+      "referenced_schema": "api_location",
+      "referenced_table": "api_resources",
+      "referenced_column": "scope_id",
+      "constraint": "measurements_asset_fk"
+    },
+    {
+      "schema": "api_generation",
+      "table": "measurements",
+      "column": "source",
+      "referenced_schema": "api_location",
+      "referenced_table": "providers",
+      "referenced_column": "service_source",
+      "constraint": "measurements_provider_fk"
+    },
+    {
+      "schema": "api_generation",
+      "table": "measurements",
+      "column": "kind",
+      "referenced_schema": "api_location",
+      "referenced_table": "providers",
+      "referenced_column": "kind",
+      "constraint": "measurements_provider_fk"
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_points",
+      "column": "source",
+      "referenced_schema": "api_location",
+      "referenced_table": "api_resources",
+      "referenced_column": "source",
+      "constraint": "points_resource_fk"
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_points",
+      "column": "resource",
+      "referenced_schema": "api_location",
+      "referenced_table": "api_resources",
+      "referenced_column": "resource",
+      "constraint": "points_resource_fk"
+    },
+    {
+      "schema": "api_location",
+      "table": "api_plants",
+      "column": "id",
+      "referenced_schema": "api_location",
+      "referenced_table": "assets",
+      "referenced_column": "scope_id",
+      "constraint": "plants_asset_fk"
+    },
+    {
+      "schema": "api_location",
+      "table": "api_resources",
+      "column": "scope_id",
+      "referenced_schema": "api_location",
+      "referenced_table": "assets",
+      "referenced_column": "scope_id",
+      "constraint": "resources_asset_fk"
+    },
+    {
+      "schema": "api_location",
+      "table": "api_resources",
+      "column": "source",
+      "referenced_schema": "api_location",
+      "referenced_table": "providers",
+      "referenced_column": "api_source",
+      "constraint": "resources_provider_fk"
+    },
+    {
+      "schema": "api_market",
+      "table": "prices",
+      "column": "source",
+      "referenced_schema": "api_location",
+      "referenced_table": "providers",
+      "referenced_column": "service_source",
+      "constraint": "prices_provider_fk"
+    },
+    {
+      "schema": "api_market",
+      "table": "prices",
+      "column": "kind",
+      "referenced_schema": "api_location",
+      "referenced_table": "providers",
+      "referenced_column": "kind",
+      "constraint": "prices_provider_fk"
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_hourly",
+      "column": "request_id",
+      "referenced_schema": "api_weather",
+      "referenced_table": "api_weather_requests",
+      "referenced_column": "request_id",
+      "constraint": "open_meteo_hourly_request_id_fkey"
+    },
+    {
+      "schema": "api_weather",
+      "table": "service_forecasts",
+      "column": "source",
+      "referenced_schema": "api_location",
+      "referenced_table": "providers",
+      "referenced_column": "service_source",
+      "constraint": "service_forecasts_provider_fk"
+    },
+    {
+      "schema": "api_weather",
+      "table": "service_forecasts",
+      "column": "kind",
+      "referenced_schema": "api_location",
+      "referenced_table": "providers",
+      "referenced_column": "kind",
+      "constraint": "service_forecasts_provider_fk"
+    },
+    {
+      "schema": "api_weather",
+      "table": "service_forecasts",
+      "column": "request_id",
+      "referenced_schema": "api_weather",
+      "referenced_table": "api_weather_requests",
+      "referenced_column": "request_id",
+      "constraint": "service_forecasts_request_fk"
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_outputs",
+      "column": "run_id",
+      "referenced_schema": "forecast",
+      "referenced_table": "forecast_auto_runs",
+      "referenced_column": "id",
+      "constraint": "auto_forecast_outputs_run_id_fkey"
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_outputs",
+      "column": "scope_id",
+      "referenced_schema": "api_location",
+      "referenced_table": "api_resources",
+      "referenced_column": "scope_id",
+      "constraint": "outputs_asset_fk"
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_outputs",
+      "column": "source",
+      "referenced_schema": "api_location",
+      "referenced_table": "api_resources",
+      "referenced_column": "service_source",
+      "constraint": "outputs_asset_fk"
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_outputs",
+      "column": "source",
+      "referenced_schema": "api_location",
+      "referenced_table": "providers",
+      "referenced_column": "service_source",
+      "constraint": "outputs_provider_fk"
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_runs",
+      "column": "input_sha256",
+      "referenced_schema": "forecast",
+      "referenced_table": "forecast_auto_inputs",
+      "referenced_column": "sha256",
+      "constraint": "auto_forecast_runs_input_sha256_fkey"
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_runs",
+      "column": "model_id",
+      "referenced_schema": "models",
+      "referenced_table": "model_versions",
+      "referenced_column": "version",
+      "constraint": "auto_model_identity_fk"
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_runs",
+      "column": "model_sha256",
+      "referenced_schema": "models",
+      "referenced_table": "model_versions",
+      "referenced_column": "sha256",
+      "constraint": "auto_model_identity_fk"
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_models",
+      "column": "experiment_id",
+      "referenced_schema": "forecast",
+      "referenced_table": "forecast_lab_runs",
+      "referenced_column": "id",
+      "constraint": "forecast_experiment_models_experiment_id_fkey"
+    },
+    {
+      "schema": "forecast",
+      "table": "predictions",
+      "column": "model_version_id",
+      "referenced_schema": "models",
+      "referenced_table": "model_versions",
+      "referenced_column": "id",
+      "constraint": "predictions_model_version_id_fkey"
+    },
+    {
+      "schema": "models",
+      "table": "model_versions",
+      "column": "training_run_id",
+      "referenced_schema": "models",
+      "referenced_table": "model_training_runs",
+      "referenced_column": "id",
+      "constraint": "model_versions_training_run_id_fkey"
+    },
+    {
+      "schema": "settlement",
+      "table": "settlements",
+      "column": "prediction_id",
+      "referenced_schema": "forecast",
+      "referenced_table": "predictions",
+      "referenced_column": "id",
+      "constraint": "settlements_prediction_id_fkey"
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_memberships",
+      "column": "plant_id",
+      "referenced_schema": "api_location",
+      "referenced_table": "api_plants",
+      "referenced_column": "id",
+      "constraint": "vpp_memberships_plant_id_fkey"
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_memberships",
+      "column": "portfolio_id",
+      "referenced_schema": "settlement",
+      "referenced_table": "vpp_portfolios",
+      "referenced_column": "id",
+      "constraint": "vpp_memberships_portfolio_id_fkey"
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_settlements",
+      "column": "model_version_id",
+      "referenced_schema": "models",
+      "referenced_table": "model_versions",
+      "referenced_column": "id",
+      "constraint": "vpp_settlements_model_version_id_fkey"
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_settlements",
+      "column": "portfolio_id",
+      "referenced_schema": "settlement",
+      "referenced_table": "vpp_portfolios",
+      "referenced_column": "id",
+      "constraint": "vpp_settlements_portfolio_id_fkey"
+    }
+  ],
+  "table_estimates": [
+    {
+      "schema": "api_data",
+      "table": "api_dataset_rows",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation",
+      "table": "measurements",
+      "estimated_rows": 4119614
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_ewp_live",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_iwest_history",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "calls",
+      "estimated_rows": 3
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "raw_responses",
+      "estimated_rows": 3
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "records",
+      "estimated_rows": 2
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "requests",
+      "estimated_rows": 3
+    },
+    {
+      "schema": "api_generation_iwest_live",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_iwest_recovery",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_iwest_repair_20261127",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_koen_history",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "calls",
+      "estimated_rows": 13
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "raw_responses",
+      "estimated_rows": 13
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "requests",
+      "estimated_rows": 2
+    },
+    {
+      "schema": "api_generation_koen_live",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_koen_repair_20261127",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_komipo_history",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "calls",
+      "estimated_rows": 78
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "raw_responses",
+      "estimated_rows": 78
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "requests",
+      "estimated_rows": 52
+    },
+    {
+      "schema": "api_generation_komipo_live",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_komipo_recovery",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_komipo_repair_20261127",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_kospo_history",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "calls",
+      "estimated_rows": 7
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "raw_responses",
+      "estimated_rows": 7
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "requests",
+      "estimated_rows": 2
+    },
+    {
+      "schema": "api_generation_kospo_live",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_generation_kospo_repair_20261127",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_audits",
+      "estimated_rows": 61
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_points",
+      "estimated_rows": 123
+    },
+    {
+      "schema": "api_location",
+      "table": "api_location_sources",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_location",
+      "table": "api_plants",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_location",
+      "table": "api_resources",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_location",
+      "table": "assets",
+      "estimated_rows": 137
+    },
+    {
+      "schema": "api_location",
+      "table": "providers",
+      "estimated_rows": 8
+    },
+    {
+      "schema": "api_market",
+      "table": "prices",
+      "estimated_rows": 86784
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "calls",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "records",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "requests",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_market_smp_history",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "calls",
+      "estimated_rows": 4
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "raw_responses",
+      "estimated_rows": 4
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "records",
+      "estimated_rows": 24
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "requests",
+      "estimated_rows": 1
+    },
+    {
+      "schema": "api_market_smp_live",
+      "table": "revisions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_usage",
+      "table": "blocks",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_usage",
+      "table": "calls",
+      "estimated_rows": 32
+    },
+    {
+      "schema": "api_usage",
+      "table": "raw_responses",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_calls",
+      "estimated_rows": 372
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_hourly",
+      "estimated_rows": 20832
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_locations",
+      "estimated_rows": 85
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_requests",
+      "estimated_rows": 372
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_state",
+      "estimated_rows": 519
+    },
+    {
+      "schema": "api_weather",
+      "table": "api_weather_tasks",
+      "estimated_rows": 248
+    },
+    {
+      "schema": "api_weather",
+      "table": "service_forecasts",
+      "estimated_rows": 159150
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_inputs",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_outputs",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_runs",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_auto_workers",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_models",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_runs",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "forecast",
+      "table": "forecast_lab_workers",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "forecast",
+      "table": "predictions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "models",
+      "table": "model_analysis_catalog",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "models",
+      "table": "model_analysis_variants",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "models",
+      "table": "model_artifact_blobs",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "models",
+      "table": "model_training_runs",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "models",
+      "table": "model_versions",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "ops",
+      "table": "demo_observations",
+      "estimated_rows": 3
+    },
+    {
+      "schema": "ops",
+      "table": "ops_collector_state",
+      "estimated_rows": 41
+    },
+    {
+      "schema": "ops",
+      "table": "ops_ingestion_history",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "ops",
+      "table": "ops_job_runs",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "public",
+      "table": "alembic_version",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "settlement",
+      "table": "settlements",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_memberships",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_portfolios",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "settlement",
+      "table": "vpp_settlements",
+      "estimated_rows": 0
+    },
+    {
+      "schema": "web",
+      "table": "web_assets",
+      "estimated_rows": 1
+    }
+  ],
+  "exact_counts": {
+    "forecast_auto_inputs": 91,
+    "forecast_auto_runs": 1646,
+    "forecast_auto_outputs": 43454,
+    "forecast_auto_workers": 2,
+    "forecast_lab_runs": 5,
+    "forecast_lab_models": 28,
+    "model_versions": 20,
+    "model_artifact_blobs": 20,
+    "api_weather_locations": 85,
+    "api_resources": 137,
+    "measurements": 4121736,
+    "prices": 86784,
+    "service_forecasts": 159168,
+    "demo_observations": 3,
+    "assets": 137,
+    "providers": 8,
+    "weather_members": 114
+  },
+  "logical_table_names": {
+    "forecast_auto_inputs": [
+      "forecast",
+      "forecast_auto_inputs"
+    ],
+    "forecast_auto_runs": [
+      "forecast",
+      "forecast_auto_runs"
+    ],
+    "forecast_auto_outputs": [
+      "forecast",
+      "forecast_auto_outputs"
+    ],
+    "forecast_auto_workers": [
+      "forecast",
+      "forecast_auto_workers"
+    ],
+    "forecast_lab_runs": [
+      "forecast",
+      "forecast_lab_runs"
+    ],
+    "forecast_lab_models": [
+      "forecast",
+      "forecast_lab_models"
+    ],
+    "model_versions": [
+      "models",
+      "model_versions"
+    ],
+    "model_artifact_blobs": [
+      "models",
+      "model_artifact_blobs"
+    ],
+    "api_weather_locations": [
+      "api_weather",
+      "api_weather_locations"
+    ],
+    "api_resources": [
+      "api_location",
+      "api_resources"
+    ],
+    "measurements": [
+      "api_generation",
+      "measurements"
+    ],
+    "prices": [
+      "api_market",
+      "prices"
+    ],
+    "service_forecasts": [
+      "api_weather",
+      "service_forecasts"
+    ],
+    "demo_observations": [
+      "ops",
+      "demo_observations"
+    ],
+    "assets": [
+      "api_location",
+      "assets"
+    ],
+    "providers": [
+      "api_location",
+      "providers"
+    ],
+    "weather_members": [
+      "api_location",
+      "weather_members"
+    ]
+  },
+  "models": [
+    {
+      "version": "Ver2_1",
+      "status": "candidate",
+      "active": false,
+      "bytes": 64875494,
+      "sha256": "585c28674393439fa74b303744b351c0fdbc576664012c2757f2a012ed0b4127"
+    },
+    {
+      "version": "Ver2_2",
+      "status": "candidate",
+      "active": false,
+      "bytes": 67588365,
+      "sha256": "0c02cd8479304bee3db5ac49e328c6fcb57225d34aceb4d904c223a3ed063d15"
+    },
+    {
+      "version": "Ver3_1",
+      "status": "candidate",
+      "active": false,
+      "bytes": 72083940,
+      "sha256": "1eed850643a32b8e74e80f7d3db99d237a6623c1709470ab7f00e31e9094db89"
+    },
+    {
+      "version": "Ver3_2",
+      "status": "candidate",
+      "active": false,
+      "bytes": 74273956,
+      "sha256": "e0242f027349d59185b7dc726f36da9fd61fbf120d7970bd593321189c06f960"
+    },
+    {
+      "version": "Ver4_1",
+      "status": "candidate",
+      "active": false,
+      "bytes": 151147230,
+      "sha256": "7ec4ac14c27e74e830c7b4fbe0ac787dc675cbe5a9fead77f83da9ee1a46a8fb"
+    },
+    {
+      "version": "Ver4_2",
+      "status": "candidate",
+      "active": false,
+      "bytes": 153390513,
+      "sha256": "8db735d4715199152dd57c495846fe6bbdc616bb73d063adb8252c4a64271a59"
+    },
+    {
+      "version": "Ver1_1",
+      "status": "candidate",
+      "active": false,
+      "bytes": 42620128,
+      "sha256": "ebe7b12d1655124223c646f4c4d24f028b072c3a09d6c6af454cba7cc3ce29d8"
+    },
+    {
+      "version": "Ver1_2",
+      "status": "candidate",
+      "active": false,
+      "bytes": 43769503,
+      "sha256": "0ac248b4c6e6eebfa08a8fd5b044402d1956d391d93d55c79e282c420b3897da"
+    },
+    {
+      "version": "Ver5_1",
+      "status": "candidate",
+      "active": false,
+      "bytes": 82789596,
+      "sha256": "1770bd5a61f47d830d36e765cfcf2acc584b457ce40500a3c8764fc8a46ae155"
+    },
+    {
+      "version": "Ver5_2",
+      "status": "candidate",
+      "active": false,
+      "bytes": 84771654,
+      "sha256": "02b5f5907a0a36518ef5e2bfa3b39b2dafe1fea15f96514f009f12fbc80b7313"
+    },
+    {
+      "version": "Ver6_1",
+      "status": "candidate",
+      "active": false,
+      "bytes": 232599686,
+      "sha256": "f791ec7791e719fba96c801fa566b9d23a242a404ad16f765a05946d89054425"
+    },
+    {
+      "version": "Ver6_2",
+      "status": "candidate",
+      "active": false,
+      "bytes": 232577333,
+      "sha256": "f2a2b250994f53652535cbdfbeecdb20825ae898ffb05b0764bc419c8a1874c0"
+    },
+    {
+      "version": "Ver6_3",
+      "status": "candidate",
+      "active": false,
+      "bytes": 232575098,
+      "sha256": "15374cf4a5b634535d6e3889cf5ba24ab8e3d596369d319df8ac2162248c1abd"
+    },
+    {
+      "version": "Ver8_1",
+      "status": "candidate",
+      "active": false,
+      "bytes": 102076024,
+      "sha256": "40cf27f418df2f69bc3857b7539f822edd0e535066fc6c72e5f8dd2e2eb9ff38"
+    },
+    {
+      "version": "Ver8_2",
+      "status": "candidate",
+      "active": false,
+      "bytes": 334705477,
+      "sha256": "ae04f664a8daff6c530c9ddb188f3538506c3c3773c86efb72ffd5a3313f0113"
+    },
+    {
+      "version": "Ver9_1",
+      "status": "candidate",
+      "active": false,
+      "bytes": 1535221,
+      "sha256": "9ed2662a9836713659e49724d2b573fd4668406cb8f18b352488bef3a8f2bfbf"
+    },
+    {
+      "version": "Ver9_2",
+      "status": "candidate",
+      "active": false,
+      "bytes": 336203323,
+      "sha256": "f0374dcaf4b043091778310c098d4d742083a50a38f90991ef39c637b7f00b8f"
+    },
+    {
+      "version": "Ver10_1",
+      "status": "candidate",
+      "active": false,
+      "bytes": 47001960,
+      "sha256": "161c5c5aee4e3692636879291a11f3d114367bc73dd9bc488e9bebb13bd7caf7"
+    },
+    {
+      "version": "Ver10_2",
+      "status": "candidate",
+      "active": false,
+      "bytes": 91125289,
+      "sha256": "bab0f3c9b621a5873e87e304fa31fb437edcec453ea8016240956fe4b10f5296"
+    },
+    {
+      "version": "Ver10_3",
+      "status": "candidate",
+      "active": false,
+      "bytes": 135553422,
+      "sha256": "502b219e53d1696d451dd07ad810fe2835bc95d69f90463516dac134c46769db"
+    }
+  ],
+  "auto_forecast_runs_by_day": [
+    {
+      "date": "2026-11-01",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-02",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-03",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-04",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-05",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-06",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-07",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-08",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-09",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-10",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-11",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-12",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-13",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-14",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-15",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-16",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-17",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-18",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-19",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-20",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-21",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-22",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-23",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-24",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-25",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-26",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-27",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-28",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-29",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-11-30",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-12-01",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-12-02",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-12-03",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-12-04",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-12-05",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-12-06",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-12-07",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-12-08",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-12-09",
+      "status": "completed",
+      "runs": 20,
+      "models": 20
+    },
+    {
+      "date": "2026-12-10",
+      "status": "completed",
+      "runs": 105,
+      "models": 20
+    },
+    {
+      "date": "2026-12-10",
+      "status": "waiting",
+      "runs": 1,
+      "models": 1
+    },
+    {
+      "date": "2026-12-11",
+      "status": "completed",
+      "runs": 286,
+      "models": 20
+    },
+    {
+      "date": "2026-12-11",
+      "status": "waiting",
+      "runs": 2,
+      "models": 2
+    },
+    {
+      "date": "2026-12-12",
+      "status": "completed",
+      "runs": 286,
+      "models": 20
+    },
+    {
+      "date": "2026-12-12",
+      "status": "interrupted",
+      "runs": 1,
+      "models": 1
+    },
+    {
+      "date": "2026-12-12",
+      "status": "waiting",
+      "runs": 2,
+      "models": 2
+    },
+    {
+      "date": "2026-12-13",
+      "status": "completed",
+      "runs": 182,
+      "models": 20
+    },
+    {
+      "date": "2026-12-13",
+      "status": "running",
+      "runs": 1,
+      "models": 1
+    }
+  ]
+}

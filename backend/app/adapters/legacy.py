@@ -79,12 +79,11 @@ def sync_koen_plants_to_db(session) -> None:
 
 
 class LegacyCollector:
-    def __init__(self, api_key: str = "", kma_key: str = ""):
+    def __init__(self, api_key: str = ""):
         self.api_key = api_key.strip()
-        self.kma_key = kma_key.strip()
 
     def collect(self, start: datetime, end: datetime) -> list[CollectedRecord]:
-        if not self.api_key and not self.kma_key:
+        if not self.api_key:
             raise ConfigurationRequired("Legacy API keys are not configured; see docs/INTEGRATIONS.md.")
 
         start_kst = start.astimezone(KST) if start.tzinfo else start.replace(tzinfo=UTC).astimezone(KST)
@@ -137,32 +136,6 @@ class LegacyCollector:
                     )
                 )
 
-        if self.kma_key:
-            from API.kma_collector import KMAObsCollector
-
-            obs_df = KMAObsCollector(api_key=self.kma_key).collect(start_date=s_str, end_date=e_str)
-            for _, row in obs_df.iterrows():
-                ts_kst = row["timestamp"].to_pydatetime().replace(tzinfo=KST)
-                ts_utc = ts_kst.astimezone(UTC)
-                reg_code = str(row["region_code"])
-                records.append(
-                    CollectedRecord(
-                        source="kma_asos",
-                        record_key=f"region:{reg_code}:{ts_utc.isoformat()}",
-                        kind="weather_observation",
-                        scope_id=f"region:{reg_code}",
-                        observed_at=ts_utc,
-                        available_at=min(now_utc, ts_utc + timedelta(hours=1)),
-                        values={
-                            "temperature_c": None if row.isna()["temp_c"] else float(row["temp_c"]),
-                            "humidity_pct": None if row.isna()["humidity_pct"] else float(row["humidity_pct"]),
-                            "wind_speed_ms": None if row.isna()["wind_speed_ms"] else float(row["wind_speed_ms"]),
-                            "solar_radiation_mj": None if row.isna()["solar_radiation_mj"] else float(row["solar_radiation_mj"]),
-                            "cloud_cover_10": None if row.isna()["cloud_cover_10"] else float(row["cloud_cover_10"]),
-                        },
-                        is_demo=False,
-                    )
-                )
 
         return records
 
@@ -172,61 +145,6 @@ class ExistingModelAdapter:
         raise ConfigurationRequired("No model artifact or feature schema exists in the baseline repository.")
 
 
-class LegacyForecastCollector:
-    def __init__(self, api_key: str = ""):
-        self.api_key = api_key.strip()
-
-    def collect_issue(self, issued_at: datetime) -> list[CollectedRecord]:
-        if not self.api_key:
-            raise ConfigurationRequired("KMA forecast API → DB mapping and delayed-publication retries are pending.")
-
-        from API.kma_collector import KMAForecastCollector
-        from API.koen_collector import KOEN_PLANT_MASTER
-
-        issued_kst = issued_at.astimezone(KST) if issued_at.tzinfo else issued_at.replace(tzinfo=UTC).astimezone(KST)
-        issued_utc = issued_kst.astimezone(UTC)
-        base_date = issued_kst.strftime("%Y%m%d")
-        base_time = issued_kst.strftime("%H00")
-
-        fcst_collector = KMAForecastCollector(api_key=self.api_key)
-        unique_grids: dict[tuple[int, int], list[str]] = {}
-        for meta in KOEN_PLANT_MASTER.values():
-            grid = (int(meta["nx"]), int(meta["ny"]))
-            unique_grids.setdefault(grid, []).append(f"KOEN_{meta['ippt']}")
-
-        records: list[CollectedRecord] = []
-        now_utc = datetime.now(UTC)
-
-        for (nx, ny), plant_ids in unique_grids.items():
-            items = fcst_collector.fetch_forecast(base_date=base_date, base_time=base_time, nx=nx, ny=ny)
-            by_target: dict[str, dict] = {}
-            for item in items:
-                f_date = str(item.get("fcstDate", "")).strip()
-                f_time = str(item.get("fcstTime", "")).strip()
-                cat = str(item.get("category", "")).strip()
-                val = item.get("fcstValue")
-                if len(f_date) == 8 and len(f_time) >= 4 and cat:
-                    key = f"{f_date}{f_time[:4]}"
-                    by_target.setdefault(key, {})[cat] = val
-
-            for target_key, cats in by_target.items():
-                target_kst = datetime.strptime(target_key, "%Y%m%d%H%M").replace(tzinfo=KST)
-                target_utc = target_kst.astimezone(UTC)
-                for pid in plant_ids:
-                    records.append(
-                        CollectedRecord(
-                            source="kma_vilage_fcst",
-                            record_key=f"{pid}:issue:{issued_utc.isoformat()}:target:{target_utc.isoformat()}",
-                            kind="weather_forecast",
-                            scope_id=pid,
-                            observed_at=target_utc,
-                            issued_at=issued_utc,
-                            available_at=max(issued_utc, now_utc),
-                            values=cats,
-                            is_demo=False,
-                        )
-                    )
-        return records
 
 
 class MonthlyTrainer:

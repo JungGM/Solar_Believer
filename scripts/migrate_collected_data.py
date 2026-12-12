@@ -8,7 +8,7 @@ from pathlib import Path
 from psycopg import sql
 
 from scripts.postgres_store import open_store, connect_postgres
-from scripts.postgres_ingest import ensure_service_tables, ingest_daily_records, ingest_forecast_grid
+from scripts.postgres_ingest import ensure_service_tables, ingest_daily_records
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,14 +19,14 @@ def emit(**values):
 
 def finished(conn, namespace, name):
     return conn.execute(
-        "SELECT row_count FROM public.ops_ingestion_history WHERE namespace=%s AND object_name=%s",
+        "SELECT row_count FROM ops.ops_ingestion_history WHERE namespace=%s AND object_name=%s",
         (namespace, name),
     ).fetchone()
 
 
 def mark(conn, namespace, name, count):
     conn.execute(
-        """INSERT INTO public.ops_ingestion_history(namespace,object_name,row_count) VALUES(%s,%s,%s)
+        """INSERT INTO ops.ops_ingestion_history(namespace,object_name,row_count) VALUES(%s,%s,%s)
         ON CONFLICT(namespace,object_name) DO UPDATE SET row_count=excluded.row_count,migrated_at=now()""",
         (namespace, name, count),
     )
@@ -110,10 +110,6 @@ def transfer_raw(store, old, kind):
         relative = path.relative_to(store.directory)
         blob = path.read_bytes()
         store.store_raw(relative, blob, meta)
-        if kind == "kma" and "forecast" in relative.parts and meta.get("params"):
-            params = meta["params"]
-            task_id = f"forecast:{params['tmfc']}:{params['tmef']}:{params['vars']}"
-            ingest_forecast_grid(conn, task_id, params, blob, meta)
         count += 1
         if count % 100 == 0:
             conn.commit()
@@ -125,7 +121,7 @@ def transfer_raw(store, old, kind):
 
 
 def project_records(store, source):
-    if source not in ("koen", "kospo", "komipo", "iwest", "smp", "forecast"):
+    if source not in ("koen", "kospo", "komipo", "iwest", "smp"):
         return
     conn = store.connection
     if finished(conn, store.schema, "service_observations"):
@@ -148,7 +144,7 @@ def project_records(store, source):
 def supplementary_csvs():
     with connect_postgres() as conn:
         ensure_service_tables(conn)
-        conn.execute("""CREATE TABLE IF NOT EXISTS public.api_dataset_rows(
+        conn.execute("""CREATE TABLE IF NOT EXISTS api_data.api_dataset_rows(
             dataset TEXT,row_number BIGINT,payload JSONB NOT NULL,PRIMARY KEY(dataset,row_number))""")
         conn.commit()
         paths = list((ROOT / "data/raw").glob("*.csv")) + list(
@@ -156,6 +152,8 @@ def supplementary_csvs():
         )
         for path in paths:
             dataset = path.relative_to(ROOT / "data").as_posix()
+            if any(token in dataset.lower() for token in ("kma", "asos", "기상청")):
+                continue
             if finished(conn, "source_datasets", dataset):
                 continue
             conn.execute(
@@ -179,7 +177,7 @@ def supplementary_csvs():
                         for row in rows:
                             copy.write_row(row)
                     conn.execute(
-                        "INSERT INTO public.api_dataset_rows SELECT * FROM pg_temp.source_rows_stage ON CONFLICT DO NOTHING"
+                        "INSERT INTO api_data.api_dataset_rows SELECT * FROM pg_temp.source_rows_stage ON CONFLICT DO NOTHING"
                     )
                     conn.commit()
                     if count % 100000 == 0:
@@ -198,7 +196,7 @@ def known_plant_metadata():
         count = 0
         for row in csv.DictReader(stream):
             conn.execute(
-                """INSERT INTO public.api_plants(id,name,capacity_kw,latitude,longitude,
+                """INSERT INTO api_location.api_plants(id,name,capacity_kw,latitude,longitude,
                 smp_zone,generation_source,is_demo) VALUES(%s,%s,%s,%s,%s,%s,%s,false)
                 ON CONFLICT(id) DO NOTHING""",
                 (
@@ -221,7 +219,9 @@ def main():
     if usage.exists():
         paths.insert(0, usage)
     for path in paths:
-        kind = "usage" if path == usage else "kma" if path.parent.name == "kma_hub" else "public"
+        if "kma_hub" in path.parts or path.parent.name == "forecast":
+            continue
+        kind = "usage" if path == usage else "public"
         directory = path.with_suffix("") if kind == "usage" else path.parent
         store = open_store(directory, kind)
         ensure_service_tables(store.connection)

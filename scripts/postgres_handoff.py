@@ -16,23 +16,21 @@ ROOT = Path(__file__).resolve().parents[1]
 def snapshot_counts():
     with connect_postgres() as conn:
         observations = conn.execute(
-            "SELECT source,count(*) FROM public.api_observations GROUP BY source ORDER BY source"
+            "SELECT source,count(*) FROM api_data.api_observations GROUP BY source ORDER BY source"
         ).fetchall()
         datasets = conn.execute(
-            "SELECT dataset,count(*) FROM public.api_dataset_rows GROUP BY dataset ORDER BY dataset"
+            "SELECT dataset,count(*) FROM api_data.api_dataset_rows GROUP BY dataset ORDER BY dataset"
         ).fetchall()
-        grids = conn.execute("SELECT count(*) FROM public.api_weather_kma_grids").fetchone()[0]
         size = conn.execute("SELECT pg_database_size(current_database())").fetchone()[0]
     return dict(
         observations=dict(observations),
         source_datasets=dict(datasets),
-        forecast_grids=grids,
         database_bytes=size,
     )
 
 
 def persist_existing_state():
-    for folder in (ROOT / "data/continuous_collection", ROOT / "data/kma_hub", ROOT / "data/source_catalogs"):
+    for folder in (ROOT / "data/continuous_collection", ROOT / "data/source_catalogs"):
         for path in folder.glob("*.json"):
             if (
                 path.name.endswith("queue.json")
@@ -109,7 +107,7 @@ def restore_backup(manifest_path, state_output=None):
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     with connect_postgres() as conn:
         existing = conn.execute(
-            "SELECT count(*) FROM pg_tables WHERE schemaname='public' OR (schemaname LIKE 'collector_%' OR schemaname LIKE 'api_%')"
+            "SELECT count(*) FROM pg_tables WHERE schemaname NOT IN ('pg_catalog','information_schema')"
         ).fetchone()[0]
     if existing:
         raise ValueError("Restore requires a new empty database. Existing tables were preserved.")
@@ -146,7 +144,7 @@ def restore_backup(manifest_path, state_output=None):
     with dump.open("rb") as stream:
         subprocess.run(command, cwd=ROOT, stdin=stream, check=True)
     actual = snapshot_counts()
-    for key in ("observations", "source_datasets", "forecast_grids"):
+    for key in ("observations", "source_datasets"):
         if actual[key] != manifest["counts"][key]:
             raise ValueError("Restored row counts differ: " + key)
     restored = restore_runtime_state(state_output)

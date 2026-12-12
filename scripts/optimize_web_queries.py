@@ -9,7 +9,7 @@ INDEXES = (
         "api_observations",
         "ix_observations_web_history",
         "CREATE INDEX CONCURRENTLY IF NOT EXISTS ix_observations_web_history "
-        "ON public.api_observations (scope_id, source) "
+        "ON api_data.api_observations (scope_id, source) "
         "INCLUDE (observed_at, collected_at, available_at) "
         "WHERE NOT is_demo AND kind = 'generation'",
     ),
@@ -17,7 +17,7 @@ INDEXES = (
         "api_weather_hourly",
         "ix_open_meteo_web_summary",
         "CREATE INDEX CONCURRENTLY IF NOT EXISTS ix_open_meteo_web_summary "
-        "ON public.api_weather_hourly (model, mode) INCLUDE (target_at, received_at)",
+        "ON api_weather.api_weather_hourly (model, mode) INCLUDE (target_at, received_at)",
     ),
 )
 

@@ -4,8 +4,6 @@ K-VPP Insight — 공공데이터 API 및 태양광 인프라 통합 자동 수�
 
 [역할]
 - 아래 수집기를 순서대로 호출하여 raw 데이터를 각각 CSV로 저장
-  1. KMAObsCollector      → kma_obs_<start>_<end>.csv (기상청 실측 기상)
-  2. KMAForecastCollector → kma_forecast_<start>_<end>.csv (기상청 단기예보, 선택)
   3. KPXSolarCollector    → kpx_solar_<start>_<end>.csv (KPX 태양광 발전량)
   4. KPXSMPCollector      → kpx_smp_<start>_<end>.csv (KPX 계통한계가격)
   5. SolarPlantCollector  → solar_plants_permit.csv (전국 태양광 발전소 허가정보)
@@ -31,7 +29,6 @@ import pandas as pd
 
 from .config import APIConfig
 from .utils import setup_logger
-from .kma_collector   import KMAObsCollector, KMAForecastCollector
 from .kpx_collector   import KPXSolarCollector, KPXSMPCollector
 from .koen_collector  import KOENSolarCollector
 from .plant_collector import SolarPlantCollector
@@ -108,7 +105,6 @@ class KVPPOrchestrator:
         plant_csv_path: Optional[str] = None,
         smp_csv_path:   Optional[str] = None,
         solar_csv_path: Optional[str] = None,
-        collect_forecast: bool = False,
         sources: str = "all",
     ) -> dict:
         """
@@ -121,8 +117,7 @@ class KVPPOrchestrator:
         plant_csv_path   : 전국 태양광 발전소 허가정보 CSV 경로 (None이면 자동 탐색)
         smp_csv_path     : EPSIS 등에서 다운로드한 SMP CSV 경로 (None이면 자동 탐색/API 호출)
         solar_csv_path   : 다운로드한 태양광 발전량 CSV 경로 (None이면 API 호출)
-        collect_forecast : 기상청 단기예보도 수집할지 여부 (기본 False)
-        sources          : 실행할 소스 (예: "smp", "solar", "kma", "plant" 또는 "all")
+        sources          : 실행할 소스 (예: "smp", "solar", "plant" 또는 "all")
 
         Returns
         -------
@@ -137,7 +132,7 @@ class KVPPOrchestrator:
         # 소스 필터링
         raw_sources = [x.strip().lower() for x in sources.split(",") if x.strip()]
         if "all" in raw_sources or not raw_sources:
-            selected = {"kma", "solar", "koen", "smp", "plant"}
+            selected = {"solar", "koen", "smp", "plant"}
         else:
             selected = set(raw_sources)
 
@@ -147,62 +142,7 @@ class KVPPOrchestrator:
         safe_print(f"▶ 기간 범위: {s} ~ {e}")
         safe_print("=" * 70)
 
-        # ── 1. 기상청 지상관측(ASOS) ──────────────────────────────────────
-        if "kma" in selected:
-            self.logger.info("[1/4] 기상청 API허브 지상관측 수집 및 병합 시작...")
-            import glob
-            existing_kma_files = sorted(glob.glob(os.path.join(self.raw_dir, "kma_obs_*.csv")))
-            existing_kma_dfs = []
-            for kf in existing_kma_files:
-                try:
-                    kdf = pd.read_csv(kf, low_memory=False)
-                    if not kdf.empty and "timestamp" in kdf.columns:
-                        existing_kma_dfs.append(kdf)
-                except Exception:
-                    pass
 
-            if existing_kma_dfs:
-                base_kma = pd.concat(existing_kma_dfs, ignore_index=True)
-                base_kma["timestamp"] = pd.to_datetime(base_kma["timestamp"], errors="coerce")
-                base_kma = base_kma.dropna(subset=["timestamp"])
-                max_ts = base_kma["timestamp"].max()
-                max_date_str = max_ts.strftime("%Y-%m-%d")
-                if max_date_str < e:
-                    from datetime import timedelta
-                    next_start = (max_ts + timedelta(days=1)).strftime("%Y-%m-%d")
-                    self.logger.info(f"  → 기존 기상 데이터({max_date_str}까지) 확인됨. 추가 구간 수집: {next_start} ~ {e}")
-                    new_obs = KMAObsCollector().collect(start_date=next_start, end_date=e)
-                    if not new_obs.empty:
-                        new_obs = mark_interpolated(
-                            new_obs, ["temp_c", "humidity_pct", "wind_speed_ms", "solar_radiation_mj"]
-                        )
-                        obs_df = pd.concat([base_kma, new_obs], ignore_index=True)
-                    else:
-                        obs_df = base_kma
-                else:
-                    obs_df = base_kma
-                obs_df["timestamp"] = pd.to_datetime(obs_df["timestamp"], errors="coerce")
-                obs_df = (
-                    obs_df.drop_duplicates(subset=["timestamp", "region_code"])
-                    .sort_values(["timestamp", "region_code"])
-                    .reset_index(drop=True)
-                )
-            else:
-                obs_df = KMAObsCollector().collect(start_date=s, end_date=e)
-                obs_df = mark_interpolated(
-                    obs_df, ["temp_c", "humidity_pct", "wind_speed_ms", "solar_radiation_mj"]
-                )
-
-            if not obs_df.empty:
-                kma_s = pd.to_datetime(obs_df["timestamp"]).min().strftime("%Y%m%d")
-                kma_e = pd.to_datetime(obs_df["timestamp"]).max().strftime("%Y%m%d")
-                saved_files["kma_obs"] = self._save(obs_df, f"kma_obs_{kma_s}_{kma_e}.csv")
-
-        # ── 2. 기상청 단기예보 (선택) ──────────────────────────────────────
-        if collect_forecast and ("kma" in selected or "forecast" in selected):
-            self.logger.info("[선택] 기상청 단기예보 수집 시작...")
-            fcst_df = KMAForecastCollector().collect(start_date=s, end_date=e)
-            saved_files["kma_forecast"] = self._save(fcst_df, _fname("kma_forecast", s, e))
 
         # ── 3. KPX 태양광 발전량 ──────────────────────────────────────────
         if "solar" in selected:
@@ -358,15 +298,13 @@ def main() -> None:
     )
     parser.add_argument("--start",      default="2022-01-01", help="수집 시작일 (YYYY-MM-DD)")
     parser.add_argument("--end",        default=None,         help="수집 종료일 (YYYY-MM-DD, 기본: 오늘)")
-    parser.add_argument("--sources",    default="all",        help="수집/변환할 소스 (예: smp 또는 kma,solar,smp,plant, 기본: all)")
+    parser.add_argument("--sources",    default="all",        help="수집/변환할 소스 (예: smp 또는 solar,smp,plant, 기본: all)")
     parser.add_argument("--plant-csv",  default=None,         dest="plant_csv",
                         help="전국 태양광 발전소 허가정보 CSV 파일 경로")
     parser.add_argument("--smp-csv",    default=None,         dest="smp_csv",
                         help="EPSIS에서 다운로드한 SMP CSV 파일(또는 폴더) 경로")
     parser.add_argument("--solar-csv",  default=None,         dest="solar_csv",
                         help="다운로드한 태양광 발전량 CSV 파일 경로")
-    parser.add_argument("--forecast",   action="store_true",
-                        help="기상청 단기예보도 함께 수집")
     args = parser.parse_args()
 
     orchestrator = KVPPOrchestrator()
@@ -376,7 +314,6 @@ def main() -> None:
         plant_csv_path=args.plant_csv,
         smp_csv_path=args.smp_csv,
         solar_csv_path=args.solar_csv,
-        collect_forecast=args.forecast,
         sources=args.sources,
     )
 

@@ -39,10 +39,9 @@ ENDPOINTS = {
     "komipo": "https://apis.data.go.kr/B552521/solarGen/getData",
     "iwest": "https://apis.data.go.kr/B552522/pg/reGeneration/getReGeneration",
     "smp": "https://apis.data.go.kr/B552115/SmpWithForecastDemand/getSmpWithForecastDemand",
-    "forecast": "https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst",
 }
 # Reserve includes inspection requests made before this downloader was started.
-LIMITS = {"koen": 9990, "kospo": 9990, "komipo": 990, "iwest": 90, "smp": 90, "forecast": 9990}
+LIMITS = {"koen": 9990, "kospo": 9990, "komipo": 990, "iwest": 90, "smp": 90}
 # Official 15157016 guide, appendix "설비 및 호기명 코드표"; ESS excluded.
 KOMIPO_GUIDE_URL = (
     "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003575637&fileDetailSn=1"
@@ -191,9 +190,6 @@ def record_identity(source, row):
         return clean_day(row["date"]), f"{row['genNm']}|qcap={row.get('qcap', '')}", str(row["genNm"])
     if source == "smp":
         return clean_day(row["date"]), f"{row['areaName']}:{int(row['hour'])}", row["areaName"]
-    if source == "forecast":
-        key = f"{clean_day(row['baseDate']):%Y%m%d}:{str(row['baseTime']).zfill(4)}:{int(row['nx'])}:{int(row['ny'])}:{str(row['fcstTime']).zfill(4)}:{row['category']}"
-        return clean_day(row["fcstDate"]), key, f"grid:{row['nx']}:{row['ny']}"
     raise ValueError("Unsupported source")
 
 
@@ -275,6 +271,8 @@ class UsageLedger:
 class Download:
     def __init__(self, output, source, key, delay=0.6, usage_path=None):
         self.output, self.source, self.key, self.delay = Path(output), source, key, delay
+        if source not in {*ENDPOINTS, "ewp"}:
+            raise ValueError("Unsupported collection source")
         self.directory = self.output / source
         self.directory.mkdir(parents=True, exist_ok=True)
         self.db = open_store(self.directory)
@@ -470,44 +468,6 @@ class Download:
         return count
 
     def collect(self, start, end, komipo_resources):
-        if self.source == "forecast":
-            attempts = []
-            for probe_date in sorted({start, end}):
-                try:
-                    rows, total, header, rid, metadata = self.request(
-                        dict(
-                            base_date=probe_date.strftime("%Y%m%d"),
-                            base_time="0500",
-                            nx=60,
-                            ny=127,
-                            pageNo=1,
-                            numOfRows=10000,
-                            dataType="JSON",
-                        )
-                    )
-                    attempts.append({"date": probe_date.isoformat(), "rows": len(rows), "header": header})
-                except APIError as exc:
-                    attempts.append(
-                        {"date": probe_date.isoformat(), "code": exc.code, "message": exc.message}
-                    )
-            dump(
-                self.directory / "historical_availability.json",
-                {
-                    "attempts": attempts,
-                    "scope": "Archive availability probes; not a fleet forecast dataset",
-                    "requested_start": str(start),
-                    "requested_end": str(end),
-                },
-            )
-            if all(a.get("code") == "10" for a in attempts):
-                raise APIError(
-                    "ARCHIVE_NOT_PROVIDED",
-                    "This API only provides the most recent 3 days; requested historical issues cannot be downloaded",
-                )
-            raise APIError(
-                "ARCHIVE_NOT_COLLECTED",
-                "Historical availability probe retained; full historical coverage is not established",
-            )
         if self.source == "smp":
             # date is optional in the official API. A live probe confirmed that
             # omission enumerates historical records, avoiding 1 request/day.
@@ -606,65 +566,64 @@ class Download:
                         **json.loads(payload),
                     )
                 )
-        if self.source not in {"forecast"}:
-            hour_fields = [
-                "source",
-                "delivery_date",
-                "resource_id",
-                "resource_name",
-                "provider_hour",
-                "interval_start_kst",
-                "interval_end_kst",
-                "source_field",
-                "value_raw",
-                "unit_status",
-                "is_missing",
-                "collected_at_utc",
-                "request_id",
-            ]
-            with gzip.open(
-                self.directory / "hourly_records.csv.gz", "wt", newline="", encoding="utf-8-sig"
-            ) as stream:
-                writer = csv.DictWriter(stream, fieldnames=hour_fields)
-                writer.writeheader()
-                for day, resource, payload, fetched, rid in self.db.execute(
-                    "SELECT * FROM records ORDER BY day,resource"
-                ):
-                    row = json.loads(payload)
-                    _, _, name = record_identity(self.source, row)
-                    hour_range = [int(row["hour"])] if self.source == "smp" else range(1, 25)
-                    for hour in hour_range:
-                        if not 1 <= hour <= 24:
-                            raise ValueError("Provider hour outside 1..24")
-                        if self.source == "smp":
-                            field, unit = "smp", "KRW/kWh"
-                        else:
-                            prefix = {"koen": "qhorGen", "kospo": "qhorgen", "iwest": "q", "komipo": "q"}[
-                                self.source
-                            ]
-                            field, unit = f"{prefix}{hour:02d}", "not_independently_verified"
-                        value = row.get(field)
-                        missing = value in (None, "", "null")
-                        empty_hour_values += int(missing)
-                        left = datetime.fromisoformat(day).replace(tzinfo=KST) + timedelta(hours=hour - 1)
-                        writer.writerow(
-                            dict(
-                                source=self.source,
-                                delivery_date=day,
-                                resource_id=resource,
-                                resource_name=name,
-                                provider_hour=hour,
-                                interval_start_kst=left.isoformat(),
-                                interval_end_kst=(left + timedelta(hours=1)).isoformat(),
-                                source_field=field,
-                                value_raw=value,
-                                unit_status=unit,
-                                is_missing=int(missing),
-                                collected_at_utc=fetched,
-                                request_id=rid,
-                            )
+        hour_fields = [
+            "source",
+            "delivery_date",
+            "resource_id",
+            "resource_name",
+            "provider_hour",
+            "interval_start_kst",
+            "interval_end_kst",
+            "source_field",
+            "value_raw",
+            "unit_status",
+            "is_missing",
+            "collected_at_utc",
+            "request_id",
+        ]
+        with gzip.open(
+            self.directory / "hourly_records.csv.gz", "wt", newline="", encoding="utf-8-sig"
+        ) as stream:
+            writer = csv.DictWriter(stream, fieldnames=hour_fields)
+            writer.writeheader()
+            for day, resource, payload, fetched, rid in self.db.execute(
+                "SELECT * FROM records ORDER BY day,resource"
+            ):
+                row = json.loads(payload)
+                _, _, name = record_identity(self.source, row)
+                hour_range = [int(row["hour"])] if self.source == "smp" else range(1, 25)
+                for hour in hour_range:
+                    if not 1 <= hour <= 24:
+                        raise ValueError("Provider hour outside 1..24")
+                    if self.source == "smp":
+                        field, unit = "smp", "KRW/kWh"
+                    else:
+                        prefix = {"koen": "qhorGen", "kospo": "qhorgen", "iwest": "q", "komipo": "q"}[
+                            self.source
+                        ]
+                        field, unit = f"{prefix}{hour:02d}", "not_independently_verified"
+                    value = row.get(field)
+                    missing = value in (None, "", "null")
+                    empty_hour_values += int(missing)
+                    left = datetime.fromisoformat(day).replace(tzinfo=KST) + timedelta(hours=hour - 1)
+                    writer.writerow(
+                        dict(
+                            source=self.source,
+                            delivery_date=day,
+                            resource_id=resource,
+                            resource_name=name,
+                            provider_hour=hour,
+                            interval_start_kst=left.isoformat(),
+                            interval_end_kst=(left + timedelta(hours=1)).isoformat(),
+                            source_field=field,
+                            value_raw=value,
+                            unit_status=unit,
+                            is_missing=int(missing),
+                            collected_at_utc=fetched,
+                            request_id=rid,
                         )
-                        hourly_rows += 1
+                    )
+                    hourly_rows += 1
         if self.source in {"koen", "kospo", "komipo", "iwest"}:
             from scripts.prepare_generation import prepare_file
 
@@ -706,51 +665,48 @@ def execute_source(output, source, key, start, end, resources, delay):
     error = None
     result = {}
     try:
-        if source == "forecast":
-            job.collect(start, end, resources)
-        else:
-            from scripts.collection_queue import enqueue, load_queue, run_queue
+        from scripts.collection_queue import enqueue, load_queue, run_queue
 
-            path = job.directory / "forward_queue.json"
-            queue = load_queue(path)
-            if source == "komipo":
-                for code, unit in resources:
-                    params = dict(
-                        strDateS=start.strftime("%Y%m%d"),
-                        strDateE=end.strftime("%Y%m%d"),
-                        strOrgNo=code,
-                        strHoki=unit,
+        path = job.directory / "forward_queue.json"
+        queue = load_queue(path)
+        if source == "komipo":
+            for code, unit in resources:
+                params = dict(
+                    strDateS=start.strftime("%Y%m%d"),
+                    strDateE=end.strftime("%Y%m%d"),
+                    strOrgNo=code,
+                    strHoki=unit,
+                )
+                enqueue(queue, params, start, end)
+        elif source == "smp":
+            enqueue(queue, {"dataType": "json"}, start, end, "pageNo", "numOfRows", 10000)
+        else:
+            for left, right in months(start, end):
+                first, last = left.strftime("%Y%m%d"), right.strftime("%Y%m%d")
+                if source == "koen":
+                    params, page, size, count = dict(startD=first, endD=last), "page", "size", 100
+                elif source == "kospo":
+                    params, page, size, count = (
+                        dict(strSdate=first, strEdate=last),
+                        "pageNo",
+                        "numOfRows",
+                        10000,
                     )
-                    enqueue(queue, params, start, end)
-            elif source == "smp":
-                enqueue(queue, {"dataType": "json"}, start, end, "pageNo", "numOfRows", 10000)
-            else:
-                for left, right in months(start, end):
-                    first, last = left.strftime("%Y%m%d"), right.strftime("%Y%m%d")
-                    if source == "koen":
-                        params, page, size, count = dict(startD=first, endD=last), "page", "size", 100
-                    elif source == "kospo":
-                        params, page, size, count = (
-                            dict(strSdate=first, strEdate=last),
-                            "pageNo",
-                            "numOfRows",
-                            10000,
-                        )
-                    else:
-                        params, page, size, count = (
-                            dict(startDate=first, endDate=last),
-                            "pageNo",
-                            "numOfRows",
-                            100,
-                        )
-                    enqueue(queue, params, left, right, page, size, count)
-            result = run_queue(job, queue, path)
-            error = result.get("error")
-            if not error and result.get("skipped_tasks"):
-                error = {
-                    "code": "SKIPPED_REQUESTS",
-                    "message": "Failed or empty archive requests were skipped; see forward_queue.json",
-                }
+                else:
+                    params, page, size, count = (
+                        dict(startDate=first, endDate=last),
+                        "pageNo",
+                        "numOfRows",
+                        100,
+                    )
+                enqueue(queue, params, left, right, page, size, count)
+        result = run_queue(job, queue, path)
+        error = result.get("error")
+        if not error and result.get("skipped_tasks"):
+            error = {
+                "code": "SKIPPED_REQUESTS",
+                "message": "Failed or empty archive requests were skipped; see forward_queue.json",
+            }
     except APIError as exc:
         error = {"code": exc.code, "message": exc.message}
     except Exception as exc:

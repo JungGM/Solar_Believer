@@ -10,7 +10,6 @@ TABLE_RENAMES = {'observations': 'api_observations',
  'collector_runtime_state': 'ops_collector_state',
  'collector_migrations': 'ops_ingestion_history',
  'source_dataset_rows': 'api_dataset_rows',
- 'weather_forecast_grids': 'api_weather_kma_grids',
  'open_meteo_hourly': 'api_weather_hourly',
  'open_meteo_locations': 'api_weather_locations',
  'open_meteo_requests': 'api_weather_requests',
@@ -37,8 +36,6 @@ COLLECTOR_PATH_SCHEMAS = {'api_history_20220101_20261031/koen': 'api_generation_
  'continuous_collection/live/iwest': 'api_generation_iwest_live',
  'api_history_20220101_20261031/smp': 'api_market_smp_history',
  'continuous_collection/live/smp': 'api_market_smp_live',
- 'api_history_20220101_20261031/forecast': 'api_weather_kma_history',
- 'continuous_collection/live/forecast': 'api_weather_kma_live',
  'continuous_collection/live/ewp': 'api_generation_ewp_live',
  'continuous_collection/recovery/iwest/raw/iwest': 'api_generation_iwest_recovery',
  'continuous_collection/recovery/komipo/raw/komipo': 'api_generation_komipo_recovery',
@@ -46,8 +43,7 @@ COLLECTOR_PATH_SCHEMAS = {'api_history_20220101_20261031/koen': 'api_generation_
  'generation_gap_repair_20261127/raw/kospo': 'api_generation_kospo_repair_20261127',
  'generation_gap_repair_20261127/raw/komipo': 'api_generation_komipo_repair_20261127',
  'generation_gap_repair_20261127/raw/iwest': 'api_generation_iwest_repair_20261127',
- 'public_api_usage': 'api_usage',
- 'kma_hub': 'api_weather_kma_hub'}
+ 'public_api_usage': 'api_usage'}
 
 LEGACY_SCHEMA_RENAMES = {'collector_dda31b4676408df87828': 'api_generation_koen_history',
  'collector_fd26c812fa42f9062b85': 'api_generation_koen_live',
@@ -59,8 +55,6 @@ LEGACY_SCHEMA_RENAMES = {'collector_dda31b4676408df87828': 'api_generation_koen_
  'collector_1fa5ade7e050aa5f97d2': 'api_generation_iwest_live',
  'collector_1594a67251fd9813f9de': 'api_market_smp_history',
  'collector_94265ecb81fe2ae0754d': 'api_market_smp_live',
- 'collector_0608af7ee96d11834a6c': 'api_weather_kma_history',
- 'collector_5335406269cf3a3964d1': 'api_weather_kma_live',
  'collector_7c22670c007270acdbe1': 'api_generation_ewp_live',
  'collector_175a84630353eff8e8a7': 'api_generation_iwest_recovery',
  'collector_6c0d95519e1c85c1b672': 'api_generation_komipo_recovery',
@@ -68,5 +62,4 @@ LEGACY_SCHEMA_RENAMES = {'collector_dda31b4676408df87828': 'api_generation_koen_
  'collector_388fc859035b79f1b386': 'api_generation_kospo_repair_20261127',
  'collector_b1ed7a4606ab60d0eef2': 'api_generation_komipo_repair_20261127',
  'collector_fe44e34a2b484db5ff1e': 'api_generation_iwest_repair_20261127',
- 'collector_ae283100f9caac1589e5': 'api_usage',
- 'collector_f4866e64c967937a22ed': 'api_weather_kma_hub'}
+ 'collector_ae283100f9caac1589e5': 'api_usage'}

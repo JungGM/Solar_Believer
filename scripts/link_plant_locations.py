@@ -16,7 +16,7 @@ from scripts.collect_public_history import ROOT, dump, now
 from scripts.postgres_store import connect_postgres
 
 SOURCES = ("koen", "kospo", "komipo", "iwest", "ewp")
-LOCATION_DDL = """CREATE TABLE IF NOT EXISTS public.api_location_points(
+LOCATION_DDL = """CREATE TABLE IF NOT EXISTS api_location.api_location_points(
     source TEXT NOT NULL,resource TEXT NOT NULL,scope_id TEXT NOT NULL,
     latitude DOUBLE PRECISION NOT NULL CHECK(latitude BETWEEN -90 AND 90),
     longitude DOUBLE PRECISION NOT NULL CHECK(longitude BETWEEN -180 AND 180),
@@ -125,10 +125,10 @@ def main():
         kospo.write_bytes((bundled / "kospo_15147894.csv").read_bytes())
     with connect_postgres() as conn:
         conn.execute(LOCATION_DDL)
-        conn.execute("""CREATE TABLE IF NOT EXISTS public.api_location_audits(
+        conn.execute("""CREATE TABLE IF NOT EXISTS api_location.api_location_audits(
             source TEXT NOT NULL,resource TEXT NOT NULL,document JSONB NOT NULL,
             updated_at TIMESTAMPTZ DEFAULT now(),PRIMARY KEY(source,resource))""")
-        conn.execute("""CREATE TABLE IF NOT EXISTS public.api_location_sources(
+        conn.execute("""CREATE TABLE IF NOT EXISTS api_location.api_location_sources(
             sha256 TEXT PRIMARY KEY,name TEXT NOT NULL,body_gzip BYTEA NOT NULL,
             received_at TIMESTAMPTZ DEFAULT now())""")
         for path in [directory / "reviewed_site_locations.json", *sorted((directory / "location_sources").glob("*")),
@@ -136,11 +136,11 @@ def main():
             if not path.is_file():
                 continue
             body = path.read_bytes()
-            conn.execute("INSERT INTO public.api_location_sources(sha256,name,body_gzip) VALUES(%s,%s,%s) "
+            conn.execute("INSERT INTO api_location.api_location_sources(sha256,name,body_gzip) VALUES(%s,%s,%s) "
                          "ON CONFLICT(sha256) DO NOTHING",
                          (hashlib.sha256(body).hexdigest(), path.name, gzip.compress(body, mtime=0)))
         registry = conn.execute("""SELECT source,resource,scope_id,name,metadata
-            FROM public.api_resources WHERE source=ANY(%s)
+            FROM api_location.api_resources WHERE source=ANY(%s)
             ORDER BY source,resource""", (list(SOURCES),)).fetchall()
         matches = matches_for_registry(registry, directory)
         registry_metadata = {(s, r): metadata for s, r, _, _, metadata in registry}
@@ -151,10 +151,10 @@ def main():
                     reviewed_location=m,
                     outcome="unresolved" if m["status"] in {"legacy_unverified", "site_candidate"}
                     else "replaced_with_sourced_point")
-                conn.execute("""INSERT INTO public.api_location_audits(source,resource,document)
+                conn.execute("""INSERT INTO api_location.api_location_audits(source,resource,document)
                     VALUES(%s,%s,%s) ON CONFLICT(source,resource) DO UPDATE
                     SET document=excluded.document,updated_at=now()""", (m["source"], m["resource"], Jsonb(audit)))
-            conn.execute("""INSERT INTO public.api_location_points
+            conn.execute("""INSERT INTO api_location.api_location_points
                 (source,resource,scope_id,latitude,longitude,status,provenance)
                 VALUES(%s,%s,%s,%s,%s,%s,%s)
                 ON CONFLICT(source,resource) DO UPDATE SET scope_id=excluded.scope_id,
@@ -163,7 +163,7 @@ def main():
                 tuple(m[k] for k in ("source", "resource", "scope_id", "latitude", "longitude", "status"))
                 + (Jsonb(m["provenance"]),))
         locations = {(m["source"], m["resource"]): m for m in matches}
-        conn.execute("""CREATE OR REPLACE VIEW public.api_location_training AS
+        conn.execute("""CREATE OR REPLACE VIEW api_location.api_location_training AS
             SELECT r.source,r.resource,r.scope_id,r.name,
                    l.latitude,l.longitude,coalesce(l.status,'missing') AS coordinate_status,
                    coalesce(l.provenance,'{}'::jsonb) AS coordinate_provenance,
@@ -171,8 +171,8 @@ def main():
                    AND coalesce((l.provenance->>'weather_join_eligible')::boolean,true)
                    AND l.status IN ('provider_coordinates','provider_coordinates_corrected','site_representative'),false)
                    AS weather_join_eligible
-            FROM public.api_resources r
-            LEFT JOIN public.api_location_points l USING(source,resource)
+            FROM api_location.api_resources r
+            LEFT JOIN api_location.api_location_points l USING(source,resource)
             WHERE r.source IN ('koen','kospo','komipo','iwest','ewp')
             AND (r.source!='iwest' OR r.metadata->>'is_solar_by_name'='true')""")
         report = dict(updated_at_utc=now(), sources={})

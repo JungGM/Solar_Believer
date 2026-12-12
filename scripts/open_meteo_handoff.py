@@ -17,7 +17,7 @@ TABLES = ('api_weather_locations', 'api_weather_tasks', 'api_weather_calls',
 
 def counts():
     with connect_postgres() as conn:
-        return {name: conn.execute('SELECT count(*) FROM public.' + name).fetchone()[0] for name in TABLES}
+        return {name: conn.execute('SELECT count(*) FROM api_weather.' + name).fetchone()[0] for name in TABLES}
 
 
 def export(output):
@@ -29,7 +29,7 @@ def export(output):
             raise ValueError('Stop the Open-Meteo collector before exporting')
         command = ['docker', 'compose', 'exec', '-T', 'db-postgres', 'pg_dump', '-U', config.postgres_user,
                    '-d', config.postgres_db, '-Fc', '-Z6', '--no-owner', '--no-acl',
-                   '--table=public.api_weather_*']
+                   '--table=api_weather.api_weather_*']
         archive = output / 'open_meteo.dump'
         if archive.exists():
             raise ValueError('Choose a new export directory; existing backup was preserved')
@@ -54,9 +54,9 @@ def restore(manifest_path):
     if set(manifest['tables']) != set(TABLES):
         raise ValueError('Unexpected handoff table list')
     with connect_postgres() as conn:
-        if conn.execute("SELECT count(*) FROM pg_tables WHERE schemaname='public' AND left(tablename,12)='api_weather_'").fetchone()[0]:
+        if conn.execute("SELECT count(*) FROM pg_tables WHERE schemaname='api_weather' AND left(tablename,12)='api_weather_'").fetchone()[0]:
             raise ValueError('Destination already has Open-Meteo tables; existing data was preserved')
-        if not conn.execute("SELECT to_regclass('public.api_observations')").fetchone()[0]:
+        if not conn.execute("SELECT to_regclass('api_data.api_observations')").fetchone()[0]:
             raise ValueError('Run the project database migrations before restoring')
         config = get_settings()
         command = ['docker', 'compose', 'exec', '-T', 'db-postgres', 'pg_restore', '-U', config.postgres_user,

@@ -58,15 +58,11 @@ export default function PlantWeatherMap({ plants, groups, selectedGroup, onGroup
         <label>지도 표시<select aria-label="지도 기상항목" value={metric} onChange={e => setMetric(e.target.value)}>{Object.entries(metrics).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
       </div>
       <label className="weather-map-hour">대상 시간 · {String(hour).padStart(2,"0")}:00 KST<input aria-label="지도 예보 시간" type="range" min="0" max="23" step="1" value={hour} onInput={e => setHour(Number(e.currentTarget.value))} onChange={e => setHour(Number(e.target.value))} /></label>
-      <p className="workspace-note">{selectedRecord?.scope_id?.startsWith("grid:") ? `${date} · 기상청 원본 기록 선택` : resource.loading ? "예보를 조회하고 있습니다…" : resource.error || `${date} ${String(hour).padStart(2,"0")}:00 예보 · ${data?.provider || "Open-Meteo"} / ${data?.model_label || model}`}</p>
+      <p className="workspace-note">{resource.loading ? "예보를 조회하고 있습니다…" : resource.error || `${date} ${String(hour).padStart(2,"0")}:00 예보 · ${data?.provider || "Open-Meteo"} / ${data?.model_label || model}`}</p>
     </div>}
     weatherContent={<div className="weather-map-detail" aria-live="polite">
       <div className="detail-navigation"><button className="button secondary" aria-label="이전 날씨 지점" disabled={!availablePlants.length} onClick={() => stepWeather(-1)}>← 이전</button><span>{Math.max(0,availablePlants.findIndex(p => p.id === selectedPlantId)+1)}/{availablePlants.length} 지점</span><button className="button secondary" aria-label="다음 날씨 지점" disabled={!availablePlants.length} onClick={() => stepWeather(1)}>다음 →</button></div>
-      {selectedRecord?.scope_id?.startsWith("grid:") ? <>
-        <h3>{selectedRecord.scope_id} · 기상청 원본 기록</h3>
-        <p>{time(selectedRecord.target_at)} · {selectedRecord.values.category} {selectedRecord.values.value_raw ?? "미제공"}</p>
-        <p className="workspace-note">기상청 격자 중심 위치입니다. 개별 발전소 좌표와 구분합니다.</p>
-      </> : plant ? <>
+      {plant ? <>
         <h3>{plant.name} · 기상예보</h3>
         {weather ? <>
           <div className="weather-map-values">{Object.entries(metrics).map(([key, label]) => <div key={key}><span>{label}</span><strong>{weather.variables[key] == null ? "미수집" : key === "is_day" ? weather.variables[key] ? "낮" : "밤" : fmt(weather.variables[key])}<small>{weather.variables[key] == null || key === "is_day" ? "" : weather.units[key] || ""}</small></strong></div>)}</div>

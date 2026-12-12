@@ -189,7 +189,6 @@ services:
       POSTGRES_PORT: 5432
       RUN_POSTGRES_TESTS: "1"
       DATA_GO_KR_API_KEY: ""
-      KMA_APIHUB_KEY: ""
     depends_on:
       db-postgres:
         condition: service_healthy

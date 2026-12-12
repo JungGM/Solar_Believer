@@ -9,7 +9,6 @@ from .adapters.demo import DemoCollector
 from .adapters.legacy import (
     ExistingModelAdapter,
     LegacyCollector,
-    LegacyForecastCollector,
     MonthlyTrainer,
     UnconfiguredSettlementRule,
     sync_koen_plants_to_db,
@@ -17,7 +16,6 @@ from .adapters.legacy import (
 from .config import get_settings
 from .contracts import ConfigurationRequired
 from .db import session_factory
-from .forecast_schedule import latest_forecast_issue
 from .models import JobRun, TrainingRun, utcnow
 from .services import approved_model, checked_artifact, cutoff_records, store_records
 
@@ -27,11 +25,7 @@ JOB_TYPES = ("collect", "forecast", "predict", "settle", "retrain")
 
 def execute_job(session, job_type, settings, cutoff):
     if job_type == "forecast":
-        if settings.pipeline_mode != "live":
-            raise ConfigurationRequired("Live weather forecast collection is not enabled.")
-        issued_at = latest_forecast_issue(cutoff, settings.scheduler_timezone)
-        rows = LegacyForecastCollector(api_key=settings.data_go_kr_api_key).collect_issue(issued_at)
-        return "completed", store_records(session, rows), "Weather forecast issue stored."
+        raise ConfigurationRequired("Use the independent collect-jma and collect-noaa-gfs services.")
     if job_type == "collect":
         if settings.pipeline_mode == "disabled":
             raise ConfigurationRequired(
@@ -42,7 +36,6 @@ def execute_job(session, job_type, settings, cutoff):
         elif settings.pipeline_mode == "live":
             collector = LegacyCollector(
                 api_key=settings.data_go_kr_api_key,
-                kma_key=settings.kma_apihub_key,
             )
         else:
             raise ValueError("PIPELINE_MODE must be disabled, demo or live")

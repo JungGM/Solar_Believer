@@ -1,5 +1,7 @@
 # DB 영역 변경·ESS 제한 적용 결과
 
+> 현재 구조는 2026-12-13 `0010` [DB 물리 구조](DB_STRUCTURE.md)를 따른다. 아래 내용은 이전 구조·작업의 역사적 기록이다.
+
 적용 시각: 2026-12-12 08:58 KST. 대상은 실행 원본 `C:/Users/jgm20/Solar_Believer`와 로컬 Docker PostgreSQL이다.
 
 ## DB 적용 결과

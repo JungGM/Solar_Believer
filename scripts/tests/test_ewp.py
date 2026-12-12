@@ -45,7 +45,8 @@ def test_snapshot_is_stored_with_locations_raw_values_and_no_duplicates(tmp_path
     with connect_postgres() as conn:
         from scripts.postgres_ingest import ensure_service_tables
         ensure_service_tables(conn)
-        execute(conn, 'CREATE TABLE public.api_plants (LIKE "public".plants INCLUDING ALL)')
+        execute(conn, """CREATE TABLE public.api_plants(id TEXT PRIMARY KEY,name TEXT,capacity_kw NUMERIC,
+            latitude DOUBLE PRECISION,longitude DOUBLE PRECISION,smp_zone TEXT,generation_source TEXT,is_demo BOOLEAN)""")
     first = collect(tmp_path, Session())
     second = collect(tmp_path, Session())
     assert first["stored_hourly_rows"] == second["stored_hourly_rows"] == 24

@@ -14,7 +14,7 @@ from scripts.postgres_store import connect_postgres
 def main():
     settings = get_settings()
     secrets = set()
-    for value in (settings.data_go_kr_api_key, settings.kma_apihub_key):
+    for value in (settings.data_go_kr_api_key,):
         if value:
             secrets.update(v.encode() for v in (value, unquote(value), quote(unquote(value), safe="")))
     examined = 0

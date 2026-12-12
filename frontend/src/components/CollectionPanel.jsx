@@ -17,8 +17,6 @@ const providers = { koen_solar: "남동발전", kospo_solar: "남부발전", kom
 function apiSite(row) {
   if (generationApiPages[row.source]) return {label:providers[row.source],url:generationApiPages[row.source]};
   if (row.source === "kpx_smp") return {label:"전력거래소 SMP",url:"https://www.data.go.kr/data/15131225/openapi.do"};
-  if (row.source === "kma_vilage_forecast") return {label:"기상청 단기예보",url:"https://www.data.go.kr/data/15084084/openapi.do"};
-  if (row.variable) return {label:"기상청 API Hub",url:"https://apihub.kma.go.kr/"};
   if (row.model || row.source?.startsWith("open_meteo")) return {label:row.mode === "historical_fixed_lead" ? "Open-Meteo 과거 예보" : "Open-Meteo 예보",url:row.mode === "historical_fixed_lead" ? "https://open-meteo.com/en/docs/previous-runs-api" : "https://open-meteo.com/en/docs"};
   return null;
 }
@@ -40,7 +38,7 @@ function List({ resource }) {
   return <ResourceState resource={resource}>{rows.length ? <div className="table-wrap"><table>
     <thead><tr><th>제공처 · 자료</th><th>대상 시각 · 위치</th><th>수집값</th><th>기준 · 수신 시각</th></tr></thead>
     <tbody>{rows.map((r, i) => <tr key={`${r.id || r.request_id || r.task_id || r.dataset}-${r.row_number || i}`}>
-      <td>{r.provider || (r.model ? `Open-Meteo · ${r.model === "gfs_global" ? "NOAA GFS" : "JMA GSM"}` : r.variable ? "기상청 API Hub" : r.dataset || r.source)}<ApiSite row={r}/><span className="cell-subtitle">{r.mode === "historical_fixed_lead" ? `${r.lead_days}일 선행 과거 예보` : r.kind === "weather_forecast" ? "기상예보" : r.kind === "market" ? "SMP" : r.mode === "live_forecast" ? "최신 예보" : ""}</span></td>
+      <td>{r.provider || (r.model ? `Open-Meteo · ${r.model === "gfs_global" ? "NOAA GFS" : "JMA GSM"}` : r.dataset || r.source)}<ApiSite row={r}/><span className="cell-subtitle">{r.mode === "historical_fixed_lead" ? `${r.lead_days}일 선행 과거 예보` : r.kind === "weather_forecast" ? "기상예보" : r.kind === "market" ? "SMP" : r.mode === "live_forecast" ? "최신 예보" : ""}</span></td>
       <td>{r.target_at ? time(r.target_at) : `보관 행 ${r.row_number}`}<span className="cell-subtitle">{r.scope_id || r.location_id || r.variable}</span></td>
       <td><Values row={r} /><QualityBadge quality={r.data_quality}/></td>
       <td>{r.issued_at || r.reference_at ? time(r.issued_at || r.reference_at) : "기준 시각 미제공"}<span className="cell-subtitle">수신 {time(r.received_at)}</span></td>
@@ -89,7 +87,7 @@ export default function CollectionPanel({ revision }) {
       </div>
       {tab === "smp" && <ResourceState resource={market}><div className="smp-chart"><strong>시간대별 SMP · 원/kWh</strong>{chart.length ? <div style={{height:240}}><ResponsiveContainer width="100%" height="100%"><LineChart data={chart}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="hour" tick={{fontSize:11}}/><YAxis tick={{fontSize:11}} width={48}/><Tooltip formatter={v => `${fmt(v,2)} 원/kWh`}/><Legend/>{["육지","제주"].map((zone,i) => chart.some(r => r[zone] != null) && <Line key={zone} dataKey={zone} stroke={i ? "#bb8c45" : "#347e83"} dot={false} connectNulls={false} isAnimationActive={false}/>)}</LineChart></ResponsiveContainer></div> : <Empty title="선택한 날짜의 SMP가 없습니다"/>}</div></ResourceState>}
       {tab !== "plants" && <p className="workspace-note">{tab === "forecast" ? "Open-Meteo GFS·JMA 예보를 날짜별로 조회합니다." : tab === "smp" ? "전력거래소에서 수신한 SMP입니다." : "추가 선택 없이 최신 저장 자료를 표시합니다."}</p>}
-      {resource.data?.source_dates && <p className="workspace-note">대상일 {Object.entries(resource.data.source_dates).map(([s, d]) => `${s === "kpx_smp" ? "전력거래소" : s === "kma_vilage_forecast" ? "기상청" : s.includes("jma") ? "JMA" : s.includes("gfs") ? "GFS" : providers[s] || s} ${d}`).join(" · ")}</p>}
+      {resource.data?.source_dates && <p className="workspace-note">대상일 {Object.entries(resource.data.source_dates).map(([s, d]) => `${s === "kpx_smp" ? "전력거래소" : s.includes("jma") ? "JMA" : s.includes("gfs") ? "GFS" : providers[s] || s} ${d}`).join(" · ")}</p>}
       {resource.data?.date && <p className="workspace-note">{date ? "조회 대상일" : "최신 저장 대상일"} {resource.data.date}</p>}
       {tab === "plants" ? <ResourceState resource={resource}>
         <label className="filter-field"><span>발전사</span><select aria-label="발전소 정보 발전사" value={provider} onChange={e => {setProvider(e.target.value); setPlant(null);setOffset(0);}}><option value="">전체 발전사</option>{Object.entries(providers).filter(([key]) => resource.data?.plants.some(p => p.source === key)).map(([key,label]) => <option key={key} value={key}>{label}</option>)}</select></label>
@@ -102,6 +100,6 @@ export default function CollectionPanel({ revision }) {
         {paging}
       </>}
     </Panel>
-    <details className="collection-status-details"><summary>전체 API 수집 상태 · 보관 현황</summary><Panel title="원천별 수집 상태"><ResourceState resource={summary}><div className="table-wrap"><table><thead><tr><th>제공처</th><th>저장 행</th><th>수집 기간</th><th>상태</th></tr></thead><tbody>{summary.data?.sources.filter(s => s.source !== "kma_vilage_forecast").map(s => <tr key={`${s.source}-${s.kind}`}><td>{s.label}</td><td>{fmt(s.rows,0)}</td><td>{time(s.first_target)}<span className="cell-subtitle">~ {time(s.last_target)}</span></td><td>{s.publication_label}</td></tr>)}</tbody></table></div></ResourceState></Panel></details>
+    <details className="collection-status-details"><summary>전체 API 수집 상태 · 보관 현황</summary><Panel title="원천별 수집 상태"><ResourceState resource={summary}><div className="table-wrap"><table><thead><tr><th>제공처</th><th>저장 행</th><th>수집 기간</th><th>상태</th></tr></thead><tbody>{summary.data?.sources.map(s => <tr key={`${s.source}-${s.kind}`}><td>{s.label}</td><td>{fmt(s.rows,0)}</td><td>{time(s.first_target)}<span className="cell-subtitle">~ {time(s.last_target)}</span></td><td>{s.publication_label}</td></tr>)}</tbody></table></div></ResourceState></Panel></details>
   </>;
 }

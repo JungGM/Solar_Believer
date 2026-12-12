@@ -10,7 +10,6 @@ from scripts.maintain_public_data import (
     ManagedDownload,
     Singleton,
     completed_ranges,
-    forecast_issues,
     observed_gap_months,
 )
 from scripts import maintain_public_data as maintenance
@@ -96,32 +95,8 @@ def test_cache_can_expire_for_periodic_refresh(tmp_path):
     job.close()
 
 
-def test_forecast_recovery_uses_three_calendar_days_and_publication_buffer():
-    before = forecast_issues(datetime(2026, 11, 21, 2, 19, tzinfo=KST))
-    after = forecast_issues(datetime(2026, 11, 21, 2, 20, tzinfo=KST))
-    assert before[0] == datetime(2026, 11, 20, 23, tzinfo=KST)
-    assert after[0] == datetime(2026, 11, 21, 2, tzinfo=KST)
-    assert min(x.date() for x in before) == date(2026, 11, 19)
-    assert len(after) == 17
 
 
-def test_forecast_issues_for_same_target_do_not_overwrite_each_other(tmp_path):
-    job = Download(tmp_path, "forecast", "key", 0)
-    row = dict(
-        baseDate="20261121",
-        baseTime="1700",
-        nx=60,
-        ny=127,
-        fcstDate="20261122",
-        fcstTime="0100",
-        category="TMP",
-        fcstValue="5",
-    )
-    job.save_records(
-        [row, dict(row, baseTime="2000", fcstValue="6")], "r", {"fetched_at_utc": "2026-11-22T00:00:00+00:00"}, date.min, date.max
-    )
-    assert job.count() == 2
-    job.close()
 
 
 def test_detects_internal_missing_days_without_inventing_preexistence(tmp_path):
