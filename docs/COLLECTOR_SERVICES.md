@@ -41,7 +41,7 @@ GFS·JMA는 각각 최신 예보를 먼저 조회한다. 과거 복구 범위는
 분리 실행으로 제공처 한도가 두 배가 되지 않는다. 최신 예보용 호출 예산을 먼저 남긴다.
 
 원본 응답·발표/대상시각·개정 이력·실제 수신 시각·원천 레코드와 서비스 관측값은 PostgreSQL에 저장한다.
-기상은 `open_meteo_requests`, `open_meteo_hourly`, `open_meteo_tasks`에 저장한다.
+기상은 `api_weather_requests`, `api_weather_hourly`, `api_weather_tasks`에 저장한다.
 격자 전체를 받는 이전 사본의 NOAA GRIB 수집기와 발전소 좌표별 Open-Meteo 수집기를 혼동하지 않는다.
 과거 Open-Meteo 자료는 고정 24/48시간 선행 자료이며 특정 일일 발표분과 동일하지 않다.
 NULL과 제공되지 않는 변수는 보존한다. 수집 완료는 모든 변수가 존재한다는 뜻이 아니다.
@@ -56,7 +56,7 @@ docker compose logs --tail 20 collect-koen collect-kospo collect-komipo collect-
 
 기관별 스케줄은 `data/continuous_collection/<기관>_collector_status.json`,
 과거 공백 복구는 `<기관>_missing_recovery_status.json`과 기존 큐 파일에 기록한다.
-GFS·JMA 상태는 `data/open_meteo/<모델>_collector_status.json` 및 DB `open_meteo_state`의
+GFS·JMA 상태는 `data/open_meteo/<모델>_collector_status.json` 및 DB `api_weather_state`의
 `status:<모델>`에 각각 기록한다. `status`에는 웹 호환용 합산 상태도 남긴다.
 파일은 보조 상태이며 원천 자료·누락 여부의 기준은 PostgreSQL이다.
 

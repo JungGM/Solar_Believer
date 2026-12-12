@@ -1,0 +1,387 @@
+{
+  "captured_at_utc": "2026-12-11T23:58:48.576490+00:00",
+  "ready": {
+    "status": "ready"
+  },
+  "eligible_ess_plants": 22,
+  "excluded_ess_plants": 89,
+  "policy": {
+    "version": "ess_continuous_actual_7d_v1",
+    "required_days": 7,
+    "required_hours_per_day": 24,
+    "max_actual_age_hours": 48,
+    "label": "최근 7개 완료일 매일 24시간 유효 실측·양수 발전 확인, 마지막 실측 48시간 이내"
+  },
+  "served_frontend_contains_eligibility_check": true,
+  "asset_paths": [
+    "/assets/index-DL8QV_KA.js"
+  ],
+  "plants": [
+    {
+      "id": "iwest:819f891a96f8e98b31a9285f",
+      "name": "경기도안산공단태양광",
+      "smp_zone": "land",
+      "source": "iwest_generation",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-10T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-04",
+        "coverage_end": "2026-12-10"
+      }
+    },
+    {
+      "id": "iwest:08d2859688b1fc1bc0be612b",
+      "name": "경기도안산목내태양광",
+      "smp_zone": "land",
+      "source": "iwest_generation",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-10T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-04",
+        "coverage_end": "2026-12-10"
+      }
+    },
+    {
+      "id": "iwest:e775958877ffbc9c609f16c5",
+      "name": "경기도안산성곡태양광",
+      "smp_zone": "land",
+      "source": "iwest_generation",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-10T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-04",
+        "coverage_end": "2026-12-10"
+      }
+    },
+    {
+      "id": "iwest:48c448ace6ba05ac940ad259",
+      "name": "경기도안산연성정수장태양광",
+      "smp_zone": "land",
+      "source": "iwest_generation",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-10T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-04",
+        "coverage_end": "2026-12-10"
+      }
+    },
+    {
+      "id": "iwest:977cc9ee7b06c067a75e7947",
+      "name": "경기도안산와동태양광",
+      "smp_zone": "land",
+      "source": "iwest_generation",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-10T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-04",
+        "coverage_end": "2026-12-10"
+      }
+    },
+    {
+      "id": "iwest:dd53ec6ed49cea8c0be62ad3",
+      "name": "경기도안산초지태양광",
+      "smp_zone": "land",
+      "source": "iwest_generation",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-10T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-04",
+        "coverage_end": "2026-12-10"
+      }
+    },
+    {
+      "id": "iwest:70abb5dc091c96217ad8170e",
+      "name": "세종시자전거도로태양광",
+      "smp_zone": "land",
+      "source": "iwest_generation",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-10T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-04",
+        "coverage_end": "2026-12-10"
+      }
+    },
+    {
+      "id": "iwest:7a48f8d7c2f166a1f6363c93",
+      "name": "세종시자전거도로태양광",
+      "smp_zone": "land",
+      "source": "iwest_generation",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-10T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-04",
+        "coverage_end": "2026-12-10"
+      }
+    },
+    {
+      "id": "iwest:fda6f6360f59d5fb79ed8e15",
+      "name": "세종시자전거도로태양광",
+      "smp_zone": "land",
+      "source": "iwest_generation",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-10T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-04",
+        "coverage_end": "2026-12-10"
+      }
+    },
+    {
+      "id": "iwest:5144c5695c4ce8cb8aab4ecb",
+      "name": "이원호수상태양광",
+      "smp_zone": "land",
+      "source": "iwest_generation",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-10T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-04",
+        "coverage_end": "2026-12-10"
+      }
+    },
+    {
+      "id": "kospo:070b176744d1488ed19b9acf",
+      "name": "한국남부발전(주)_남제주소내 태양광발전실적",
+      "smp_zone": "jeju",
+      "source": "kospo_solar",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-11T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-05",
+        "coverage_end": "2026-12-11"
+      }
+    },
+    {
+      "id": "kospo:02c0c7088b463720e8865795",
+      "name": "한국남부발전(주)_부산본부 태양광발전실적",
+      "smp_zone": "land",
+      "source": "kospo_solar",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-11T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-05",
+        "coverage_end": "2026-12-11"
+      }
+    },
+    {
+      "id": "kospo:333d8aafedf8ee742e19d2c6",
+      "name": "한국남부발전(주)_부산본부 태양광발전실적",
+      "smp_zone": "land",
+      "source": "kospo_solar",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-11T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-05",
+        "coverage_end": "2026-12-11"
+      }
+    },
+    {
+      "id": "kospo:e81035ae2ac56894b8f9934b",
+      "name": "한국남부발전(주)_부산수처리장 태양광발전실적",
+      "smp_zone": "land",
+      "source": "kospo_solar",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-11T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-05",
+        "coverage_end": "2026-12-11"
+      }
+    },
+    {
+      "id": "kospo:90df5dadaa9e638bcf6e227a",
+      "name": "한국남부발전(주)_부산운동장 태양광발전실적",
+      "smp_zone": "land",
+      "source": "kospo_solar",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-11T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-05",
+        "coverage_end": "2026-12-11"
+      }
+    },
+    {
+      "id": "kospo:3ab5953d75e2096f8a892747",
+      "name": "한국남부발전(주)_삼척소내 태양광발전실적",
+      "smp_zone": "land",
+      "source": "kospo_solar",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-11T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-05",
+        "coverage_end": "2026-12-11"
+      }
+    },
+    {
+      "id": "kospo:8b3f71f1cd86edbccebb7bfb",
+      "name": "한국남부발전(주)_삼척소내 태양광발전실적",
+      "smp_zone": "land",
+      "source": "kospo_solar",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-11T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-05",
+        "coverage_end": "2026-12-11"
+      }
+    },
+    {
+      "id": "kospo:d413ce39ce5748686dead7a7",
+      "name": "한국남부발전(주)_삼척소내 태양광발전실적",
+      "smp_zone": "land",
+      "source": "kospo_solar",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-11T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-05",
+        "coverage_end": "2026-12-11"
+      }
+    },
+    {
+      "id": "kospo:5ea8487005414904ab5ebd06",
+      "name": "한국남부발전(주)_신인천 1, 2단계 주차장 태양광발전실적",
+      "smp_zone": "land",
+      "source": "kospo_solar",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-11T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-05",
+        "coverage_end": "2026-12-11"
+      }
+    },
+    {
+      "id": "kospo:9c448d1d39d37f94ac2807c5",
+      "name": "한국남부발전(주)_신인천 북측부지 태양광발전실적",
+      "smp_zone": "land",
+      "source": "kospo_solar",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-11T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-05",
+        "coverage_end": "2026-12-11"
+      }
+    },
+    {
+      "id": "kospo:b7bdf25d8db97b54e2228419",
+      "name": "한국남부발전(주)_신인천 주차장 태양광발전실적",
+      "smp_zone": "land",
+      "source": "kospo_solar",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-11T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-05",
+        "coverage_end": "2026-12-11"
+      }
+    },
+    {
+      "id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+      "name": "한국남부발전(주)_신인천소내 태양광발전실적",
+      "smp_zone": "land",
+      "source": "kospo_solar",
+      "operational_status": null,
+      "actual_coverage": {
+        "eligible": true,
+        "reason": null,
+        "complete_days": 7,
+        "last_actual_at": "2026-12-11T14:00:00+00:00",
+        "complete_hours": 168,
+        "coverage_start": "2026-12-05",
+        "coverage_end": "2026-12-11"
+      }
+    }
+  ],
+  "selected_forecast_detail_verified": "29804",
+  "excluded_direct_access": {
+    "forecast_id": 29827,
+    "scope_id": "kospo:db953f46bedfe20cae2e6630",
+    "detail_status": 409,
+    "simulation_status": 409,
+    "reason": "ESS 적용 제외: 최근 7개 완료일의 연속 실측 부족"
+  },
+  "allowed_simulation": {
+    "forecast_id": "28785",
+    "status": 200,
+    "target_date": "2026-12-10",
+    "actual_coverage_verified": true
+  }
+}

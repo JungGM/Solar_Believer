@@ -10,6 +10,8 @@ from sqlalchemy.orm import Session
 from .auto_forecast import AutoForecastInput, AutoForecastOutput, AutoForecastRun, forecast_display, model_rank
 from .collection import document, generation_display, has_table
 from .db import get_session
+from .ess_eligibility import continuous_actuals, POLICY
+from .generation_quality import SOURCES
 from .models import Observation, Plant, utcnow
 
 router = APIRouter(prefix="/forecasts", tags=["ESS saved forecasts"])
@@ -27,8 +29,10 @@ def plant_catalog(session):
         for p in session.scalars(select(Plant).where(~Plant.is_demo))}
     registered = set(plants)
     if has_table(session, "api_resources"):
-        for scope, name in session.execute(text("SELECT scope_id,name FROM api_resources")):
-            plants.setdefault(scope, {"id": scope, "name": name or scope, "smp_zone": "land"})
+        for scope, name, source, metadata in session.execute(text("SELECT scope_id,name,source,metadata FROM api_resources")):
+            item = plants.setdefault(scope, {"id": scope, "name": name or scope, "smp_zone": "land",
+                                            "source": SOURCES.get(source, source)})
+            item["operational_status"] = metadata.get("operational_status") or metadata.get("operation_status")
     # Collector-only plants do not necessarily have a Plant row. Resolve their
     # market region from the same scope-qualified forecast coordinates.
     if has_table(session, "api_weather_locations"):
@@ -50,30 +54,52 @@ def forecast_options(session: DB):
         .join(AutoForecastRun, AutoForecastRun.id == AutoForecastOutput.run_id)
         .join(AutoForecastInput, AutoForecastInput.sha256 == AutoForecastRun.input_sha256)
         .where(AutoForecastRun.status == "completed", func.json_array_length(AutoForecastOutput.predictions) == 24)
-        .order_by(AutoForecastInput.cutoff_at.desc(), AutoForecastRun.created_at.desc(), AutoForecastOutput.id.desc()))
+        .order_by(AutoForecastInput.cutoff_at.desc(), AutoForecastRun.created_at.desc(), AutoForecastOutput.id.desc())).all()
     catalog = plant_catalog(session)
+    now = utcnow()
+    allowed = continuous_actuals(session, {(r.source, r.scope_id) for r in rows}, now)
     forecasts, used, seen = [], {}, set()
     for identifier, scope, source, model, target, cutoff, created in rows:
+        if not allowed[(source, scope)]["eligible"] or catalog_exclusion(catalog.get(scope, {}), source):
+            continue
         key = (scope, target, model)
         if key in seen:
             continue
         seen.add(key)
-        used[scope] = {**catalog.get(scope, {"id": scope, "name": scope, "smp_zone": "land"}), "source": source}
+        used[scope] = {**catalog.get(scope, {"id": scope, "name": scope, "smp_zone": "land"}), "source": source,
+                       "actual_coverage": allowed[(source, scope)]}
         forecasts.append({"key": str(identifier), "scope_id": scope, "source": source, "model_id": model,
                           "target_date": target.isoformat(), "cutoff_at": aware(cutoff).isoformat(),
                           "created_at": aware(created).isoformat()})
     dates = sorted({f["target_date"] for f in forecasts}, reverse=True)
-    today = utcnow().astimezone(KST).date().isoformat()
+    today = now.astimezone(KST).date().isoformat()
     default_date = today if today in dates else dates[0] if dates else None
     return {"plants": sorted(used.values(), key=lambda p: (p["name"], p["id"])),
             "forecasts": forecasts, "dates": dates, "default_date": default_date,
-            "model_ids": sorted({f["model_id"] for f in forecasts}, key=model_rank, reverse=True)}
+            "model_ids": sorted({f["model_id"] for f in forecasts}, key=model_rank, reverse=True),
+            "eligibility_policy": POLICY, "excluded_count": len({r.scope_id for r in rows} - set(used))}
+
+
+def catalog_exclusion(plant, source):
+    if plant.get("source") and plant["source"] != source:
+        return "발전소의 등록 실측 원천과 예측 원천 불일치"
+    if plant.get("operational_status") in {"stopped", "inactive", "closed", "retired", "운영중지", "운영 중지", "폐지"}:
+        return "운영 중지 발전소"
+    if any(kind in plant.get("name", "") for kind in ("연료전지", "풍력", "소수력")):
+        return "태양광 발전소가 아님"
+    return None
 
 
 def load_forecast(identifier: int, session):
     output = session.get(AutoForecastOutput, identifier)
     if output is None:
         raise HTTPException(404, "저장된 발전량 예측을 찾을 수 없습니다.")
+    now = utcnow()
+    plant = plant_catalog(session).get(output.scope_id, {"id": output.scope_id, "name": output.scope_id, "smp_zone": "land"})
+    coverage = continuous_actuals(session, {(output.source, output.scope_id)}, now)[(output.source, output.scope_id)]
+    reason = catalog_exclusion(plant, output.source) or coverage["reason"]
+    if reason:
+        raise HTTPException(409, "ESS 적용 제외: " + reason)
     run = session.get(AutoForecastRun, output.run_id)
     if run.status != "completed":
         raise HTTPException(409, "완료된 예측 결과만 ESS 운용에 사용할 수 있습니다.")
@@ -100,7 +126,7 @@ def load_forecast(identifier: int, session):
     records = session.scalars(select(Observation).where(Observation.scope_id == output.scope_id,
         Observation.source == output.source, Observation.kind == "generation", ~Observation.is_demo,
         Observation.observed_at >= first, Observation.observed_at < first + timedelta(days=1),
-        Observation.available_at <= utcnow()).order_by(Observation.available_at, Observation.id))
+        Observation.available_at <= now).order_by(Observation.available_at, Observation.id))
     for row in records:
         stamp = aware(row.observed_at).astimezone(timezone.utc)
         if stamp in points:
@@ -108,13 +134,12 @@ def load_forecast(identifier: int, session):
             actual[stamp] = value if value is not None and value >= 0 else None
     series = [{"hour": f"{h:02d}:00", "forecast_kwh": points[first + timedelta(hours=h)],
         "actual_kwh": actual.get(first + timedelta(hours=h))} for h in range(24)]
-    plant = plant_catalog(session).get(output.scope_id, {"id": output.scope_id, "name": output.scope_id, "smp_zone": "land"})
     return {"key": str(output.id), "run_id": run.id, "scope_id": output.scope_id, "plant": plant,
             "target_date": run.target_date.isoformat(), "model_id": run.model_id, "unit": "kWh",
             "cutoff_at": aware(inputs.cutoff_at).isoformat(), "series": series,
             "actual_hours": sum(r["actual_kwh"] is not None for r in series),
             "unit_basis": "기존 발전량 화면과 동일한 kWh 환산 기준 · 원천 DB 보존",
-            "smp_zone": plant["smp_zone"] or "land"}
+            "smp_zone": plant["smp_zone"] or "land", "actual_coverage": coverage}
 
 
 @router.get("/{identifier}")

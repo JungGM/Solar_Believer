@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict SKPEfkucCN86Be25FWTnVM8EAVJ80zif6bOrTIusfMmFeBWC5RBiFNQy6MdEPZF
+\restrict B2RDMJcExZR0dqOCQbmXIDzkaCfauCDoydwwGuLZJNiqnqgV02e68t6raQRpmds
 
 -- Dumped from database version 17.7
 -- Dumped by pg_dump version 17.7
@@ -20,150 +20,150 @@ SET client_min_messages = warning;
 SET row_security = off;
 
 --
--- Name: collector_0608af7ee96d11834a6c; Type: SCHEMA; Schema: -; Owner: -
+-- Name: api_generation_ewp_live; Type: SCHEMA; Schema: -; Owner: -
 --
 
-CREATE SCHEMA collector_0608af7ee96d11834a6c;
-
-
---
--- Name: collector_1594a67251fd9813f9de; Type: SCHEMA; Schema: -; Owner: -
---
-
-CREATE SCHEMA collector_1594a67251fd9813f9de;
+CREATE SCHEMA api_generation_ewp_live;
 
 
 --
--- Name: collector_175a84630353eff8e8a7; Type: SCHEMA; Schema: -; Owner: -
+-- Name: api_generation_iwest_history; Type: SCHEMA; Schema: -; Owner: -
 --
 
-CREATE SCHEMA collector_175a84630353eff8e8a7;
-
-
---
--- Name: collector_1fa5ade7e050aa5f97d2; Type: SCHEMA; Schema: -; Owner: -
---
-
-CREATE SCHEMA collector_1fa5ade7e050aa5f97d2;
+CREATE SCHEMA api_generation_iwest_history;
 
 
 --
--- Name: collector_2f911a0c315566f5ec78; Type: SCHEMA; Schema: -; Owner: -
+-- Name: api_generation_iwest_live; Type: SCHEMA; Schema: -; Owner: -
 --
 
-CREATE SCHEMA collector_2f911a0c315566f5ec78;
-
-
---
--- Name: collector_388fc859035b79f1b386; Type: SCHEMA; Schema: -; Owner: -
---
-
-CREATE SCHEMA collector_388fc859035b79f1b386;
+CREATE SCHEMA api_generation_iwest_live;
 
 
 --
--- Name: collector_5335406269cf3a3964d1; Type: SCHEMA; Schema: -; Owner: -
+-- Name: api_generation_iwest_recovery; Type: SCHEMA; Schema: -; Owner: -
 --
 
-CREATE SCHEMA collector_5335406269cf3a3964d1;
-
-
---
--- Name: collector_6c0d95519e1c85c1b672; Type: SCHEMA; Schema: -; Owner: -
---
-
-CREATE SCHEMA collector_6c0d95519e1c85c1b672;
+CREATE SCHEMA api_generation_iwest_recovery;
 
 
 --
--- Name: collector_78f68a7c174d4c3024a9; Type: SCHEMA; Schema: -; Owner: -
+-- Name: api_generation_iwest_repair_20261127; Type: SCHEMA; Schema: -; Owner: -
 --
 
-CREATE SCHEMA collector_78f68a7c174d4c3024a9;
-
-
---
--- Name: collector_7c22670c007270acdbe1; Type: SCHEMA; Schema: -; Owner: -
---
-
-CREATE SCHEMA collector_7c22670c007270acdbe1;
+CREATE SCHEMA api_generation_iwest_repair_20261127;
 
 
 --
--- Name: collector_94265ecb81fe2ae0754d; Type: SCHEMA; Schema: -; Owner: -
+-- Name: api_generation_koen_history; Type: SCHEMA; Schema: -; Owner: -
 --
 
-CREATE SCHEMA collector_94265ecb81fe2ae0754d;
-
-
---
--- Name: collector_a5071eac0b210936e0d1; Type: SCHEMA; Schema: -; Owner: -
---
-
-CREATE SCHEMA collector_a5071eac0b210936e0d1;
+CREATE SCHEMA api_generation_koen_history;
 
 
 --
--- Name: collector_a816e31de3878372bd19; Type: SCHEMA; Schema: -; Owner: -
+-- Name: api_generation_koen_live; Type: SCHEMA; Schema: -; Owner: -
 --
 
-CREATE SCHEMA collector_a816e31de3878372bd19;
-
-
---
--- Name: collector_ae283100f9caac1589e5; Type: SCHEMA; Schema: -; Owner: -
---
-
-CREATE SCHEMA collector_ae283100f9caac1589e5;
+CREATE SCHEMA api_generation_koen_live;
 
 
 --
--- Name: collector_b1ed7a4606ab60d0eef2; Type: SCHEMA; Schema: -; Owner: -
+-- Name: api_generation_koen_repair_20261127; Type: SCHEMA; Schema: -; Owner: -
 --
 
-CREATE SCHEMA collector_b1ed7a4606ab60d0eef2;
-
-
---
--- Name: collector_c5cf40e1cb825a71101d; Type: SCHEMA; Schema: -; Owner: -
---
-
-CREATE SCHEMA collector_c5cf40e1cb825a71101d;
+CREATE SCHEMA api_generation_koen_repair_20261127;
 
 
 --
--- Name: collector_dda31b4676408df87828; Type: SCHEMA; Schema: -; Owner: -
+-- Name: api_generation_komipo_history; Type: SCHEMA; Schema: -; Owner: -
 --
 
-CREATE SCHEMA collector_dda31b4676408df87828;
-
-
---
--- Name: collector_ef65b7002b17f3f40fab; Type: SCHEMA; Schema: -; Owner: -
---
-
-CREATE SCHEMA collector_ef65b7002b17f3f40fab;
+CREATE SCHEMA api_generation_komipo_history;
 
 
 --
--- Name: collector_f4866e64c967937a22ed; Type: SCHEMA; Schema: -; Owner: -
+-- Name: api_generation_komipo_live; Type: SCHEMA; Schema: -; Owner: -
 --
 
-CREATE SCHEMA collector_f4866e64c967937a22ed;
-
-
---
--- Name: collector_fd26c812fa42f9062b85; Type: SCHEMA; Schema: -; Owner: -
---
-
-CREATE SCHEMA collector_fd26c812fa42f9062b85;
+CREATE SCHEMA api_generation_komipo_live;
 
 
 --
--- Name: collector_fe44e34a2b484db5ff1e; Type: SCHEMA; Schema: -; Owner: -
+-- Name: api_generation_komipo_recovery; Type: SCHEMA; Schema: -; Owner: -
 --
 
-CREATE SCHEMA collector_fe44e34a2b484db5ff1e;
+CREATE SCHEMA api_generation_komipo_recovery;
+
+
+--
+-- Name: api_generation_komipo_repair_20261127; Type: SCHEMA; Schema: -; Owner: -
+--
+
+CREATE SCHEMA api_generation_komipo_repair_20261127;
+
+
+--
+-- Name: api_generation_kospo_history; Type: SCHEMA; Schema: -; Owner: -
+--
+
+CREATE SCHEMA api_generation_kospo_history;
+
+
+--
+-- Name: api_generation_kospo_live; Type: SCHEMA; Schema: -; Owner: -
+--
+
+CREATE SCHEMA api_generation_kospo_live;
+
+
+--
+-- Name: api_generation_kospo_repair_20261127; Type: SCHEMA; Schema: -; Owner: -
+--
+
+CREATE SCHEMA api_generation_kospo_repair_20261127;
+
+
+--
+-- Name: api_market_smp_history; Type: SCHEMA; Schema: -; Owner: -
+--
+
+CREATE SCHEMA api_market_smp_history;
+
+
+--
+-- Name: api_market_smp_live; Type: SCHEMA; Schema: -; Owner: -
+--
+
+CREATE SCHEMA api_market_smp_live;
+
+
+--
+-- Name: api_usage; Type: SCHEMA; Schema: -; Owner: -
+--
+
+CREATE SCHEMA api_usage;
+
+
+--
+-- Name: api_weather_kma_history; Type: SCHEMA; Schema: -; Owner: -
+--
+
+CREATE SCHEMA api_weather_kma_history;
+
+
+--
+-- Name: api_weather_kma_hub; Type: SCHEMA; Schema: -; Owner: -
+--
+
+CREATE SCHEMA api_weather_kma_hub;
+
+
+--
+-- Name: api_weather_kma_live; Type: SCHEMA; Schema: -; Owner: -
+--
+
+CREATE SCHEMA api_weather_kma_live;
 
 
 SET default_tablespace = '';
@@ -171,10 +171,10 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
--- Name: calls; Type: TABLE; Schema: collector_0608af7ee96d11834a6c; Owner: -
+-- Name: calls; Type: TABLE; Schema: api_generation_ewp_live; Owner: -
 --
 
-CREATE TABLE collector_0608af7ee96d11834a6c.calls (
+CREATE TABLE api_generation_ewp_live.calls (
     id bigint NOT NULL,
     at text,
     day text
@@ -182,11 +182,11 @@ CREATE TABLE collector_0608af7ee96d11834a6c.calls (
 
 
 --
--- Name: calls_id_seq; Type: SEQUENCE; Schema: collector_0608af7ee96d11834a6c; Owner: -
+-- Name: calls_id_seq; Type: SEQUENCE; Schema: api_generation_ewp_live; Owner: -
 --
 
-ALTER TABLE collector_0608af7ee96d11834a6c.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
-    SEQUENCE NAME collector_0608af7ee96d11834a6c.calls_id_seq
+ALTER TABLE api_generation_ewp_live.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME api_generation_ewp_live.calls_id_seq
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -196,10 +196,10 @@ ALTER TABLE collector_0608af7ee96d11834a6c.calls ALTER COLUMN id ADD GENERATED B
 
 
 --
--- Name: raw_responses; Type: TABLE; Schema: collector_0608af7ee96d11834a6c; Owner: -
+-- Name: raw_responses; Type: TABLE; Schema: api_generation_ewp_live; Owner: -
 --
 
-CREATE TABLE collector_0608af7ee96d11834a6c.raw_responses (
+CREATE TABLE api_generation_ewp_live.raw_responses (
     path text NOT NULL,
     body_gzip bytea NOT NULL,
     metadata jsonb NOT NULL
@@ -207,10 +207,10 @@ CREATE TABLE collector_0608af7ee96d11834a6c.raw_responses (
 
 
 --
--- Name: records; Type: TABLE; Schema: collector_0608af7ee96d11834a6c; Owner: -
+-- Name: records; Type: TABLE; Schema: api_generation_ewp_live; Owner: -
 --
 
-CREATE TABLE collector_0608af7ee96d11834a6c.records (
+CREATE TABLE api_generation_ewp_live.records (
     day text NOT NULL,
     resource text NOT NULL,
     payload text,
@@ -220,10 +220,10 @@ CREATE TABLE collector_0608af7ee96d11834a6c.records (
 
 
 --
--- Name: requests; Type: TABLE; Schema: collector_0608af7ee96d11834a6c; Owner: -
+-- Name: requests; Type: TABLE; Schema: api_generation_ewp_live; Owner: -
 --
 
-CREATE TABLE collector_0608af7ee96d11834a6c.requests (
+CREATE TABLE api_generation_ewp_live.requests (
     id text NOT NULL,
     status text,
     path text,
@@ -232,10 +232,10 @@ CREATE TABLE collector_0608af7ee96d11834a6c.requests (
 
 
 --
--- Name: revisions; Type: TABLE; Schema: collector_0608af7ee96d11834a6c; Owner: -
+-- Name: revisions; Type: TABLE; Schema: api_generation_ewp_live; Owner: -
 --
 
-CREATE TABLE collector_0608af7ee96d11834a6c.revisions (
+CREATE TABLE api_generation_ewp_live.revisions (
     day text,
     resource text,
     payload text,
@@ -245,10 +245,10 @@ CREATE TABLE collector_0608af7ee96d11834a6c.revisions (
 
 
 --
--- Name: calls; Type: TABLE; Schema: collector_1594a67251fd9813f9de; Owner: -
+-- Name: calls; Type: TABLE; Schema: api_generation_iwest_history; Owner: -
 --
 
-CREATE TABLE collector_1594a67251fd9813f9de.calls (
+CREATE TABLE api_generation_iwest_history.calls (
     id bigint NOT NULL,
     at text,
     day text
@@ -256,11 +256,11 @@ CREATE TABLE collector_1594a67251fd9813f9de.calls (
 
 
 --
--- Name: calls_id_seq; Type: SEQUENCE; Schema: collector_1594a67251fd9813f9de; Owner: -
+-- Name: calls_id_seq; Type: SEQUENCE; Schema: api_generation_iwest_history; Owner: -
 --
 
-ALTER TABLE collector_1594a67251fd9813f9de.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
-    SEQUENCE NAME collector_1594a67251fd9813f9de.calls_id_seq
+ALTER TABLE api_generation_iwest_history.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME api_generation_iwest_history.calls_id_seq
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -270,10 +270,10 @@ ALTER TABLE collector_1594a67251fd9813f9de.calls ALTER COLUMN id ADD GENERATED B
 
 
 --
--- Name: raw_responses; Type: TABLE; Schema: collector_1594a67251fd9813f9de; Owner: -
+-- Name: raw_responses; Type: TABLE; Schema: api_generation_iwest_history; Owner: -
 --
 
-CREATE TABLE collector_1594a67251fd9813f9de.raw_responses (
+CREATE TABLE api_generation_iwest_history.raw_responses (
     path text NOT NULL,
     body_gzip bytea NOT NULL,
     metadata jsonb NOT NULL
@@ -281,10 +281,10 @@ CREATE TABLE collector_1594a67251fd9813f9de.raw_responses (
 
 
 --
--- Name: records; Type: TABLE; Schema: collector_1594a67251fd9813f9de; Owner: -
+-- Name: records; Type: TABLE; Schema: api_generation_iwest_history; Owner: -
 --
 
-CREATE TABLE collector_1594a67251fd9813f9de.records (
+CREATE TABLE api_generation_iwest_history.records (
     day text NOT NULL,
     resource text NOT NULL,
     payload text,
@@ -294,10 +294,10 @@ CREATE TABLE collector_1594a67251fd9813f9de.records (
 
 
 --
--- Name: requests; Type: TABLE; Schema: collector_1594a67251fd9813f9de; Owner: -
+-- Name: requests; Type: TABLE; Schema: api_generation_iwest_history; Owner: -
 --
 
-CREATE TABLE collector_1594a67251fd9813f9de.requests (
+CREATE TABLE api_generation_iwest_history.requests (
     id text NOT NULL,
     status text,
     path text,
@@ -306,10 +306,10 @@ CREATE TABLE collector_1594a67251fd9813f9de.requests (
 
 
 --
--- Name: revisions; Type: TABLE; Schema: collector_1594a67251fd9813f9de; Owner: -
+-- Name: revisions; Type: TABLE; Schema: api_generation_iwest_history; Owner: -
 --
 
-CREATE TABLE collector_1594a67251fd9813f9de.revisions (
+CREATE TABLE api_generation_iwest_history.revisions (
     day text,
     resource text,
     payload text,
@@ -319,10 +319,10 @@ CREATE TABLE collector_1594a67251fd9813f9de.revisions (
 
 
 --
--- Name: calls; Type: TABLE; Schema: collector_175a84630353eff8e8a7; Owner: -
+-- Name: calls; Type: TABLE; Schema: api_generation_iwest_live; Owner: -
 --
 
-CREATE TABLE collector_175a84630353eff8e8a7.calls (
+CREATE TABLE api_generation_iwest_live.calls (
     id bigint NOT NULL,
     at text,
     day text
@@ -330,11 +330,11 @@ CREATE TABLE collector_175a84630353eff8e8a7.calls (
 
 
 --
--- Name: calls_id_seq; Type: SEQUENCE; Schema: collector_175a84630353eff8e8a7; Owner: -
+-- Name: calls_id_seq; Type: SEQUENCE; Schema: api_generation_iwest_live; Owner: -
 --
 
-ALTER TABLE collector_175a84630353eff8e8a7.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
-    SEQUENCE NAME collector_175a84630353eff8e8a7.calls_id_seq
+ALTER TABLE api_generation_iwest_live.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME api_generation_iwest_live.calls_id_seq
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -344,10 +344,10 @@ ALTER TABLE collector_175a84630353eff8e8a7.calls ALTER COLUMN id ADD GENERATED B
 
 
 --
--- Name: raw_responses; Type: TABLE; Schema: collector_175a84630353eff8e8a7; Owner: -
+-- Name: raw_responses; Type: TABLE; Schema: api_generation_iwest_live; Owner: -
 --
 
-CREATE TABLE collector_175a84630353eff8e8a7.raw_responses (
+CREATE TABLE api_generation_iwest_live.raw_responses (
     path text NOT NULL,
     body_gzip bytea NOT NULL,
     metadata jsonb NOT NULL
@@ -355,10 +355,10 @@ CREATE TABLE collector_175a84630353eff8e8a7.raw_responses (
 
 
 --
--- Name: records; Type: TABLE; Schema: collector_175a84630353eff8e8a7; Owner: -
+-- Name: records; Type: TABLE; Schema: api_generation_iwest_live; Owner: -
 --
 
-CREATE TABLE collector_175a84630353eff8e8a7.records (
+CREATE TABLE api_generation_iwest_live.records (
     day text NOT NULL,
     resource text NOT NULL,
     payload text,
@@ -368,10 +368,10 @@ CREATE TABLE collector_175a84630353eff8e8a7.records (
 
 
 --
--- Name: requests; Type: TABLE; Schema: collector_175a84630353eff8e8a7; Owner: -
+-- Name: requests; Type: TABLE; Schema: api_generation_iwest_live; Owner: -
 --
 
-CREATE TABLE collector_175a84630353eff8e8a7.requests (
+CREATE TABLE api_generation_iwest_live.requests (
     id text NOT NULL,
     status text,
     path text,
@@ -380,10 +380,10 @@ CREATE TABLE collector_175a84630353eff8e8a7.requests (
 
 
 --
--- Name: revisions; Type: TABLE; Schema: collector_175a84630353eff8e8a7; Owner: -
+-- Name: revisions; Type: TABLE; Schema: api_generation_iwest_live; Owner: -
 --
 
-CREATE TABLE collector_175a84630353eff8e8a7.revisions (
+CREATE TABLE api_generation_iwest_live.revisions (
     day text,
     resource text,
     payload text,
@@ -393,10 +393,10 @@ CREATE TABLE collector_175a84630353eff8e8a7.revisions (
 
 
 --
--- Name: calls; Type: TABLE; Schema: collector_1fa5ade7e050aa5f97d2; Owner: -
+-- Name: calls; Type: TABLE; Schema: api_generation_iwest_recovery; Owner: -
 --
 
-CREATE TABLE collector_1fa5ade7e050aa5f97d2.calls (
+CREATE TABLE api_generation_iwest_recovery.calls (
     id bigint NOT NULL,
     at text,
     day text
@@ -404,11 +404,11 @@ CREATE TABLE collector_1fa5ade7e050aa5f97d2.calls (
 
 
 --
--- Name: calls_id_seq; Type: SEQUENCE; Schema: collector_1fa5ade7e050aa5f97d2; Owner: -
+-- Name: calls_id_seq; Type: SEQUENCE; Schema: api_generation_iwest_recovery; Owner: -
 --
 
-ALTER TABLE collector_1fa5ade7e050aa5f97d2.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
-    SEQUENCE NAME collector_1fa5ade7e050aa5f97d2.calls_id_seq
+ALTER TABLE api_generation_iwest_recovery.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME api_generation_iwest_recovery.calls_id_seq
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -418,10 +418,10 @@ ALTER TABLE collector_1fa5ade7e050aa5f97d2.calls ALTER COLUMN id ADD GENERATED B
 
 
 --
--- Name: raw_responses; Type: TABLE; Schema: collector_1fa5ade7e050aa5f97d2; Owner: -
+-- Name: raw_responses; Type: TABLE; Schema: api_generation_iwest_recovery; Owner: -
 --
 
-CREATE TABLE collector_1fa5ade7e050aa5f97d2.raw_responses (
+CREATE TABLE api_generation_iwest_recovery.raw_responses (
     path text NOT NULL,
     body_gzip bytea NOT NULL,
     metadata jsonb NOT NULL
@@ -429,10 +429,10 @@ CREATE TABLE collector_1fa5ade7e050aa5f97d2.raw_responses (
 
 
 --
--- Name: records; Type: TABLE; Schema: collector_1fa5ade7e050aa5f97d2; Owner: -
+-- Name: records; Type: TABLE; Schema: api_generation_iwest_recovery; Owner: -
 --
 
-CREATE TABLE collector_1fa5ade7e050aa5f97d2.records (
+CREATE TABLE api_generation_iwest_recovery.records (
     day text NOT NULL,
     resource text NOT NULL,
     payload text,
@@ -442,10 +442,10 @@ CREATE TABLE collector_1fa5ade7e050aa5f97d2.records (
 
 
 --
--- Name: requests; Type: TABLE; Schema: collector_1fa5ade7e050aa5f97d2; Owner: -
+-- Name: requests; Type: TABLE; Schema: api_generation_iwest_recovery; Owner: -
 --
 
-CREATE TABLE collector_1fa5ade7e050aa5f97d2.requests (
+CREATE TABLE api_generation_iwest_recovery.requests (
     id text NOT NULL,
     status text,
     path text,
@@ -454,10 +454,10 @@ CREATE TABLE collector_1fa5ade7e050aa5f97d2.requests (
 
 
 --
--- Name: revisions; Type: TABLE; Schema: collector_1fa5ade7e050aa5f97d2; Owner: -
+-- Name: revisions; Type: TABLE; Schema: api_generation_iwest_recovery; Owner: -
 --
 
-CREATE TABLE collector_1fa5ade7e050aa5f97d2.revisions (
+CREATE TABLE api_generation_iwest_recovery.revisions (
     day text,
     resource text,
     payload text,
@@ -467,10 +467,10 @@ CREATE TABLE collector_1fa5ade7e050aa5f97d2.revisions (
 
 
 --
--- Name: calls; Type: TABLE; Schema: collector_2f911a0c315566f5ec78; Owner: -
+-- Name: calls; Type: TABLE; Schema: api_generation_iwest_repair_20261127; Owner: -
 --
 
-CREATE TABLE collector_2f911a0c315566f5ec78.calls (
+CREATE TABLE api_generation_iwest_repair_20261127.calls (
     id bigint NOT NULL,
     at text,
     day text
@@ -478,11 +478,11 @@ CREATE TABLE collector_2f911a0c315566f5ec78.calls (
 
 
 --
--- Name: calls_id_seq; Type: SEQUENCE; Schema: collector_2f911a0c315566f5ec78; Owner: -
+-- Name: calls_id_seq; Type: SEQUENCE; Schema: api_generation_iwest_repair_20261127; Owner: -
 --
 
-ALTER TABLE collector_2f911a0c315566f5ec78.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
-    SEQUENCE NAME collector_2f911a0c315566f5ec78.calls_id_seq
+ALTER TABLE api_generation_iwest_repair_20261127.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME api_generation_iwest_repair_20261127.calls_id_seq
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -492,10 +492,10 @@ ALTER TABLE collector_2f911a0c315566f5ec78.calls ALTER COLUMN id ADD GENERATED B
 
 
 --
--- Name: raw_responses; Type: TABLE; Schema: collector_2f911a0c315566f5ec78; Owner: -
+-- Name: raw_responses; Type: TABLE; Schema: api_generation_iwest_repair_20261127; Owner: -
 --
 
-CREATE TABLE collector_2f911a0c315566f5ec78.raw_responses (
+CREATE TABLE api_generation_iwest_repair_20261127.raw_responses (
     path text NOT NULL,
     body_gzip bytea NOT NULL,
     metadata jsonb NOT NULL
@@ -503,10 +503,10 @@ CREATE TABLE collector_2f911a0c315566f5ec78.raw_responses (
 
 
 --
--- Name: records; Type: TABLE; Schema: collector_2f911a0c315566f5ec78; Owner: -
+-- Name: records; Type: TABLE; Schema: api_generation_iwest_repair_20261127; Owner: -
 --
 
-CREATE TABLE collector_2f911a0c315566f5ec78.records (
+CREATE TABLE api_generation_iwest_repair_20261127.records (
     day text NOT NULL,
     resource text NOT NULL,
     payload text,
@@ -516,10 +516,10 @@ CREATE TABLE collector_2f911a0c315566f5ec78.records (
 
 
 --
--- Name: requests; Type: TABLE; Schema: collector_2f911a0c315566f5ec78; Owner: -
+-- Name: requests; Type: TABLE; Schema: api_generation_iwest_repair_20261127; Owner: -
 --
 
-CREATE TABLE collector_2f911a0c315566f5ec78.requests (
+CREATE TABLE api_generation_iwest_repair_20261127.requests (
     id text NOT NULL,
     status text,
     path text,
@@ -528,10 +528,10 @@ CREATE TABLE collector_2f911a0c315566f5ec78.requests (
 
 
 --
--- Name: revisions; Type: TABLE; Schema: collector_2f911a0c315566f5ec78; Owner: -
+-- Name: revisions; Type: TABLE; Schema: api_generation_iwest_repair_20261127; Owner: -
 --
 
-CREATE TABLE collector_2f911a0c315566f5ec78.revisions (
+CREATE TABLE api_generation_iwest_repair_20261127.revisions (
     day text,
     resource text,
     payload text,
@@ -541,10 +541,10 @@ CREATE TABLE collector_2f911a0c315566f5ec78.revisions (
 
 
 --
--- Name: calls; Type: TABLE; Schema: collector_388fc859035b79f1b386; Owner: -
+-- Name: calls; Type: TABLE; Schema: api_generation_koen_history; Owner: -
 --
 
-CREATE TABLE collector_388fc859035b79f1b386.calls (
+CREATE TABLE api_generation_koen_history.calls (
     id bigint NOT NULL,
     at text,
     day text
@@ -552,11 +552,11 @@ CREATE TABLE collector_388fc859035b79f1b386.calls (
 
 
 --
--- Name: calls_id_seq; Type: SEQUENCE; Schema: collector_388fc859035b79f1b386; Owner: -
+-- Name: calls_id_seq; Type: SEQUENCE; Schema: api_generation_koen_history; Owner: -
 --
 
-ALTER TABLE collector_388fc859035b79f1b386.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
-    SEQUENCE NAME collector_388fc859035b79f1b386.calls_id_seq
+ALTER TABLE api_generation_koen_history.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME api_generation_koen_history.calls_id_seq
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -566,10 +566,10 @@ ALTER TABLE collector_388fc859035b79f1b386.calls ALTER COLUMN id ADD GENERATED B
 
 
 --
--- Name: raw_responses; Type: TABLE; Schema: collector_388fc859035b79f1b386; Owner: -
+-- Name: raw_responses; Type: TABLE; Schema: api_generation_koen_history; Owner: -
 --
 
-CREATE TABLE collector_388fc859035b79f1b386.raw_responses (
+CREATE TABLE api_generation_koen_history.raw_responses (
     path text NOT NULL,
     body_gzip bytea NOT NULL,
     metadata jsonb NOT NULL
@@ -577,10 +577,10 @@ CREATE TABLE collector_388fc859035b79f1b386.raw_responses (
 
 
 --
--- Name: records; Type: TABLE; Schema: collector_388fc859035b79f1b386; Owner: -
+-- Name: records; Type: TABLE; Schema: api_generation_koen_history; Owner: -
 --
 
-CREATE TABLE collector_388fc859035b79f1b386.records (
+CREATE TABLE api_generation_koen_history.records (
     day text NOT NULL,
     resource text NOT NULL,
     payload text,
@@ -590,10 +590,10 @@ CREATE TABLE collector_388fc859035b79f1b386.records (
 
 
 --
--- Name: requests; Type: TABLE; Schema: collector_388fc859035b79f1b386; Owner: -
+-- Name: requests; Type: TABLE; Schema: api_generation_koen_history; Owner: -
 --
 
-CREATE TABLE collector_388fc859035b79f1b386.requests (
+CREATE TABLE api_generation_koen_history.requests (
     id text NOT NULL,
     status text,
     path text,
@@ -602,10 +602,10 @@ CREATE TABLE collector_388fc859035b79f1b386.requests (
 
 
 --
--- Name: revisions; Type: TABLE; Schema: collector_388fc859035b79f1b386; Owner: -
+-- Name: revisions; Type: TABLE; Schema: api_generation_koen_history; Owner: -
 --
 
-CREATE TABLE collector_388fc859035b79f1b386.revisions (
+CREATE TABLE api_generation_koen_history.revisions (
     day text,
     resource text,
     payload text,
@@ -615,10 +615,10 @@ CREATE TABLE collector_388fc859035b79f1b386.revisions (
 
 
 --
--- Name: calls; Type: TABLE; Schema: collector_5335406269cf3a3964d1; Owner: -
+-- Name: calls; Type: TABLE; Schema: api_generation_koen_live; Owner: -
 --
 
-CREATE TABLE collector_5335406269cf3a3964d1.calls (
+CREATE TABLE api_generation_koen_live.calls (
     id bigint NOT NULL,
     at text,
     day text
@@ -626,11 +626,11 @@ CREATE TABLE collector_5335406269cf3a3964d1.calls (
 
 
 --
--- Name: calls_id_seq; Type: SEQUENCE; Schema: collector_5335406269cf3a3964d1; Owner: -
+-- Name: calls_id_seq; Type: SEQUENCE; Schema: api_generation_koen_live; Owner: -
 --
 
-ALTER TABLE collector_5335406269cf3a3964d1.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
-    SEQUENCE NAME collector_5335406269cf3a3964d1.calls_id_seq
+ALTER TABLE api_generation_koen_live.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME api_generation_koen_live.calls_id_seq
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -640,10 +640,10 @@ ALTER TABLE collector_5335406269cf3a3964d1.calls ALTER COLUMN id ADD GENERATED B
 
 
 --
--- Name: raw_responses; Type: TABLE; Schema: collector_5335406269cf3a3964d1; Owner: -
+-- Name: raw_responses; Type: TABLE; Schema: api_generation_koen_live; Owner: -
 --
 
-CREATE TABLE collector_5335406269cf3a3964d1.raw_responses (
+CREATE TABLE api_generation_koen_live.raw_responses (
     path text NOT NULL,
     body_gzip bytea NOT NULL,
     metadata jsonb NOT NULL
@@ -651,10 +651,10 @@ CREATE TABLE collector_5335406269cf3a3964d1.raw_responses (
 
 
 --
--- Name: records; Type: TABLE; Schema: collector_5335406269cf3a3964d1; Owner: -
+-- Name: records; Type: TABLE; Schema: api_generation_koen_live; Owner: -
 --
 
-CREATE TABLE collector_5335406269cf3a3964d1.records (
+CREATE TABLE api_generation_koen_live.records (
     day text NOT NULL,
     resource text NOT NULL,
     payload text,
@@ -664,10 +664,10 @@ CREATE TABLE collector_5335406269cf3a3964d1.records (
 
 
 --
--- Name: requests; Type: TABLE; Schema: collector_5335406269cf3a3964d1; Owner: -
+-- Name: requests; Type: TABLE; Schema: api_generation_koen_live; Owner: -
 --
 
-CREATE TABLE collector_5335406269cf3a3964d1.requests (
+CREATE TABLE api_generation_koen_live.requests (
     id text NOT NULL,
     status text,
     path text,
@@ -676,10 +676,10 @@ CREATE TABLE collector_5335406269cf3a3964d1.requests (
 
 
 --
--- Name: revisions; Type: TABLE; Schema: collector_5335406269cf3a3964d1; Owner: -
+-- Name: revisions; Type: TABLE; Schema: api_generation_koen_live; Owner: -
 --
 
-CREATE TABLE collector_5335406269cf3a3964d1.revisions (
+CREATE TABLE api_generation_koen_live.revisions (
     day text,
     resource text,
     payload text,
@@ -689,10 +689,10 @@ CREATE TABLE collector_5335406269cf3a3964d1.revisions (
 
 
 --
--- Name: calls; Type: TABLE; Schema: collector_6c0d95519e1c85c1b672; Owner: -
+-- Name: calls; Type: TABLE; Schema: api_generation_koen_repair_20261127; Owner: -
 --
 
-CREATE TABLE collector_6c0d95519e1c85c1b672.calls (
+CREATE TABLE api_generation_koen_repair_20261127.calls (
     id bigint NOT NULL,
     at text,
     day text
@@ -700,11 +700,11 @@ CREATE TABLE collector_6c0d95519e1c85c1b672.calls (
 
 
 --
--- Name: calls_id_seq; Type: SEQUENCE; Schema: collector_6c0d95519e1c85c1b672; Owner: -
+-- Name: calls_id_seq; Type: SEQUENCE; Schema: api_generation_koen_repair_20261127; Owner: -
 --
 
-ALTER TABLE collector_6c0d95519e1c85c1b672.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
-    SEQUENCE NAME collector_6c0d95519e1c85c1b672.calls_id_seq
+ALTER TABLE api_generation_koen_repair_20261127.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME api_generation_koen_repair_20261127.calls_id_seq
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -714,10 +714,10 @@ ALTER TABLE collector_6c0d95519e1c85c1b672.calls ALTER COLUMN id ADD GENERATED B
 
 
 --
--- Name: raw_responses; Type: TABLE; Schema: collector_6c0d95519e1c85c1b672; Owner: -
+-- Name: raw_responses; Type: TABLE; Schema: api_generation_koen_repair_20261127; Owner: -
 --
 
-CREATE TABLE collector_6c0d95519e1c85c1b672.raw_responses (
+CREATE TABLE api_generation_koen_repair_20261127.raw_responses (
     path text NOT NULL,
     body_gzip bytea NOT NULL,
     metadata jsonb NOT NULL
@@ -725,10 +725,10 @@ CREATE TABLE collector_6c0d95519e1c85c1b672.raw_responses (
 
 
 --
--- Name: records; Type: TABLE; Schema: collector_6c0d95519e1c85c1b672; Owner: -
+-- Name: records; Type: TABLE; Schema: api_generation_koen_repair_20261127; Owner: -
 --
 
-CREATE TABLE collector_6c0d95519e1c85c1b672.records (
+CREATE TABLE api_generation_koen_repair_20261127.records (
     day text NOT NULL,
     resource text NOT NULL,
     payload text,
@@ -738,10 +738,10 @@ CREATE TABLE collector_6c0d95519e1c85c1b672.records (
 
 
 --
--- Name: requests; Type: TABLE; Schema: collector_6c0d95519e1c85c1b672; Owner: -
+-- Name: requests; Type: TABLE; Schema: api_generation_koen_repair_20261127; Owner: -
 --
 
-CREATE TABLE collector_6c0d95519e1c85c1b672.requests (
+CREATE TABLE api_generation_koen_repair_20261127.requests (
     id text NOT NULL,
     status text,
     path text,
@@ -750,10 +750,10 @@ CREATE TABLE collector_6c0d95519e1c85c1b672.requests (
 
 
 --
--- Name: revisions; Type: TABLE; Schema: collector_6c0d95519e1c85c1b672; Owner: -
+-- Name: revisions; Type: TABLE; Schema: api_generation_koen_repair_20261127; Owner: -
 --
 
-CREATE TABLE collector_6c0d95519e1c85c1b672.revisions (
+CREATE TABLE api_generation_koen_repair_20261127.revisions (
     day text,
     resource text,
     payload text,
@@ -763,10 +763,10 @@ CREATE TABLE collector_6c0d95519e1c85c1b672.revisions (
 
 
 --
--- Name: calls; Type: TABLE; Schema: collector_78f68a7c174d4c3024a9; Owner: -
+-- Name: calls; Type: TABLE; Schema: api_generation_komipo_history; Owner: -
 --
 
-CREATE TABLE collector_78f68a7c174d4c3024a9.calls (
+CREATE TABLE api_generation_komipo_history.calls (
     id bigint NOT NULL,
     at text,
     day text
@@ -774,11 +774,11 @@ CREATE TABLE collector_78f68a7c174d4c3024a9.calls (
 
 
 --
--- Name: calls_id_seq; Type: SEQUENCE; Schema: collector_78f68a7c174d4c3024a9; Owner: -
+-- Name: calls_id_seq; Type: SEQUENCE; Schema: api_generation_komipo_history; Owner: -
 --
 
-ALTER TABLE collector_78f68a7c174d4c3024a9.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
-    SEQUENCE NAME collector_78f68a7c174d4c3024a9.calls_id_seq
+ALTER TABLE api_generation_komipo_history.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME api_generation_komipo_history.calls_id_seq
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -788,10 +788,10 @@ ALTER TABLE collector_78f68a7c174d4c3024a9.calls ALTER COLUMN id ADD GENERATED B
 
 
 --
--- Name: raw_responses; Type: TABLE; Schema: collector_78f68a7c174d4c3024a9; Owner: -
+-- Name: raw_responses; Type: TABLE; Schema: api_generation_komipo_history; Owner: -
 --
 
-CREATE TABLE collector_78f68a7c174d4c3024a9.raw_responses (
+CREATE TABLE api_generation_komipo_history.raw_responses (
     path text NOT NULL,
     body_gzip bytea NOT NULL,
     metadata jsonb NOT NULL
@@ -799,10 +799,10 @@ CREATE TABLE collector_78f68a7c174d4c3024a9.raw_responses (
 
 
 --
--- Name: records; Type: TABLE; Schema: collector_78f68a7c174d4c3024a9; Owner: -
+-- Name: records; Type: TABLE; Schema: api_generation_komipo_history; Owner: -
 --
 
-CREATE TABLE collector_78f68a7c174d4c3024a9.records (
+CREATE TABLE api_generation_komipo_history.records (
     day text NOT NULL,
     resource text NOT NULL,
     payload text,
@@ -812,10 +812,10 @@ CREATE TABLE collector_78f68a7c174d4c3024a9.records (
 
 
 --
--- Name: requests; Type: TABLE; Schema: collector_78f68a7c174d4c3024a9; Owner: -
+-- Name: requests; Type: TABLE; Schema: api_generation_komipo_history; Owner: -
 --
 
-CREATE TABLE collector_78f68a7c174d4c3024a9.requests (
+CREATE TABLE api_generation_komipo_history.requests (
     id text NOT NULL,
     status text,
     path text,
@@ -824,10 +824,10 @@ CREATE TABLE collector_78f68a7c174d4c3024a9.requests (
 
 
 --
--- Name: revisions; Type: TABLE; Schema: collector_78f68a7c174d4c3024a9; Owner: -
+-- Name: revisions; Type: TABLE; Schema: api_generation_komipo_history; Owner: -
 --
 
-CREATE TABLE collector_78f68a7c174d4c3024a9.revisions (
+CREATE TABLE api_generation_komipo_history.revisions (
     day text,
     resource text,
     payload text,
@@ -837,10 +837,10 @@ CREATE TABLE collector_78f68a7c174d4c3024a9.revisions (
 
 
 --
--- Name: calls; Type: TABLE; Schema: collector_7c22670c007270acdbe1; Owner: -
+-- Name: calls; Type: TABLE; Schema: api_generation_komipo_live; Owner: -
 --
 
-CREATE TABLE collector_7c22670c007270acdbe1.calls (
+CREATE TABLE api_generation_komipo_live.calls (
     id bigint NOT NULL,
     at text,
     day text
@@ -848,11 +848,11 @@ CREATE TABLE collector_7c22670c007270acdbe1.calls (
 
 
 --
--- Name: calls_id_seq; Type: SEQUENCE; Schema: collector_7c22670c007270acdbe1; Owner: -
+-- Name: calls_id_seq; Type: SEQUENCE; Schema: api_generation_komipo_live; Owner: -
 --
 
-ALTER TABLE collector_7c22670c007270acdbe1.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
-    SEQUENCE NAME collector_7c22670c007270acdbe1.calls_id_seq
+ALTER TABLE api_generation_komipo_live.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME api_generation_komipo_live.calls_id_seq
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -862,10 +862,10 @@ ALTER TABLE collector_7c22670c007270acdbe1.calls ALTER COLUMN id ADD GENERATED B
 
 
 --
--- Name: raw_responses; Type: TABLE; Schema: collector_7c22670c007270acdbe1; Owner: -
+-- Name: raw_responses; Type: TABLE; Schema: api_generation_komipo_live; Owner: -
 --
 
-CREATE TABLE collector_7c22670c007270acdbe1.raw_responses (
+CREATE TABLE api_generation_komipo_live.raw_responses (
     path text NOT NULL,
     body_gzip bytea NOT NULL,
     metadata jsonb NOT NULL
@@ -873,10 +873,10 @@ CREATE TABLE collector_7c22670c007270acdbe1.raw_responses (
 
 
 --
--- Name: records; Type: TABLE; Schema: collector_7c22670c007270acdbe1; Owner: -
+-- Name: records; Type: TABLE; Schema: api_generation_komipo_live; Owner: -
 --
 
-CREATE TABLE collector_7c22670c007270acdbe1.records (
+CREATE TABLE api_generation_komipo_live.records (
     day text NOT NULL,
     resource text NOT NULL,
     payload text,
@@ -886,10 +886,10 @@ CREATE TABLE collector_7c22670c007270acdbe1.records (
 
 
 --
--- Name: requests; Type: TABLE; Schema: collector_7c22670c007270acdbe1; Owner: -
+-- Name: requests; Type: TABLE; Schema: api_generation_komipo_live; Owner: -
 --
 
-CREATE TABLE collector_7c22670c007270acdbe1.requests (
+CREATE TABLE api_generation_komipo_live.requests (
     id text NOT NULL,
     status text,
     path text,
@@ -898,10 +898,10 @@ CREATE TABLE collector_7c22670c007270acdbe1.requests (
 
 
 --
--- Name: revisions; Type: TABLE; Schema: collector_7c22670c007270acdbe1; Owner: -
+-- Name: revisions; Type: TABLE; Schema: api_generation_komipo_live; Owner: -
 --
 
-CREATE TABLE collector_7c22670c007270acdbe1.revisions (
+CREATE TABLE api_generation_komipo_live.revisions (
     day text,
     resource text,
     payload text,
@@ -911,10 +911,10 @@ CREATE TABLE collector_7c22670c007270acdbe1.revisions (
 
 
 --
--- Name: calls; Type: TABLE; Schema: collector_94265ecb81fe2ae0754d; Owner: -
+-- Name: calls; Type: TABLE; Schema: api_generation_komipo_recovery; Owner: -
 --
 
-CREATE TABLE collector_94265ecb81fe2ae0754d.calls (
+CREATE TABLE api_generation_komipo_recovery.calls (
     id bigint NOT NULL,
     at text,
     day text
@@ -922,11 +922,11 @@ CREATE TABLE collector_94265ecb81fe2ae0754d.calls (
 
 
 --
--- Name: calls_id_seq; Type: SEQUENCE; Schema: collector_94265ecb81fe2ae0754d; Owner: -
+-- Name: calls_id_seq; Type: SEQUENCE; Schema: api_generation_komipo_recovery; Owner: -
 --
 
-ALTER TABLE collector_94265ecb81fe2ae0754d.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
-    SEQUENCE NAME collector_94265ecb81fe2ae0754d.calls_id_seq
+ALTER TABLE api_generation_komipo_recovery.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME api_generation_komipo_recovery.calls_id_seq
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -936,10 +936,10 @@ ALTER TABLE collector_94265ecb81fe2ae0754d.calls ALTER COLUMN id ADD GENERATED B
 
 
 --
--- Name: raw_responses; Type: TABLE; Schema: collector_94265ecb81fe2ae0754d; Owner: -
+-- Name: raw_responses; Type: TABLE; Schema: api_generation_komipo_recovery; Owner: -
 --
 
-CREATE TABLE collector_94265ecb81fe2ae0754d.raw_responses (
+CREATE TABLE api_generation_komipo_recovery.raw_responses (
     path text NOT NULL,
     body_gzip bytea NOT NULL,
     metadata jsonb NOT NULL
@@ -947,10 +947,10 @@ CREATE TABLE collector_94265ecb81fe2ae0754d.raw_responses (
 
 
 --
--- Name: records; Type: TABLE; Schema: collector_94265ecb81fe2ae0754d; Owner: -
+-- Name: records; Type: TABLE; Schema: api_generation_komipo_recovery; Owner: -
 --
 
-CREATE TABLE collector_94265ecb81fe2ae0754d.records (
+CREATE TABLE api_generation_komipo_recovery.records (
     day text NOT NULL,
     resource text NOT NULL,
     payload text,
@@ -960,10 +960,10 @@ CREATE TABLE collector_94265ecb81fe2ae0754d.records (
 
 
 --
--- Name: requests; Type: TABLE; Schema: collector_94265ecb81fe2ae0754d; Owner: -
+-- Name: requests; Type: TABLE; Schema: api_generation_komipo_recovery; Owner: -
 --
 
-CREATE TABLE collector_94265ecb81fe2ae0754d.requests (
+CREATE TABLE api_generation_komipo_recovery.requests (
     id text NOT NULL,
     status text,
     path text,
@@ -972,10 +972,10 @@ CREATE TABLE collector_94265ecb81fe2ae0754d.requests (
 
 
 --
--- Name: revisions; Type: TABLE; Schema: collector_94265ecb81fe2ae0754d; Owner: -
+-- Name: revisions; Type: TABLE; Schema: api_generation_komipo_recovery; Owner: -
 --
 
-CREATE TABLE collector_94265ecb81fe2ae0754d.revisions (
+CREATE TABLE api_generation_komipo_recovery.revisions (
     day text,
     resource text,
     payload text,
@@ -985,10 +985,10 @@ CREATE TABLE collector_94265ecb81fe2ae0754d.revisions (
 
 
 --
--- Name: calls; Type: TABLE; Schema: collector_a5071eac0b210936e0d1; Owner: -
+-- Name: calls; Type: TABLE; Schema: api_generation_komipo_repair_20261127; Owner: -
 --
 
-CREATE TABLE collector_a5071eac0b210936e0d1.calls (
+CREATE TABLE api_generation_komipo_repair_20261127.calls (
     id bigint NOT NULL,
     at text,
     day text
@@ -996,11 +996,11 @@ CREATE TABLE collector_a5071eac0b210936e0d1.calls (
 
 
 --
--- Name: calls_id_seq; Type: SEQUENCE; Schema: collector_a5071eac0b210936e0d1; Owner: -
+-- Name: calls_id_seq; Type: SEQUENCE; Schema: api_generation_komipo_repair_20261127; Owner: -
 --
 
-ALTER TABLE collector_a5071eac0b210936e0d1.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
-    SEQUENCE NAME collector_a5071eac0b210936e0d1.calls_id_seq
+ALTER TABLE api_generation_komipo_repair_20261127.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME api_generation_komipo_repair_20261127.calls_id_seq
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -1010,10 +1010,10 @@ ALTER TABLE collector_a5071eac0b210936e0d1.calls ALTER COLUMN id ADD GENERATED B
 
 
 --
--- Name: raw_responses; Type: TABLE; Schema: collector_a5071eac0b210936e0d1; Owner: -
+-- Name: raw_responses; Type: TABLE; Schema: api_generation_komipo_repair_20261127; Owner: -
 --
 
-CREATE TABLE collector_a5071eac0b210936e0d1.raw_responses (
+CREATE TABLE api_generation_komipo_repair_20261127.raw_responses (
     path text NOT NULL,
     body_gzip bytea NOT NULL,
     metadata jsonb NOT NULL
@@ -1021,10 +1021,10 @@ CREATE TABLE collector_a5071eac0b210936e0d1.raw_responses (
 
 
 --
--- Name: records; Type: TABLE; Schema: collector_a5071eac0b210936e0d1; Owner: -
+-- Name: records; Type: TABLE; Schema: api_generation_komipo_repair_20261127; Owner: -
 --
 
-CREATE TABLE collector_a5071eac0b210936e0d1.records (
+CREATE TABLE api_generation_komipo_repair_20261127.records (
     day text NOT NULL,
     resource text NOT NULL,
     payload text,
@@ -1034,10 +1034,10 @@ CREATE TABLE collector_a5071eac0b210936e0d1.records (
 
 
 --
--- Name: requests; Type: TABLE; Schema: collector_a5071eac0b210936e0d1; Owner: -
+-- Name: requests; Type: TABLE; Schema: api_generation_komipo_repair_20261127; Owner: -
 --
 
-CREATE TABLE collector_a5071eac0b210936e0d1.requests (
+CREATE TABLE api_generation_komipo_repair_20261127.requests (
     id text NOT NULL,
     status text,
     path text,
@@ -1046,10 +1046,10 @@ CREATE TABLE collector_a5071eac0b210936e0d1.requests (
 
 
 --
--- Name: revisions; Type: TABLE; Schema: collector_a5071eac0b210936e0d1; Owner: -
+-- Name: revisions; Type: TABLE; Schema: api_generation_komipo_repair_20261127; Owner: -
 --
 
-CREATE TABLE collector_a5071eac0b210936e0d1.revisions (
+CREATE TABLE api_generation_komipo_repair_20261127.revisions (
     day text,
     resource text,
     payload text,
@@ -1059,10 +1059,10 @@ CREATE TABLE collector_a5071eac0b210936e0d1.revisions (
 
 
 --
--- Name: calls; Type: TABLE; Schema: collector_a816e31de3878372bd19; Owner: -
+-- Name: calls; Type: TABLE; Schema: api_generation_kospo_history; Owner: -
 --
 
-CREATE TABLE collector_a816e31de3878372bd19.calls (
+CREATE TABLE api_generation_kospo_history.calls (
     id bigint NOT NULL,
     at text,
     day text
@@ -1070,11 +1070,11 @@ CREATE TABLE collector_a816e31de3878372bd19.calls (
 
 
 --
--- Name: calls_id_seq; Type: SEQUENCE; Schema: collector_a816e31de3878372bd19; Owner: -
+-- Name: calls_id_seq; Type: SEQUENCE; Schema: api_generation_kospo_history; Owner: -
 --
 
-ALTER TABLE collector_a816e31de3878372bd19.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
-    SEQUENCE NAME collector_a816e31de3878372bd19.calls_id_seq
+ALTER TABLE api_generation_kospo_history.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME api_generation_kospo_history.calls_id_seq
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -1084,10 +1084,10 @@ ALTER TABLE collector_a816e31de3878372bd19.calls ALTER COLUMN id ADD GENERATED B
 
 
 --
--- Name: raw_responses; Type: TABLE; Schema: collector_a816e31de3878372bd19; Owner: -
+-- Name: raw_responses; Type: TABLE; Schema: api_generation_kospo_history; Owner: -
 --
 
-CREATE TABLE collector_a816e31de3878372bd19.raw_responses (
+CREATE TABLE api_generation_kospo_history.raw_responses (
     path text NOT NULL,
     body_gzip bytea NOT NULL,
     metadata jsonb NOT NULL
@@ -1095,10 +1095,10 @@ CREATE TABLE collector_a816e31de3878372bd19.raw_responses (
 
 
 --
--- Name: records; Type: TABLE; Schema: collector_a816e31de3878372bd19; Owner: -
+-- Name: records; Type: TABLE; Schema: api_generation_kospo_history; Owner: -
 --
 
-CREATE TABLE collector_a816e31de3878372bd19.records (
+CREATE TABLE api_generation_kospo_history.records (
     day text NOT NULL,
     resource text NOT NULL,
     payload text,
@@ -1108,10 +1108,10 @@ CREATE TABLE collector_a816e31de3878372bd19.records (
 
 
 --
--- Name: requests; Type: TABLE; Schema: collector_a816e31de3878372bd19; Owner: -
+-- Name: requests; Type: TABLE; Schema: api_generation_kospo_history; Owner: -
 --
 
-CREATE TABLE collector_a816e31de3878372bd19.requests (
+CREATE TABLE api_generation_kospo_history.requests (
     id text NOT NULL,
     status text,
     path text,
@@ -1120,10 +1120,10 @@ CREATE TABLE collector_a816e31de3878372bd19.requests (
 
 
 --
--- Name: revisions; Type: TABLE; Schema: collector_a816e31de3878372bd19; Owner: -
+-- Name: revisions; Type: TABLE; Schema: api_generation_kospo_history; Owner: -
 --
 
-CREATE TABLE collector_a816e31de3878372bd19.revisions (
+CREATE TABLE api_generation_kospo_history.revisions (
     day text,
     resource text,
     payload text,
@@ -1133,10 +1133,306 @@ CREATE TABLE collector_a816e31de3878372bd19.revisions (
 
 
 --
--- Name: blocks; Type: TABLE; Schema: collector_ae283100f9caac1589e5; Owner: -
+-- Name: calls; Type: TABLE; Schema: api_generation_kospo_live; Owner: -
 --
 
-CREATE TABLE collector_ae283100f9caac1589e5.blocks (
+CREATE TABLE api_generation_kospo_live.calls (
+    id bigint NOT NULL,
+    at text,
+    day text
+);
+
+
+--
+-- Name: calls_id_seq; Type: SEQUENCE; Schema: api_generation_kospo_live; Owner: -
+--
+
+ALTER TABLE api_generation_kospo_live.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME api_generation_kospo_live.calls_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
+-- Name: raw_responses; Type: TABLE; Schema: api_generation_kospo_live; Owner: -
+--
+
+CREATE TABLE api_generation_kospo_live.raw_responses (
+    path text NOT NULL,
+    body_gzip bytea NOT NULL,
+    metadata jsonb NOT NULL
+);
+
+
+--
+-- Name: records; Type: TABLE; Schema: api_generation_kospo_live; Owner: -
+--
+
+CREATE TABLE api_generation_kospo_live.records (
+    day text NOT NULL,
+    resource text NOT NULL,
+    payload text,
+    fetched text,
+    request_id text
+);
+
+
+--
+-- Name: requests; Type: TABLE; Schema: api_generation_kospo_live; Owner: -
+--
+
+CREATE TABLE api_generation_kospo_live.requests (
+    id text NOT NULL,
+    status text,
+    path text,
+    metadata text
+);
+
+
+--
+-- Name: revisions; Type: TABLE; Schema: api_generation_kospo_live; Owner: -
+--
+
+CREATE TABLE api_generation_kospo_live.revisions (
+    day text,
+    resource text,
+    payload text,
+    fetched text,
+    request_id text
+);
+
+
+--
+-- Name: calls; Type: TABLE; Schema: api_generation_kospo_repair_20261127; Owner: -
+--
+
+CREATE TABLE api_generation_kospo_repair_20261127.calls (
+    id bigint NOT NULL,
+    at text,
+    day text
+);
+
+
+--
+-- Name: calls_id_seq; Type: SEQUENCE; Schema: api_generation_kospo_repair_20261127; Owner: -
+--
+
+ALTER TABLE api_generation_kospo_repair_20261127.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME api_generation_kospo_repair_20261127.calls_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
+-- Name: raw_responses; Type: TABLE; Schema: api_generation_kospo_repair_20261127; Owner: -
+--
+
+CREATE TABLE api_generation_kospo_repair_20261127.raw_responses (
+    path text NOT NULL,
+    body_gzip bytea NOT NULL,
+    metadata jsonb NOT NULL
+);
+
+
+--
+-- Name: records; Type: TABLE; Schema: api_generation_kospo_repair_20261127; Owner: -
+--
+
+CREATE TABLE api_generation_kospo_repair_20261127.records (
+    day text NOT NULL,
+    resource text NOT NULL,
+    payload text,
+    fetched text,
+    request_id text
+);
+
+
+--
+-- Name: requests; Type: TABLE; Schema: api_generation_kospo_repair_20261127; Owner: -
+--
+
+CREATE TABLE api_generation_kospo_repair_20261127.requests (
+    id text NOT NULL,
+    status text,
+    path text,
+    metadata text
+);
+
+
+--
+-- Name: revisions; Type: TABLE; Schema: api_generation_kospo_repair_20261127; Owner: -
+--
+
+CREATE TABLE api_generation_kospo_repair_20261127.revisions (
+    day text,
+    resource text,
+    payload text,
+    fetched text,
+    request_id text
+);
+
+
+--
+-- Name: calls; Type: TABLE; Schema: api_market_smp_history; Owner: -
+--
+
+CREATE TABLE api_market_smp_history.calls (
+    id bigint NOT NULL,
+    at text,
+    day text
+);
+
+
+--
+-- Name: calls_id_seq; Type: SEQUENCE; Schema: api_market_smp_history; Owner: -
+--
+
+ALTER TABLE api_market_smp_history.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME api_market_smp_history.calls_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
+-- Name: raw_responses; Type: TABLE; Schema: api_market_smp_history; Owner: -
+--
+
+CREATE TABLE api_market_smp_history.raw_responses (
+    path text NOT NULL,
+    body_gzip bytea NOT NULL,
+    metadata jsonb NOT NULL
+);
+
+
+--
+-- Name: records; Type: TABLE; Schema: api_market_smp_history; Owner: -
+--
+
+CREATE TABLE api_market_smp_history.records (
+    day text NOT NULL,
+    resource text NOT NULL,
+    payload text,
+    fetched text,
+    request_id text
+);
+
+
+--
+-- Name: requests; Type: TABLE; Schema: api_market_smp_history; Owner: -
+--
+
+CREATE TABLE api_market_smp_history.requests (
+    id text NOT NULL,
+    status text,
+    path text,
+    metadata text
+);
+
+
+--
+-- Name: revisions; Type: TABLE; Schema: api_market_smp_history; Owner: -
+--
+
+CREATE TABLE api_market_smp_history.revisions (
+    day text,
+    resource text,
+    payload text,
+    fetched text,
+    request_id text
+);
+
+
+--
+-- Name: calls; Type: TABLE; Schema: api_market_smp_live; Owner: -
+--
+
+CREATE TABLE api_market_smp_live.calls (
+    id bigint NOT NULL,
+    at text,
+    day text
+);
+
+
+--
+-- Name: calls_id_seq; Type: SEQUENCE; Schema: api_market_smp_live; Owner: -
+--
+
+ALTER TABLE api_market_smp_live.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME api_market_smp_live.calls_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
+-- Name: raw_responses; Type: TABLE; Schema: api_market_smp_live; Owner: -
+--
+
+CREATE TABLE api_market_smp_live.raw_responses (
+    path text NOT NULL,
+    body_gzip bytea NOT NULL,
+    metadata jsonb NOT NULL
+);
+
+
+--
+-- Name: records; Type: TABLE; Schema: api_market_smp_live; Owner: -
+--
+
+CREATE TABLE api_market_smp_live.records (
+    day text NOT NULL,
+    resource text NOT NULL,
+    payload text,
+    fetched text,
+    request_id text
+);
+
+
+--
+-- Name: requests; Type: TABLE; Schema: api_market_smp_live; Owner: -
+--
+
+CREATE TABLE api_market_smp_live.requests (
+    id text NOT NULL,
+    status text,
+    path text,
+    metadata text
+);
+
+
+--
+-- Name: revisions; Type: TABLE; Schema: api_market_smp_live; Owner: -
+--
+
+CREATE TABLE api_market_smp_live.revisions (
+    day text,
+    resource text,
+    payload text,
+    fetched text,
+    request_id text
+);
+
+
+--
+-- Name: blocks; Type: TABLE; Schema: api_usage; Owner: -
+--
+
+CREATE TABLE api_usage.blocks (
     source text NOT NULL,
     day text NOT NULL,
     reason text
@@ -1144,10 +1440,10 @@ CREATE TABLE collector_ae283100f9caac1589e5.blocks (
 
 
 --
--- Name: calls; Type: TABLE; Schema: collector_ae283100f9caac1589e5; Owner: -
+-- Name: calls; Type: TABLE; Schema: api_usage; Owner: -
 --
 
-CREATE TABLE collector_ae283100f9caac1589e5.calls (
+CREATE TABLE api_usage.calls (
     id text NOT NULL,
     source text,
     at text,
@@ -1156,10 +1452,10 @@ CREATE TABLE collector_ae283100f9caac1589e5.calls (
 
 
 --
--- Name: raw_responses; Type: TABLE; Schema: collector_ae283100f9caac1589e5; Owner: -
+-- Name: raw_responses; Type: TABLE; Schema: api_usage; Owner: -
 --
 
-CREATE TABLE collector_ae283100f9caac1589e5.raw_responses (
+CREATE TABLE api_usage.raw_responses (
     path text NOT NULL,
     body_gzip bytea NOT NULL,
     metadata jsonb NOT NULL
@@ -1167,10 +1463,10 @@ CREATE TABLE collector_ae283100f9caac1589e5.raw_responses (
 
 
 --
--- Name: calls; Type: TABLE; Schema: collector_b1ed7a4606ab60d0eef2; Owner: -
+-- Name: calls; Type: TABLE; Schema: api_weather_kma_history; Owner: -
 --
 
-CREATE TABLE collector_b1ed7a4606ab60d0eef2.calls (
+CREATE TABLE api_weather_kma_history.calls (
     id bigint NOT NULL,
     at text,
     day text
@@ -1178,11 +1474,11 @@ CREATE TABLE collector_b1ed7a4606ab60d0eef2.calls (
 
 
 --
--- Name: calls_id_seq; Type: SEQUENCE; Schema: collector_b1ed7a4606ab60d0eef2; Owner: -
+-- Name: calls_id_seq; Type: SEQUENCE; Schema: api_weather_kma_history; Owner: -
 --
 
-ALTER TABLE collector_b1ed7a4606ab60d0eef2.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
-    SEQUENCE NAME collector_b1ed7a4606ab60d0eef2.calls_id_seq
+ALTER TABLE api_weather_kma_history.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME api_weather_kma_history.calls_id_seq
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -1192,10 +1488,10 @@ ALTER TABLE collector_b1ed7a4606ab60d0eef2.calls ALTER COLUMN id ADD GENERATED B
 
 
 --
--- Name: raw_responses; Type: TABLE; Schema: collector_b1ed7a4606ab60d0eef2; Owner: -
+-- Name: raw_responses; Type: TABLE; Schema: api_weather_kma_history; Owner: -
 --
 
-CREATE TABLE collector_b1ed7a4606ab60d0eef2.raw_responses (
+CREATE TABLE api_weather_kma_history.raw_responses (
     path text NOT NULL,
     body_gzip bytea NOT NULL,
     metadata jsonb NOT NULL
@@ -1203,10 +1499,10 @@ CREATE TABLE collector_b1ed7a4606ab60d0eef2.raw_responses (
 
 
 --
--- Name: records; Type: TABLE; Schema: collector_b1ed7a4606ab60d0eef2; Owner: -
+-- Name: records; Type: TABLE; Schema: api_weather_kma_history; Owner: -
 --
 
-CREATE TABLE collector_b1ed7a4606ab60d0eef2.records (
+CREATE TABLE api_weather_kma_history.records (
     day text NOT NULL,
     resource text NOT NULL,
     payload text,
@@ -1216,10 +1512,10 @@ CREATE TABLE collector_b1ed7a4606ab60d0eef2.records (
 
 
 --
--- Name: requests; Type: TABLE; Schema: collector_b1ed7a4606ab60d0eef2; Owner: -
+-- Name: requests; Type: TABLE; Schema: api_weather_kma_history; Owner: -
 --
 
-CREATE TABLE collector_b1ed7a4606ab60d0eef2.requests (
+CREATE TABLE api_weather_kma_history.requests (
     id text NOT NULL,
     status text,
     path text,
@@ -1228,10 +1524,10 @@ CREATE TABLE collector_b1ed7a4606ab60d0eef2.requests (
 
 
 --
--- Name: revisions; Type: TABLE; Schema: collector_b1ed7a4606ab60d0eef2; Owner: -
+-- Name: revisions; Type: TABLE; Schema: api_weather_kma_history; Owner: -
 --
 
-CREATE TABLE collector_b1ed7a4606ab60d0eef2.revisions (
+CREATE TABLE api_weather_kma_history.revisions (
     day text,
     resource text,
     payload text,
@@ -1241,232 +1537,10 @@ CREATE TABLE collector_b1ed7a4606ab60d0eef2.revisions (
 
 
 --
--- Name: calls; Type: TABLE; Schema: collector_c5cf40e1cb825a71101d; Owner: -
+-- Name: calls; Type: TABLE; Schema: api_weather_kma_hub; Owner: -
 --
 
-CREATE TABLE collector_c5cf40e1cb825a71101d.calls (
-    id bigint NOT NULL,
-    at text,
-    day text
-);
-
-
---
--- Name: calls_id_seq; Type: SEQUENCE; Schema: collector_c5cf40e1cb825a71101d; Owner: -
---
-
-ALTER TABLE collector_c5cf40e1cb825a71101d.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
-    SEQUENCE NAME collector_c5cf40e1cb825a71101d.calls_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1
-);
-
-
---
--- Name: raw_responses; Type: TABLE; Schema: collector_c5cf40e1cb825a71101d; Owner: -
---
-
-CREATE TABLE collector_c5cf40e1cb825a71101d.raw_responses (
-    path text NOT NULL,
-    body_gzip bytea NOT NULL,
-    metadata jsonb NOT NULL
-);
-
-
---
--- Name: records; Type: TABLE; Schema: collector_c5cf40e1cb825a71101d; Owner: -
---
-
-CREATE TABLE collector_c5cf40e1cb825a71101d.records (
-    day text NOT NULL,
-    resource text NOT NULL,
-    payload text,
-    fetched text,
-    request_id text
-);
-
-
---
--- Name: requests; Type: TABLE; Schema: collector_c5cf40e1cb825a71101d; Owner: -
---
-
-CREATE TABLE collector_c5cf40e1cb825a71101d.requests (
-    id text NOT NULL,
-    status text,
-    path text,
-    metadata text
-);
-
-
---
--- Name: revisions; Type: TABLE; Schema: collector_c5cf40e1cb825a71101d; Owner: -
---
-
-CREATE TABLE collector_c5cf40e1cb825a71101d.revisions (
-    day text,
-    resource text,
-    payload text,
-    fetched text,
-    request_id text
-);
-
-
---
--- Name: calls; Type: TABLE; Schema: collector_dda31b4676408df87828; Owner: -
---
-
-CREATE TABLE collector_dda31b4676408df87828.calls (
-    id bigint NOT NULL,
-    at text,
-    day text
-);
-
-
---
--- Name: calls_id_seq; Type: SEQUENCE; Schema: collector_dda31b4676408df87828; Owner: -
---
-
-ALTER TABLE collector_dda31b4676408df87828.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
-    SEQUENCE NAME collector_dda31b4676408df87828.calls_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1
-);
-
-
---
--- Name: raw_responses; Type: TABLE; Schema: collector_dda31b4676408df87828; Owner: -
---
-
-CREATE TABLE collector_dda31b4676408df87828.raw_responses (
-    path text NOT NULL,
-    body_gzip bytea NOT NULL,
-    metadata jsonb NOT NULL
-);
-
-
---
--- Name: records; Type: TABLE; Schema: collector_dda31b4676408df87828; Owner: -
---
-
-CREATE TABLE collector_dda31b4676408df87828.records (
-    day text NOT NULL,
-    resource text NOT NULL,
-    payload text,
-    fetched text,
-    request_id text
-);
-
-
---
--- Name: requests; Type: TABLE; Schema: collector_dda31b4676408df87828; Owner: -
---
-
-CREATE TABLE collector_dda31b4676408df87828.requests (
-    id text NOT NULL,
-    status text,
-    path text,
-    metadata text
-);
-
-
---
--- Name: revisions; Type: TABLE; Schema: collector_dda31b4676408df87828; Owner: -
---
-
-CREATE TABLE collector_dda31b4676408df87828.revisions (
-    day text,
-    resource text,
-    payload text,
-    fetched text,
-    request_id text
-);
-
-
---
--- Name: calls; Type: TABLE; Schema: collector_ef65b7002b17f3f40fab; Owner: -
---
-
-CREATE TABLE collector_ef65b7002b17f3f40fab.calls (
-    id bigint NOT NULL,
-    at text,
-    day text
-);
-
-
---
--- Name: calls_id_seq; Type: SEQUENCE; Schema: collector_ef65b7002b17f3f40fab; Owner: -
---
-
-ALTER TABLE collector_ef65b7002b17f3f40fab.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
-    SEQUENCE NAME collector_ef65b7002b17f3f40fab.calls_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1
-);
-
-
---
--- Name: raw_responses; Type: TABLE; Schema: collector_ef65b7002b17f3f40fab; Owner: -
---
-
-CREATE TABLE collector_ef65b7002b17f3f40fab.raw_responses (
-    path text NOT NULL,
-    body_gzip bytea NOT NULL,
-    metadata jsonb NOT NULL
-);
-
-
---
--- Name: records; Type: TABLE; Schema: collector_ef65b7002b17f3f40fab; Owner: -
---
-
-CREATE TABLE collector_ef65b7002b17f3f40fab.records (
-    day text NOT NULL,
-    resource text NOT NULL,
-    payload text,
-    fetched text,
-    request_id text
-);
-
-
---
--- Name: requests; Type: TABLE; Schema: collector_ef65b7002b17f3f40fab; Owner: -
---
-
-CREATE TABLE collector_ef65b7002b17f3f40fab.requests (
-    id text NOT NULL,
-    status text,
-    path text,
-    metadata text
-);
-
-
---
--- Name: revisions; Type: TABLE; Schema: collector_ef65b7002b17f3f40fab; Owner: -
---
-
-CREATE TABLE collector_ef65b7002b17f3f40fab.revisions (
-    day text,
-    resource text,
-    payload text,
-    fetched text,
-    request_id text
-);
-
-
---
--- Name: calls; Type: TABLE; Schema: collector_f4866e64c967937a22ed; Owner: -
---
-
-CREATE TABLE collector_f4866e64c967937a22ed.calls (
+CREATE TABLE api_weather_kma_hub.calls (
     id bigint NOT NULL,
     day text,
     at text,
@@ -1476,11 +1550,11 @@ CREATE TABLE collector_f4866e64c967937a22ed.calls (
 
 
 --
--- Name: calls_id_seq; Type: SEQUENCE; Schema: collector_f4866e64c967937a22ed; Owner: -
+-- Name: calls_id_seq; Type: SEQUENCE; Schema: api_weather_kma_hub; Owner: -
 --
 
-ALTER TABLE collector_f4866e64c967937a22ed.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
-    SEQUENCE NAME collector_f4866e64c967937a22ed.calls_id_seq
+ALTER TABLE api_weather_kma_hub.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME api_weather_kma_hub.calls_id_seq
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -1490,10 +1564,10 @@ ALTER TABLE collector_f4866e64c967937a22ed.calls ALTER COLUMN id ADD GENERATED B
 
 
 --
--- Name: observations; Type: TABLE; Schema: collector_f4866e64c967937a22ed; Owner: -
+-- Name: observations; Type: TABLE; Schema: api_weather_kma_hub; Owner: -
 --
 
-CREATE TABLE collector_f4866e64c967937a22ed.observations (
+CREATE TABLE api_weather_kma_hub.observations (
     tm text NOT NULL,
     stn text NOT NULL,
     payload text,
@@ -1502,10 +1576,10 @@ CREATE TABLE collector_f4866e64c967937a22ed.observations (
 
 
 --
--- Name: raw_responses; Type: TABLE; Schema: collector_f4866e64c967937a22ed; Owner: -
+-- Name: raw_responses; Type: TABLE; Schema: api_weather_kma_hub; Owner: -
 --
 
-CREATE TABLE collector_f4866e64c967937a22ed.raw_responses (
+CREATE TABLE api_weather_kma_hub.raw_responses (
     path text NOT NULL,
     body_gzip bytea NOT NULL,
     metadata jsonb NOT NULL
@@ -1513,20 +1587,20 @@ CREATE TABLE collector_f4866e64c967937a22ed.raw_responses (
 
 
 --
--- Name: settings; Type: TABLE; Schema: collector_f4866e64c967937a22ed; Owner: -
+-- Name: settings; Type: TABLE; Schema: api_weather_kma_hub; Owner: -
 --
 
-CREATE TABLE collector_f4866e64c967937a22ed.settings (
+CREATE TABLE api_weather_kma_hub.settings (
     key text NOT NULL,
     value text
 );
 
 
 --
--- Name: tasks; Type: TABLE; Schema: collector_f4866e64c967937a22ed; Owner: -
+-- Name: tasks; Type: TABLE; Schema: api_weather_kma_hub; Owner: -
 --
 
-CREATE TABLE collector_f4866e64c967937a22ed.tasks (
+CREATE TABLE api_weather_kma_hub.tasks (
     id text NOT NULL,
     kind text,
     day text,
@@ -1543,10 +1617,10 @@ CREATE TABLE collector_f4866e64c967937a22ed.tasks (
 
 
 --
--- Name: calls; Type: TABLE; Schema: collector_fd26c812fa42f9062b85; Owner: -
+-- Name: calls; Type: TABLE; Schema: api_weather_kma_live; Owner: -
 --
 
-CREATE TABLE collector_fd26c812fa42f9062b85.calls (
+CREATE TABLE api_weather_kma_live.calls (
     id bigint NOT NULL,
     at text,
     day text
@@ -1554,11 +1628,11 @@ CREATE TABLE collector_fd26c812fa42f9062b85.calls (
 
 
 --
--- Name: calls_id_seq; Type: SEQUENCE; Schema: collector_fd26c812fa42f9062b85; Owner: -
+-- Name: calls_id_seq; Type: SEQUENCE; Schema: api_weather_kma_live; Owner: -
 --
 
-ALTER TABLE collector_fd26c812fa42f9062b85.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
-    SEQUENCE NAME collector_fd26c812fa42f9062b85.calls_id_seq
+ALTER TABLE api_weather_kma_live.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME api_weather_kma_live.calls_id_seq
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -1568,10 +1642,10 @@ ALTER TABLE collector_fd26c812fa42f9062b85.calls ALTER COLUMN id ADD GENERATED B
 
 
 --
--- Name: raw_responses; Type: TABLE; Schema: collector_fd26c812fa42f9062b85; Owner: -
+-- Name: raw_responses; Type: TABLE; Schema: api_weather_kma_live; Owner: -
 --
 
-CREATE TABLE collector_fd26c812fa42f9062b85.raw_responses (
+CREATE TABLE api_weather_kma_live.raw_responses (
     path text NOT NULL,
     body_gzip bytea NOT NULL,
     metadata jsonb NOT NULL
@@ -1579,10 +1653,10 @@ CREATE TABLE collector_fd26c812fa42f9062b85.raw_responses (
 
 
 --
--- Name: records; Type: TABLE; Schema: collector_fd26c812fa42f9062b85; Owner: -
+-- Name: records; Type: TABLE; Schema: api_weather_kma_live; Owner: -
 --
 
-CREATE TABLE collector_fd26c812fa42f9062b85.records (
+CREATE TABLE api_weather_kma_live.records (
     day text NOT NULL,
     resource text NOT NULL,
     payload text,
@@ -1592,10 +1666,10 @@ CREATE TABLE collector_fd26c812fa42f9062b85.records (
 
 
 --
--- Name: requests; Type: TABLE; Schema: collector_fd26c812fa42f9062b85; Owner: -
+-- Name: requests; Type: TABLE; Schema: api_weather_kma_live; Owner: -
 --
 
-CREATE TABLE collector_fd26c812fa42f9062b85.requests (
+CREATE TABLE api_weather_kma_live.requests (
     id text NOT NULL,
     status text,
     path text,
@@ -1604,84 +1678,10 @@ CREATE TABLE collector_fd26c812fa42f9062b85.requests (
 
 
 --
--- Name: revisions; Type: TABLE; Schema: collector_fd26c812fa42f9062b85; Owner: -
+-- Name: revisions; Type: TABLE; Schema: api_weather_kma_live; Owner: -
 --
 
-CREATE TABLE collector_fd26c812fa42f9062b85.revisions (
-    day text,
-    resource text,
-    payload text,
-    fetched text,
-    request_id text
-);
-
-
---
--- Name: calls; Type: TABLE; Schema: collector_fe44e34a2b484db5ff1e; Owner: -
---
-
-CREATE TABLE collector_fe44e34a2b484db5ff1e.calls (
-    id bigint NOT NULL,
-    at text,
-    day text
-);
-
-
---
--- Name: calls_id_seq; Type: SEQUENCE; Schema: collector_fe44e34a2b484db5ff1e; Owner: -
---
-
-ALTER TABLE collector_fe44e34a2b484db5ff1e.calls ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
-    SEQUENCE NAME collector_fe44e34a2b484db5ff1e.calls_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1
-);
-
-
---
--- Name: raw_responses; Type: TABLE; Schema: collector_fe44e34a2b484db5ff1e; Owner: -
---
-
-CREATE TABLE collector_fe44e34a2b484db5ff1e.raw_responses (
-    path text NOT NULL,
-    body_gzip bytea NOT NULL,
-    metadata jsonb NOT NULL
-);
-
-
---
--- Name: records; Type: TABLE; Schema: collector_fe44e34a2b484db5ff1e; Owner: -
---
-
-CREATE TABLE collector_fe44e34a2b484db5ff1e.records (
-    day text NOT NULL,
-    resource text NOT NULL,
-    payload text,
-    fetched text,
-    request_id text
-);
-
-
---
--- Name: requests; Type: TABLE; Schema: collector_fe44e34a2b484db5ff1e; Owner: -
---
-
-CREATE TABLE collector_fe44e34a2b484db5ff1e.requests (
-    id text NOT NULL,
-    status text,
-    path text,
-    metadata text
-);
-
-
---
--- Name: revisions; Type: TABLE; Schema: collector_fe44e34a2b484db5ff1e; Owner: -
---
-
-CREATE TABLE collector_fe44e34a2b484db5ff1e.revisions (
+CREATE TABLE api_weather_kma_live.revisions (
     day text,
     resource text,
     payload text,
@@ -1700,22 +1700,250 @@ CREATE TABLE public.alembic_version (
 
 
 --
--- Name: auto_forecast_inputs; Type: TABLE; Schema: public; Owner: -
+-- Name: api_dataset_rows; Type: TABLE; Schema: public; Owner: -
 --
 
-CREATE TABLE public.auto_forecast_inputs (
-    sha256 character varying(64) NOT NULL,
-    target_date date NOT NULL,
-    cutoff_at timestamp with time zone NOT NULL,
-    payload json NOT NULL
+CREATE TABLE public.api_dataset_rows (
+    dataset text NOT NULL,
+    row_number bigint NOT NULL,
+    payload jsonb NOT NULL
 );
 
 
 --
--- Name: auto_forecast_outputs; Type: TABLE; Schema: public; Owner: -
+-- Name: api_location_audits; Type: TABLE; Schema: public; Owner: -
 --
 
-CREATE TABLE public.auto_forecast_outputs (
+CREATE TABLE public.api_location_audits (
+    source text NOT NULL,
+    resource text NOT NULL,
+    document jsonb NOT NULL,
+    updated_at timestamp with time zone DEFAULT now()
+);
+
+
+--
+-- Name: api_location_points; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.api_location_points (
+    source text NOT NULL,
+    resource text NOT NULL,
+    scope_id text NOT NULL,
+    latitude double precision NOT NULL,
+    longitude double precision NOT NULL,
+    status text NOT NULL,
+    provenance jsonb NOT NULL,
+    updated_at timestamp with time zone DEFAULT now(),
+    CONSTRAINT collector_resource_locations_latitude_check CHECK (((latitude >= ('-90'::integer)::double precision) AND (latitude <= (90)::double precision))),
+    CONSTRAINT collector_resource_locations_longitude_check CHECK (((longitude >= ('-180'::integer)::double precision) AND (longitude <= (180)::double precision)))
+);
+
+
+--
+-- Name: api_location_sources; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.api_location_sources (
+    sha256 text NOT NULL,
+    name text NOT NULL,
+    body_gzip bytea NOT NULL,
+    received_at timestamp with time zone DEFAULT now()
+);
+
+
+--
+-- Name: api_resources; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.api_resources (
+    source text NOT NULL,
+    resource text NOT NULL,
+    scope_id text NOT NULL,
+    name text,
+    first_delivery_date text,
+    last_delivery_date text,
+    metadata jsonb NOT NULL
+);
+
+
+--
+-- Name: api_location_training; Type: VIEW; Schema: public; Owner: -
+--
+
+CREATE VIEW public.api_location_training AS
+ SELECT r.source,
+    r.resource,
+    r.scope_id,
+    r.name,
+    l.latitude,
+    l.longitude,
+    COALESCE(l.status, 'missing'::text) AS coordinate_status,
+    COALESCE(l.provenance, '{}'::jsonb) AS coordinate_provenance,
+    COALESCE((((l.provenance ->> 'coordinate_source'::text) IS NOT NULL) AND COALESCE(((l.provenance ->> 'weather_join_eligible'::text))::boolean, true) AND (l.status = ANY (ARRAY['provider_coordinates'::text, 'provider_coordinates_corrected'::text, 'site_representative'::text]))), false) AS weather_join_eligible
+   FROM (public.api_resources r
+     LEFT JOIN public.api_location_points l USING (source, resource))
+  WHERE ((r.source = ANY (ARRAY['koen'::text, 'kospo'::text, 'komipo'::text, 'iwest'::text, 'ewp'::text])) AND ((r.source <> 'iwest'::text) OR ((r.metadata ->> 'is_solar_by_name'::text) = 'true'::text)));
+
+
+--
+-- Name: api_observations; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.api_observations (
+    id integer NOT NULL,
+    source character varying(80) NOT NULL,
+    record_key character varying(200) NOT NULL,
+    kind character varying(30) NOT NULL,
+    scope_id character varying(80) NOT NULL,
+    observed_at timestamp with time zone NOT NULL,
+    issued_at timestamp with time zone,
+    available_at timestamp with time zone NOT NULL,
+    "values" json NOT NULL,
+    is_demo boolean NOT NULL,
+    collected_at timestamp with time zone NOT NULL
+);
+
+
+--
+-- Name: api_plants; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.api_plants (
+    id character varying(100) NOT NULL,
+    name character varying(150) NOT NULL,
+    capacity_kw numeric(16,3) NOT NULL,
+    latitude double precision,
+    longitude double precision,
+    smp_zone character varying(10) NOT NULL,
+    generation_source character varying(80) NOT NULL,
+    is_demo boolean NOT NULL,
+    CONSTRAINT plants_capacity_kw_check CHECK ((capacity_kw > (0)::numeric)),
+    CONSTRAINT plants_latitude_check CHECK (((latitude IS NULL) OR ((latitude >= ('-90'::integer)::double precision) AND (latitude <= (90)::double precision)))),
+    CONSTRAINT plants_longitude_check CHECK (((longitude IS NULL) OR ((longitude >= ('-180'::integer)::double precision) AND (longitude <= (180)::double precision)))),
+    CONSTRAINT plants_smp_zone_check CHECK (((smp_zone)::text = ANY (ARRAY[('land'::character varying)::text, ('jeju'::character varying)::text])))
+);
+
+
+--
+-- Name: api_weather_calls; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.api_weather_calls (
+    id bigint NOT NULL,
+    at timestamp with time zone NOT NULL,
+    cost double precision NOT NULL,
+    mode text NOT NULL,
+    status text NOT NULL
+);
+
+
+--
+-- Name: api_weather_hourly; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.api_weather_hourly (
+    request_id text NOT NULL,
+    location_id text NOT NULL,
+    model text NOT NULL,
+    mode text NOT NULL,
+    lead_days integer,
+    target_at timestamp with time zone NOT NULL,
+    reference_at timestamp with time zone,
+    received_at timestamp with time zone NOT NULL,
+    variables jsonb NOT NULL,
+    units jsonb NOT NULL,
+    missing_variables jsonb NOT NULL
+);
+
+
+--
+-- Name: api_weather_kma_grids; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.api_weather_kma_grids (
+    task_id text NOT NULL,
+    issued_at timestamp with time zone NOT NULL,
+    target_at timestamp with time zone NOT NULL,
+    variable text NOT NULL,
+    received_at timestamp with time zone NOT NULL,
+    body_gzip bytea NOT NULL,
+    metadata jsonb NOT NULL
+);
+
+
+--
+-- Name: api_weather_locations; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.api_weather_locations (
+    location_id text NOT NULL,
+    latitude double precision NOT NULL,
+    longitude double precision NOT NULL,
+    members jsonb NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+--
+-- Name: api_weather_requests; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.api_weather_requests (
+    request_id text NOT NULL,
+    task_id text,
+    location_id text NOT NULL,
+    model text NOT NULL,
+    mode text NOT NULL,
+    lead_days integer,
+    requested_at timestamp with time zone NOT NULL,
+    received_at timestamp with time zone NOT NULL,
+    model_initialised_at timestamp with time zone,
+    provider_available_at timestamp with time zone,
+    params jsonb NOT NULL,
+    metadata jsonb NOT NULL,
+    body_gzip bytea NOT NULL,
+    sha256 text NOT NULL,
+    coverage jsonb NOT NULL
+);
+
+
+--
+-- Name: api_weather_state; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.api_weather_state (
+    key text NOT NULL,
+    document jsonb NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+--
+-- Name: api_weather_tasks; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.api_weather_tasks (
+    task_id text NOT NULL,
+    location_id text NOT NULL,
+    model text NOT NULL,
+    lead_days integer NOT NULL,
+    start_date date NOT NULL,
+    end_date date NOT NULL,
+    state text DEFAULT 'pending'::text NOT NULL,
+    attempts integer DEFAULT 0 NOT NULL,
+    due_at timestamp with time zone DEFAULT now() NOT NULL,
+    request_id text,
+    error text,
+    coverage jsonb
+);
+
+
+--
+-- Name: forecast_auto_outputs; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.forecast_auto_outputs (
     id integer NOT NULL,
     run_id character varying(36) NOT NULL,
     scope_id character varying(100) NOT NULL,
@@ -1741,14 +1969,26 @@ CREATE SEQUENCE public.auto_forecast_outputs_id_seq
 -- Name: auto_forecast_outputs_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
-ALTER SEQUENCE public.auto_forecast_outputs_id_seq OWNED BY public.auto_forecast_outputs.id;
+ALTER SEQUENCE public.auto_forecast_outputs_id_seq OWNED BY public.forecast_auto_outputs.id;
 
 
 --
--- Name: auto_forecast_runs; Type: TABLE; Schema: public; Owner: -
+-- Name: forecast_auto_inputs; Type: TABLE; Schema: public; Owner: -
 --
 
-CREATE TABLE public.auto_forecast_runs (
+CREATE TABLE public.forecast_auto_inputs (
+    sha256 character varying(64) NOT NULL,
+    target_date date NOT NULL,
+    cutoff_at timestamp with time zone NOT NULL,
+    payload json NOT NULL
+);
+
+
+--
+-- Name: forecast_auto_runs; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.forecast_auto_runs (
     id character varying(36) NOT NULL,
     input_sha256 character varying(64) NOT NULL,
     model_id character varying(100) NOT NULL,
@@ -1763,10 +2003,10 @@ CREATE TABLE public.auto_forecast_runs (
 
 
 --
--- Name: auto_forecast_workers; Type: TABLE; Schema: public; Owner: -
+-- Name: forecast_auto_workers; Type: TABLE; Schema: public; Owner: -
 --
 
-CREATE TABLE public.auto_forecast_workers (
+CREATE TABLE public.forecast_auto_workers (
     id character varying(30) NOT NULL,
     heartbeat_at timestamp with time zone NOT NULL,
     state json NOT NULL
@@ -1774,109 +2014,10 @@ CREATE TABLE public.auto_forecast_workers (
 
 
 --
--- Name: collector_location_sources; Type: TABLE; Schema: public; Owner: -
+-- Name: forecast_lab_models; Type: TABLE; Schema: public; Owner: -
 --
 
-CREATE TABLE public.collector_location_sources (
-    sha256 text NOT NULL,
-    name text NOT NULL,
-    body_gzip bytea NOT NULL,
-    received_at timestamp with time zone DEFAULT now()
-);
-
-
---
--- Name: collector_migrations; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.collector_migrations (
-    namespace text NOT NULL,
-    object_name text NOT NULL,
-    row_count bigint NOT NULL,
-    migrated_at timestamp with time zone DEFAULT now()
-);
-
-
---
--- Name: collector_resource_location_audits; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.collector_resource_location_audits (
-    source text NOT NULL,
-    resource text NOT NULL,
-    document jsonb NOT NULL,
-    updated_at timestamp with time zone DEFAULT now()
-);
-
-
---
--- Name: collector_resource_locations; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.collector_resource_locations (
-    source text NOT NULL,
-    resource text NOT NULL,
-    scope_id text NOT NULL,
-    latitude double precision NOT NULL,
-    longitude double precision NOT NULL,
-    status text NOT NULL,
-    provenance jsonb NOT NULL,
-    updated_at timestamp with time zone DEFAULT now(),
-    CONSTRAINT collector_resource_locations_latitude_check CHECK (((latitude >= ('-90'::integer)::double precision) AND (latitude <= (90)::double precision))),
-    CONSTRAINT collector_resource_locations_longitude_check CHECK (((longitude >= ('-180'::integer)::double precision) AND (longitude <= (180)::double precision)))
-);
-
-
---
--- Name: collector_resource_registry; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.collector_resource_registry (
-    source text NOT NULL,
-    resource text NOT NULL,
-    scope_id text NOT NULL,
-    name text,
-    first_delivery_date text,
-    last_delivery_date text,
-    metadata jsonb NOT NULL
-);
-
-
---
--- Name: collector_runtime_state; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.collector_runtime_state (
-    name text NOT NULL,
-    document jsonb NOT NULL,
-    updated_at timestamp with time zone DEFAULT now()
-);
-
-
---
--- Name: collector_training_locations; Type: VIEW; Schema: public; Owner: -
---
-
-CREATE VIEW public.collector_training_locations AS
- SELECT r.source,
-    r.resource,
-    r.scope_id,
-    r.name,
-    l.latitude,
-    l.longitude,
-    COALESCE(l.status, 'missing'::text) AS coordinate_status,
-    COALESCE(l.provenance, '{}'::jsonb) AS coordinate_provenance,
-    COALESCE((((l.provenance ->> 'coordinate_source'::text) IS NOT NULL) AND COALESCE(((l.provenance ->> 'weather_join_eligible'::text))::boolean, true) AND (l.status = ANY (ARRAY['provider_coordinates'::text, 'provider_coordinates_corrected'::text, 'site_representative'::text]))), false) AS weather_join_eligible
-   FROM (public.collector_resource_registry r
-     LEFT JOIN public.collector_resource_locations l USING (source, resource))
-  WHERE ((r.source = ANY (ARRAY['koen'::text, 'kospo'::text, 'komipo'::text, 'iwest'::text, 'ewp'::text])) AND ((r.source <> 'iwest'::text) OR ((r.metadata ->> 'is_solar_by_name'::text) = 'true'::text)));
-
-
---
--- Name: forecast_experiment_models; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.forecast_experiment_models (
+CREATE TABLE public.forecast_lab_models (
     id integer NOT NULL,
     experiment_id character varying(36) NOT NULL,
     model_id character varying(100) NOT NULL,
@@ -1905,14 +2046,14 @@ CREATE SEQUENCE public.forecast_experiment_models_id_seq
 -- Name: forecast_experiment_models_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
-ALTER SEQUENCE public.forecast_experiment_models_id_seq OWNED BY public.forecast_experiment_models.id;
+ALTER SEQUENCE public.forecast_experiment_models_id_seq OWNED BY public.forecast_lab_models.id;
 
 
 --
--- Name: forecast_experiments; Type: TABLE; Schema: public; Owner: -
+-- Name: forecast_lab_runs; Type: TABLE; Schema: public; Owner: -
 --
 
-CREATE TABLE public.forecast_experiments (
+CREATE TABLE public.forecast_lab_runs (
     id character varying(36) NOT NULL,
     scope_id character varying(100) NOT NULL,
     plant json NOT NULL,
@@ -1931,10 +2072,21 @@ CREATE TABLE public.forecast_experiments (
 
 
 --
--- Name: job_runs; Type: TABLE; Schema: public; Owner: -
+-- Name: forecast_lab_workers; Type: TABLE; Schema: public; Owner: -
 --
 
-CREATE TABLE public.job_runs (
+CREATE TABLE public.forecast_lab_workers (
+    id character varying(100) NOT NULL,
+    heartbeat_at timestamp with time zone NOT NULL,
+    job_id character varying(36)
+);
+
+
+--
+-- Name: ops_job_runs; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.ops_job_runs (
     id integer NOT NULL,
     job_key character varying(150) NOT NULL,
     job_type character varying(30) NOT NULL,
@@ -1963,7 +2115,7 @@ CREATE SEQUENCE public.job_runs_id_seq
 -- Name: job_runs_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
-ALTER SEQUENCE public.job_runs_id_seq OWNED BY public.job_runs.id;
+ALTER SEQUENCE public.job_runs_id_seq OWNED BY public.ops_job_runs.id;
 
 
 --
@@ -2002,6 +2154,21 @@ CREATE TABLE public.model_artifact_blobs (
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     CONSTRAINT model_artifact_blobs_check CHECK (((size_bytes > 0) AND (length(content) = size_bytes))),
     CONSTRAINT model_artifact_blobs_sha256_check CHECK ((length((sha256)::text) = 64))
+);
+
+
+--
+-- Name: model_training_runs; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.model_training_runs (
+    id integer NOT NULL,
+    status character varying(30) NOT NULL,
+    cutoff_at timestamp with time zone NOT NULL,
+    data_snapshot character varying(500),
+    metrics json NOT NULL,
+    note character varying(500) NOT NULL,
+    created_at timestamp with time zone NOT NULL
 );
 
 
@@ -2048,25 +2215,6 @@ ALTER SEQUENCE public.model_versions_id_seq OWNED BY public.model_versions.id;
 
 
 --
--- Name: observations; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.observations (
-    id integer NOT NULL,
-    source character varying(80) NOT NULL,
-    record_key character varying(200) NOT NULL,
-    kind character varying(30) NOT NULL,
-    scope_id character varying(80) NOT NULL,
-    observed_at timestamp with time zone NOT NULL,
-    issued_at timestamp with time zone,
-    available_at timestamp with time zone NOT NULL,
-    "values" json NOT NULL,
-    is_demo boolean NOT NULL,
-    collected_at timestamp with time zone NOT NULL
-);
-
-
---
 -- Name: observations_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
@@ -2083,20 +2231,7 @@ CREATE SEQUENCE public.observations_id_seq
 -- Name: observations_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
-ALTER SEQUENCE public.observations_id_seq OWNED BY public.observations.id;
-
-
---
--- Name: open_meteo_calls; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.open_meteo_calls (
-    id bigint NOT NULL,
-    at timestamp with time zone NOT NULL,
-    cost double precision NOT NULL,
-    mode text NOT NULL,
-    status text NOT NULL
-);
+ALTER SEQUENCE public.observations_id_seq OWNED BY public.api_observations.id;
 
 
 --
@@ -2115,123 +2250,72 @@ CREATE SEQUENCE public.open_meteo_calls_id_seq
 -- Name: open_meteo_calls_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
-ALTER SEQUENCE public.open_meteo_calls_id_seq OWNED BY public.open_meteo_calls.id;
+ALTER SEQUENCE public.open_meteo_calls_id_seq OWNED BY public.api_weather_calls.id;
 
 
 --
--- Name: open_meteo_hourly; Type: TABLE; Schema: public; Owner: -
+-- Name: ops_collector_state; Type: TABLE; Schema: public; Owner: -
 --
 
-CREATE TABLE public.open_meteo_hourly (
-    request_id text NOT NULL,
-    location_id text NOT NULL,
-    model text NOT NULL,
-    mode text NOT NULL,
-    lead_days integer,
-    target_at timestamp with time zone NOT NULL,
-    reference_at timestamp with time zone,
-    received_at timestamp with time zone NOT NULL,
-    variables jsonb NOT NULL,
-    units jsonb NOT NULL,
-    missing_variables jsonb NOT NULL
-);
-
-
---
--- Name: open_meteo_locations; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.open_meteo_locations (
-    location_id text NOT NULL,
-    latitude double precision NOT NULL,
-    longitude double precision NOT NULL,
-    members jsonb NOT NULL,
-    updated_at timestamp with time zone DEFAULT now() NOT NULL
-);
-
-
---
--- Name: open_meteo_requests; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.open_meteo_requests (
-    request_id text NOT NULL,
-    task_id text,
-    location_id text NOT NULL,
-    model text NOT NULL,
-    mode text NOT NULL,
-    lead_days integer,
-    requested_at timestamp with time zone NOT NULL,
-    received_at timestamp with time zone NOT NULL,
-    model_initialised_at timestamp with time zone,
-    provider_available_at timestamp with time zone,
-    params jsonb NOT NULL,
-    metadata jsonb NOT NULL,
-    body_gzip bytea NOT NULL,
-    sha256 text NOT NULL,
-    coverage jsonb NOT NULL
-);
-
-
---
--- Name: open_meteo_state; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.open_meteo_state (
-    key text NOT NULL,
+CREATE TABLE public.ops_collector_state (
+    name text NOT NULL,
     document jsonb NOT NULL,
-    updated_at timestamp with time zone DEFAULT now() NOT NULL
+    updated_at timestamp with time zone DEFAULT now()
 );
 
 
 --
--- Name: open_meteo_tasks; Type: TABLE; Schema: public; Owner: -
+-- Name: ops_database_catalog; Type: VIEW; Schema: public; Owner: -
 --
 
-CREATE TABLE public.open_meteo_tasks (
-    task_id text NOT NULL,
-    location_id text NOT NULL,
-    model text NOT NULL,
-    lead_days integer NOT NULL,
-    start_date date NOT NULL,
-    end_date date NOT NULL,
-    state text DEFAULT 'pending'::text NOT NULL,
-    attempts integer DEFAULT 0 NOT NULL,
-    due_at timestamp with time zone DEFAULT now() NOT NULL,
-    request_id text,
-    error text,
-    coverage jsonb
-);
-
-
---
--- Name: plants; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.plants (
-    id character varying(100) NOT NULL,
-    name character varying(150) NOT NULL,
-    capacity_kw numeric(16,3) NOT NULL,
-    latitude double precision,
-    longitude double precision,
-    smp_zone character varying(10) NOT NULL,
-    generation_source character varying(80) NOT NULL,
-    is_demo boolean NOT NULL,
-    CONSTRAINT plants_capacity_kw_check CHECK ((capacity_kw > (0)::numeric)),
-    CONSTRAINT plants_latitude_check CHECK (((latitude IS NULL) OR ((latitude >= ('-90'::integer)::double precision) AND (latitude <= (90)::double precision)))),
-    CONSTRAINT plants_longitude_check CHECK (((longitude IS NULL) OR ((longitude >= ('-180'::integer)::double precision) AND (longitude <= (180)::double precision)))),
-    CONSTRAINT plants_smp_zone_check CHECK (((smp_zone)::text = ANY (ARRAY[('land'::character varying)::text, ('jeju'::character varying)::text])))
-);
+CREATE VIEW public.ops_database_catalog AS
+ SELECT n.nspname AS schema_name,
+    c.relname AS relation_name,
+        CASE
+            WHEN (n.nspname ~~ 'api_generation_%'::text) THEN 'api_generation'::text
+            WHEN (n.nspname ~~ 'api_weather_%'::text) THEN 'api_weather'::text
+            WHEN (n.nspname ~~ 'api_market_%'::text) THEN 'api_market'::text
+            WHEN (n.nspname ~~ 'api_%'::text) THEN 'api_collection'::text
+            WHEN (c.relname ~~ 'api_weather_%'::text) THEN 'api_weather'::text
+            WHEN ((c.relname ~~ 'api_location_%'::text) OR (c.relname = ANY (ARRAY['api_plants'::name, 'api_resources'::name]))) THEN 'api_location'::text
+            WHEN (c.relname ~~ 'api_%'::text) THEN 'api_data'::text
+            WHEN (c.relname ~~ 'model_%'::text) THEN 'model'::text
+            WHEN ((c.relname ~~ 'forecast_%'::text) OR (c.relname = 'predictions'::name)) THEN 'forecast'::text
+            WHEN ((c.relname ~~ 'vpp_%'::text) OR (c.relname = 'settlements'::name)) THEN 'settlement_vpp'::text
+            WHEN (c.relname ~~ 'web_%'::text) THEN 'web'::text
+            ELSE 'ops'::text
+        END AS domain,
+        CASE c.relkind
+            WHEN 'v'::"char" THEN 'view'::text
+            ELSE 'table'::text
+        END AS relation_type,
+    (c.reltuples)::bigint AS estimated_rows,
+        CASE
+            WHEN (c.relkind = 'v'::"char") THEN (0)::bigint
+            ELSE pg_total_relation_size((c.oid)::regclass)
+        END AS total_bytes,
+    obj_description(c.oid, 'pg_class'::name) AS description
+   FROM (pg_class c
+     JOIN pg_namespace n ON ((n.oid = c.relnamespace)))
+  WHERE ((c.relkind = ANY (ARRAY['r'::"char", 'p'::"char", 'v'::"char"])) AND ((n.nspname = 'public'::name) OR (n.nspname ~~ 'api_%'::text)));
 
 
 --
--- Name: prediction_lab_workers; Type: TABLE; Schema: public; Owner: -
+-- Name: VIEW ops_database_catalog; Type: COMMENT; Schema: public; Owner: -
 --
 
-CREATE TABLE public.prediction_lab_workers (
-    id character varying(100) NOT NULL,
-    heartbeat_at timestamp with time zone NOT NULL,
-    job_id character varying(36)
+COMMENT ON VIEW public.ops_database_catalog IS 'Domain inventory. Row estimates are statistics, not exact counts.';
+
+
+--
+-- Name: ops_ingestion_history; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.ops_ingestion_history (
+    namespace text NOT NULL,
+    object_name text NOT NULL,
+    row_count bigint NOT NULL,
+    migrated_at timestamp with time zone DEFAULT now()
 );
 
 
@@ -2306,32 +2390,6 @@ ALTER SEQUENCE public.settlements_id_seq OWNED BY public.settlements.id;
 
 
 --
--- Name: source_dataset_rows; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.source_dataset_rows (
-    dataset text NOT NULL,
-    row_number bigint NOT NULL,
-    payload jsonb NOT NULL
-);
-
-
---
--- Name: training_runs; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.training_runs (
-    id integer NOT NULL,
-    status character varying(30) NOT NULL,
-    cutoff_at timestamp with time zone NOT NULL,
-    data_snapshot character varying(500),
-    metrics json NOT NULL,
-    note character varying(500) NOT NULL,
-    created_at timestamp with time zone NOT NULL
-);
-
-
---
 -- Name: training_runs_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
@@ -2348,7 +2406,7 @@ CREATE SEQUENCE public.training_runs_id_seq
 -- Name: training_runs_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
-ALTER SEQUENCE public.training_runs_id_seq OWNED BY public.training_runs.id;
+ALTER SEQUENCE public.training_runs_id_seq OWNED BY public.model_training_runs.id;
 
 
 --
@@ -2458,21 +2516,6 @@ ALTER SEQUENCE public.vpp_settlements_id_seq OWNED BY public.vpp_settlements.id;
 
 
 --
--- Name: weather_forecast_grids; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.weather_forecast_grids (
-    task_id text NOT NULL,
-    issued_at timestamp with time zone NOT NULL,
-    target_at timestamp with time zone NOT NULL,
-    variable text NOT NULL,
-    received_at timestamp with time zone NOT NULL,
-    body_gzip bytea NOT NULL,
-    metadata jsonb NOT NULL
-);
-
-
---
 -- Name: web_assets; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -2485,24 +2528,38 @@ CREATE TABLE public.web_assets (
 
 
 --
--- Name: auto_forecast_outputs id; Type: DEFAULT; Schema: public; Owner: -
+-- Name: api_observations id; Type: DEFAULT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.auto_forecast_outputs ALTER COLUMN id SET DEFAULT nextval('public.auto_forecast_outputs_id_seq'::regclass);
-
-
---
--- Name: forecast_experiment_models id; Type: DEFAULT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.forecast_experiment_models ALTER COLUMN id SET DEFAULT nextval('public.forecast_experiment_models_id_seq'::regclass);
+ALTER TABLE ONLY public.api_observations ALTER COLUMN id SET DEFAULT nextval('public.observations_id_seq'::regclass);
 
 
 --
--- Name: job_runs id; Type: DEFAULT; Schema: public; Owner: -
+-- Name: api_weather_calls id; Type: DEFAULT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.job_runs ALTER COLUMN id SET DEFAULT nextval('public.job_runs_id_seq'::regclass);
+ALTER TABLE ONLY public.api_weather_calls ALTER COLUMN id SET DEFAULT nextval('public.open_meteo_calls_id_seq'::regclass);
+
+
+--
+-- Name: forecast_auto_outputs id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.forecast_auto_outputs ALTER COLUMN id SET DEFAULT nextval('public.auto_forecast_outputs_id_seq'::regclass);
+
+
+--
+-- Name: forecast_lab_models id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.forecast_lab_models ALTER COLUMN id SET DEFAULT nextval('public.forecast_experiment_models_id_seq'::regclass);
+
+
+--
+-- Name: model_training_runs id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.model_training_runs ALTER COLUMN id SET DEFAULT nextval('public.training_runs_id_seq'::regclass);
 
 
 --
@@ -2513,17 +2570,10 @@ ALTER TABLE ONLY public.model_versions ALTER COLUMN id SET DEFAULT nextval('publ
 
 
 --
--- Name: observations id; Type: DEFAULT; Schema: public; Owner: -
+-- Name: ops_job_runs id; Type: DEFAULT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.observations ALTER COLUMN id SET DEFAULT nextval('public.observations_id_seq'::regclass);
-
-
---
--- Name: open_meteo_calls id; Type: DEFAULT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.open_meteo_calls ALTER COLUMN id SET DEFAULT nextval('public.open_meteo_calls_id_seq'::regclass);
+ALTER TABLE ONLY public.ops_job_runs ALTER COLUMN id SET DEFAULT nextval('public.job_runs_id_seq'::regclass);
 
 
 --
@@ -2538,13 +2588,6 @@ ALTER TABLE ONLY public.predictions ALTER COLUMN id SET DEFAULT nextval('public.
 --
 
 ALTER TABLE ONLY public.settlements ALTER COLUMN id SET DEFAULT nextval('public.settlements_id_seq'::regclass);
-
-
---
--- Name: training_runs id; Type: DEFAULT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.training_runs ALTER COLUMN id SET DEFAULT nextval('public.training_runs_id_seq'::regclass);
 
 
 --
@@ -2569,674 +2612,674 @@ ALTER TABLE ONLY public.vpp_settlements ALTER COLUMN id SET DEFAULT nextval('pub
 
 
 --
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_0608af7ee96d11834a6c; Owner: -
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_generation_ewp_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_0608af7ee96d11834a6c.calls
+ALTER TABLE ONLY api_generation_ewp_live.calls
     ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
 
 
 --
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_0608af7ee96d11834a6c; Owner: -
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_generation_ewp_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_0608af7ee96d11834a6c.raw_responses
+ALTER TABLE ONLY api_generation_ewp_live.raw_responses
     ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
 
 
 --
--- Name: records records_pkey; Type: CONSTRAINT; Schema: collector_0608af7ee96d11834a6c; Owner: -
+-- Name: records records_pkey; Type: CONSTRAINT; Schema: api_generation_ewp_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_0608af7ee96d11834a6c.records
+ALTER TABLE ONLY api_generation_ewp_live.records
     ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
 
 
 --
--- Name: requests requests_pkey; Type: CONSTRAINT; Schema: collector_0608af7ee96d11834a6c; Owner: -
+-- Name: requests requests_pkey; Type: CONSTRAINT; Schema: api_generation_ewp_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_0608af7ee96d11834a6c.requests
+ALTER TABLE ONLY api_generation_ewp_live.requests
     ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
 
 
 --
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_1594a67251fd9813f9de; Owner: -
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_generation_iwest_history; Owner: -
 --
 
-ALTER TABLE ONLY collector_1594a67251fd9813f9de.calls
+ALTER TABLE ONLY api_generation_iwest_history.calls
     ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
 
 
 --
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_1594a67251fd9813f9de; Owner: -
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_generation_iwest_history; Owner: -
 --
 
-ALTER TABLE ONLY collector_1594a67251fd9813f9de.raw_responses
+ALTER TABLE ONLY api_generation_iwest_history.raw_responses
     ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
 
 
 --
--- Name: records records_pkey; Type: CONSTRAINT; Schema: collector_1594a67251fd9813f9de; Owner: -
+-- Name: records records_pkey; Type: CONSTRAINT; Schema: api_generation_iwest_history; Owner: -
 --
 
-ALTER TABLE ONLY collector_1594a67251fd9813f9de.records
+ALTER TABLE ONLY api_generation_iwest_history.records
     ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
 
 
 --
--- Name: requests requests_pkey; Type: CONSTRAINT; Schema: collector_1594a67251fd9813f9de; Owner: -
+-- Name: requests requests_pkey; Type: CONSTRAINT; Schema: api_generation_iwest_history; Owner: -
 --
 
-ALTER TABLE ONLY collector_1594a67251fd9813f9de.requests
+ALTER TABLE ONLY api_generation_iwest_history.requests
     ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
 
 
 --
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_175a84630353eff8e8a7; Owner: -
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_generation_iwest_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_175a84630353eff8e8a7.calls
+ALTER TABLE ONLY api_generation_iwest_live.calls
     ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
 
 
 --
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_175a84630353eff8e8a7; Owner: -
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_generation_iwest_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_175a84630353eff8e8a7.raw_responses
+ALTER TABLE ONLY api_generation_iwest_live.raw_responses
     ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
 
 
 --
--- Name: records records_pkey; Type: CONSTRAINT; Schema: collector_175a84630353eff8e8a7; Owner: -
+-- Name: records records_pkey; Type: CONSTRAINT; Schema: api_generation_iwest_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_175a84630353eff8e8a7.records
+ALTER TABLE ONLY api_generation_iwest_live.records
     ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
 
 
 --
--- Name: requests requests_pkey; Type: CONSTRAINT; Schema: collector_175a84630353eff8e8a7; Owner: -
+-- Name: requests requests_pkey; Type: CONSTRAINT; Schema: api_generation_iwest_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_175a84630353eff8e8a7.requests
+ALTER TABLE ONLY api_generation_iwest_live.requests
     ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
 
 
 --
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_1fa5ade7e050aa5f97d2; Owner: -
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_generation_iwest_recovery; Owner: -
 --
 
-ALTER TABLE ONLY collector_1fa5ade7e050aa5f97d2.calls
+ALTER TABLE ONLY api_generation_iwest_recovery.calls
     ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
 
 
 --
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_1fa5ade7e050aa5f97d2; Owner: -
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_generation_iwest_recovery; Owner: -
 --
 
-ALTER TABLE ONLY collector_1fa5ade7e050aa5f97d2.raw_responses
+ALTER TABLE ONLY api_generation_iwest_recovery.raw_responses
     ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
 
 
 --
--- Name: records records_pkey; Type: CONSTRAINT; Schema: collector_1fa5ade7e050aa5f97d2; Owner: -
+-- Name: records records_pkey; Type: CONSTRAINT; Schema: api_generation_iwest_recovery; Owner: -
 --
 
-ALTER TABLE ONLY collector_1fa5ade7e050aa5f97d2.records
+ALTER TABLE ONLY api_generation_iwest_recovery.records
     ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
 
 
 --
--- Name: requests requests_pkey; Type: CONSTRAINT; Schema: collector_1fa5ade7e050aa5f97d2; Owner: -
+-- Name: requests requests_pkey; Type: CONSTRAINT; Schema: api_generation_iwest_recovery; Owner: -
 --
 
-ALTER TABLE ONLY collector_1fa5ade7e050aa5f97d2.requests
+ALTER TABLE ONLY api_generation_iwest_recovery.requests
     ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
 
 
 --
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_2f911a0c315566f5ec78; Owner: -
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_generation_iwest_repair_20261127; Owner: -
 --
 
-ALTER TABLE ONLY collector_2f911a0c315566f5ec78.calls
+ALTER TABLE ONLY api_generation_iwest_repair_20261127.calls
     ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
 
 
 --
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_2f911a0c315566f5ec78; Owner: -
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_generation_iwest_repair_20261127; Owner: -
 --
 
-ALTER TABLE ONLY collector_2f911a0c315566f5ec78.raw_responses
+ALTER TABLE ONLY api_generation_iwest_repair_20261127.raw_responses
     ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
 
 
 --
--- Name: records records_pkey; Type: CONSTRAINT; Schema: collector_2f911a0c315566f5ec78; Owner: -
+-- Name: records records_pkey; Type: CONSTRAINT; Schema: api_generation_iwest_repair_20261127; Owner: -
 --
 
-ALTER TABLE ONLY collector_2f911a0c315566f5ec78.records
+ALTER TABLE ONLY api_generation_iwest_repair_20261127.records
     ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
 
 
 --
--- Name: requests requests_pkey; Type: CONSTRAINT; Schema: collector_2f911a0c315566f5ec78; Owner: -
+-- Name: requests requests_pkey; Type: CONSTRAINT; Schema: api_generation_iwest_repair_20261127; Owner: -
 --
 
-ALTER TABLE ONLY collector_2f911a0c315566f5ec78.requests
+ALTER TABLE ONLY api_generation_iwest_repair_20261127.requests
     ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
 
 
 --
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_388fc859035b79f1b386; Owner: -
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_generation_koen_history; Owner: -
 --
 
-ALTER TABLE ONLY collector_388fc859035b79f1b386.calls
+ALTER TABLE ONLY api_generation_koen_history.calls
     ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
 
 
 --
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_388fc859035b79f1b386; Owner: -
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_generation_koen_history; Owner: -
 --
 
-ALTER TABLE ONLY collector_388fc859035b79f1b386.raw_responses
+ALTER TABLE ONLY api_generation_koen_history.raw_responses
     ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
 
 
 --
--- Name: records records_pkey; Type: CONSTRAINT; Schema: collector_388fc859035b79f1b386; Owner: -
+-- Name: records records_pkey; Type: CONSTRAINT; Schema: api_generation_koen_history; Owner: -
 --
 
-ALTER TABLE ONLY collector_388fc859035b79f1b386.records
+ALTER TABLE ONLY api_generation_koen_history.records
     ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
 
 
 --
--- Name: requests requests_pkey; Type: CONSTRAINT; Schema: collector_388fc859035b79f1b386; Owner: -
+-- Name: requests requests_pkey; Type: CONSTRAINT; Schema: api_generation_koen_history; Owner: -
 --
 
-ALTER TABLE ONLY collector_388fc859035b79f1b386.requests
+ALTER TABLE ONLY api_generation_koen_history.requests
     ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
 
 
 --
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_5335406269cf3a3964d1; Owner: -
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_generation_koen_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_5335406269cf3a3964d1.calls
+ALTER TABLE ONLY api_generation_koen_live.calls
     ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
 
 
 --
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_5335406269cf3a3964d1; Owner: -
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_generation_koen_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_5335406269cf3a3964d1.raw_responses
+ALTER TABLE ONLY api_generation_koen_live.raw_responses
     ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
 
 
 --
--- Name: records records_pkey; Type: CONSTRAINT; Schema: collector_5335406269cf3a3964d1; Owner: -
+-- Name: records records_pkey; Type: CONSTRAINT; Schema: api_generation_koen_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_5335406269cf3a3964d1.records
+ALTER TABLE ONLY api_generation_koen_live.records
     ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
 
 
 --
--- Name: requests requests_pkey; Type: CONSTRAINT; Schema: collector_5335406269cf3a3964d1; Owner: -
+-- Name: requests requests_pkey; Type: CONSTRAINT; Schema: api_generation_koen_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_5335406269cf3a3964d1.requests
+ALTER TABLE ONLY api_generation_koen_live.requests
     ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
 
 
 --
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_6c0d95519e1c85c1b672; Owner: -
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_generation_koen_repair_20261127; Owner: -
 --
 
-ALTER TABLE ONLY collector_6c0d95519e1c85c1b672.calls
+ALTER TABLE ONLY api_generation_koen_repair_20261127.calls
     ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
 
 
 --
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_6c0d95519e1c85c1b672; Owner: -
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_generation_koen_repair_20261127; Owner: -
 --
 
-ALTER TABLE ONLY collector_6c0d95519e1c85c1b672.raw_responses
+ALTER TABLE ONLY api_generation_koen_repair_20261127.raw_responses
     ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
 
 
 --
--- Name: records records_pkey; Type: CONSTRAINT; Schema: collector_6c0d95519e1c85c1b672; Owner: -
+-- Name: records records_pkey; Type: CONSTRAINT; Schema: api_generation_koen_repair_20261127; Owner: -
 --
 
-ALTER TABLE ONLY collector_6c0d95519e1c85c1b672.records
+ALTER TABLE ONLY api_generation_koen_repair_20261127.records
     ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
 
 
 --
--- Name: requests requests_pkey; Type: CONSTRAINT; Schema: collector_6c0d95519e1c85c1b672; Owner: -
+-- Name: requests requests_pkey; Type: CONSTRAINT; Schema: api_generation_koen_repair_20261127; Owner: -
 --
 
-ALTER TABLE ONLY collector_6c0d95519e1c85c1b672.requests
+ALTER TABLE ONLY api_generation_koen_repair_20261127.requests
     ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
 
 
 --
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_78f68a7c174d4c3024a9; Owner: -
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_generation_komipo_history; Owner: -
 --
 
-ALTER TABLE ONLY collector_78f68a7c174d4c3024a9.calls
+ALTER TABLE ONLY api_generation_komipo_history.calls
     ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
 
 
 --
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_78f68a7c174d4c3024a9; Owner: -
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_generation_komipo_history; Owner: -
 --
 
-ALTER TABLE ONLY collector_78f68a7c174d4c3024a9.raw_responses
+ALTER TABLE ONLY api_generation_komipo_history.raw_responses
     ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
 
 
 --
--- Name: records records_pkey; Type: CONSTRAINT; Schema: collector_78f68a7c174d4c3024a9; Owner: -
+-- Name: records records_pkey; Type: CONSTRAINT; Schema: api_generation_komipo_history; Owner: -
 --
 
-ALTER TABLE ONLY collector_78f68a7c174d4c3024a9.records
+ALTER TABLE ONLY api_generation_komipo_history.records
     ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
 
 
 --
--- Name: requests requests_pkey; Type: CONSTRAINT; Schema: collector_78f68a7c174d4c3024a9; Owner: -
+-- Name: requests requests_pkey; Type: CONSTRAINT; Schema: api_generation_komipo_history; Owner: -
 --
 
-ALTER TABLE ONLY collector_78f68a7c174d4c3024a9.requests
+ALTER TABLE ONLY api_generation_komipo_history.requests
     ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
 
 
 --
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_7c22670c007270acdbe1; Owner: -
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_generation_komipo_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_7c22670c007270acdbe1.calls
+ALTER TABLE ONLY api_generation_komipo_live.calls
     ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
 
 
 --
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_7c22670c007270acdbe1; Owner: -
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_generation_komipo_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_7c22670c007270acdbe1.raw_responses
+ALTER TABLE ONLY api_generation_komipo_live.raw_responses
     ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
 
 
 --
--- Name: records records_pkey; Type: CONSTRAINT; Schema: collector_7c22670c007270acdbe1; Owner: -
+-- Name: records records_pkey; Type: CONSTRAINT; Schema: api_generation_komipo_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_7c22670c007270acdbe1.records
+ALTER TABLE ONLY api_generation_komipo_live.records
     ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
 
 
 --
--- Name: requests requests_pkey; Type: CONSTRAINT; Schema: collector_7c22670c007270acdbe1; Owner: -
+-- Name: requests requests_pkey; Type: CONSTRAINT; Schema: api_generation_komipo_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_7c22670c007270acdbe1.requests
+ALTER TABLE ONLY api_generation_komipo_live.requests
     ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
 
 
 --
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_94265ecb81fe2ae0754d; Owner: -
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_generation_komipo_recovery; Owner: -
 --
 
-ALTER TABLE ONLY collector_94265ecb81fe2ae0754d.calls
+ALTER TABLE ONLY api_generation_komipo_recovery.calls
     ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
 
 
 --
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_94265ecb81fe2ae0754d; Owner: -
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_generation_komipo_recovery; Owner: -
 --
 
-ALTER TABLE ONLY collector_94265ecb81fe2ae0754d.raw_responses
+ALTER TABLE ONLY api_generation_komipo_recovery.raw_responses
     ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
 
 
 --
--- Name: records records_pkey; Type: CONSTRAINT; Schema: collector_94265ecb81fe2ae0754d; Owner: -
+-- Name: records records_pkey; Type: CONSTRAINT; Schema: api_generation_komipo_recovery; Owner: -
 --
 
-ALTER TABLE ONLY collector_94265ecb81fe2ae0754d.records
+ALTER TABLE ONLY api_generation_komipo_recovery.records
     ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
 
 
 --
--- Name: requests requests_pkey; Type: CONSTRAINT; Schema: collector_94265ecb81fe2ae0754d; Owner: -
+-- Name: requests requests_pkey; Type: CONSTRAINT; Schema: api_generation_komipo_recovery; Owner: -
 --
 
-ALTER TABLE ONLY collector_94265ecb81fe2ae0754d.requests
+ALTER TABLE ONLY api_generation_komipo_recovery.requests
     ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
 
 
 --
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_a5071eac0b210936e0d1; Owner: -
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_generation_komipo_repair_20261127; Owner: -
 --
 
-ALTER TABLE ONLY collector_a5071eac0b210936e0d1.calls
+ALTER TABLE ONLY api_generation_komipo_repair_20261127.calls
     ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
 
 
 --
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_a5071eac0b210936e0d1; Owner: -
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_generation_komipo_repair_20261127; Owner: -
 --
 
-ALTER TABLE ONLY collector_a5071eac0b210936e0d1.raw_responses
+ALTER TABLE ONLY api_generation_komipo_repair_20261127.raw_responses
     ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
 
 
 --
--- Name: records records_pkey; Type: CONSTRAINT; Schema: collector_a5071eac0b210936e0d1; Owner: -
+-- Name: records records_pkey; Type: CONSTRAINT; Schema: api_generation_komipo_repair_20261127; Owner: -
 --
 
-ALTER TABLE ONLY collector_a5071eac0b210936e0d1.records
+ALTER TABLE ONLY api_generation_komipo_repair_20261127.records
     ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
 
 
 --
--- Name: requests requests_pkey; Type: CONSTRAINT; Schema: collector_a5071eac0b210936e0d1; Owner: -
+-- Name: requests requests_pkey; Type: CONSTRAINT; Schema: api_generation_komipo_repair_20261127; Owner: -
 --
 
-ALTER TABLE ONLY collector_a5071eac0b210936e0d1.requests
+ALTER TABLE ONLY api_generation_komipo_repair_20261127.requests
     ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
 
 
 --
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_a816e31de3878372bd19; Owner: -
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_generation_kospo_history; Owner: -
 --
 
-ALTER TABLE ONLY collector_a816e31de3878372bd19.calls
+ALTER TABLE ONLY api_generation_kospo_history.calls
     ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
 
 
 --
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_a816e31de3878372bd19; Owner: -
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_generation_kospo_history; Owner: -
 --
 
-ALTER TABLE ONLY collector_a816e31de3878372bd19.raw_responses
+ALTER TABLE ONLY api_generation_kospo_history.raw_responses
     ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
 
 
 --
--- Name: records records_pkey; Type: CONSTRAINT; Schema: collector_a816e31de3878372bd19; Owner: -
+-- Name: records records_pkey; Type: CONSTRAINT; Schema: api_generation_kospo_history; Owner: -
 --
 
-ALTER TABLE ONLY collector_a816e31de3878372bd19.records
+ALTER TABLE ONLY api_generation_kospo_history.records
     ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
 
 
 --
--- Name: requests requests_pkey; Type: CONSTRAINT; Schema: collector_a816e31de3878372bd19; Owner: -
+-- Name: requests requests_pkey; Type: CONSTRAINT; Schema: api_generation_kospo_history; Owner: -
 --
 
-ALTER TABLE ONLY collector_a816e31de3878372bd19.requests
+ALTER TABLE ONLY api_generation_kospo_history.requests
     ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
 
 
 --
--- Name: blocks blocks_pkey; Type: CONSTRAINT; Schema: collector_ae283100f9caac1589e5; Owner: -
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_generation_kospo_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_ae283100f9caac1589e5.blocks
+ALTER TABLE ONLY api_generation_kospo_live.calls
+    ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_generation_kospo_live; Owner: -
+--
+
+ALTER TABLE ONLY api_generation_kospo_live.raw_responses
+    ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
+
+
+--
+-- Name: records records_pkey; Type: CONSTRAINT; Schema: api_generation_kospo_live; Owner: -
+--
+
+ALTER TABLE ONLY api_generation_kospo_live.records
+    ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
+
+
+--
+-- Name: requests requests_pkey; Type: CONSTRAINT; Schema: api_generation_kospo_live; Owner: -
+--
+
+ALTER TABLE ONLY api_generation_kospo_live.requests
+    ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_generation_kospo_repair_20261127; Owner: -
+--
+
+ALTER TABLE ONLY api_generation_kospo_repair_20261127.calls
+    ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_generation_kospo_repair_20261127; Owner: -
+--
+
+ALTER TABLE ONLY api_generation_kospo_repair_20261127.raw_responses
+    ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
+
+
+--
+-- Name: records records_pkey; Type: CONSTRAINT; Schema: api_generation_kospo_repair_20261127; Owner: -
+--
+
+ALTER TABLE ONLY api_generation_kospo_repair_20261127.records
+    ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
+
+
+--
+-- Name: requests requests_pkey; Type: CONSTRAINT; Schema: api_generation_kospo_repair_20261127; Owner: -
+--
+
+ALTER TABLE ONLY api_generation_kospo_repair_20261127.requests
+    ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_market_smp_history; Owner: -
+--
+
+ALTER TABLE ONLY api_market_smp_history.calls
+    ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_market_smp_history; Owner: -
+--
+
+ALTER TABLE ONLY api_market_smp_history.raw_responses
+    ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
+
+
+--
+-- Name: records records_pkey; Type: CONSTRAINT; Schema: api_market_smp_history; Owner: -
+--
+
+ALTER TABLE ONLY api_market_smp_history.records
+    ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
+
+
+--
+-- Name: requests requests_pkey; Type: CONSTRAINT; Schema: api_market_smp_history; Owner: -
+--
+
+ALTER TABLE ONLY api_market_smp_history.requests
+    ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_market_smp_live; Owner: -
+--
+
+ALTER TABLE ONLY api_market_smp_live.calls
+    ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_market_smp_live; Owner: -
+--
+
+ALTER TABLE ONLY api_market_smp_live.raw_responses
+    ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
+
+
+--
+-- Name: records records_pkey; Type: CONSTRAINT; Schema: api_market_smp_live; Owner: -
+--
+
+ALTER TABLE ONLY api_market_smp_live.records
+    ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
+
+
+--
+-- Name: requests requests_pkey; Type: CONSTRAINT; Schema: api_market_smp_live; Owner: -
+--
+
+ALTER TABLE ONLY api_market_smp_live.requests
+    ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: blocks blocks_pkey; Type: CONSTRAINT; Schema: api_usage; Owner: -
+--
+
+ALTER TABLE ONLY api_usage.blocks
     ADD CONSTRAINT blocks_pkey PRIMARY KEY (source, day);
 
 
 --
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_ae283100f9caac1589e5; Owner: -
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_usage; Owner: -
 --
 
-ALTER TABLE ONLY collector_ae283100f9caac1589e5.calls
+ALTER TABLE ONLY api_usage.calls
     ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
 
 
 --
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_ae283100f9caac1589e5; Owner: -
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_usage; Owner: -
 --
 
-ALTER TABLE ONLY collector_ae283100f9caac1589e5.raw_responses
+ALTER TABLE ONLY api_usage.raw_responses
     ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
 
 
 --
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_b1ed7a4606ab60d0eef2; Owner: -
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_weather_kma_history; Owner: -
 --
 
-ALTER TABLE ONLY collector_b1ed7a4606ab60d0eef2.calls
+ALTER TABLE ONLY api_weather_kma_history.calls
     ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
 
 
 --
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_b1ed7a4606ab60d0eef2; Owner: -
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_weather_kma_history; Owner: -
 --
 
-ALTER TABLE ONLY collector_b1ed7a4606ab60d0eef2.raw_responses
+ALTER TABLE ONLY api_weather_kma_history.raw_responses
     ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
 
 
 --
--- Name: records records_pkey; Type: CONSTRAINT; Schema: collector_b1ed7a4606ab60d0eef2; Owner: -
+-- Name: records records_pkey; Type: CONSTRAINT; Schema: api_weather_kma_history; Owner: -
 --
 
-ALTER TABLE ONLY collector_b1ed7a4606ab60d0eef2.records
+ALTER TABLE ONLY api_weather_kma_history.records
     ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
 
 
 --
--- Name: requests requests_pkey; Type: CONSTRAINT; Schema: collector_b1ed7a4606ab60d0eef2; Owner: -
+-- Name: requests requests_pkey; Type: CONSTRAINT; Schema: api_weather_kma_history; Owner: -
 --
 
-ALTER TABLE ONLY collector_b1ed7a4606ab60d0eef2.requests
+ALTER TABLE ONLY api_weather_kma_history.requests
     ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
 
 
 --
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_c5cf40e1cb825a71101d; Owner: -
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_weather_kma_hub; Owner: -
 --
 
-ALTER TABLE ONLY collector_c5cf40e1cb825a71101d.calls
+ALTER TABLE ONLY api_weather_kma_hub.calls
     ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
 
 
 --
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_c5cf40e1cb825a71101d; Owner: -
+-- Name: observations observations_pkey; Type: CONSTRAINT; Schema: api_weather_kma_hub; Owner: -
 --
 
-ALTER TABLE ONLY collector_c5cf40e1cb825a71101d.raw_responses
-    ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
-
-
---
--- Name: records records_pkey; Type: CONSTRAINT; Schema: collector_c5cf40e1cb825a71101d; Owner: -
---
-
-ALTER TABLE ONLY collector_c5cf40e1cb825a71101d.records
-    ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
-
-
---
--- Name: requests requests_pkey; Type: CONSTRAINT; Schema: collector_c5cf40e1cb825a71101d; Owner: -
---
-
-ALTER TABLE ONLY collector_c5cf40e1cb825a71101d.requests
-    ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
-
-
---
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_dda31b4676408df87828; Owner: -
---
-
-ALTER TABLE ONLY collector_dda31b4676408df87828.calls
-    ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
-
-
---
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_dda31b4676408df87828; Owner: -
---
-
-ALTER TABLE ONLY collector_dda31b4676408df87828.raw_responses
-    ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
-
-
---
--- Name: records records_pkey; Type: CONSTRAINT; Schema: collector_dda31b4676408df87828; Owner: -
---
-
-ALTER TABLE ONLY collector_dda31b4676408df87828.records
-    ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
-
-
---
--- Name: requests requests_pkey; Type: CONSTRAINT; Schema: collector_dda31b4676408df87828; Owner: -
---
-
-ALTER TABLE ONLY collector_dda31b4676408df87828.requests
-    ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
-
-
---
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_ef65b7002b17f3f40fab; Owner: -
---
-
-ALTER TABLE ONLY collector_ef65b7002b17f3f40fab.calls
-    ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
-
-
---
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_ef65b7002b17f3f40fab; Owner: -
---
-
-ALTER TABLE ONLY collector_ef65b7002b17f3f40fab.raw_responses
-    ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
-
-
---
--- Name: records records_pkey; Type: CONSTRAINT; Schema: collector_ef65b7002b17f3f40fab; Owner: -
---
-
-ALTER TABLE ONLY collector_ef65b7002b17f3f40fab.records
-    ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
-
-
---
--- Name: requests requests_pkey; Type: CONSTRAINT; Schema: collector_ef65b7002b17f3f40fab; Owner: -
---
-
-ALTER TABLE ONLY collector_ef65b7002b17f3f40fab.requests
-    ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
-
-
---
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_f4866e64c967937a22ed; Owner: -
---
-
-ALTER TABLE ONLY collector_f4866e64c967937a22ed.calls
-    ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
-
-
---
--- Name: observations observations_pkey; Type: CONSTRAINT; Schema: collector_f4866e64c967937a22ed; Owner: -
---
-
-ALTER TABLE ONLY collector_f4866e64c967937a22ed.observations
+ALTER TABLE ONLY api_weather_kma_hub.observations
     ADD CONSTRAINT observations_pkey PRIMARY KEY (tm, stn);
 
 
 --
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_f4866e64c967937a22ed; Owner: -
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_weather_kma_hub; Owner: -
 --
 
-ALTER TABLE ONLY collector_f4866e64c967937a22ed.raw_responses
+ALTER TABLE ONLY api_weather_kma_hub.raw_responses
     ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
 
 
 --
--- Name: settings settings_pkey; Type: CONSTRAINT; Schema: collector_f4866e64c967937a22ed; Owner: -
+-- Name: settings settings_pkey; Type: CONSTRAINT; Schema: api_weather_kma_hub; Owner: -
 --
 
-ALTER TABLE ONLY collector_f4866e64c967937a22ed.settings
+ALTER TABLE ONLY api_weather_kma_hub.settings
     ADD CONSTRAINT settings_pkey PRIMARY KEY (key);
 
 
 --
--- Name: tasks tasks_pkey; Type: CONSTRAINT; Schema: collector_f4866e64c967937a22ed; Owner: -
+-- Name: tasks tasks_pkey; Type: CONSTRAINT; Schema: api_weather_kma_hub; Owner: -
 --
 
-ALTER TABLE ONLY collector_f4866e64c967937a22ed.tasks
+ALTER TABLE ONLY api_weather_kma_hub.tasks
     ADD CONSTRAINT tasks_pkey PRIMARY KEY (id);
 
 
 --
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_fd26c812fa42f9062b85; Owner: -
+-- Name: calls calls_pkey; Type: CONSTRAINT; Schema: api_weather_kma_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_fd26c812fa42f9062b85.calls
+ALTER TABLE ONLY api_weather_kma_live.calls
     ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
 
 
 --
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_fd26c812fa42f9062b85; Owner: -
+-- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: api_weather_kma_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_fd26c812fa42f9062b85.raw_responses
+ALTER TABLE ONLY api_weather_kma_live.raw_responses
     ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
 
 
 --
--- Name: records records_pkey; Type: CONSTRAINT; Schema: collector_fd26c812fa42f9062b85; Owner: -
+-- Name: records records_pkey; Type: CONSTRAINT; Schema: api_weather_kma_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_fd26c812fa42f9062b85.records
+ALTER TABLE ONLY api_weather_kma_live.records
     ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
 
 
 --
--- Name: requests requests_pkey; Type: CONSTRAINT; Schema: collector_fd26c812fa42f9062b85; Owner: -
+-- Name: requests requests_pkey; Type: CONSTRAINT; Schema: api_weather_kma_live; Owner: -
 --
 
-ALTER TABLE ONLY collector_fd26c812fa42f9062b85.requests
-    ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
-
-
---
--- Name: calls calls_pkey; Type: CONSTRAINT; Schema: collector_fe44e34a2b484db5ff1e; Owner: -
---
-
-ALTER TABLE ONLY collector_fe44e34a2b484db5ff1e.calls
-    ADD CONSTRAINT calls_pkey PRIMARY KEY (id);
-
-
---
--- Name: raw_responses raw_responses_pkey; Type: CONSTRAINT; Schema: collector_fe44e34a2b484db5ff1e; Owner: -
---
-
-ALTER TABLE ONLY collector_fe44e34a2b484db5ff1e.raw_responses
-    ADD CONSTRAINT raw_responses_pkey PRIMARY KEY (path);
-
-
---
--- Name: records records_pkey; Type: CONSTRAINT; Schema: collector_fe44e34a2b484db5ff1e; Owner: -
---
-
-ALTER TABLE ONLY collector_fe44e34a2b484db5ff1e.records
-    ADD CONSTRAINT records_pkey PRIMARY KEY (day, resource);
-
-
---
--- Name: requests requests_pkey; Type: CONSTRAINT; Schema: collector_fe44e34a2b484db5ff1e; Owner: -
---
-
-ALTER TABLE ONLY collector_fe44e34a2b484db5ff1e.requests
+ALTER TABLE ONLY api_weather_kma_live.requests
     ADD CONSTRAINT requests_pkey PRIMARY KEY (id);
 
 
@@ -3249,138 +3292,138 @@ ALTER TABLE ONLY public.alembic_version
 
 
 --
--- Name: auto_forecast_inputs auto_forecast_inputs_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: forecast_auto_inputs auto_forecast_inputs_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.auto_forecast_inputs
+ALTER TABLE ONLY public.forecast_auto_inputs
     ADD CONSTRAINT auto_forecast_inputs_pkey PRIMARY KEY (sha256);
 
 
 --
--- Name: auto_forecast_outputs auto_forecast_outputs_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: forecast_auto_outputs auto_forecast_outputs_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.auto_forecast_outputs
+ALTER TABLE ONLY public.forecast_auto_outputs
     ADD CONSTRAINT auto_forecast_outputs_pkey PRIMARY KEY (id);
 
 
 --
--- Name: auto_forecast_outputs auto_forecast_outputs_run_id_scope_id_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: forecast_auto_outputs auto_forecast_outputs_run_id_scope_id_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.auto_forecast_outputs
+ALTER TABLE ONLY public.forecast_auto_outputs
     ADD CONSTRAINT auto_forecast_outputs_run_id_scope_id_key UNIQUE (run_id, scope_id);
 
 
 --
--- Name: auto_forecast_runs auto_forecast_runs_input_sha256_model_sha256_model_id_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: forecast_auto_runs auto_forecast_runs_input_sha256_model_sha256_model_id_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.auto_forecast_runs
+ALTER TABLE ONLY public.forecast_auto_runs
     ADD CONSTRAINT auto_forecast_runs_input_sha256_model_sha256_model_id_key UNIQUE (input_sha256, model_sha256, model_id);
 
 
 --
--- Name: auto_forecast_runs auto_forecast_runs_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: forecast_auto_runs auto_forecast_runs_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.auto_forecast_runs
+ALTER TABLE ONLY public.forecast_auto_runs
     ADD CONSTRAINT auto_forecast_runs_pkey PRIMARY KEY (id);
 
 
 --
--- Name: auto_forecast_workers auto_forecast_workers_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: forecast_auto_workers auto_forecast_workers_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.auto_forecast_workers
+ALTER TABLE ONLY public.forecast_auto_workers
     ADD CONSTRAINT auto_forecast_workers_pkey PRIMARY KEY (id);
 
 
 --
--- Name: collector_location_sources collector_location_sources_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: api_location_sources collector_location_sources_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.collector_location_sources
+ALTER TABLE ONLY public.api_location_sources
     ADD CONSTRAINT collector_location_sources_pkey PRIMARY KEY (sha256);
 
 
 --
--- Name: collector_migrations collector_migrations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: ops_ingestion_history collector_migrations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.collector_migrations
+ALTER TABLE ONLY public.ops_ingestion_history
     ADD CONSTRAINT collector_migrations_pkey PRIMARY KEY (namespace, object_name);
 
 
 --
--- Name: collector_resource_location_audits collector_resource_location_audits_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: api_location_audits collector_resource_location_audits_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.collector_resource_location_audits
+ALTER TABLE ONLY public.api_location_audits
     ADD CONSTRAINT collector_resource_location_audits_pkey PRIMARY KEY (source, resource);
 
 
 --
--- Name: collector_resource_locations collector_resource_locations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: api_location_points collector_resource_locations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.collector_resource_locations
+ALTER TABLE ONLY public.api_location_points
     ADD CONSTRAINT collector_resource_locations_pkey PRIMARY KEY (source, resource);
 
 
 --
--- Name: collector_resource_registry collector_resource_registry_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: api_resources collector_resource_registry_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.collector_resource_registry
+ALTER TABLE ONLY public.api_resources
     ADD CONSTRAINT collector_resource_registry_pkey PRIMARY KEY (source, resource);
 
 
 --
--- Name: collector_runtime_state collector_runtime_state_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: ops_collector_state collector_runtime_state_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.collector_runtime_state
+ALTER TABLE ONLY public.ops_collector_state
     ADD CONSTRAINT collector_runtime_state_pkey PRIMARY KEY (name);
 
 
 --
--- Name: forecast_experiment_models forecast_experiment_models_experiment_id_model_id_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: forecast_lab_models forecast_experiment_models_experiment_id_model_id_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.forecast_experiment_models
+ALTER TABLE ONLY public.forecast_lab_models
     ADD CONSTRAINT forecast_experiment_models_experiment_id_model_id_key UNIQUE (experiment_id, model_id);
 
 
 --
--- Name: forecast_experiment_models forecast_experiment_models_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: forecast_lab_models forecast_experiment_models_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.forecast_experiment_models
+ALTER TABLE ONLY public.forecast_lab_models
     ADD CONSTRAINT forecast_experiment_models_pkey PRIMARY KEY (id);
 
 
 --
--- Name: forecast_experiments forecast_experiments_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: forecast_lab_runs forecast_experiments_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.forecast_experiments
+ALTER TABLE ONLY public.forecast_lab_runs
     ADD CONSTRAINT forecast_experiments_pkey PRIMARY KEY (id);
 
 
 --
--- Name: job_runs job_runs_job_key_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: ops_job_runs job_runs_job_key_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.job_runs
+ALTER TABLE ONLY public.ops_job_runs
     ADD CONSTRAINT job_runs_job_key_key UNIQUE (job_key);
 
 
 --
--- Name: job_runs job_runs_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: ops_job_runs job_runs_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.job_runs
+ALTER TABLE ONLY public.ops_job_runs
     ADD CONSTRAINT job_runs_pkey PRIMARY KEY (id);
 
 
@@ -3425,82 +3468,82 @@ ALTER TABLE ONLY public.model_versions
 
 
 --
--- Name: observations observations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: api_observations observations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.observations
+ALTER TABLE ONLY public.api_observations
     ADD CONSTRAINT observations_pkey PRIMARY KEY (id);
 
 
 --
--- Name: observations observations_source_record_key_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: api_observations observations_source_record_key_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.observations
+ALTER TABLE ONLY public.api_observations
     ADD CONSTRAINT observations_source_record_key_key UNIQUE (source, record_key);
 
 
 --
--- Name: open_meteo_calls open_meteo_calls_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: api_weather_calls open_meteo_calls_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.open_meteo_calls
+ALTER TABLE ONLY public.api_weather_calls
     ADD CONSTRAINT open_meteo_calls_pkey PRIMARY KEY (id);
 
 
 --
--- Name: open_meteo_hourly open_meteo_hourly_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: api_weather_hourly open_meteo_hourly_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.open_meteo_hourly
+ALTER TABLE ONLY public.api_weather_hourly
     ADD CONSTRAINT open_meteo_hourly_pkey PRIMARY KEY (request_id, target_at);
 
 
 --
--- Name: open_meteo_locations open_meteo_locations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: api_weather_locations open_meteo_locations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.open_meteo_locations
+ALTER TABLE ONLY public.api_weather_locations
     ADD CONSTRAINT open_meteo_locations_pkey PRIMARY KEY (location_id);
 
 
 --
--- Name: open_meteo_requests open_meteo_requests_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: api_weather_requests open_meteo_requests_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.open_meteo_requests
+ALTER TABLE ONLY public.api_weather_requests
     ADD CONSTRAINT open_meteo_requests_pkey PRIMARY KEY (request_id);
 
 
 --
--- Name: open_meteo_state open_meteo_state_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: api_weather_state open_meteo_state_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.open_meteo_state
+ALTER TABLE ONLY public.api_weather_state
     ADD CONSTRAINT open_meteo_state_pkey PRIMARY KEY (key);
 
 
 --
--- Name: open_meteo_tasks open_meteo_tasks_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: api_weather_tasks open_meteo_tasks_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.open_meteo_tasks
+ALTER TABLE ONLY public.api_weather_tasks
     ADD CONSTRAINT open_meteo_tasks_pkey PRIMARY KEY (task_id);
 
 
 --
--- Name: plants plants_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: api_plants plants_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.plants
+ALTER TABLE ONLY public.api_plants
     ADD CONSTRAINT plants_pkey PRIMARY KEY (id);
 
 
 --
--- Name: prediction_lab_workers prediction_lab_workers_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: forecast_lab_workers prediction_lab_workers_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.prediction_lab_workers
+ALTER TABLE ONLY public.forecast_lab_workers
     ADD CONSTRAINT prediction_lab_workers_pkey PRIMARY KEY (id);
 
 
@@ -3537,18 +3580,18 @@ ALTER TABLE ONLY public.settlements
 
 
 --
--- Name: source_dataset_rows source_dataset_rows_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: api_dataset_rows source_dataset_rows_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.source_dataset_rows
+ALTER TABLE ONLY public.api_dataset_rows
     ADD CONSTRAINT source_dataset_rows_pkey PRIMARY KEY (dataset, row_number);
 
 
 --
--- Name: training_runs training_runs_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: model_training_runs training_runs_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.training_runs
+ALTER TABLE ONLY public.model_training_runs
     ADD CONSTRAINT training_runs_pkey PRIMARY KEY (id);
 
 
@@ -3601,10 +3644,10 @@ ALTER TABLE ONLY public.vpp_settlements
 
 
 --
--- Name: weather_forecast_grids weather_forecast_grids_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: api_weather_kma_grids weather_forecast_grids_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.weather_forecast_grids
+ALTER TABLE ONLY public.api_weather_kma_grids
     ADD CONSTRAINT weather_forecast_grids_pkey PRIMARY KEY (task_id);
 
 
@@ -3617,73 +3660,73 @@ ALTER TABLE ONLY public.web_assets
 
 
 --
--- Name: source_call_time; Type: INDEX; Schema: collector_ae283100f9caac1589e5; Owner: -
+-- Name: source_call_time; Type: INDEX; Schema: api_usage; Owner: -
 --
 
-CREATE UNIQUE INDEX source_call_time ON collector_ae283100f9caac1589e5.calls USING btree (source, at);
-
-
---
--- Name: source_day; Type: INDEX; Schema: collector_ae283100f9caac1589e5; Owner: -
---
-
-CREATE INDEX source_day ON collector_ae283100f9caac1589e5.calls USING btree (source, day);
+CREATE UNIQUE INDEX source_call_time ON api_usage.calls USING btree (source, at);
 
 
 --
--- Name: calls_by_day; Type: INDEX; Schema: collector_f4866e64c967937a22ed; Owner: -
+-- Name: source_day; Type: INDEX; Schema: api_usage; Owner: -
 --
 
-CREATE INDEX calls_by_day ON collector_f4866e64c967937a22ed.calls USING btree (day);
+CREATE INDEX source_day ON api_usage.calls USING btree (source, day);
 
 
 --
--- Name: due_tasks; Type: INDEX; Schema: collector_f4866e64c967937a22ed; Owner: -
+-- Name: calls_by_day; Type: INDEX; Schema: api_weather_kma_hub; Owner: -
 --
 
-CREATE INDEX due_tasks ON collector_f4866e64c967937a22ed.tasks USING btree (kind, state, due, priority, day, id);
+CREATE INDEX calls_by_day ON api_weather_kma_hub.calls USING btree (day);
+
+
+--
+-- Name: due_tasks; Type: INDEX; Schema: api_weather_kma_hub; Owner: -
+--
+
+CREATE INDEX due_tasks ON api_weather_kma_hub.tasks USING btree (kind, state, due, priority, day, id);
 
 
 --
 -- Name: ix_auto_forecast_inputs_target_date; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX ix_auto_forecast_inputs_target_date ON public.auto_forecast_inputs USING btree (target_date);
+CREATE INDEX ix_auto_forecast_inputs_target_date ON public.forecast_auto_inputs USING btree (target_date);
 
 
 --
 -- Name: ix_auto_forecast_outputs_run_id; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX ix_auto_forecast_outputs_run_id ON public.auto_forecast_outputs USING btree (run_id);
+CREATE INDEX ix_auto_forecast_outputs_run_id ON public.forecast_auto_outputs USING btree (run_id);
 
 
 --
 -- Name: ix_auto_forecast_outputs_scope_id; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX ix_auto_forecast_outputs_scope_id ON public.auto_forecast_outputs USING btree (scope_id);
+CREATE INDEX ix_auto_forecast_outputs_scope_id ON public.forecast_auto_outputs USING btree (scope_id);
 
 
 --
 -- Name: ix_auto_forecast_runs_target_date; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX ix_auto_forecast_runs_target_date ON public.auto_forecast_runs USING btree (target_date);
+CREATE INDEX ix_auto_forecast_runs_target_date ON public.forecast_auto_runs USING btree (target_date);
 
 
 --
 -- Name: ix_forecast_experiment_models_experiment_id; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX ix_forecast_experiment_models_experiment_id ON public.forecast_experiment_models USING btree (experiment_id);
+CREATE INDEX ix_forecast_experiment_models_experiment_id ON public.forecast_lab_models USING btree (experiment_id);
 
 
 --
 -- Name: ix_forecast_experiments_scope_id; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX ix_forecast_experiments_scope_id ON public.forecast_experiments USING btree (scope_id);
+CREATE INDEX ix_forecast_experiments_scope_id ON public.forecast_lab_runs USING btree (scope_id);
 
 
 --
@@ -3697,35 +3740,35 @@ CREATE INDEX ix_model_analysis_variants_family ON public.model_analysis_variants
 -- Name: ix_observations_kind; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX ix_observations_kind ON public.observations USING btree (kind);
+CREATE INDEX ix_observations_kind ON public.api_observations USING btree (kind);
 
 
 --
 -- Name: ix_observations_observed_at; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX ix_observations_observed_at ON public.observations USING btree (observed_at);
+CREATE INDEX ix_observations_observed_at ON public.api_observations USING btree (observed_at);
 
 
 --
 -- Name: ix_observations_scope_id; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX ix_observations_scope_id ON public.observations USING btree (scope_id);
+CREATE INDEX ix_observations_scope_id ON public.api_observations USING btree (scope_id);
 
 
 --
 -- Name: ix_observations_web_history; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX ix_observations_web_history ON public.observations USING btree (scope_id, source) INCLUDE (observed_at, collected_at, available_at) WHERE ((NOT is_demo) AND ((kind)::text = 'generation'::text));
+CREATE INDEX ix_observations_web_history ON public.api_observations USING btree (scope_id, source) INCLUDE (observed_at, collected_at, available_at) WHERE ((NOT is_demo) AND ((kind)::text = 'generation'::text));
 
 
 --
 -- Name: ix_open_meteo_web_summary; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX ix_open_meteo_web_summary ON public.open_meteo_hourly USING btree (model, mode) INCLUDE (target_at, received_at);
+CREATE INDEX ix_open_meteo_web_summary ON public.api_weather_hourly USING btree (model, mode) INCLUDE (target_at, received_at);
 
 
 --
@@ -3774,28 +3817,28 @@ CREATE INDEX ix_vpp_settlements_target_at ON public.vpp_settlements USING btree 
 -- Name: open_meteo_calls_at; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX open_meteo_calls_at ON public.open_meteo_calls USING btree (at);
+CREATE INDEX open_meteo_calls_at ON public.api_weather_calls USING btree (at);
 
 
 --
 -- Name: open_meteo_hourly_target; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX open_meteo_hourly_target ON public.open_meteo_hourly USING btree (location_id, model, target_at);
+CREATE INDEX open_meteo_hourly_target ON public.api_weather_hourly USING btree (location_id, model, target_at);
 
 
 --
 -- Name: open_meteo_requests_live; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX open_meteo_requests_live ON public.open_meteo_requests USING btree (mode, model, received_at);
+CREATE INDEX open_meteo_requests_live ON public.api_weather_requests USING btree (mode, model, received_at);
 
 
 --
 -- Name: open_meteo_tasks_due; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX open_meteo_tasks_due ON public.open_meteo_tasks USING btree (state, due_at, start_date);
+CREATE INDEX open_meteo_tasks_due ON public.api_weather_tasks USING btree (state, due_at, start_date);
 
 
 --
@@ -3806,27 +3849,27 @@ CREATE UNIQUE INDEX uq_single_active_model ON public.model_versions USING btree 
 
 
 --
--- Name: auto_forecast_outputs auto_forecast_outputs_run_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: forecast_auto_outputs auto_forecast_outputs_run_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.auto_forecast_outputs
-    ADD CONSTRAINT auto_forecast_outputs_run_id_fkey FOREIGN KEY (run_id) REFERENCES public.auto_forecast_runs(id);
-
-
---
--- Name: auto_forecast_runs auto_forecast_runs_input_sha256_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.auto_forecast_runs
-    ADD CONSTRAINT auto_forecast_runs_input_sha256_fkey FOREIGN KEY (input_sha256) REFERENCES public.auto_forecast_inputs(sha256);
+ALTER TABLE ONLY public.forecast_auto_outputs
+    ADD CONSTRAINT auto_forecast_outputs_run_id_fkey FOREIGN KEY (run_id) REFERENCES public.forecast_auto_runs(id);
 
 
 --
--- Name: forecast_experiment_models forecast_experiment_models_experiment_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: forecast_auto_runs auto_forecast_runs_input_sha256_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.forecast_experiment_models
-    ADD CONSTRAINT forecast_experiment_models_experiment_id_fkey FOREIGN KEY (experiment_id) REFERENCES public.forecast_experiments(id);
+ALTER TABLE ONLY public.forecast_auto_runs
+    ADD CONSTRAINT auto_forecast_runs_input_sha256_fkey FOREIGN KEY (input_sha256) REFERENCES public.forecast_auto_inputs(sha256);
+
+
+--
+-- Name: forecast_lab_models forecast_experiment_models_experiment_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.forecast_lab_models
+    ADD CONSTRAINT forecast_experiment_models_experiment_id_fkey FOREIGN KEY (experiment_id) REFERENCES public.forecast_lab_runs(id);
 
 
 --
@@ -3834,15 +3877,15 @@ ALTER TABLE ONLY public.forecast_experiment_models
 --
 
 ALTER TABLE ONLY public.model_versions
-    ADD CONSTRAINT model_versions_training_run_id_fkey FOREIGN KEY (training_run_id) REFERENCES public.training_runs(id);
+    ADD CONSTRAINT model_versions_training_run_id_fkey FOREIGN KEY (training_run_id) REFERENCES public.model_training_runs(id);
 
 
 --
--- Name: open_meteo_hourly open_meteo_hourly_request_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: api_weather_hourly open_meteo_hourly_request_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
-ALTER TABLE ONLY public.open_meteo_hourly
-    ADD CONSTRAINT open_meteo_hourly_request_id_fkey FOREIGN KEY (request_id) REFERENCES public.open_meteo_requests(request_id);
+ALTER TABLE ONLY public.api_weather_hourly
+    ADD CONSTRAINT open_meteo_hourly_request_id_fkey FOREIGN KEY (request_id) REFERENCES public.api_weather_requests(request_id);
 
 
 --
@@ -3866,7 +3909,7 @@ ALTER TABLE ONLY public.settlements
 --
 
 ALTER TABLE ONLY public.vpp_memberships
-    ADD CONSTRAINT vpp_memberships_plant_id_fkey FOREIGN KEY (plant_id) REFERENCES public.plants(id);
+    ADD CONSTRAINT vpp_memberships_plant_id_fkey FOREIGN KEY (plant_id) REFERENCES public.api_plants(id);
 
 
 --
@@ -3897,4 +3940,4 @@ ALTER TABLE ONLY public.vpp_settlements
 -- PostgreSQL database dump complete
 --
 
-\unrestrict SKPEfkucCN86Be25FWTnVM8EAVJ80zif6bOrTIusfMmFeBWC5RBiFNQy6MdEPZF
+\unrestrict B2RDMJcExZR0dqOCQbmXIDzkaCfauCDoydwwGuLZJNiqnqgV02e68t6raQRpmds

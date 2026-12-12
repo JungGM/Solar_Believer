@@ -1,0 +1,2403 @@
+{
+  "captured_at_utc": "2026-12-11T23:58:03.493794+00:00",
+  "revision_before": "0007",
+  "revision_after": "0008",
+  "renamed_public_relations": 26,
+  "renamed_collector_schemas": 21,
+  "original_relation_objects": 330,
+  "relation_oid_and_storage_preserved": true,
+  "foreign_keys_preserved": 11,
+  "exact_counts_before": {
+    "model_versions": 20,
+    "model_artifact_blobs": 20,
+    "training_runs": 10,
+    "plants": 28,
+    "collector_resource_registry": 137,
+    "open_meteo_locations": 85,
+    "forecast_experiments": 5,
+    "forecast_experiment_models": 28,
+    "auto_forecast_inputs": 61,
+    "auto_forecast_runs": 1099,
+    "auto_forecast_outputs": 29804,
+    "collector_migrations": 87
+  },
+  "exact_counts_after": {
+    "model_versions": 20,
+    "model_artifact_blobs": 20,
+    "model_training_runs": 10,
+    "api_plants": 28,
+    "api_resources": 137,
+    "api_weather_locations": 85,
+    "forecast_lab_runs": 5,
+    "forecast_lab_models": 28,
+    "forecast_auto_inputs": 61,
+    "forecast_auto_runs": 1099,
+    "forecast_auto_outputs": 29804,
+    "ops_ingestion_history": 87
+  },
+  "validated_objects": [
+    {
+      "oid": 16399,
+      "schema": "api_weather_kma_history",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 16399
+    },
+    {
+      "oid": 16404,
+      "schema": "api_weather_kma_history",
+      "name": "calls_id_seq",
+      "kind": "S",
+      "relfilenode": 16404
+    },
+    {
+      "oid": 16405,
+      "schema": "api_weather_kma_history",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 16405
+    },
+    {
+      "oid": 16410,
+      "schema": "api_weather_kma_history",
+      "name": "records",
+      "kind": "r",
+      "relfilenode": 16410
+    },
+    {
+      "oid": 16415,
+      "schema": "api_weather_kma_history",
+      "name": "requests",
+      "kind": "r",
+      "relfilenode": 16415
+    },
+    {
+      "oid": 16420,
+      "schema": "api_weather_kma_history",
+      "name": "revisions",
+      "kind": "r",
+      "relfilenode": 16420
+    },
+    {
+      "oid": 16425,
+      "schema": "api_market_smp_history",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 16425
+    },
+    {
+      "oid": 16430,
+      "schema": "api_market_smp_history",
+      "name": "calls_id_seq",
+      "kind": "S",
+      "relfilenode": 16430
+    },
+    {
+      "oid": 16431,
+      "schema": "api_market_smp_history",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 16431
+    },
+    {
+      "oid": 16436,
+      "schema": "api_market_smp_history",
+      "name": "records",
+      "kind": "r",
+      "relfilenode": 16436
+    },
+    {
+      "oid": 16441,
+      "schema": "api_market_smp_history",
+      "name": "requests",
+      "kind": "r",
+      "relfilenode": 16441
+    },
+    {
+      "oid": 16446,
+      "schema": "api_market_smp_history",
+      "name": "revisions",
+      "kind": "r",
+      "relfilenode": 16446
+    },
+    {
+      "oid": 16451,
+      "schema": "api_generation_iwest_live",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 16451
+    },
+    {
+      "oid": 16456,
+      "schema": "api_generation_iwest_live",
+      "name": "calls_id_seq",
+      "kind": "S",
+      "relfilenode": 16456
+    },
+    {
+      "oid": 16457,
+      "schema": "api_generation_iwest_live",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 16457
+    },
+    {
+      "oid": 16462,
+      "schema": "api_generation_iwest_live",
+      "name": "records",
+      "kind": "r",
+      "relfilenode": 16462
+    },
+    {
+      "oid": 16467,
+      "schema": "api_generation_iwest_live",
+      "name": "requests",
+      "kind": "r",
+      "relfilenode": 16467
+    },
+    {
+      "oid": 16472,
+      "schema": "api_generation_iwest_live",
+      "name": "revisions",
+      "kind": "r",
+      "relfilenode": 16472
+    },
+    {
+      "oid": 16477,
+      "schema": "api_weather_kma_live",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 16477
+    },
+    {
+      "oid": 16482,
+      "schema": "api_weather_kma_live",
+      "name": "calls_id_seq",
+      "kind": "S",
+      "relfilenode": 16482
+    },
+    {
+      "oid": 16483,
+      "schema": "api_weather_kma_live",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 16483
+    },
+    {
+      "oid": 16488,
+      "schema": "api_weather_kma_live",
+      "name": "records",
+      "kind": "r",
+      "relfilenode": 16488
+    },
+    {
+      "oid": 16493,
+      "schema": "api_weather_kma_live",
+      "name": "requests",
+      "kind": "r",
+      "relfilenode": 16493
+    },
+    {
+      "oid": 16498,
+      "schema": "api_weather_kma_live",
+      "name": "revisions",
+      "kind": "r",
+      "relfilenode": 16498
+    },
+    {
+      "oid": 16503,
+      "schema": "api_generation_kospo_history",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 16503
+    },
+    {
+      "oid": 16508,
+      "schema": "api_generation_kospo_history",
+      "name": "calls_id_seq",
+      "kind": "S",
+      "relfilenode": 16508
+    },
+    {
+      "oid": 16509,
+      "schema": "api_generation_kospo_history",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 16509
+    },
+    {
+      "oid": 16514,
+      "schema": "api_generation_kospo_history",
+      "name": "records",
+      "kind": "r",
+      "relfilenode": 16514
+    },
+    {
+      "oid": 16519,
+      "schema": "api_generation_kospo_history",
+      "name": "requests",
+      "kind": "r",
+      "relfilenode": 16519
+    },
+    {
+      "oid": 16524,
+      "schema": "api_generation_kospo_history",
+      "name": "revisions",
+      "kind": "r",
+      "relfilenode": 16524
+    },
+    {
+      "oid": 16529,
+      "schema": "api_market_smp_live",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 16529
+    },
+    {
+      "oid": 16534,
+      "schema": "api_market_smp_live",
+      "name": "calls_id_seq",
+      "kind": "S",
+      "relfilenode": 16534
+    },
+    {
+      "oid": 16535,
+      "schema": "api_market_smp_live",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 16535
+    },
+    {
+      "oid": 16540,
+      "schema": "api_market_smp_live",
+      "name": "records",
+      "kind": "r",
+      "relfilenode": 16540
+    },
+    {
+      "oid": 16545,
+      "schema": "api_market_smp_live",
+      "name": "requests",
+      "kind": "r",
+      "relfilenode": 16545
+    },
+    {
+      "oid": 160308,
+      "schema": "public",
+      "name": "model_analysis_catalog",
+      "kind": "r",
+      "relfilenode": 160308
+    },
+    {
+      "oid": 16550,
+      "schema": "api_market_smp_live",
+      "name": "revisions",
+      "kind": "r",
+      "relfilenode": 16550
+    },
+    {
+      "oid": 16555,
+      "schema": "api_generation_komipo_history",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 16555
+    },
+    {
+      "oid": 16560,
+      "schema": "api_generation_komipo_history",
+      "name": "calls_id_seq",
+      "kind": "S",
+      "relfilenode": 16560
+    },
+    {
+      "oid": 16561,
+      "schema": "api_generation_komipo_history",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 16561
+    },
+    {
+      "oid": 16566,
+      "schema": "api_generation_komipo_history",
+      "name": "records",
+      "kind": "r",
+      "relfilenode": 16566
+    },
+    {
+      "oid": 16571,
+      "schema": "api_generation_komipo_history",
+      "name": "requests",
+      "kind": "r",
+      "relfilenode": 16571
+    },
+    {
+      "oid": 16576,
+      "schema": "api_generation_komipo_history",
+      "name": "revisions",
+      "kind": "r",
+      "relfilenode": 16576
+    },
+    {
+      "oid": 16581,
+      "schema": "api_generation_kospo_live",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 16581
+    },
+    {
+      "oid": 16586,
+      "schema": "api_generation_kospo_live",
+      "name": "calls_id_seq",
+      "kind": "S",
+      "relfilenode": 16586
+    },
+    {
+      "oid": 16587,
+      "schema": "api_generation_kospo_live",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 16587
+    },
+    {
+      "oid": 16592,
+      "schema": "api_generation_kospo_live",
+      "name": "records",
+      "kind": "r",
+      "relfilenode": 16592
+    },
+    {
+      "oid": 160313,
+      "schema": "public",
+      "name": "model_analysis_catalog_pkey",
+      "kind": "i",
+      "relfilenode": 160313
+    },
+    {
+      "oid": 16597,
+      "schema": "api_generation_kospo_live",
+      "name": "requests",
+      "kind": "r",
+      "relfilenode": 16597
+    },
+    {
+      "oid": 16602,
+      "schema": "api_generation_kospo_live",
+      "name": "revisions",
+      "kind": "r",
+      "relfilenode": 16602
+    },
+    {
+      "oid": 16607,
+      "schema": "api_usage",
+      "name": "blocks",
+      "kind": "r",
+      "relfilenode": 16607
+    },
+    {
+      "oid": 16612,
+      "schema": "api_usage",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 16612
+    },
+    {
+      "oid": 16617,
+      "schema": "api_usage",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 16617
+    },
+    {
+      "oid": 16622,
+      "schema": "api_generation_komipo_live",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 16622
+    },
+    {
+      "oid": 16627,
+      "schema": "api_generation_komipo_live",
+      "name": "calls_id_seq",
+      "kind": "S",
+      "relfilenode": 16627
+    },
+    {
+      "oid": 16628,
+      "schema": "api_generation_komipo_live",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 16628
+    },
+    {
+      "oid": 16633,
+      "schema": "api_generation_komipo_live",
+      "name": "records",
+      "kind": "r",
+      "relfilenode": 16633
+    },
+    {
+      "oid": 16638,
+      "schema": "api_generation_komipo_live",
+      "name": "requests",
+      "kind": "r",
+      "relfilenode": 16638
+    },
+    {
+      "oid": 16643,
+      "schema": "api_generation_komipo_live",
+      "name": "revisions",
+      "kind": "r",
+      "relfilenode": 16643
+    },
+    {
+      "oid": 16648,
+      "schema": "api_generation_koen_history",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 16648
+    },
+    {
+      "oid": 16653,
+      "schema": "api_generation_koen_history",
+      "name": "calls_id_seq",
+      "kind": "S",
+      "relfilenode": 16653
+    },
+    {
+      "oid": 16654,
+      "schema": "api_generation_koen_history",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 16654
+    },
+    {
+      "oid": 16659,
+      "schema": "api_generation_koen_history",
+      "name": "records",
+      "kind": "r",
+      "relfilenode": 16659
+    },
+    {
+      "oid": 16664,
+      "schema": "api_generation_koen_history",
+      "name": "requests",
+      "kind": "r",
+      "relfilenode": 16664
+    },
+    {
+      "oid": 16669,
+      "schema": "api_generation_koen_history",
+      "name": "revisions",
+      "kind": "r",
+      "relfilenode": 16669
+    },
+    {
+      "oid": 16674,
+      "schema": "api_generation_iwest_history",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 16674
+    },
+    {
+      "oid": 16679,
+      "schema": "api_generation_iwest_history",
+      "name": "calls_id_seq",
+      "kind": "S",
+      "relfilenode": 16679
+    },
+    {
+      "oid": 16680,
+      "schema": "api_generation_iwest_history",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 16680
+    },
+    {
+      "oid": 16685,
+      "schema": "api_generation_iwest_history",
+      "name": "records",
+      "kind": "r",
+      "relfilenode": 16685
+    },
+    {
+      "oid": 16690,
+      "schema": "api_generation_iwest_history",
+      "name": "requests",
+      "kind": "r",
+      "relfilenode": 16690
+    },
+    {
+      "oid": 16695,
+      "schema": "api_generation_iwest_history",
+      "name": "revisions",
+      "kind": "r",
+      "relfilenode": 16695
+    },
+    {
+      "oid": 16700,
+      "schema": "api_weather_kma_hub",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 16700
+    },
+    {
+      "oid": 16705,
+      "schema": "api_weather_kma_hub",
+      "name": "calls_id_seq",
+      "kind": "S",
+      "relfilenode": 16705
+    },
+    {
+      "oid": 16706,
+      "schema": "api_weather_kma_hub",
+      "name": "observations",
+      "kind": "r",
+      "relfilenode": 16706
+    },
+    {
+      "oid": 16711,
+      "schema": "api_weather_kma_hub",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 16711
+    },
+    {
+      "oid": 16716,
+      "schema": "api_weather_kma_hub",
+      "name": "settings",
+      "kind": "r",
+      "relfilenode": 16716
+    },
+    {
+      "oid": 16721,
+      "schema": "api_weather_kma_hub",
+      "name": "tasks",
+      "kind": "r",
+      "relfilenode": 16721
+    },
+    {
+      "oid": 16729,
+      "schema": "api_generation_koen_live",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 16729
+    },
+    {
+      "oid": 16734,
+      "schema": "api_generation_koen_live",
+      "name": "calls_id_seq",
+      "kind": "S",
+      "relfilenode": 16734
+    },
+    {
+      "oid": 16735,
+      "schema": "api_generation_koen_live",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 16735
+    },
+    {
+      "oid": 16740,
+      "schema": "api_generation_koen_live",
+      "name": "records",
+      "kind": "r",
+      "relfilenode": 16740
+    },
+    {
+      "oid": 16745,
+      "schema": "api_generation_koen_live",
+      "name": "requests",
+      "kind": "r",
+      "relfilenode": 16745
+    },
+    {
+      "oid": 16750,
+      "schema": "api_generation_koen_live",
+      "name": "revisions",
+      "kind": "r",
+      "relfilenode": 16750
+    },
+    {
+      "oid": 16755,
+      "schema": "public",
+      "name": "alembic_version",
+      "kind": "r",
+      "relfilenode": 16755
+    },
+    {
+      "oid": 16764,
+      "schema": "public",
+      "name": "api_resources",
+      "kind": "r",
+      "relfilenode": 16764
+    },
+    {
+      "oid": 16780,
+      "schema": "public",
+      "name": "job_runs_id_seq",
+      "kind": "S",
+      "relfilenode": 16780
+    },
+    {
+      "oid": 16838,
+      "schema": "public",
+      "name": "vpp_settlements_id_seq",
+      "kind": "S",
+      "relfilenode": 16838
+    },
+    {
+      "oid": 16802,
+      "schema": "public",
+      "name": "predictions",
+      "kind": "r",
+      "relfilenode": 16802
+    },
+    {
+      "oid": 16788,
+      "schema": "public",
+      "name": "model_versions_id_seq",
+      "kind": "S",
+      "relfilenode": 16788
+    },
+    {
+      "oid": 16794,
+      "schema": "public",
+      "name": "observations_id_seq",
+      "kind": "S",
+      "relfilenode": 16794
+    },
+    {
+      "oid": 16828,
+      "schema": "public",
+      "name": "vpp_portfolios",
+      "kind": "r",
+      "relfilenode": 16828
+    },
+    {
+      "oid": 16805,
+      "schema": "public",
+      "name": "predictions_id_seq",
+      "kind": "S",
+      "relfilenode": 16805
+    },
+    {
+      "oid": 16811,
+      "schema": "public",
+      "name": "settlements_id_seq",
+      "kind": "S",
+      "relfilenode": 16811
+    },
+    {
+      "oid": 112946,
+      "schema": "api_generation_kospo_repair_20261127",
+      "name": "requests",
+      "kind": "r",
+      "relfilenode": 112946
+    },
+    {
+      "oid": 16806,
+      "schema": "public",
+      "name": "settlements",
+      "kind": "r",
+      "relfilenode": 16806
+    },
+    {
+      "oid": 16822,
+      "schema": "public",
+      "name": "training_runs_id_seq",
+      "kind": "S",
+      "relfilenode": 16822
+    },
+    {
+      "oid": 16833,
+      "schema": "public",
+      "name": "vpp_settlements",
+      "kind": "r",
+      "relfilenode": 16833
+    },
+    {
+      "oid": 16827,
+      "schema": "public",
+      "name": "vpp_memberships_id_seq",
+      "kind": "S",
+      "relfilenode": 16827
+    },
+    {
+      "oid": 16832,
+      "schema": "public",
+      "name": "vpp_portfolios_id_seq",
+      "kind": "S",
+      "relfilenode": 16832
+    },
+    {
+      "oid": 28473,
+      "schema": "api_weather_kma_history",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 28473
+    },
+    {
+      "oid": 28475,
+      "schema": "api_weather_kma_history",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 28475
+    },
+    {
+      "oid": 28477,
+      "schema": "api_weather_kma_history",
+      "name": "records_pkey",
+      "kind": "i",
+      "relfilenode": 28477
+    },
+    {
+      "oid": 28479,
+      "schema": "api_weather_kma_history",
+      "name": "requests_pkey",
+      "kind": "i",
+      "relfilenode": 28479
+    },
+    {
+      "oid": 28481,
+      "schema": "api_market_smp_history",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 28481
+    },
+    {
+      "oid": 28483,
+      "schema": "api_market_smp_history",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 28483
+    },
+    {
+      "oid": 28485,
+      "schema": "api_market_smp_history",
+      "name": "records_pkey",
+      "kind": "i",
+      "relfilenode": 28485
+    },
+    {
+      "oid": 28487,
+      "schema": "api_market_smp_history",
+      "name": "requests_pkey",
+      "kind": "i",
+      "relfilenode": 28487
+    },
+    {
+      "oid": 28489,
+      "schema": "api_generation_iwest_live",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 28489
+    },
+    {
+      "oid": 28491,
+      "schema": "api_generation_iwest_live",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 28491
+    },
+    {
+      "oid": 16823,
+      "schema": "public",
+      "name": "vpp_memberships",
+      "kind": "r",
+      "relfilenode": 16823
+    },
+    {
+      "oid": 28493,
+      "schema": "api_generation_iwest_live",
+      "name": "records_pkey",
+      "kind": "i",
+      "relfilenode": 28493
+    },
+    {
+      "oid": 28495,
+      "schema": "api_generation_iwest_live",
+      "name": "requests_pkey",
+      "kind": "i",
+      "relfilenode": 28495
+    },
+    {
+      "oid": 28497,
+      "schema": "api_weather_kma_live",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 28497
+    },
+    {
+      "oid": 28499,
+      "schema": "api_weather_kma_live",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 28499
+    },
+    {
+      "oid": 28501,
+      "schema": "api_weather_kma_live",
+      "name": "records_pkey",
+      "kind": "i",
+      "relfilenode": 28501
+    },
+    {
+      "oid": 28503,
+      "schema": "api_weather_kma_live",
+      "name": "requests_pkey",
+      "kind": "i",
+      "relfilenode": 28503
+    },
+    {
+      "oid": 28505,
+      "schema": "api_generation_kospo_history",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 28505
+    },
+    {
+      "oid": 28507,
+      "schema": "api_generation_kospo_history",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 28507
+    },
+    {
+      "oid": 28509,
+      "schema": "api_generation_kospo_history",
+      "name": "records_pkey",
+      "kind": "i",
+      "relfilenode": 28509
+    },
+    {
+      "oid": 28511,
+      "schema": "api_generation_kospo_history",
+      "name": "requests_pkey",
+      "kind": "i",
+      "relfilenode": 28511
+    },
+    {
+      "oid": 28513,
+      "schema": "api_market_smp_live",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 28513
+    },
+    {
+      "oid": 28515,
+      "schema": "api_market_smp_live",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 28515
+    },
+    {
+      "oid": 28517,
+      "schema": "api_market_smp_live",
+      "name": "records_pkey",
+      "kind": "i",
+      "relfilenode": 28517
+    },
+    {
+      "oid": 28519,
+      "schema": "api_market_smp_live",
+      "name": "requests_pkey",
+      "kind": "i",
+      "relfilenode": 28519
+    },
+    {
+      "oid": 28521,
+      "schema": "api_generation_komipo_history",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 28521
+    },
+    {
+      "oid": 28523,
+      "schema": "api_generation_komipo_history",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 28523
+    },
+    {
+      "oid": 28525,
+      "schema": "api_generation_komipo_history",
+      "name": "records_pkey",
+      "kind": "i",
+      "relfilenode": 28525
+    },
+    {
+      "oid": 28527,
+      "schema": "api_generation_komipo_history",
+      "name": "requests_pkey",
+      "kind": "i",
+      "relfilenode": 28527
+    },
+    {
+      "oid": 28529,
+      "schema": "api_generation_kospo_live",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 28529
+    },
+    {
+      "oid": 28531,
+      "schema": "api_generation_kospo_live",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 28531
+    },
+    {
+      "oid": 28533,
+      "schema": "api_generation_kospo_live",
+      "name": "records_pkey",
+      "kind": "i",
+      "relfilenode": 28533
+    },
+    {
+      "oid": 28535,
+      "schema": "api_generation_kospo_live",
+      "name": "requests_pkey",
+      "kind": "i",
+      "relfilenode": 28535
+    },
+    {
+      "oid": 28537,
+      "schema": "api_usage",
+      "name": "blocks_pkey",
+      "kind": "i",
+      "relfilenode": 28537
+    },
+    {
+      "oid": 28539,
+      "schema": "api_usage",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 28539
+    },
+    {
+      "oid": 28541,
+      "schema": "api_usage",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 28541
+    },
+    {
+      "oid": 28543,
+      "schema": "api_generation_komipo_live",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 28543
+    },
+    {
+      "oid": 28545,
+      "schema": "api_generation_komipo_live",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 28545
+    },
+    {
+      "oid": 28547,
+      "schema": "api_generation_komipo_live",
+      "name": "records_pkey",
+      "kind": "i",
+      "relfilenode": 28547
+    },
+    {
+      "oid": 28549,
+      "schema": "api_generation_komipo_live",
+      "name": "requests_pkey",
+      "kind": "i",
+      "relfilenode": 28549
+    },
+    {
+      "oid": 28551,
+      "schema": "api_generation_koen_history",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 28551
+    },
+    {
+      "oid": 28553,
+      "schema": "api_generation_koen_history",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 28553
+    },
+    {
+      "oid": 28555,
+      "schema": "api_generation_koen_history",
+      "name": "records_pkey",
+      "kind": "i",
+      "relfilenode": 28555
+    },
+    {
+      "oid": 28557,
+      "schema": "api_generation_koen_history",
+      "name": "requests_pkey",
+      "kind": "i",
+      "relfilenode": 28557
+    },
+    {
+      "oid": 28559,
+      "schema": "api_generation_iwest_history",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 28559
+    },
+    {
+      "oid": 28561,
+      "schema": "api_generation_iwest_history",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 28561
+    },
+    {
+      "oid": 28563,
+      "schema": "api_generation_iwest_history",
+      "name": "records_pkey",
+      "kind": "i",
+      "relfilenode": 28563
+    },
+    {
+      "oid": 28565,
+      "schema": "api_generation_iwest_history",
+      "name": "requests_pkey",
+      "kind": "i",
+      "relfilenode": 28565
+    },
+    {
+      "oid": 28567,
+      "schema": "api_weather_kma_hub",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 28567
+    },
+    {
+      "oid": 28569,
+      "schema": "api_weather_kma_hub",
+      "name": "observations_pkey",
+      "kind": "i",
+      "relfilenode": 28569
+    },
+    {
+      "oid": 28571,
+      "schema": "api_weather_kma_hub",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 28571
+    },
+    {
+      "oid": 28573,
+      "schema": "api_weather_kma_hub",
+      "name": "settings_pkey",
+      "kind": "i",
+      "relfilenode": 28573
+    },
+    {
+      "oid": 28575,
+      "schema": "api_weather_kma_hub",
+      "name": "tasks_pkey",
+      "kind": "i",
+      "relfilenode": 28575
+    },
+    {
+      "oid": 28577,
+      "schema": "api_generation_koen_live",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 28577
+    },
+    {
+      "oid": 28579,
+      "schema": "api_generation_koen_live",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 28579
+    },
+    {
+      "oid": 28581,
+      "schema": "api_generation_koen_live",
+      "name": "records_pkey",
+      "kind": "i",
+      "relfilenode": 28581
+    },
+    {
+      "oid": 28583,
+      "schema": "api_generation_koen_live",
+      "name": "requests_pkey",
+      "kind": "i",
+      "relfilenode": 28583
+    },
+    {
+      "oid": 28585,
+      "schema": "public",
+      "name": "alembic_version_pkc",
+      "kind": "i",
+      "relfilenode": 28585
+    },
+    {
+      "oid": 28587,
+      "schema": "public",
+      "name": "collector_migrations_pkey",
+      "kind": "i",
+      "relfilenode": 28587
+    },
+    {
+      "oid": 28589,
+      "schema": "public",
+      "name": "collector_resource_registry_pkey",
+      "kind": "i",
+      "relfilenode": 28589
+    },
+    {
+      "oid": 28591,
+      "schema": "public",
+      "name": "collector_runtime_state_pkey",
+      "kind": "i",
+      "relfilenode": 28591
+    },
+    {
+      "oid": 28593,
+      "schema": "public",
+      "name": "job_runs_job_key_key",
+      "kind": "i",
+      "relfilenode": 28593
+    },
+    {
+      "oid": 28595,
+      "schema": "public",
+      "name": "job_runs_pkey",
+      "kind": "i",
+      "relfilenode": 28595
+    },
+    {
+      "oid": 28597,
+      "schema": "public",
+      "name": "model_versions_pkey",
+      "kind": "i",
+      "relfilenode": 28597
+    },
+    {
+      "oid": 28599,
+      "schema": "public",
+      "name": "model_versions_version_key",
+      "kind": "i",
+      "relfilenode": 28599
+    },
+    {
+      "oid": 28601,
+      "schema": "public",
+      "name": "observations_pkey",
+      "kind": "i",
+      "relfilenode": 28601
+    },
+    {
+      "oid": 28603,
+      "schema": "public",
+      "name": "observations_source_record_key_key",
+      "kind": "i",
+      "relfilenode": 28603
+    },
+    {
+      "oid": 28605,
+      "schema": "public",
+      "name": "plants_pkey",
+      "kind": "i",
+      "relfilenode": 28605
+    },
+    {
+      "oid": 28607,
+      "schema": "public",
+      "name": "predictions_model_version_id_scope_id_target_at_cutoff_at_key",
+      "kind": "i",
+      "relfilenode": 28607
+    },
+    {
+      "oid": 28609,
+      "schema": "public",
+      "name": "predictions_pkey",
+      "kind": "i",
+      "relfilenode": 28609
+    },
+    {
+      "oid": 28611,
+      "schema": "public",
+      "name": "settlements_pkey",
+      "kind": "i",
+      "relfilenode": 28611
+    },
+    {
+      "oid": 28613,
+      "schema": "public",
+      "name": "settlements_prediction_id_rule_version_key",
+      "kind": "i",
+      "relfilenode": 28613
+    },
+    {
+      "oid": 28615,
+      "schema": "public",
+      "name": "source_dataset_rows_pkey",
+      "kind": "i",
+      "relfilenode": 28615
+    },
+    {
+      "oid": 28620,
+      "schema": "public",
+      "name": "training_runs_pkey",
+      "kind": "i",
+      "relfilenode": 28620
+    },
+    {
+      "oid": 28622,
+      "schema": "public",
+      "name": "vpp_memberships_pkey",
+      "kind": "i",
+      "relfilenode": 28622
+    },
+    {
+      "oid": 28624,
+      "schema": "public",
+      "name": "vpp_memberships_portfolio_id_plant_id_valid_from_key",
+      "kind": "i",
+      "relfilenode": 28624
+    },
+    {
+      "oid": 28626,
+      "schema": "public",
+      "name": "vpp_portfolios_pkey",
+      "kind": "i",
+      "relfilenode": 28626
+    },
+    {
+      "oid": 28628,
+      "schema": "public",
+      "name": "vpp_portfolios_slug_version_key",
+      "kind": "i",
+      "relfilenode": 28628
+    },
+    {
+      "oid": 28630,
+      "schema": "public",
+      "name": "vpp_settlements_pkey",
+      "kind": "i",
+      "relfilenode": 28630
+    },
+    {
+      "oid": 28632,
+      "schema": "public",
+      "name": "vpp_settlements_portfolio_id_model_version_id_target_at_rul_key",
+      "kind": "i",
+      "relfilenode": 28632
+    },
+    {
+      "oid": 28634,
+      "schema": "public",
+      "name": "weather_forecast_grids_pkey",
+      "kind": "i",
+      "relfilenode": 28634
+    },
+    {
+      "oid": 28636,
+      "schema": "api_usage",
+      "name": "source_call_time",
+      "kind": "i",
+      "relfilenode": 28636
+    },
+    {
+      "oid": 28637,
+      "schema": "api_usage",
+      "name": "source_day",
+      "kind": "i",
+      "relfilenode": 28637
+    },
+    {
+      "oid": 28638,
+      "schema": "api_weather_kma_hub",
+      "name": "calls_by_day",
+      "kind": "i",
+      "relfilenode": 28638
+    },
+    {
+      "oid": 28639,
+      "schema": "api_weather_kma_hub",
+      "name": "due_tasks",
+      "kind": "i",
+      "relfilenode": 28639
+    },
+    {
+      "oid": 28640,
+      "schema": "public",
+      "name": "ix_observations_kind",
+      "kind": "i",
+      "relfilenode": 28640
+    },
+    {
+      "oid": 28641,
+      "schema": "public",
+      "name": "ix_observations_observed_at",
+      "kind": "i",
+      "relfilenode": 28641
+    },
+    {
+      "oid": 28642,
+      "schema": "public",
+      "name": "ix_observations_scope_id",
+      "kind": "i",
+      "relfilenode": 28642
+    },
+    {
+      "oid": 28643,
+      "schema": "public",
+      "name": "ix_predictions_scope_id",
+      "kind": "i",
+      "relfilenode": 28643
+    },
+    {
+      "oid": 28644,
+      "schema": "public",
+      "name": "ix_predictions_target_at",
+      "kind": "i",
+      "relfilenode": 28644
+    },
+    {
+      "oid": 28645,
+      "schema": "public",
+      "name": "ix_vpp_memberships_plant_id",
+      "kind": "i",
+      "relfilenode": 28645
+    },
+    {
+      "oid": 28646,
+      "schema": "public",
+      "name": "ix_vpp_memberships_portfolio_id",
+      "kind": "i",
+      "relfilenode": 28646
+    },
+    {
+      "oid": 28647,
+      "schema": "public",
+      "name": "ix_vpp_settlements_portfolio_id",
+      "kind": "i",
+      "relfilenode": 28647
+    },
+    {
+      "oid": 28648,
+      "schema": "public",
+      "name": "ix_vpp_settlements_target_at",
+      "kind": "i",
+      "relfilenode": 28648
+    },
+    {
+      "oid": 28649,
+      "schema": "public",
+      "name": "uq_single_active_model",
+      "kind": "i",
+      "relfilenode": 28649
+    },
+    {
+      "oid": 16781,
+      "schema": "public",
+      "name": "model_versions",
+      "kind": "r",
+      "relfilenode": 16781
+    },
+    {
+      "oid": 112951,
+      "schema": "api_generation_kospo_repair_20261127",
+      "name": "requests_pkey",
+      "kind": "i",
+      "relfilenode": 112951
+    },
+    {
+      "oid": 28741,
+      "schema": "public",
+      "name": "open_meteo_locations_pkey",
+      "kind": "i",
+      "relfilenode": 28741
+    },
+    {
+      "oid": 28751,
+      "schema": "public",
+      "name": "open_meteo_tasks_pkey",
+      "kind": "i",
+      "relfilenode": 28751
+    },
+    {
+      "oid": 28753,
+      "schema": "public",
+      "name": "open_meteo_tasks_due",
+      "kind": "i",
+      "relfilenode": 28753
+    },
+    {
+      "oid": 28754,
+      "schema": "public",
+      "name": "open_meteo_calls_id_seq",
+      "kind": "S",
+      "relfilenode": 28754
+    },
+    {
+      "oid": 28761,
+      "schema": "public",
+      "name": "open_meteo_calls_pkey",
+      "kind": "i",
+      "relfilenode": 28761
+    },
+    {
+      "oid": 28763,
+      "schema": "public",
+      "name": "open_meteo_calls_at",
+      "kind": "i",
+      "relfilenode": 28763
+    },
+    {
+      "oid": 112953,
+      "schema": "api_generation_kospo_repair_20261127",
+      "name": "calls_id_seq",
+      "kind": "S",
+      "relfilenode": 112953
+    },
+    {
+      "oid": 28769,
+      "schema": "public",
+      "name": "open_meteo_requests_pkey",
+      "kind": "i",
+      "relfilenode": 28769
+    },
+    {
+      "oid": 28771,
+      "schema": "public",
+      "name": "open_meteo_requests_live",
+      "kind": "i",
+      "relfilenode": 28771
+    },
+    {
+      "oid": 28777,
+      "schema": "public",
+      "name": "open_meteo_hourly_pkey",
+      "kind": "i",
+      "relfilenode": 28777
+    },
+    {
+      "oid": 28784,
+      "schema": "public",
+      "name": "open_meteo_hourly_target",
+      "kind": "i",
+      "relfilenode": 28784
+    },
+    {
+      "oid": 28791,
+      "schema": "public",
+      "name": "open_meteo_state_pkey",
+      "kind": "i",
+      "relfilenode": 28791
+    },
+    {
+      "oid": 112954,
+      "schema": "api_generation_kospo_repair_20261127",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 112954
+    },
+    {
+      "oid": 112959,
+      "schema": "api_generation_kospo_repair_20261127",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 112959
+    },
+    {
+      "oid": 112961,
+      "schema": "api_generation_kospo_repair_20261127",
+      "name": "records",
+      "kind": "r",
+      "relfilenode": 112961
+    },
+    {
+      "oid": 112966,
+      "schema": "api_generation_kospo_repair_20261127",
+      "name": "records_pkey",
+      "kind": "i",
+      "relfilenode": 112966
+    },
+    {
+      "oid": 112968,
+      "schema": "api_generation_kospo_repair_20261127",
+      "name": "revisions",
+      "kind": "r",
+      "relfilenode": 112968
+    },
+    {
+      "oid": 112973,
+      "schema": "api_generation_kospo_repair_20261127",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 112973
+    },
+    {
+      "oid": 160315,
+      "schema": "public",
+      "name": "model_analysis_variants",
+      "kind": "r",
+      "relfilenode": 160315
+    },
+    {
+      "oid": 112978,
+      "schema": "api_generation_kospo_repair_20261127",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 112978
+    },
+    {
+      "oid": 160320,
+      "schema": "public",
+      "name": "model_analysis_variants_pkey",
+      "kind": "i",
+      "relfilenode": 160320
+    },
+    {
+      "oid": 160322,
+      "schema": "public",
+      "name": "ix_model_analysis_variants_family",
+      "kind": "i",
+      "relfilenode": 160322
+    },
+    {
+      "oid": 264578,
+      "schema": "public",
+      "name": "auto_forecast_inputs_pkey",
+      "kind": "i",
+      "relfilenode": 264578
+    },
+    {
+      "oid": 264580,
+      "schema": "public",
+      "name": "ix_auto_forecast_inputs_target_date",
+      "kind": "i",
+      "relfilenode": 264580
+    },
+    {
+      "oid": 264586,
+      "schema": "public",
+      "name": "auto_forecast_runs_pkey",
+      "kind": "i",
+      "relfilenode": 264586
+    },
+    {
+      "oid": 264588,
+      "schema": "public",
+      "name": "auto_forecast_runs_input_sha256_model_sha256_model_id_key",
+      "kind": "i",
+      "relfilenode": 264588
+    },
+    {
+      "oid": 264595,
+      "schema": "public",
+      "name": "ix_auto_forecast_runs_target_date",
+      "kind": "i",
+      "relfilenode": 264595
+    },
+    {
+      "oid": 264596,
+      "schema": "public",
+      "name": "auto_forecast_outputs_id_seq",
+      "kind": "S",
+      "relfilenode": 264596
+    },
+    {
+      "oid": 264603,
+      "schema": "public",
+      "name": "auto_forecast_outputs_pkey",
+      "kind": "i",
+      "relfilenode": 264603
+    },
+    {
+      "oid": 264605,
+      "schema": "public",
+      "name": "auto_forecast_outputs_run_id_scope_id_key",
+      "kind": "i",
+      "relfilenode": 264605
+    },
+    {
+      "oid": 264612,
+      "schema": "public",
+      "name": "ix_auto_forecast_outputs_run_id",
+      "kind": "i",
+      "relfilenode": 264612
+    },
+    {
+      "oid": 264613,
+      "schema": "public",
+      "name": "ix_auto_forecast_outputs_scope_id",
+      "kind": "i",
+      "relfilenode": 264613
+    },
+    {
+      "oid": 264619,
+      "schema": "public",
+      "name": "auto_forecast_workers_pkey",
+      "kind": "i",
+      "relfilenode": 264619
+    },
+    {
+      "oid": 264573,
+      "schema": "public",
+      "name": "forecast_auto_inputs",
+      "kind": "r",
+      "relfilenode": 264573
+    },
+    {
+      "oid": 264581,
+      "schema": "public",
+      "name": "forecast_auto_runs",
+      "kind": "r",
+      "relfilenode": 264581
+    },
+    {
+      "oid": 264597,
+      "schema": "public",
+      "name": "forecast_auto_outputs",
+      "kind": "r",
+      "relfilenode": 264597
+    },
+    {
+      "oid": 264614,
+      "schema": "public",
+      "name": "forecast_auto_workers",
+      "kind": "r",
+      "relfilenode": 264614
+    },
+    {
+      "oid": 112999,
+      "schema": "api_generation_iwest_repair_20261127",
+      "name": "requests",
+      "kind": "r",
+      "relfilenode": 112999
+    },
+    {
+      "oid": 113004,
+      "schema": "api_generation_iwest_repair_20261127",
+      "name": "requests_pkey",
+      "kind": "i",
+      "relfilenode": 113004
+    },
+    {
+      "oid": 113006,
+      "schema": "api_generation_iwest_repair_20261127",
+      "name": "calls_id_seq",
+      "kind": "S",
+      "relfilenode": 113006
+    },
+    {
+      "oid": 113007,
+      "schema": "api_generation_iwest_repair_20261127",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 113007
+    },
+    {
+      "oid": 113012,
+      "schema": "api_generation_iwest_repair_20261127",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 113012
+    },
+    {
+      "oid": 113014,
+      "schema": "api_generation_iwest_repair_20261127",
+      "name": "records",
+      "kind": "r",
+      "relfilenode": 113014
+    },
+    {
+      "oid": 113019,
+      "schema": "api_generation_iwest_repair_20261127",
+      "name": "records_pkey",
+      "kind": "i",
+      "relfilenode": 113019
+    },
+    {
+      "oid": 113021,
+      "schema": "api_generation_iwest_repair_20261127",
+      "name": "revisions",
+      "kind": "r",
+      "relfilenode": 113021
+    },
+    {
+      "oid": 113026,
+      "schema": "api_generation_iwest_repair_20261127",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 113026
+    },
+    {
+      "oid": 113031,
+      "schema": "api_generation_iwest_repair_20261127",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 113031
+    },
+    {
+      "oid": 197927,
+      "schema": "api_generation_iwest_recovery",
+      "name": "requests",
+      "kind": "r",
+      "relfilenode": 197927
+    },
+    {
+      "oid": 197932,
+      "schema": "api_generation_iwest_recovery",
+      "name": "requests_pkey",
+      "kind": "i",
+      "relfilenode": 197932
+    },
+    {
+      "oid": 197934,
+      "schema": "api_generation_iwest_recovery",
+      "name": "calls_id_seq",
+      "kind": "S",
+      "relfilenode": 197934
+    },
+    {
+      "oid": 197935,
+      "schema": "api_generation_iwest_recovery",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 197935
+    },
+    {
+      "oid": 197940,
+      "schema": "api_generation_iwest_recovery",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 197940
+    },
+    {
+      "oid": 197942,
+      "schema": "api_generation_iwest_recovery",
+      "name": "records",
+      "kind": "r",
+      "relfilenode": 197942
+    },
+    {
+      "oid": 197947,
+      "schema": "api_generation_iwest_recovery",
+      "name": "records_pkey",
+      "kind": "i",
+      "relfilenode": 197947
+    },
+    {
+      "oid": 197949,
+      "schema": "api_generation_iwest_recovery",
+      "name": "revisions",
+      "kind": "r",
+      "relfilenode": 197949
+    },
+    {
+      "oid": 197954,
+      "schema": "api_generation_iwest_recovery",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 197954
+    },
+    {
+      "oid": 197959,
+      "schema": "api_generation_iwest_recovery",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 197959
+    },
+    {
+      "oid": 113082,
+      "schema": "api_generation_komipo_repair_20261127",
+      "name": "revisions",
+      "kind": "r",
+      "relfilenode": 113082
+    },
+    {
+      "oid": 113087,
+      "schema": "api_generation_komipo_repair_20261127",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 113087
+    },
+    {
+      "oid": 113092,
+      "schema": "api_generation_komipo_repair_20261127",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 113092
+    },
+    {
+      "oid": 198134,
+      "schema": "api_generation_komipo_recovery",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 198134
+    },
+    {
+      "oid": 198121,
+      "schema": "api_generation_komipo_recovery",
+      "name": "requests",
+      "kind": "r",
+      "relfilenode": 198121
+    },
+    {
+      "oid": 198126,
+      "schema": "api_generation_komipo_recovery",
+      "name": "requests_pkey",
+      "kind": "i",
+      "relfilenode": 198126
+    },
+    {
+      "oid": 198128,
+      "schema": "api_generation_komipo_recovery",
+      "name": "calls_id_seq",
+      "kind": "S",
+      "relfilenode": 198128
+    },
+    {
+      "oid": 50171,
+      "schema": "public",
+      "name": "collector_resource_location_audits_pkey",
+      "kind": "i",
+      "relfilenode": 50171
+    },
+    {
+      "oid": 113060,
+      "schema": "api_generation_komipo_repair_20261127",
+      "name": "requests",
+      "kind": "r",
+      "relfilenode": 113060
+    },
+    {
+      "oid": 113065,
+      "schema": "api_generation_komipo_repair_20261127",
+      "name": "requests_pkey",
+      "kind": "i",
+      "relfilenode": 113065
+    },
+    {
+      "oid": 113067,
+      "schema": "api_generation_komipo_repair_20261127",
+      "name": "calls_id_seq",
+      "kind": "S",
+      "relfilenode": 113067
+    },
+    {
+      "oid": 113068,
+      "schema": "api_generation_komipo_repair_20261127",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 113068
+    },
+    {
+      "oid": 113073,
+      "schema": "api_generation_komipo_repair_20261127",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 113073
+    },
+    {
+      "oid": 198129,
+      "schema": "api_generation_komipo_recovery",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 198129
+    },
+    {
+      "oid": 113075,
+      "schema": "api_generation_komipo_repair_20261127",
+      "name": "records",
+      "kind": "r",
+      "relfilenode": 113075
+    },
+    {
+      "oid": 113080,
+      "schema": "api_generation_komipo_repair_20261127",
+      "name": "records_pkey",
+      "kind": "i",
+      "relfilenode": 113080
+    },
+    {
+      "oid": 198136,
+      "schema": "api_generation_komipo_recovery",
+      "name": "records",
+      "kind": "r",
+      "relfilenode": 198136
+    },
+    {
+      "oid": 50165,
+      "schema": "public",
+      "name": "api_location_audits",
+      "kind": "r",
+      "relfilenode": 50165
+    },
+    {
+      "oid": 54360,
+      "schema": "public",
+      "name": "api_location_training",
+      "kind": "v",
+      "relfilenode": 0
+    },
+    {
+      "oid": 165079,
+      "schema": "public",
+      "name": "model_artifact_blobs",
+      "kind": "r",
+      "relfilenode": 165079
+    },
+    {
+      "oid": 165087,
+      "schema": "public",
+      "name": "model_artifact_blobs_pkey",
+      "kind": "i",
+      "relfilenode": 165087
+    },
+    {
+      "oid": 113127,
+      "schema": "api_generation_koen_repair_20261127",
+      "name": "requests",
+      "kind": "r",
+      "relfilenode": 113127
+    },
+    {
+      "oid": 113132,
+      "schema": "api_generation_koen_repair_20261127",
+      "name": "requests_pkey",
+      "kind": "i",
+      "relfilenode": 113132
+    },
+    {
+      "oid": 113134,
+      "schema": "api_generation_koen_repair_20261127",
+      "name": "calls_id_seq",
+      "kind": "S",
+      "relfilenode": 113134
+    },
+    {
+      "oid": 113135,
+      "schema": "api_generation_koen_repair_20261127",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 113135
+    },
+    {
+      "oid": 113140,
+      "schema": "api_generation_koen_repair_20261127",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 113140
+    },
+    {
+      "oid": 113142,
+      "schema": "api_generation_koen_repair_20261127",
+      "name": "records",
+      "kind": "r",
+      "relfilenode": 113142
+    },
+    {
+      "oid": 113147,
+      "schema": "api_generation_koen_repair_20261127",
+      "name": "records_pkey",
+      "kind": "i",
+      "relfilenode": 113147
+    },
+    {
+      "oid": 113149,
+      "schema": "api_generation_koen_repair_20261127",
+      "name": "revisions",
+      "kind": "r",
+      "relfilenode": 113149
+    },
+    {
+      "oid": 113154,
+      "schema": "api_generation_koen_repair_20261127",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 113154
+    },
+    {
+      "oid": 113159,
+      "schema": "api_generation_koen_repair_20261127",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 113159
+    },
+    {
+      "oid": 198141,
+      "schema": "api_generation_komipo_recovery",
+      "name": "records_pkey",
+      "kind": "i",
+      "relfilenode": 198141
+    },
+    {
+      "oid": 198143,
+      "schema": "api_generation_komipo_recovery",
+      "name": "revisions",
+      "kind": "r",
+      "relfilenode": 198143
+    },
+    {
+      "oid": 198148,
+      "schema": "api_generation_komipo_recovery",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 198148
+    },
+    {
+      "oid": 198153,
+      "schema": "api_generation_komipo_recovery",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 198153
+    },
+    {
+      "oid": 33662,
+      "schema": "api_generation_ewp_live",
+      "name": "requests",
+      "kind": "r",
+      "relfilenode": 33662
+    },
+    {
+      "oid": 33667,
+      "schema": "api_generation_ewp_live",
+      "name": "requests_pkey",
+      "kind": "i",
+      "relfilenode": 33667
+    },
+    {
+      "oid": 33669,
+      "schema": "api_generation_ewp_live",
+      "name": "calls_id_seq",
+      "kind": "S",
+      "relfilenode": 33669
+    },
+    {
+      "oid": 33670,
+      "schema": "api_generation_ewp_live",
+      "name": "calls",
+      "kind": "r",
+      "relfilenode": 33670
+    },
+    {
+      "oid": 33675,
+      "schema": "api_generation_ewp_live",
+      "name": "calls_pkey",
+      "kind": "i",
+      "relfilenode": 33675
+    },
+    {
+      "oid": 33677,
+      "schema": "api_generation_ewp_live",
+      "name": "records",
+      "kind": "r",
+      "relfilenode": 33677
+    },
+    {
+      "oid": 33682,
+      "schema": "api_generation_ewp_live",
+      "name": "records_pkey",
+      "kind": "i",
+      "relfilenode": 33682
+    },
+    {
+      "oid": 33684,
+      "schema": "api_generation_ewp_live",
+      "name": "revisions",
+      "kind": "r",
+      "relfilenode": 33684
+    },
+    {
+      "oid": 33689,
+      "schema": "api_generation_ewp_live",
+      "name": "raw_responses",
+      "kind": "r",
+      "relfilenode": 33689
+    },
+    {
+      "oid": 33694,
+      "schema": "api_generation_ewp_live",
+      "name": "raw_responses_pkey",
+      "kind": "i",
+      "relfilenode": 33694
+    },
+    {
+      "oid": 214687,
+      "schema": "public",
+      "name": "ix_observations_web_history",
+      "kind": "i",
+      "relfilenode": 214687
+    },
+    {
+      "oid": 214726,
+      "schema": "public",
+      "name": "ix_open_meteo_web_summary",
+      "kind": "i",
+      "relfilenode": 214726
+    },
+    {
+      "oid": 35056,
+      "schema": "public",
+      "name": "api_location_points",
+      "kind": "r",
+      "relfilenode": 35056
+    },
+    {
+      "oid": 35064,
+      "schema": "public",
+      "name": "collector_resource_locations_pkey",
+      "kind": "i",
+      "relfilenode": 35064
+    },
+    {
+      "oid": 37754,
+      "schema": "public",
+      "name": "api_location_sources",
+      "kind": "r",
+      "relfilenode": 37754
+    },
+    {
+      "oid": 37760,
+      "schema": "public",
+      "name": "collector_location_sources_pkey",
+      "kind": "i",
+      "relfilenode": 37760
+    },
+    {
+      "oid": 177194,
+      "schema": "public",
+      "name": "forecast_experiments_pkey",
+      "kind": "i",
+      "relfilenode": 177194
+    },
+    {
+      "oid": 177196,
+      "schema": "public",
+      "name": "ix_forecast_experiments_scope_id",
+      "kind": "i",
+      "relfilenode": 177196
+    },
+    {
+      "oid": 177197,
+      "schema": "public",
+      "name": "forecast_experiment_models_id_seq",
+      "kind": "S",
+      "relfilenode": 177197
+    },
+    {
+      "oid": 177204,
+      "schema": "public",
+      "name": "forecast_experiment_models_pkey",
+      "kind": "i",
+      "relfilenode": 177204
+    },
+    {
+      "oid": 177206,
+      "schema": "public",
+      "name": "forecast_experiment_models_experiment_id_model_id_key",
+      "kind": "i",
+      "relfilenode": 177206
+    },
+    {
+      "oid": 177213,
+      "schema": "public",
+      "name": "ix_forecast_experiment_models_experiment_id",
+      "kind": "i",
+      "relfilenode": 177213
+    },
+    {
+      "oid": 177217,
+      "schema": "public",
+      "name": "prediction_lab_workers_pkey",
+      "kind": "i",
+      "relfilenode": 177217
+    },
+    {
+      "oid": 177189,
+      "schema": "public",
+      "name": "forecast_lab_runs",
+      "kind": "r",
+      "relfilenode": 177189
+    },
+    {
+      "oid": 177198,
+      "schema": "public",
+      "name": "forecast_lab_models",
+      "kind": "r",
+      "relfilenode": 177198
+    },
+    {
+      "oid": 177214,
+      "schema": "public",
+      "name": "forecast_lab_workers",
+      "kind": "r",
+      "relfilenode": 177214
+    },
+    {
+      "oid": 16789,
+      "schema": "public",
+      "name": "api_observations",
+      "kind": "r",
+      "relfilenode": 16789
+    },
+    {
+      "oid": 16795,
+      "schema": "public",
+      "name": "api_plants",
+      "kind": "r",
+      "relfilenode": 16795
+    },
+    {
+      "oid": 16769,
+      "schema": "public",
+      "name": "ops_collector_state",
+      "kind": "r",
+      "relfilenode": 16769
+    },
+    {
+      "oid": 16758,
+      "schema": "public",
+      "name": "ops_ingestion_history",
+      "kind": "r",
+      "relfilenode": 16758
+    },
+    {
+      "oid": 16812,
+      "schema": "public",
+      "name": "api_dataset_rows",
+      "kind": "r",
+      "relfilenode": 16812
+    },
+    {
+      "oid": 16839,
+      "schema": "public",
+      "name": "api_weather_kma_grids",
+      "kind": "r",
+      "relfilenode": 16839
+    },
+    {
+      "oid": 28772,
+      "schema": "public",
+      "name": "api_weather_hourly",
+      "kind": "r",
+      "relfilenode": 28772
+    },
+    {
+      "oid": 28735,
+      "schema": "public",
+      "name": "api_weather_locations",
+      "kind": "r",
+      "relfilenode": 28735
+    },
+    {
+      "oid": 28764,
+      "schema": "public",
+      "name": "api_weather_requests",
+      "kind": "r",
+      "relfilenode": 28764
+    },
+    {
+      "oid": 28743,
+      "schema": "public",
+      "name": "api_weather_tasks",
+      "kind": "r",
+      "relfilenode": 28743
+    },
+    {
+      "oid": 28755,
+      "schema": "public",
+      "name": "api_weather_calls",
+      "kind": "r",
+      "relfilenode": 28755
+    },
+    {
+      "oid": 28785,
+      "schema": "public",
+      "name": "api_weather_state",
+      "kind": "r",
+      "relfilenode": 28785
+    },
+    {
+      "oid": 16817,
+      "schema": "public",
+      "name": "model_training_runs",
+      "kind": "r",
+      "relfilenode": 16817
+    },
+    {
+      "oid": 16775,
+      "schema": "public",
+      "name": "ops_job_runs",
+      "kind": "r",
+      "relfilenode": 16775
+    },
+    {
+      "oid": 359084,
+      "schema": "public",
+      "name": "ops_database_catalog",
+      "kind": "v",
+      "relfilenode": 0
+    },
+    {
+      "oid": 142971,
+      "schema": "public",
+      "name": "web_assets",
+      "kind": "r",
+      "relfilenode": 142971
+    },
+    {
+      "oid": 142976,
+      "schema": "public",
+      "name": "web_assets_pkey",
+      "kind": "i",
+      "relfilenode": 142976
+    }
+  ],
+  "domains": [
+    {
+      "domain": "api_collection",
+      "relations": 3
+    },
+    {
+      "domain": "api_data",
+      "relations": 2
+    },
+    {
+      "domain": "api_generation",
+      "relations": 75
+    },
+    {
+      "domain": "api_location",
+      "relations": 6
+    },
+    {
+      "domain": "api_market",
+      "relations": 10
+    },
+    {
+      "domain": "api_weather",
+      "relations": 22
+    },
+    {
+      "domain": "forecast",
+      "relations": 8
+    },
+    {
+      "domain": "model",
+      "relations": 5
+    },
+    {
+      "domain": "ops",
+      "relations": 5
+    },
+    {
+      "domain": "settlement_vpp",
+      "relations": 4
+    },
+    {
+      "domain": "web",
+      "relations": 1
+    }
+  ]
+}

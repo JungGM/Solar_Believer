@@ -198,7 +198,8 @@ export default function EssSimulator({ revision }) {
       p.id === selection.scope ||
       `${p.name} ${p.id}`.toLowerCase().includes(search.toLowerCase()),
   );
-  const ready = !loading && source?.key === chosen?.key && market?.complete;
+  const ready = !options.loading && !options.error && !loading && !!chosen &&
+    source?.key === chosen.key && source?.actual_coverage?.eligible && market?.complete;
   function change(fn) {
     setResult(null);
     setError("");
@@ -295,7 +296,12 @@ export default function EssSimulator({ revision }) {
     <div className="ess-workspace">
       <form onSubmit={submit}>
         <fieldset disabled={busy} className="ess-fieldset">
-          <Panel title="발전소 · 예측 모델">
+          <Panel title="연속 실측 확인 발전소 · 예측 모델">
+            <p className="workspace-note">
+              최근 7개 완료일에 매일 24시간 실측과 양수 발전이 확인되고,
+              마지막 실측이 48시간 이내인 발전소만 ESS 대상으로 표시합니다.
+              {options.data && ` 조건 충족 ${options.data.plants.length}개 · 제외 ${options.data.excluded_count || 0}개`}
+            </p>
             <div className="ess-selection">
               <label>
                 발전소 검색
@@ -303,7 +309,7 @@ export default function EssSimulator({ revision }) {
                   type="search"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="발전소 이름 또는 ID"
+                  placeholder="연속 실측 확인 발전소 검색"
                 />
               </label>
               <label>
@@ -319,7 +325,7 @@ export default function EssSimulator({ revision }) {
                   }
                 >
                   {!entries.length && (
-                    <option value="">완료된 예측 없음</option>
+                    <option value="">연속 실측 조건을 충족한 발전소 없음</option>
                   )}
                   {plantChoices.map((p) => (
                     <option value={p.id} key={p.id}>
@@ -371,8 +377,8 @@ export default function EssSimulator({ revision }) {
             )}
             {!options.loading && !options.error && !entries.length && (
               <p className="workspace-note">
-                24시간 예측이 저장된 발전소가 없습니다. 발전량 예측 메뉴에서
-                저장 상태를 확인하세요.
+                연속 실측 조건과 24시간 예측 조건을 모두 충족한 발전소가 없습니다.
+                실측이 부족하거나 오래된 발전소는 ESS 대상에서 제외합니다.
               </p>
             )}
             {loading && (

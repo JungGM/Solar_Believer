@@ -13,11 +13,11 @@ API 응답 저장, 일별 원천 레코드, 서비스 시간별 관측값을 Pos
 
 | 자료 | PostgreSQL 테이블 |
 |---|---|
-| 발전량·SMP·지역 대표 격자 예보 | `public.observations` |
-| 원천 발전기 키·이름·확인된 메타데이터 | `public.collector_resource_registry` |
-| 전국 기상예보 격자 원문·발표/대상시각 | `public.weather_forecast_grids` |
-| 기존 CSV 7개의 모든 행 | `public.source_dataset_rows` |
-| 이어받기 큐·수집 상태 | `public.collector_runtime_state` |
+| 발전량·SMP·지역 대표 격자 예보 | `public.api_observations` |
+| 원천 발전기 키·이름·확인된 메타데이터 | `public.api_resources` |
+| 전국 기상예보 격자 원문·발표/대상시각 | `public.api_weather_kma_grids` |
+| 기존 CSV 7개의 모든 행 | `public.api_dataset_rows` |
+| 이어받기 큐·수집 상태 | `public.ops_collector_state` |
 | 원천별 원본·개정 이력·호출 장부 | `collector_*` 스키마의 `records`, `revisions`, `requests`, `raw_responses`, `calls` 등 |
 
 `collector_*` 이름은 프로젝트 `data/` 아래의 상대 경로로 결정하므로 PC 경로가 달라도 동일하다.

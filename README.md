@@ -36,11 +36,17 @@ Tailscale Funnel 고정 주소를 사용합니다. 같은 기기 등록과 DNS �
 - [Docker 내부구조](docs/도커_내부구조.md)
 - [PostgreSQL 내부구조 상세](docs/DB_내부구조_상세.md)
 
+## DB 구조와 ESS 대상
+
+- [현재 DB 영역·이름 규칙·ERD·이전 이름 대응표](docs/DB_STRUCTURE.md)
+- [적용·검증 결과](docs/DB_REFACTOR_VALIDATION.md)
+- ESS는 최근 7개 완료일의 연속 실측이 확인되는 발전소만 선택·실행할 수 있습니다.
+
 ## 현재 구현
 
 - 발전사 5곳의 발전량, Open-Meteo 경유 GFS/JMA 예보와 원천 이력을 PostgreSQL에 저장합니다.
 - 등록 모델 20개가 DB `model_versions`·`model_artifact_blobs`에 있습니다. 호스트 파일은 해시 확인 후 DB 바이트에서 복원할 수 있습니다.
-- 웹은 예측 요청을 DB 큐에 넣고, 모델 환경을 갖춘 별도 호스트 Python 실행기가 추론합니다. 결과는 `forecast_experiment_models`에 저장합니다.
+- 웹은 예측 요청을 DB 큐에 넣고, 모델 환경을 갖춘 별도 호스트 Python 실행기가 추론합니다. 결과는 `forecast_lab_models`에 저장합니다.
 - 기존 `jobs.py` 예약 추론·월별 재학습은 아직 실제 모델에 연결되지 않았습니다. 운영 `predictions` 0행과 웹 실험 결과를 혼동하지 않습니다.
 - 별도의 호스트 자동예측 실행기가 입력 동결·모델별 추론·시간별 결과 저장을 수행합니다. 현재 웹의 발전량 예측은 이 저장 결과를 조회합니다. [자동예측](docs/AUTO_FORECAST.md)을 참고하세요.
 - [ESS 운영 시뮬레이터](docs/ESS_SIMULATOR.md)는 저장 예측과 SMP를 사용한 모의계산입니다. 실제 ESS 운전·확정 정산 엔진은 아닙니다.
@@ -53,7 +59,7 @@ Tailscale Funnel 고정 주소를 사용합니다. 같은 기기 등록과 DNS �
 ## 실행과 저장
 
 기존 데이터가 있는 PC에서는 [Docker 실행 안내](docs/DOCKER.md)를 따라 DB를 보존하며 업데이트합니다.
-이번 구조 정리는 이미지 배포·서비스 재시작·migration을 수행하지 않습니다.
+DB `0008`은 API·모델·예측·운영 영역 이름을 정리합니다. 코드와 DB를 함께 업데이트하는 방법은 [DB 구조와 적용 절차](docs/DB_STRUCTURE.md)를 따릅니다.
 모델 실행기는 Compose 서비스와 별개이며 [웹 예측 실험](docs/PREDICTION_LAB.md)의 호스트 시작 방법을 확인합니다.
 
 - 웹: [localhost:3000](http://localhost:3000)

@@ -163,7 +163,9 @@ def test_new_run_waits_for_replication_buffer_and_retains_tomorrow(monkeypatch):
     collector.collect_live(current + timedelta(minutes=9))
     assert not fetched
     collector.collect_live(current + timedelta(minutes=10))
-    assert fetched[0]['start_date'] == fetched[0]['end_date'] == date(2026, 11, 23)
+    # The live fleet request includes two days of context on either side of tomorrow.
+    assert fetched[0]['start_date'] == date(2026, 11, 21)
+    assert fetched[0]['end_date'] == date(2026, 11, 25)
     collector.collect_live(current + timedelta(minutes=11))
     assert len(fetched) == 1
     store.close()
@@ -186,7 +188,8 @@ def test_split_live_models_collects_jma_once_even_with_missing_fields(monkeypatc
     collector.collect_live(current)
     collector.collect_live(current + timedelta(minutes=5))
     assert len(fetched) == 1 and fetched[0]['model'] == 'jma_gsm'
-    assert fetched[0]['start_date'] == date(2026, 11, 27)
+    assert fetched[0]['start_date'] == date(2026, 11, 25)
+    assert fetched[0]['end_date'] == date(2026, 11, 29)
     assert all('jma_gsm' in url for url in urls)
     store.close()
 

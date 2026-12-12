@@ -13,7 +13,8 @@ TARGET = date(2026, 1, 2)
 
 
 @pytest.fixture
-def forecasts_client(factory):
+def forecasts_client(factory, monkeypatch):
+    monkeypatch.setattr("backend.app.ess_forecasts.utcnow", lambda: FIRST + timedelta(days=1, hours=1))
     with factory.begin() as session:
         session.add_all([
             Plant(id="a", name="발전소 A", capacity_kw=100, smp_zone="land", generation_source="ewp_solar"),
@@ -41,6 +42,12 @@ def forecasts_client(factory):
             session.add(Observation(source="kpx_smp", record_key=f"price-{h}", kind="market", scope_id="market:land",
                 observed_at=FIRST+timedelta(hours=h), available_at=FIRST,
                 values={"smp_krw_kwh":10 if h==0 else 100}))
+        for days in range(1, 7):
+            for h in range(24):
+                at = FIRST - timedelta(days=days) + timedelta(hours=h)
+                session.add(Observation(source="ewp_solar", record_key=f"history-{days}-{h}",
+                    kind="generation", scope_id="a", observed_at=at, available_at=at + timedelta(hours=1),
+                    values={"generation_raw":1000 if h == 12 else 0, "source_dataset":"15099650"}))
 
     def override():
         with factory() as session:
@@ -57,20 +64,55 @@ def forecasts_client(factory):
 def test_index_groups_saved_plants_dates_and_models_with_latest_input(forecasts_client):
     client, _ = forecasts_client
     result = client.get("/api/v1/ess/forecasts/options").json()
-    assert [p["name"] for p in result["plants"]] == ["발전소 A", "발전소 B"]
+    assert [p["name"] for p in result["plants"]] == ["발전소 A"]
+    assert result["excluded_count"] == 1
+    assert result["plants"][0]["actual_coverage"]["complete_hours"] == 168
     assert result["dates"] == ["2026-01-02"]
     assert result["model_ids"] == ["Ver10_1", "Ver2_1"]
-    assert len(result["forecasts"]) == 4
+    assert len(result["forecasts"]) == 2
     chosen = next(p for p in result["forecasts"] if p["scope_id"]=="a" and p["model_id"]=="Ver10_1")
     source = client.get(f"/api/v1/ess/forecasts/{chosen['key']}").json()
     assert source["run_id"] == "run-2"
     assert source["unit"] == "kWh"
     assert source["series"][0] == {"hour":"00:00", "forecast_kwh":3.0, "actual_kwh":1.0}
     assert source["actual_hours"] == 24
-    other = next(p for p in result["forecasts"] if p["scope_id"]=="b")
-    b = client.get(f"/api/v1/ess/forecasts/{other['key']}").json()
-    assert b["smp_zone"] == "jeju" and b["actual_hours"] == 0
     assert client.get("/api/v1/ess/forecasts/999999").status_code == 404
+
+
+def test_unmeasured_plant_is_rejected_by_detail_and_simulation(forecasts_client):
+    from sqlalchemy import select
+
+    client, factory = forecasts_client
+    with factory() as session:
+        key = session.scalar(select(AutoForecastOutput.id).where(AutoForecastOutput.scope_id == "b"))
+    detail = client.get(f"/api/v1/ess/forecasts/{key}")
+    assert detail.status_code == 409 and "실측" in detail.json()["detail"]
+    assert client.post("/api/v1/ess/simulate", json={"forecast_id":key,
+        "forecast_kwh":[1]*24, "prices_krw_kwh":[1]*24}).status_code == 409
+
+
+@pytest.mark.parametrize("damage", ["missing_hour", "zero_day", "negative_revision", "stale", "wrong_source"])
+def test_partial_zero_stale_or_wrong_source_history_cannot_be_ess_candidate(forecasts_client, monkeypatch, damage):
+    from sqlalchemy import select
+
+    client, factory = forecasts_client
+    with factory.begin() as session:
+        row = session.scalar(select(Observation).where(Observation.record_key == "history-2-12"))
+        if damage == "missing_hour":
+            session.delete(row)
+        elif damage == "wrong_source":
+            row.source = "other"
+        elif damage == "zero_day":
+            row.values = {"generation_raw":0}
+        elif damage == "negative_revision":
+            session.add(Observation(source="ewp_solar", scope_id="a", record_key="new-invalid",
+                kind="generation", observed_at=row.observed_at, available_at=FIRST + timedelta(hours=1),
+                values={"generation_raw":-1}))
+        elif damage == "stale":
+            monkeypatch.setattr("backend.app.ess_forecasts.utcnow", lambda: FIRST + timedelta(days=4))
+        key = session.scalar(select(AutoForecastOutput.id).where(AutoForecastOutput.scope_id == "a"))
+    assert client.get("/api/v1/ess/forecasts/options").json()["plants"] == []
+    assert client.get(f"/api/v1/ess/forecasts/{key}").status_code == 409
 
 
 def test_simulation_pins_saved_forecast_actual_and_region(forecasts_client):

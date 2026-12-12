@@ -124,13 +124,13 @@ HTTP·네트워크 요청 실패는 5분부터 지수 재시도한다.
 
 | 테이블 | 내용 |
 |---|---|
-| `public.open_meteo_locations` | 요청 좌표와 정확한 원천 자원 키 연결·좌표 근거 |
-| `public.open_meteo_tasks` | 월별/추가 날짜 작업·진행·오류·재시도 시각 |
-| `public.open_meteo_calls` | 가중 호출 장부; rolling minute/hour/day 예산 |
-| `public.open_meteo_requests` | gzip HTTP 원문·SHA-256·인자·입수시각·모델 메타데이터·변수별 확보 시간 |
-| `public.open_meteo_hourly` | 요청별 시간값·단위·NULL 변수 목록·고정 lead 참고 시각 |
-| `public.open_meteo_state` | 진행 상태·과거 seed 종료일·운영 예보 실행별 체크포인트 |
-| `public.observations` | 운영 내일 예보의 서비스 조회용 사본; `source=open_meteo_*` |
+| `public.api_weather_locations` | 요청 좌표와 정확한 원천 자원 키 연결·좌표 근거 |
+| `public.api_weather_tasks` | 월별/추가 날짜 작업·진행·오류·재시도 시각 |
+| `public.api_weather_calls` | 가중 호출 장부; rolling minute/hour/day 예산 |
+| `public.api_weather_requests` | gzip HTTP 원문·SHA-256·인자·입수시각·모델 메타데이터·변수별 확보 시간 |
+| `public.api_weather_hourly` | 요청별 시간값·단위·NULL 변수 목록·고정 lead 참고 시각 |
+| `public.api_weather_state` | 진행 상태·과거 seed 종료일·운영 예보 실행별 체크포인트 |
+| `public.api_observations` | 운영 내일 예보의 서비스 조회용 사본; `source=open_meteo_*` |
 
 과거 입력은 `mode=historical_fixed_lead`, 운영 입력은 `mode=live_forecast`로 분리된다.
 시간별 행 수는 위치×모델×lead×대상시각의 조합 수이며 발전기 전체 확보율이 아니다.

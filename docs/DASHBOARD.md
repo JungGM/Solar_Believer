@@ -125,7 +125,7 @@ values의 `smp_krw_kwh`를 사용한다.
 
 `0002_vpp_dashboard` migration이 기존 데이터·테이블을 유지하며 아래를 추가한다.
 
-- `plants`: 안정 ID, 이름, 설비용량, 위경도, 가격 구역, 정규화 발전량 원천.
+- `api_plants`: 안정 ID, 이름, 설비용량, 위경도, 가격 구역, 정규화 발전량 원천.
   id는 기존 observations/predictions의 scope_id와 같아야 한다. 이 두 필드는 기존 데이터
   호환을 위해 문자열이며 FK로 강제하지 않는다.
 - `vpp_portfolios`: 그룹 ID·이름·slug·구성 버전·목표 용량.
