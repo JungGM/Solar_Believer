@@ -9,6 +9,7 @@ from backend.app import web_assets  # noqa: F401 -- register web storage
 from backend.app import prediction_lab  # noqa: F401 -- frozen model comparison runs
 from backend.app import model_artifacts  # noqa: F401 -- register trained model bytes
 from backend.app import auto_forecast  # noqa: F401 -- automatic fleet forecasts
+from backend.app import ess_storage  # noqa: F401 -- durable SDP and distribution history
 from backend.app.storage_layout import TABLE_SCHEMAS, DOMAIN_SCHEMAS
 
 

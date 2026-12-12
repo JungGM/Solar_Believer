@@ -1,3 +1,5 @@
+> 현재 DB 구조는 **0011**의 `api / model / prediction / ess / settlement / system / web`입니다. [전체 구조와 두 이미지](docs/DB_STRUCTURE.md), [적용 검증](docs/DB_UNIFIED_0011_20261213.md).
+
 # Solar Believer
 
 태양광 발전량을 수집하고 GFS/JMA 예보로 학습·예측 실험·실측 비교를 하는 프로젝트입니다.
@@ -17,7 +19,7 @@ Tailscale Funnel 고정 주소를 사용합니다. 같은 기기 등록과 DNS �
 
 **2026-12-12 최신 인계:** [PPT·실제 SQL 구조·현재 코드 상태](docs/HANDOFF_20261212.md),
 [최신 상태](docs/STATUS.md), [편집 가능한 PowerPoint](docs/presentations/10team_solar_believer.pptx).
-실행 DB와 0008 이름 개편 코드의 적용 상태를 먼저 확인하세요.
+현재 실행 DB와 코드는 0011의 7개 업무 영역 구조를 사용합니다. 위 인계 문서는 당시 기록입니다.
 
 | 알고 싶은 내용 | 문서 |
 |---|---|
@@ -39,7 +41,7 @@ Tailscale Funnel 고정 주소를 사용합니다. 같은 기기 등록과 DNS �
 ## DB 구조와 ESS 대상
 
 - [현재 DB 영역·이름 규칙·ERD·이전 이름 대응표](docs/DB_STRUCTURE.md)
-- [현재 구조 개편·검증 결과](docs/DB_RESTRUCTURE_20261213.md)
+- [현재 구조 개편·검증 결과](docs/DB_UNIFIED_0011_20261213.md)
 - ESS는 최근 7개 완료일의 연속 실측이 확인되는 발전소만 선택·실행할 수 있습니다.
 
 ## 현재 구현
@@ -59,7 +61,7 @@ Tailscale Funnel 고정 주소를 사용합니다. 같은 기기 등록과 DNS �
 ## 실행과 저장
 
 기존 데이터가 있는 PC에서는 [Docker 실행 안내](docs/DOCKER.md)를 따라 DB를 보존하며 업데이트합니다.
-DB `0010`은 발전 실측·SMP·서비스 예보의 저장을 분리하고, 실제 업무 스키마와 원천·발전소·모델 FK를 적용합니다. 코드와 DB를 함께 업데이트하는 방법은 [DB 구조와 적용 절차](docs/DB_STRUCTURE.md)를 따릅니다.
+DB `0011`은 API·모델·예측·ESS·정산·시스템·웹의 7개 영역으로 통합하고, 수집 원본 파티션과 ESS 계산 이력을 관리합니다. 코드와 DB를 함께 업데이트하는 방법은 [DB 구조와 적용 절차](docs/DB_STRUCTURE.md)를 따릅니다.
 모델 실행기는 Compose 서비스와 별개이며 [웹 예측 실험](docs/PREDICTION_LAB.md)의 호스트 시작 방법을 확인합니다.
 
 - 웹: [localhost:3000](http://localhost:3000)

@@ -6,10 +6,10 @@ from backend.app.db import get_engine
 
 INDEXES = (
     (
-        "api_observations",
+        "measurements",
         "ix_observations_web_history",
         "CREATE INDEX CONCURRENTLY IF NOT EXISTS ix_observations_web_history "
-        "ON api_data.api_observations (scope_id, source) "
+        "ON api.measurements (scope_id, source) "
         "INCLUDE (observed_at, collected_at, available_at) "
         "WHERE NOT is_demo AND kind = 'generation'",
     ),
@@ -17,7 +17,7 @@ INDEXES = (
         "api_weather_hourly",
         "ix_open_meteo_web_summary",
         "CREATE INDEX CONCURRENTLY IF NOT EXISTS ix_open_meteo_web_summary "
-        "ON api_weather.api_weather_hourly (model, mode) INCLUDE (target_at, received_at)",
+        "ON api.api_weather_hourly (model, mode) INCLUDE (target_at, received_at)",
     ),
 )
 
@@ -29,7 +29,7 @@ def main():
     with engine.connect().execution_options(isolation_level="AUTOCOMMIT") as connection:
         connection.execute(text("SET lock_timeout = '5s'"))
         for table, name, statement in INDEXES:
-            if not inspect(connection).has_table(table, schema="public"):
+            if not inspect(connection).has_table(table, schema="api"):
                 print(f"Skipped {name}: source table is not installed.", flush=True)
                 continue
             print(f"Preparing {name} (existing data is preserved)...", flush=True)

@@ -58,7 +58,7 @@ def snapshot(directory):
         # Preserve raw numeric unit per plant. Never sum different source units.
         generation_sql = """SELECT scope_id,observed_at AS target_start,
             (values->>'generation_raw')::double precision AS generation_raw
-            FROM api_data.api_observations WHERE kind='generation' AND NOT is_demo
+            FROM api.api_observations WHERE kind='generation' AND NOT is_demo
             AND observed_at >= %s AND observed_at < %s AND scope_id = ANY(%s)
             AND values->>'generation_raw' IS NOT NULL"""
         # COPY keeps millions of JSON source records out of Python memory.
@@ -88,7 +88,7 @@ def snapshot(directory):
             value_sql = ",".join(f"(variables->>'{v}')::real AS jma{lead}_{v}" for v in WEATHER)
             sql = """SELECT DISTINCT ON (location_id,target_at)
                 location_id,target_at AS target_end,reference_at,request_id,""" + value_sql + """
-                FROM api_weather.api_weather_hourly WHERE model='jma_gsm'
+                FROM api.api_weather_hourly WHERE model='jma_gsm'
                 AND mode='historical_fixed_lead' AND lead_days=%s
                 AND target_at > %s::timestamptz AND target_at <= %s::timestamptz
                 AND location_id=ANY(%s)

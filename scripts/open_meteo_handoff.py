@@ -56,7 +56,7 @@ def restore(manifest_path):
     with connect_postgres() as conn:
         if conn.execute("SELECT count(*) FROM pg_tables WHERE schemaname='api_weather' AND left(tablename,12)='api_weather_'").fetchone()[0]:
             raise ValueError('Destination already has Open-Meteo tables; existing data was preserved')
-        if not conn.execute("SELECT to_regclass('api_data.api_observations')").fetchone()[0]:
+        if not conn.execute("SELECT to_regclass('api.api_observations')").fetchone()[0]:
             raise ValueError('Run the project database migrations before restoring')
         config = get_settings()
         command = ['docker', 'compose', 'exec', '-T', 'db-postgres', 'pg_restore', '-U', config.postgres_user,

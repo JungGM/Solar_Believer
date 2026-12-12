@@ -82,13 +82,13 @@ def main():
         conn.execute("SET statement_timeout='180s'")
         result["current_db_checked_at"] = str(conn.execute("SELECT now()").fetchone()[0])
         coverage = conn.execute("""SELECT location_id, lead_days, count(DISTINCT target_at), min(target_at), max(target_at)
-            FROM api_weather.api_weather_hourly WHERE model='jma_gsm' AND mode='historical_fixed_lead'
+            FROM api.api_weather_hourly WHERE model='jma_gsm' AND mode='historical_fixed_lead'
             AND lead_days IN (1,2) AND target_at > %s AND target_at <= %s AND location_id=ANY(%s)
             GROUP BY location_id,lead_days""", (START,END,list(locations))).fetchall()
         result["current_db_jma_calendar_coverage"] = [dict(location_id=loc, lead_days=lead,
             distinct_forecast_hours=int(count), first=str(first), last=str(last)) for loc,lead,count,first,last in coverage]
         rows = conn.execute("""SELECT scope_id, observed_at, (values->>'generation_raw')::double precision
-            FROM api_data.api_observations WHERE kind='generation' AND NOT is_demo
+            FROM api.api_observations WHERE kind='generation' AND NOT is_demo
             AND observed_at >= %s AND observed_at < %s AND scope_id=ANY(%s)
             AND values->>'generation_raw' IS NOT NULL""", (START,END,SCOPES)).fetchall()
         current = pd.DataFrame(rows, columns=["scope_id","target_start","generation_raw"])

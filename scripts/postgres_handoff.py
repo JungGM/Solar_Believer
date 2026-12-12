@@ -16,10 +16,10 @@ ROOT = Path(__file__).resolve().parents[1]
 def snapshot_counts():
     with connect_postgres() as conn:
         observations = conn.execute(
-            "SELECT source,count(*) FROM api_data.api_observations GROUP BY source ORDER BY source"
+            "SELECT source,count(*) FROM api.api_observations GROUP BY source ORDER BY source"
         ).fetchall()
         datasets = conn.execute(
-            "SELECT dataset,count(*) FROM api_data.api_dataset_rows GROUP BY dataset ORDER BY dataset"
+            "SELECT dataset,count(*) FROM api.api_dataset_rows GROUP BY dataset ORDER BY dataset"
         ).fetchall()
         size = conn.execute("SELECT pg_database_size(current_database())").fetchone()[0]
     return dict(

@@ -18,6 +18,7 @@ from .prediction_lab import experiment_detail
 from .models import Observation, Plant, utcnow
 from .ess_forecasts import router as forecasts_router, load_forecast
 from .ess_distribution import centred_distribution, saved_distribution, compare_actuals
+from .ess_storage import start_run, complete_run, fail_run, run_detail
 
 router = APIRouter(prefix="/api/v1/ess", tags=["ESS simulation"])
 router.include_router(forecasts_router)
@@ -265,15 +266,24 @@ def simulate_endpoint(request: SimulationRequest, session: DB):
         if len(request.forecast_kwh) != 24:
             raise HTTPException(422, "DB SMP 연결 시 발전량은 24시간이어야 합니다.")
         request = request.model_copy(update={"prices_krw_kwh": market["prices_krw_kwh"]})
-    distribution = saved_distribution(session, saved, request.uncertainty_fraction) if saved else None
-    result = simulate(request, distribution)
-    comparison_series = saved["series"] if saved else [{"hour": f"{h:02d}:00",
-        "actual_kwh": request.actual_kwh[h] if request.actual_kwh is not None else None}
-        for h in range(len(request.forecast_kwh))]
-    result["comparison"] = compare_actuals(comparison_series, result["distribution"])
-    result["price_source"] = market or {"source": "manual", "label": "수동 입력 또는 가상 가격"}
-    result["forecast_source"] = {k: v for k, v in saved.items() if k != "series"} if saved else None
-    return result
+    identifier = start_run(session, request, saved, market)
+    try:
+        distribution = saved_distribution(session, saved, request.uncertainty_fraction) if saved else None
+        result = simulate(request, distribution)
+        comparison_series = saved["series"] if saved else [{"hour": f"{h:02d}:00",
+            "actual_kwh": request.actual_kwh[h] if request.actual_kwh is not None else None}
+            for h in range(len(request.forecast_kwh))]
+        result["comparison"] = compare_actuals(comparison_series, result["distribution"])
+        result["price_source"] = market or {"source": "manual", "label": "수동 입력 또는 가상 가격"}
+        result["forecast_source"] = {k: v for k, v in saved.items() if k != "series"} if saved else None
+        complete_run(session, identifier, result)
+        result["run_id"] = identifier
+        result["status"] = "completed"
+        return result
+    except Exception as error:
+        fail_run(session, identifier, error)
+        raise
+
 
 
 @router.get("/source/{experiment_id}")
@@ -292,3 +302,11 @@ def source(experiment_id: str, session: Annotated[Session, Depends(get_session)]
         "input_mode": run["input_mode"], "unit": run["unit"], "models": completed,
         "series": run["series"], "actual_hours": run["actual_hours"],
         "requires_kwh_conversion": True, "smp_zone": zone}
+
+
+@router.get("/runs/{identifier}")
+def saved_run(identifier: str, session: DB):
+    result=run_detail(session,identifier)
+    if result is None:
+        raise HTTPException(404,"ESS 계산 이력을 찾을 수 없습니다.")
+    return result

@@ -1,56 +1,72 @@
-"""Physical domain storage contract; public contains only the migration version."""
+"""Seven physical application domains. Collector partitions also live in api."""
 
-TABLE_SCHEMAS = {'api_observations': 'api_data',
- 'api_dataset_rows': 'api_data',
- 'api_plants': 'api_location',
- 'api_resources': 'api_location',
- 'api_location_points': 'api_location',
- 'api_location_audits': 'api_location',
- 'api_location_sources': 'api_location',
- 'api_location_training': 'api_location',
- 'api_weather_locations': 'api_weather',
- 'api_weather_tasks': 'api_weather',
- 'api_weather_calls': 'api_weather',
- 'api_weather_requests': 'api_weather',
- 'api_weather_hourly': 'api_weather',
- 'api_weather_state': 'api_weather',
- 'model_training_runs': 'models',
- 'model_versions': 'models',
- 'model_artifact_blobs': 'models',
- 'model_analysis_catalog': 'models',
- 'model_analysis_variants': 'models',
- 'forecast_auto_inputs': 'forecast',
- 'forecast_auto_runs': 'forecast',
- 'forecast_auto_outputs': 'forecast',
- 'forecast_auto_workers': 'forecast',
- 'forecast_lab_runs': 'forecast',
- 'forecast_lab_models': 'forecast',
- 'forecast_lab_workers': 'forecast',
- 'predictions': 'forecast',
- 'ops_job_runs': 'ops',
- 'ops_collector_state': 'ops',
- 'ops_ingestion_history': 'ops',
- 'ops_database_catalog': 'ops',
- 'settlements': 'settlement',
- 'vpp_portfolios': 'settlement',
- 'vpp_memberships': 'settlement',
- 'vpp_settlements': 'settlement',
- 'web_assets': 'web'}
-
-DOMAIN_SCHEMAS = ('api_data', 'api_location', 'api_generation', 'api_market', 'api_weather', 'models', 'forecast', 'ops', 'settlement', 'web')
-SEARCH_PATH = 'public,api_data,api_location,api_generation,api_market,api_weather,models,forecast,ops,settlement,web'
-
-FACT_TABLES = {"generation": ("api_generation", "measurements"), "market": ("api_market", "prices"),
-               "weather_forecast": ("api_weather", "service_forecasts")}
+TABLE_SCHEMAS = {
+    "api_dataset_rows": "api",
+    "api_location_audits": "api",
+    "api_location_points": "api",
+    "api_location_sources": "api",
+    "api_location_training": "api",
+    "api_observations": "api",
+    "api_plants": "api",
+    "api_resources": "api",
+    "api_weather_calls": "api",
+    "api_weather_hourly": "api",
+    "api_weather_locations": "api",
+    "api_weather_requests": "api",
+    "api_weather_state": "api",
+    "api_weather_tasks": "api",
+    "assets": "api",
+    "demo_observations": "system",
+    "forecast_auto_inputs": "prediction",
+    "forecast_auto_outputs": "prediction",
+    "forecast_auto_runs": "prediction",
+    "forecast_auto_workers": "prediction",
+    "forecast_lab_models": "model",
+    "forecast_lab_runs": "model",
+    "forecast_lab_workers": "model",
+    "measurements": "api",
+    "model_analysis_catalog": "model",
+    "model_analysis_variants": "model",
+    "model_artifact_blobs": "model",
+    "model_training_runs": "model",
+    "model_versions": "model",
+    "ops_collector_state": "system",
+    "ops_database_catalog": "system",
+    "ops_ingestion_history": "system",
+    "ops_job_runs": "system",
+    "predictions": "prediction",
+    "prices": "api",
+    "providers": "api",
+    "service_forecasts": "api",
+    "settlements": "settlement",
+    "vpp_memberships": "settlement",
+    "vpp_portfolios": "settlement",
+    "vpp_settlements": "settlement",
+    "weather_members": "api",
+    "web_assets": "web",
+}
+DOMAIN_SCHEMAS = ("api", "model", "prediction", "ess", "settlement", "system", "web")
+SEARCH_PATH = "public,api,model,prediction,ess,settlement,system,web"
+FACT_TABLES = {
+    "generation": ("api", "measurements"),
+    "market": ("api", "prices"),
+    "weather_forecast": ("api", "service_forecasts"),
+}
 
 
 def fact_table(kind, is_demo=False):
     if is_demo:
-        return "ops", "demo_observations"
+        return "system", "demo_observations"
     if kind not in FACT_TABLES:
         raise ValueError("Unsupported observation kind")
     return FACT_TABLES[kind]
 
-TABLE_SCHEMAS.update({"measurements":"api_generation", "prices":"api_market", "service_forecasts":"api_weather",
-                      "demo_observations":"ops", "assets":"api_location", "providers":"api_location",
-                      "weather_members":"api_location"})
+
+TABLE_SCHEMAS.update(
+    {
+        "optimization_runs": "ess",
+        "dispatch_steps": "ess",
+        "distributions": "prediction",
+        "actual_comparisons": "prediction",
+    }
+)

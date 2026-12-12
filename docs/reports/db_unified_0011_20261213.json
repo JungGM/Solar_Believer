@@ -1,0 +1,1118 @@
+{
+  "verified_at_utc": "2026-12-12T19:18:53.026210+00:00",
+  "revision": "0011",
+  "schemas": [
+    "api",
+    "ess",
+    "model",
+    "prediction",
+    "public",
+    "settlement",
+    "system",
+    "web"
+  ],
+  "migration_seconds": 1.75,
+  "preserved_observation_rows": 4367691,
+  "observation_signatures": [
+    [
+      "generation",
+      "demo",
+      true,
+      1,
+      1,
+      "1843059121908150694"
+    ],
+    [
+      "generation",
+      "ewp_solar",
+      false,
+      185472,
+      626664540096,
+      "1844961969988248651162"
+    ],
+    [
+      "generation",
+      "iwest_generation",
+      false,
+      1977792,
+      7071487994833,
+      "9527832580998265744334"
+    ],
+    [
+      "generation",
+      "koen_solar",
+      false,
+      959208,
+      797717039895,
+      "-4263520226439189623722"
+    ],
+    [
+      "generation",
+      "komipo_solar",
+      false,
+      384072,
+      572499983076,
+      "5395670120396134021942"
+    ],
+    [
+      "generation",
+      "kospo_solar",
+      false,
+      615192,
+      1241974270467,
+      "5681622788890867800789"
+    ],
+    [
+      "market",
+      "demo",
+      true,
+      1,
+      3,
+      "-1329476292607417425"
+    ],
+    [
+      "market",
+      "kpx_smp",
+      false,
+      86784,
+      203800556408,
+      "-1156850853428983622823"
+    ],
+    [
+      "weather_forecast",
+      "open_meteo_gfs_global",
+      false,
+      67656,
+      353272394443,
+      "-221475433596191724560"
+    ],
+    [
+      "weather_forecast",
+      "open_meteo_jma_gsm",
+      false,
+      91512,
+      458785620244,
+      "-1305605443698393117163"
+    ],
+    [
+      "weather_observation",
+      "demo",
+      true,
+      1,
+      2,
+      "5310549546705744504"
+    ]
+  ],
+  "checksums_match": true,
+  "preserved_table_and_view_oids_and_data_files": [
+    {
+      "oid": 16425,
+      "before": "api_market_smp_history.calls",
+      "after": "api.raw_smp_history_calls",
+      "relfilenode": 16425
+    },
+    {
+      "oid": 16431,
+      "before": "api_market_smp_history.raw_responses",
+      "after": "api.raw_smp_history_raw_responses",
+      "relfilenode": 16431
+    },
+    {
+      "oid": 16436,
+      "before": "api_market_smp_history.records",
+      "after": "api.raw_smp_history_records",
+      "relfilenode": 16436
+    },
+    {
+      "oid": 16441,
+      "before": "api_market_smp_history.requests",
+      "after": "api.raw_smp_history_requests",
+      "relfilenode": 16441
+    },
+    {
+      "oid": 16446,
+      "before": "api_market_smp_history.revisions",
+      "after": "api.raw_smp_history_revisions",
+      "relfilenode": 16446
+    },
+    {
+      "oid": 16451,
+      "before": "api_generation_iwest_live.calls",
+      "after": "api.raw_iwest_live_calls",
+      "relfilenode": 16451
+    },
+    {
+      "oid": 16457,
+      "before": "api_generation_iwest_live.raw_responses",
+      "after": "api.raw_iwest_live_raw_responses",
+      "relfilenode": 16457
+    },
+    {
+      "oid": 16462,
+      "before": "api_generation_iwest_live.records",
+      "after": "api.raw_iwest_live_records",
+      "relfilenode": 16462
+    },
+    {
+      "oid": 16467,
+      "before": "api_generation_iwest_live.requests",
+      "after": "api.raw_iwest_live_requests",
+      "relfilenode": 16467
+    },
+    {
+      "oid": 16472,
+      "before": "api_generation_iwest_live.revisions",
+      "after": "api.raw_iwest_live_revisions",
+      "relfilenode": 16472
+    },
+    {
+      "oid": 16503,
+      "before": "api_generation_kospo_history.calls",
+      "after": "api.raw_kospo_history_calls",
+      "relfilenode": 16503
+    },
+    {
+      "oid": 16509,
+      "before": "api_generation_kospo_history.raw_responses",
+      "after": "api.raw_kospo_history_raw_responses",
+      "relfilenode": 16509
+    },
+    {
+      "oid": 16514,
+      "before": "api_generation_kospo_history.records",
+      "after": "api.raw_kospo_history_records",
+      "relfilenode": 16514
+    },
+    {
+      "oid": 16519,
+      "before": "api_generation_kospo_history.requests",
+      "after": "api.raw_kospo_history_requests",
+      "relfilenode": 16519
+    },
+    {
+      "oid": 16524,
+      "before": "api_generation_kospo_history.revisions",
+      "after": "api.raw_kospo_history_revisions",
+      "relfilenode": 16524
+    },
+    {
+      "oid": 16529,
+      "before": "api_market_smp_live.calls",
+      "after": "api.raw_smp_live_calls",
+      "relfilenode": 16529
+    },
+    {
+      "oid": 16535,
+      "before": "api_market_smp_live.raw_responses",
+      "after": "api.raw_smp_live_raw_responses",
+      "relfilenode": 16535
+    },
+    {
+      "oid": 16540,
+      "before": "api_market_smp_live.records",
+      "after": "api.raw_smp_live_records",
+      "relfilenode": 16540
+    },
+    {
+      "oid": 16545,
+      "before": "api_market_smp_live.requests",
+      "after": "api.raw_smp_live_requests",
+      "relfilenode": 16545
+    },
+    {
+      "oid": 16550,
+      "before": "api_market_smp_live.revisions",
+      "after": "api.raw_smp_live_revisions",
+      "relfilenode": 16550
+    },
+    {
+      "oid": 16555,
+      "before": "api_generation_komipo_history.calls",
+      "after": "api.raw_komipo_history_calls",
+      "relfilenode": 16555
+    },
+    {
+      "oid": 16561,
+      "before": "api_generation_komipo_history.raw_responses",
+      "after": "api.raw_komipo_history_raw_responses",
+      "relfilenode": 16561
+    },
+    {
+      "oid": 16566,
+      "before": "api_generation_komipo_history.records",
+      "after": "api.raw_komipo_history_records",
+      "relfilenode": 16566
+    },
+    {
+      "oid": 16571,
+      "before": "api_generation_komipo_history.requests",
+      "after": "api.raw_komipo_history_requests",
+      "relfilenode": 16571
+    },
+    {
+      "oid": 16576,
+      "before": "api_generation_komipo_history.revisions",
+      "after": "api.raw_komipo_history_revisions",
+      "relfilenode": 16576
+    },
+    {
+      "oid": 16581,
+      "before": "api_generation_kospo_live.calls",
+      "after": "api.raw_kospo_live_calls",
+      "relfilenode": 16581
+    },
+    {
+      "oid": 16587,
+      "before": "api_generation_kospo_live.raw_responses",
+      "after": "api.raw_kospo_live_raw_responses",
+      "relfilenode": 16587
+    },
+    {
+      "oid": 16592,
+      "before": "api_generation_kospo_live.records",
+      "after": "api.raw_kospo_live_records",
+      "relfilenode": 16592
+    },
+    {
+      "oid": 16597,
+      "before": "api_generation_kospo_live.requests",
+      "after": "api.raw_kospo_live_requests",
+      "relfilenode": 16597
+    },
+    {
+      "oid": 16602,
+      "before": "api_generation_kospo_live.revisions",
+      "after": "api.raw_kospo_live_revisions",
+      "relfilenode": 16602
+    },
+    {
+      "oid": 16607,
+      "before": "api_usage.blocks",
+      "after": "api.raw_usage_blocks",
+      "relfilenode": 16607
+    },
+    {
+      "oid": 16612,
+      "before": "api_usage.calls",
+      "after": "api.raw_usage_calls",
+      "relfilenode": 16612
+    },
+    {
+      "oid": 16617,
+      "before": "api_usage.raw_responses",
+      "after": "api.raw_usage_raw_responses",
+      "relfilenode": 16617
+    },
+    {
+      "oid": 16622,
+      "before": "api_generation_komipo_live.calls",
+      "after": "api.raw_komipo_live_calls",
+      "relfilenode": 16622
+    },
+    {
+      "oid": 16628,
+      "before": "api_generation_komipo_live.raw_responses",
+      "after": "api.raw_komipo_live_raw_responses",
+      "relfilenode": 16628
+    },
+    {
+      "oid": 16633,
+      "before": "api_generation_komipo_live.records",
+      "after": "api.raw_komipo_live_records",
+      "relfilenode": 16633
+    },
+    {
+      "oid": 16638,
+      "before": "api_generation_komipo_live.requests",
+      "after": "api.raw_komipo_live_requests",
+      "relfilenode": 16638
+    },
+    {
+      "oid": 16643,
+      "before": "api_generation_komipo_live.revisions",
+      "after": "api.raw_komipo_live_revisions",
+      "relfilenode": 16643
+    },
+    {
+      "oid": 16648,
+      "before": "api_generation_koen_history.calls",
+      "after": "api.raw_koen_history_calls",
+      "relfilenode": 16648
+    },
+    {
+      "oid": 16654,
+      "before": "api_generation_koen_history.raw_responses",
+      "after": "api.raw_koen_history_raw_responses",
+      "relfilenode": 16654
+    },
+    {
+      "oid": 16659,
+      "before": "api_generation_koen_history.records",
+      "after": "api.raw_koen_history_records",
+      "relfilenode": 16659
+    },
+    {
+      "oid": 16664,
+      "before": "api_generation_koen_history.requests",
+      "after": "api.raw_koen_history_requests",
+      "relfilenode": 16664
+    },
+    {
+      "oid": 16669,
+      "before": "api_generation_koen_history.revisions",
+      "after": "api.raw_koen_history_revisions",
+      "relfilenode": 16669
+    },
+    {
+      "oid": 16674,
+      "before": "api_generation_iwest_history.calls",
+      "after": "api.raw_iwest_history_calls",
+      "relfilenode": 16674
+    },
+    {
+      "oid": 16680,
+      "before": "api_generation_iwest_history.raw_responses",
+      "after": "api.raw_iwest_history_raw_responses",
+      "relfilenode": 16680
+    },
+    {
+      "oid": 16685,
+      "before": "api_generation_iwest_history.records",
+      "after": "api.raw_iwest_history_records",
+      "relfilenode": 16685
+    },
+    {
+      "oid": 16690,
+      "before": "api_generation_iwest_history.requests",
+      "after": "api.raw_iwest_history_requests",
+      "relfilenode": 16690
+    },
+    {
+      "oid": 16695,
+      "before": "api_generation_iwest_history.revisions",
+      "after": "api.raw_iwest_history_revisions",
+      "relfilenode": 16695
+    },
+    {
+      "oid": 16729,
+      "before": "api_generation_koen_live.calls",
+      "after": "api.raw_koen_live_calls",
+      "relfilenode": 16729
+    },
+    {
+      "oid": 16735,
+      "before": "api_generation_koen_live.raw_responses",
+      "after": "api.raw_koen_live_raw_responses",
+      "relfilenode": 16735
+    },
+    {
+      "oid": 16740,
+      "before": "api_generation_koen_live.records",
+      "after": "api.raw_koen_live_records",
+      "relfilenode": 16740
+    },
+    {
+      "oid": 16745,
+      "before": "api_generation_koen_live.requests",
+      "after": "api.raw_koen_live_requests",
+      "relfilenode": 16745
+    },
+    {
+      "oid": 16750,
+      "before": "api_generation_koen_live.revisions",
+      "after": "api.raw_koen_live_revisions",
+      "relfilenode": 16750
+    },
+    {
+      "oid": 16755,
+      "before": "public.alembic_version",
+      "after": "public.alembic_version",
+      "relfilenode": 16755
+    },
+    {
+      "oid": 112946,
+      "before": "api_generation_kospo_repair_20261127.requests",
+      "after": "api.raw_kospo_repair_20261127_requests",
+      "relfilenode": 112946
+    },
+    {
+      "oid": 112954,
+      "before": "api_generation_kospo_repair_20261127.calls",
+      "after": "api.raw_kospo_repair_20261127_calls",
+      "relfilenode": 112954
+    },
+    {
+      "oid": 112961,
+      "before": "api_generation_kospo_repair_20261127.records",
+      "after": "api.raw_kospo_repair_20261127_records",
+      "relfilenode": 112961
+    },
+    {
+      "oid": 112968,
+      "before": "api_generation_kospo_repair_20261127.revisions",
+      "after": "api.raw_kospo_repair_20261127_revisions",
+      "relfilenode": 112968
+    },
+    {
+      "oid": 112973,
+      "before": "api_generation_kospo_repair_20261127.raw_responses",
+      "after": "api.raw_kospo_repair_20261127_raw_responses",
+      "relfilenode": 112973
+    },
+    {
+      "oid": 16781,
+      "before": "models.model_versions",
+      "after": "model.model_versions",
+      "relfilenode": 16781
+    },
+    {
+      "oid": 160308,
+      "before": "models.model_analysis_catalog",
+      "after": "model.model_analysis_catalog",
+      "relfilenode": 160308
+    },
+    {
+      "oid": 160315,
+      "before": "models.model_analysis_variants",
+      "after": "model.model_analysis_variants",
+      "relfilenode": 160315
+    },
+    {
+      "oid": 264573,
+      "before": "forecast.forecast_auto_inputs",
+      "after": "prediction.forecast_auto_inputs",
+      "relfilenode": 264573
+    },
+    {
+      "oid": 264581,
+      "before": "forecast.forecast_auto_runs",
+      "after": "prediction.forecast_auto_runs",
+      "relfilenode": 264581
+    },
+    {
+      "oid": 264597,
+      "before": "forecast.forecast_auto_outputs",
+      "after": "prediction.forecast_auto_outputs",
+      "relfilenode": 264597
+    },
+    {
+      "oid": 112999,
+      "before": "api_generation_iwest_repair_20261127.requests",
+      "after": "api.raw_iwest_repair_20261127_requests",
+      "relfilenode": 112999
+    },
+    {
+      "oid": 113007,
+      "before": "api_generation_iwest_repair_20261127.calls",
+      "after": "api.raw_iwest_repair_20261127_calls",
+      "relfilenode": 113007
+    },
+    {
+      "oid": 113014,
+      "before": "api_generation_iwest_repair_20261127.records",
+      "after": "api.raw_iwest_repair_20261127_records",
+      "relfilenode": 113014
+    },
+    {
+      "oid": 113021,
+      "before": "api_generation_iwest_repair_20261127.revisions",
+      "after": "api.raw_iwest_repair_20261127_revisions",
+      "relfilenode": 113021
+    },
+    {
+      "oid": 113026,
+      "before": "api_generation_iwest_repair_20261127.raw_responses",
+      "after": "api.raw_iwest_repair_20261127_raw_responses",
+      "relfilenode": 113026
+    },
+    {
+      "oid": 197927,
+      "before": "api_generation_iwest_recovery.requests",
+      "after": "api.raw_iwest_recovery_requests",
+      "relfilenode": 197927
+    },
+    {
+      "oid": 197935,
+      "before": "api_generation_iwest_recovery.calls",
+      "after": "api.raw_iwest_recovery_calls",
+      "relfilenode": 197935
+    },
+    {
+      "oid": 197942,
+      "before": "api_generation_iwest_recovery.records",
+      "after": "api.raw_iwest_recovery_records",
+      "relfilenode": 197942
+    },
+    {
+      "oid": 197949,
+      "before": "api_generation_iwest_recovery.revisions",
+      "after": "api.raw_iwest_recovery_revisions",
+      "relfilenode": 197949
+    },
+    {
+      "oid": 197954,
+      "before": "api_generation_iwest_recovery.raw_responses",
+      "after": "api.raw_iwest_recovery_raw_responses",
+      "relfilenode": 197954
+    },
+    {
+      "oid": 264614,
+      "before": "forecast.forecast_auto_workers",
+      "after": "prediction.forecast_auto_workers",
+      "relfilenode": 264614
+    },
+    {
+      "oid": 113082,
+      "before": "api_generation_komipo_repair_20261127.revisions",
+      "after": "api.raw_komipo_repair_20261127_revisions",
+      "relfilenode": 113082
+    },
+    {
+      "oid": 113087,
+      "before": "api_generation_komipo_repair_20261127.raw_responses",
+      "after": "api.raw_komipo_repair_20261127_raw_responses",
+      "relfilenode": 113087
+    },
+    {
+      "oid": 50165,
+      "before": "api_location.api_location_audits",
+      "after": "api.api_location_audits",
+      "relfilenode": 50165
+    },
+    {
+      "oid": 198121,
+      "before": "api_generation_komipo_recovery.requests",
+      "after": "api.raw_komipo_recovery_requests",
+      "relfilenode": 198121
+    },
+    {
+      "oid": 165079,
+      "before": "models.model_artifact_blobs",
+      "after": "model.model_artifact_blobs",
+      "relfilenode": 165079
+    },
+    {
+      "oid": 113060,
+      "before": "api_generation_komipo_repair_20261127.requests",
+      "after": "api.raw_komipo_repair_20261127_requests",
+      "relfilenode": 113060
+    },
+    {
+      "oid": 113068,
+      "before": "api_generation_komipo_repair_20261127.calls",
+      "after": "api.raw_komipo_repair_20261127_calls",
+      "relfilenode": 113068
+    },
+    {
+      "oid": 198129,
+      "before": "api_generation_komipo_recovery.calls",
+      "after": "api.raw_komipo_recovery_calls",
+      "relfilenode": 198129
+    },
+    {
+      "oid": 113075,
+      "before": "api_generation_komipo_repair_20261127.records",
+      "after": "api.raw_komipo_repair_20261127_records",
+      "relfilenode": 113075
+    },
+    {
+      "oid": 198136,
+      "before": "api_generation_komipo_recovery.records",
+      "after": "api.raw_komipo_recovery_records",
+      "relfilenode": 198136
+    },
+    {
+      "oid": 113127,
+      "before": "api_generation_koen_repair_20261127.requests",
+      "after": "api.raw_koen_repair_20261127_requests",
+      "relfilenode": 113127
+    },
+    {
+      "oid": 113135,
+      "before": "api_generation_koen_repair_20261127.calls",
+      "after": "api.raw_koen_repair_20261127_calls",
+      "relfilenode": 113135
+    },
+    {
+      "oid": 113142,
+      "before": "api_generation_koen_repair_20261127.records",
+      "after": "api.raw_koen_repair_20261127_records",
+      "relfilenode": 113142
+    },
+    {
+      "oid": 113149,
+      "before": "api_generation_koen_repair_20261127.revisions",
+      "after": "api.raw_koen_repair_20261127_revisions",
+      "relfilenode": 113149
+    },
+    {
+      "oid": 113154,
+      "before": "api_generation_koen_repair_20261127.raw_responses",
+      "after": "api.raw_koen_repair_20261127_raw_responses",
+      "relfilenode": 113154
+    },
+    {
+      "oid": 198143,
+      "before": "api_generation_komipo_recovery.revisions",
+      "after": "api.raw_komipo_recovery_revisions",
+      "relfilenode": 198143
+    },
+    {
+      "oid": 198148,
+      "before": "api_generation_komipo_recovery.raw_responses",
+      "after": "api.raw_komipo_recovery_raw_responses",
+      "relfilenode": 198148
+    },
+    {
+      "oid": 16802,
+      "before": "forecast.predictions",
+      "after": "prediction.predictions",
+      "relfilenode": 16802
+    },
+    {
+      "oid": 16806,
+      "before": "settlement.settlements",
+      "after": "settlement.settlements",
+      "relfilenode": 16806
+    },
+    {
+      "oid": 16828,
+      "before": "settlement.vpp_portfolios",
+      "after": "settlement.vpp_portfolios",
+      "relfilenode": 16828
+    },
+    {
+      "oid": 33662,
+      "before": "api_generation_ewp_live.requests",
+      "after": "api.raw_ewp_live_requests",
+      "relfilenode": 33662
+    },
+    {
+      "oid": 33670,
+      "before": "api_generation_ewp_live.calls",
+      "after": "api.raw_ewp_live_calls",
+      "relfilenode": 33670
+    },
+    {
+      "oid": 33677,
+      "before": "api_generation_ewp_live.records",
+      "after": "api.raw_ewp_live_records",
+      "relfilenode": 33677
+    },
+    {
+      "oid": 33684,
+      "before": "api_generation_ewp_live.revisions",
+      "after": "api.raw_ewp_live_revisions",
+      "relfilenode": 33684
+    },
+    {
+      "oid": 33689,
+      "before": "api_generation_ewp_live.raw_responses",
+      "after": "api.raw_ewp_live_raw_responses",
+      "relfilenode": 33689
+    },
+    {
+      "oid": 16823,
+      "before": "settlement.vpp_memberships",
+      "after": "settlement.vpp_memberships",
+      "relfilenode": 16823
+    },
+    {
+      "oid": 16833,
+      "before": "settlement.vpp_settlements",
+      "after": "settlement.vpp_settlements",
+      "relfilenode": 16833
+    },
+    {
+      "oid": 16764,
+      "before": "api_location.api_resources",
+      "after": "api.api_resources",
+      "relfilenode": 446405
+    },
+    {
+      "oid": 446475,
+      "before": "ops.demo_observations",
+      "after": "system.demo_observations",
+      "relfilenode": 446475
+    },
+    {
+      "oid": 446386,
+      "before": "api_location.providers",
+      "after": "api.providers",
+      "relfilenode": 446386
+    },
+    {
+      "oid": 446397,
+      "before": "api_location.assets",
+      "after": "api.assets",
+      "relfilenode": 446397
+    },
+    {
+      "oid": 446417,
+      "before": "api_generation.measurements",
+      "after": "api.measurements",
+      "relfilenode": 446425
+    },
+    {
+      "oid": 446437,
+      "before": "api_market.prices",
+      "after": "api.prices",
+      "relfilenode": 446444
+    },
+    {
+      "oid": 446456,
+      "before": "api_weather.service_forecasts",
+      "after": "api.service_forecasts",
+      "relfilenode": 446463
+    },
+    {
+      "oid": 446550,
+      "before": "api_location.weather_members",
+      "after": "api.weather_members",
+      "relfilenode": 0
+    },
+    {
+      "oid": 446555,
+      "before": "api_data.api_observations",
+      "after": "api.api_observations",
+      "relfilenode": 0
+    },
+    {
+      "oid": 35056,
+      "before": "api_location.api_location_points",
+      "after": "api.api_location_points",
+      "relfilenode": 35056
+    },
+    {
+      "oid": 37754,
+      "before": "api_location.api_location_sources",
+      "after": "api.api_location_sources",
+      "relfilenode": 37754
+    },
+    {
+      "oid": 177189,
+      "before": "forecast.forecast_lab_runs",
+      "after": "model.forecast_lab_runs",
+      "relfilenode": 177189
+    },
+    {
+      "oid": 177198,
+      "before": "forecast.forecast_lab_models",
+      "after": "model.forecast_lab_models",
+      "relfilenode": 177198
+    },
+    {
+      "oid": 177214,
+      "before": "forecast.forecast_lab_workers",
+      "after": "model.forecast_lab_workers",
+      "relfilenode": 177214
+    },
+    {
+      "oid": 16812,
+      "before": "api_data.api_dataset_rows",
+      "after": "api.api_dataset_rows",
+      "relfilenode": 16812
+    },
+    {
+      "oid": 16795,
+      "before": "api_location.api_plants",
+      "after": "api.api_plants",
+      "relfilenode": 16795
+    },
+    {
+      "oid": 28735,
+      "before": "api_weather.api_weather_locations",
+      "after": "api.api_weather_locations",
+      "relfilenode": 28735
+    },
+    {
+      "oid": 28743,
+      "before": "api_weather.api_weather_tasks",
+      "after": "api.api_weather_tasks",
+      "relfilenode": 28743
+    },
+    {
+      "oid": 28755,
+      "before": "api_weather.api_weather_calls",
+      "after": "api.api_weather_calls",
+      "relfilenode": 28755
+    },
+    {
+      "oid": 28764,
+      "before": "api_weather.api_weather_requests",
+      "after": "api.api_weather_requests",
+      "relfilenode": 28764
+    },
+    {
+      "oid": 28772,
+      "before": "api_weather.api_weather_hourly",
+      "after": "api.api_weather_hourly",
+      "relfilenode": 28772
+    },
+    {
+      "oid": 28785,
+      "before": "api_weather.api_weather_state",
+      "after": "api.api_weather_state",
+      "relfilenode": 28785
+    },
+    {
+      "oid": 16817,
+      "before": "models.model_training_runs",
+      "after": "model.model_training_runs",
+      "relfilenode": 16817
+    },
+    {
+      "oid": 16775,
+      "before": "ops.ops_job_runs",
+      "after": "system.ops_job_runs",
+      "relfilenode": 16775
+    },
+    {
+      "oid": 16769,
+      "before": "ops.ops_collector_state",
+      "after": "system.ops_collector_state",
+      "relfilenode": 16769
+    },
+    {
+      "oid": 16758,
+      "before": "ops.ops_ingestion_history",
+      "after": "system.ops_ingestion_history",
+      "relfilenode": 16758
+    },
+    {
+      "oid": 359084,
+      "before": "ops.ops_database_catalog",
+      "after": "system.ops_database_catalog",
+      "relfilenode": 0
+    },
+    {
+      "oid": 142971,
+      "before": "web.web_assets",
+      "after": "web.web_assets",
+      "relfilenode": 142971
+    },
+    {
+      "oid": 54360,
+      "before": "api_location.api_location_training",
+      "after": "api.api_location_training",
+      "relfilenode": 0
+    }
+  ],
+  "preserved_raw_rows": 339051,
+  "raw_partition_counts": {
+    "api.raw_koen_history_calls": 446,
+    "api.raw_koen_history_raw_responses": 446,
+    "api.raw_koen_history_records": 39837,
+    "api.raw_koen_history_requests": 426,
+    "api.raw_koen_history_revisions": 0,
+    "api.raw_koen_live_calls": 4253,
+    "api.raw_koen_live_raw_responses": 4252,
+    "api.raw_koen_live_records": 176,
+    "api.raw_koen_live_requests": 44,
+    "api.raw_koen_live_revisions": 0,
+    "api.raw_kospo_history_calls": 78,
+    "api.raw_kospo_history_raw_responses": 78,
+    "api.raw_kospo_history_records": 24846,
+    "api.raw_kospo_history_requests": 58,
+    "api.raw_kospo_history_revisions": 0,
+    "api.raw_kospo_live_calls": 2206,
+    "api.raw_kospo_live_raw_responses": 2205,
+    "api.raw_kospo_live_records": 787,
+    "api.raw_kospo_live_requests": 55,
+    "api.raw_kospo_live_revisions": 0,
+    "api.raw_komipo_history_calls": 186,
+    "api.raw_komipo_history_raw_responses": 186,
+    "api.raw_komipo_history_records": 15996,
+    "api.raw_komipo_history_requests": 160,
+    "api.raw_komipo_history_revisions": 0,
+    "api.raw_komipo_live_calls": 9083,
+    "api.raw_komipo_live_raw_responses": 9082,
+    "api.raw_komipo_live_records": 659,
+    "api.raw_komipo_live_requests": 1016,
+    "api.raw_komipo_live_revisions": 0,
+    "api.raw_iwest_history_calls": 836,
+    "api.raw_iwest_history_raw_responses": 836,
+    "api.raw_iwest_history_records": 81250,
+    "api.raw_iwest_history_requests": 836,
+    "api.raw_iwest_history_revisions": 0,
+    "api.raw_iwest_live_calls": 248,
+    "api.raw_iwest_live_raw_responses": 248,
+    "api.raw_iwest_live_records": 1037,
+    "api.raw_iwest_live_requests": 65,
+    "api.raw_iwest_live_revisions": 5,
+    "api.raw_smp_history_calls": 13,
+    "api.raw_smp_history_raw_responses": 13,
+    "api.raw_smp_history_records": 84720,
+    "api.raw_smp_history_requests": 13,
+    "api.raw_smp_history_revisions": 405,
+    "api.raw_smp_live_calls": 585,
+    "api.raw_smp_live_raw_responses": 584,
+    "api.raw_smp_live_records": 2064,
+    "api.raw_smp_live_requests": 44,
+    "api.raw_smp_live_revisions": 122,
+    "api.raw_ewp_live_requests": 0,
+    "api.raw_ewp_live_calls": 0,
+    "api.raw_ewp_live_records": 7728,
+    "api.raw_ewp_live_revisions": 0,
+    "api.raw_ewp_live_raw_responses": 9,
+    "api.raw_iwest_recovery_requests": 136,
+    "api.raw_iwest_recovery_calls": 136,
+    "api.raw_iwest_recovery_records": 5906,
+    "api.raw_iwest_recovery_revisions": 0,
+    "api.raw_iwest_recovery_raw_responses": 136,
+    "api.raw_komipo_recovery_requests": 79,
+    "api.raw_komipo_recovery_calls": 237,
+    "api.raw_komipo_recovery_records": 0,
+    "api.raw_komipo_recovery_revisions": 0,
+    "api.raw_komipo_recovery_raw_responses": 237,
+    "api.raw_koen_repair_20261127_requests": 38,
+    "api.raw_koen_repair_20261127_calls": 38,
+    "api.raw_koen_repair_20261127_records": 0,
+    "api.raw_koen_repair_20261127_revisions": 0,
+    "api.raw_koen_repair_20261127_raw_responses": 38,
+    "api.raw_kospo_repair_20261127_requests": 59,
+    "api.raw_kospo_repair_20261127_calls": 59,
+    "api.raw_kospo_repair_20261127_records": 0,
+    "api.raw_kospo_repair_20261127_revisions": 0,
+    "api.raw_kospo_repair_20261127_raw_responses": 59,
+    "api.raw_komipo_repair_20261127_revisions": 0,
+    "api.raw_komipo_repair_20261127_raw_responses": 132,
+    "api.raw_komipo_repair_20261127_requests": 132,
+    "api.raw_komipo_repair_20261127_calls": 132,
+    "api.raw_komipo_repair_20261127_records": 0,
+    "api.raw_iwest_repair_20261127_requests": 266,
+    "api.raw_iwest_repair_20261127_calls": 266,
+    "api.raw_iwest_repair_20261127_records": 13675,
+    "api.raw_iwest_repair_20261127_revisions": 0,
+    "api.raw_iwest_repair_20261127_raw_responses": 266,
+    "api.raw_usage_blocks": 0,
+    "api.raw_usage_calls": 18802,
+    "api.raw_usage_raw_responses": 0
+  },
+  "inventory": [
+    [
+      "api",
+      "p",
+      5
+    ],
+    [
+      "api",
+      "r",
+      106
+    ],
+    [
+      "api",
+      "v",
+      3
+    ],
+    [
+      "ess",
+      "r",
+      2
+    ],
+    [
+      "model",
+      "r",
+      8
+    ],
+    [
+      "prediction",
+      "r",
+      7
+    ],
+    [
+      "public",
+      "r",
+      1
+    ],
+    [
+      "settlement",
+      "r",
+      4
+    ],
+    [
+      "system",
+      "r",
+      4
+    ],
+    [
+      "system",
+      "v",
+      1
+    ],
+    [
+      "web",
+      "r",
+      1
+    ]
+  ],
+  "foreign_key_constraints_including_inherited": 122,
+  "foreign_key_constraints_without_inherited": 37,
+  "retired_kma_relations": 0,
+  "backup": {
+    "directory": "tmp\\db_unified_0011_20261213",
+    "raw_sources_dump_bytes": 773204287,
+    "scope": "Raw source schema/data plus full schema before change. Shared table data moved in place.",
+    "included_in_git": false
+  },
+  "tests": {
+    "targeted_passed": 134,
+    "migration_roundtrip_passed": 6,
+    "targeted_warnings": 44,
+    "targeted_seconds": 26.84,
+    "custom_stream_and_roundtrip_passed": 6
+  },
+  "service_checks": [
+    {
+      "path": "/health/ready",
+      "status": 200,
+      "seconds": 0.03
+    },
+    {
+      "path": "/api/v1/collection",
+      "status": 200,
+      "seconds": 7.7,
+      "sources": [
+        "ewp_solar",
+        "open_meteo_gfs_global",
+        "koen_solar",
+        "open_meteo_jma_gsm",
+        "kpx_smp",
+        "kospo_solar",
+        "iwest_generation",
+        "komipo_solar",
+        "open_meteo_archive_gfs_global",
+        "open_meteo_archive_jma_gsm"
+      ]
+    },
+    {
+      "path": "/api/v1/workspace/plants",
+      "status": 200,
+      "seconds": 0.7
+    },
+    {
+      "path": "/api/v1/workspace/weather-map?date=2026-12-12&hour=12&model=jma_gsm",
+      "status": 200,
+      "seconds": 0.56
+    },
+    {
+      "path": "/api/v1/ess/forecasts/options",
+      "status": 200,
+      "seconds": 1.7
+    },
+    {
+      "path": "/api/v1/auto-forecast/options",
+      "status": 200,
+      "seconds": 0.0
+    },
+    {
+      "path": "http://127.0.0.1:3000/",
+      "status": 200
+    }
+  ],
+  "live_ess_storage_probe": {
+    "completed_state": true,
+    "distribution_and_soc_rows": true,
+    "all_probe_writes_rolled_back": true
+  }
+}

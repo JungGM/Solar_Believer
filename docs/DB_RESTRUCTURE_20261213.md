@@ -1,3 +1,5 @@
+> 역사 기록: 현재 구조는 [0011 전체 구조](DB_STRUCTURE.md)와 [적용 결과](DB_UNIFIED_0011_20261213.md)를 따릅니다.
+
 # DB 물리 구조 개편 적용 결과 · 2026-12-13
 
 현재 구조도는 [DB_STRUCTURE.md](DB_STRUCTURE.md), 기계 판독 검증 기록은 [JSON 보고서](reports/db_restructure_20261213.json)를 따른다. 실행 저장소는 `C:/Users/jgm20/Solar_Believer`, 적용 버전은 `0010`이다.

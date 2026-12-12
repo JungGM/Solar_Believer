@@ -28,7 +28,7 @@ def test_superseded_weather_members_are_detached_without_deleting_history():
             writes.append((sql, params))
             return None
         rows = ([("koen", "moved", 35, 127, "provider_coordinates", {"coordinate_source": "official"})]
-                if "FROM api_location.api_location_points" in sql else [("old", 34, 126, members)])
+                if "FROM api.api_location_points" in sql else [("old", 34, 126, members)])
         return SimpleNamespace(fetchall=lambda: rows)
     reconcile_reviewed_locations(SimpleNamespace(query=query))
     assert len(writes) == 1
@@ -83,7 +83,7 @@ def test_weather_does_not_reuse_previous_coordinate_after_review(tmp_path, monke
         if "to_regclass" in sql:
             return SimpleNamespace(fetchone=lambda: (True,))
         rows = ([(old,)] if "SELECT members" in sql else
-                reviews if "FROM api_location.api_location_points" in sql else [])
+                reviews if "FROM api.api_location_points" in sql else [])
         return SimpleNamespace(fetchall=lambda: rows)
 
     result = collect_open_meteo.known_locations(SimpleNamespace(query=query))

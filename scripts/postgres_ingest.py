@@ -44,7 +44,7 @@ def observation_table(kind):
 def ensure_service_tables(conn):
     namespace = os.environ.get("COLLECTOR_SERVICE_SCHEMA", "public")
     if namespace == "public":
-        required = ("api_location.api_resources", "api_generation.measurements", "api_market.prices")
+        required = ("api.api_resources", "api.measurements", "api.prices")
         if not all(conn.execute("SELECT to_regclass(%s)", (name,)).fetchone()[0] for name in required):
             raise RuntimeError("Run Alembic upgrade head before starting collectors")
         return
@@ -58,21 +58,21 @@ def ensure_service_tables(conn):
         TEST_SCHEMAS.add(namespace)
         execute(
             conn,
-            """CREATE TABLE IF NOT EXISTS api_data.api_observations(
+            """CREATE TABLE IF NOT EXISTS api.api_observations(
             id BIGSERIAL PRIMARY KEY,source TEXT,record_key TEXT,kind TEXT,scope_id TEXT,
             observed_at TIMESTAMPTZ,issued_at TIMESTAMPTZ,available_at TIMESTAMPTZ,
             "values" JSON,is_demo BOOLEAN,collected_at TIMESTAMPTZ,UNIQUE(source,record_key))""",
         )
     execute(
         conn,
-        """CREATE TABLE IF NOT EXISTS api_location.api_resources(
+        """CREATE TABLE IF NOT EXISTS api.api_resources(
         source TEXT NOT NULL,resource TEXT NOT NULL,scope_id TEXT NOT NULL,name TEXT,
         first_delivery_date TEXT,last_delivery_date TEXT,metadata JSONB NOT NULL,
         PRIMARY KEY(source,resource))""",
     )
     execute(
         conn,
-        """CREATE TABLE IF NOT EXISTS ops.ops_ingestion_history(
+        """CREATE TABLE IF NOT EXISTS system.ops_ingestion_history(
         namespace TEXT NOT NULL,object_name TEXT NOT NULL,row_count BIGINT NOT NULL,
         migrated_at TIMESTAMPTZ DEFAULT now(),PRIMARY KEY(namespace,object_name))""",
     )
@@ -200,7 +200,7 @@ def ingest_daily_records(conn, source, records):
     for resource, (scope, name, first, last, metadata) in registry.items():
         execute(
             conn,
-            """INSERT INTO api_location.api_resources VALUES(%s,%s,%s,%s,%s,%s,%s)
+            """INSERT INTO api.api_resources VALUES(%s,%s,%s,%s,%s,%s,%s)
             ON CONFLICT(source,resource) DO UPDATE SET name=excluded.name,
             first_delivery_date=least(api_resources.first_delivery_date,excluded.first_delivery_date),
             last_delivery_date=greatest(api_resources.last_delivery_date,excluded.last_delivery_date),

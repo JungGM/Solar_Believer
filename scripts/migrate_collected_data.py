@@ -19,14 +19,14 @@ def emit(**values):
 
 def finished(conn, namespace, name):
     return conn.execute(
-        "SELECT row_count FROM ops.ops_ingestion_history WHERE namespace=%s AND object_name=%s",
+        "SELECT row_count FROM system.ops_ingestion_history WHERE namespace=%s AND object_name=%s",
         (namespace, name),
     ).fetchone()
 
 
 def mark(conn, namespace, name, count):
     conn.execute(
-        """INSERT INTO ops.ops_ingestion_history(namespace,object_name,row_count) VALUES(%s,%s,%s)
+        """INSERT INTO system.ops_ingestion_history(namespace,object_name,row_count) VALUES(%s,%s,%s)
         ON CONFLICT(namespace,object_name) DO UPDATE SET row_count=excluded.row_count,migrated_at=now()""",
         (namespace, name, count),
     )
@@ -42,7 +42,7 @@ def transfer_table(old, store, table):
         cols = ["id", *cols]
         query = "SELECT rowid,at,day FROM calls"
     names = sql.SQL(",").join(map(sql.Identifier, cols))
-    target = sql.Identifier(store.schema, table)
+    target = sql.Identifier(*store.table_name(table))
     conn.execute(
         sql.SQL("CREATE TEMP TABLE migration_stage AS SELECT {} FROM {} WITH NO DATA").format(names, target)
     )
@@ -82,7 +82,7 @@ def transfer_table(old, store, table):
     conn.execute("DROP TABLE pg_temp.migration_stage")
     if table == "calls" and "id" in cols and store.kind != "usage":
         sequence = conn.execute(
-            "SELECT pg_get_serial_sequence(%s,'id')", (f"{store.schema}.calls",)
+            "SELECT pg_get_serial_sequence(%s,'id')", (".".join(store.table_name("calls")),)
         ).fetchone()[0]
         maximum = conn.execute(sql.SQL("SELECT coalesce(max(id),0) FROM {}").format(target)).fetchone()[0]
         if maximum:
@@ -129,7 +129,7 @@ def project_records(store, source):
     # Read through a second connection so COPY/commit does not invalidate the reader.
     reader = open_store(store.directory)
     cursor = reader.connection.cursor(name="project_received_records")
-    cursor.execute("SELECT day,resource,payload,fetched,request_id FROM records ORDER BY day,resource")
+    cursor.execute(reader.statement("SELECT day,resource,payload,fetched,request_id FROM records ORDER BY day,resource"))
     count = 0
     while rows := cursor.fetchmany(1000):
         count += ingest_daily_records(conn, source, rows)
@@ -144,7 +144,7 @@ def project_records(store, source):
 def supplementary_csvs():
     with connect_postgres() as conn:
         ensure_service_tables(conn)
-        conn.execute("""CREATE TABLE IF NOT EXISTS api_data.api_dataset_rows(
+        conn.execute("""CREATE TABLE IF NOT EXISTS api.api_dataset_rows(
             dataset TEXT,row_number BIGINT,payload JSONB NOT NULL,PRIMARY KEY(dataset,row_number))""")
         conn.commit()
         paths = list((ROOT / "data/raw").glob("*.csv")) + list(
@@ -177,7 +177,7 @@ def supplementary_csvs():
                         for row in rows:
                             copy.write_row(row)
                     conn.execute(
-                        "INSERT INTO api_data.api_dataset_rows SELECT * FROM pg_temp.source_rows_stage ON CONFLICT DO NOTHING"
+                        "INSERT INTO api.api_dataset_rows SELECT * FROM pg_temp.source_rows_stage ON CONFLICT DO NOTHING"
                     )
                     conn.commit()
                     if count % 100000 == 0:
@@ -196,7 +196,7 @@ def known_plant_metadata():
         count = 0
         for row in csv.DictReader(stream):
             conn.execute(
-                """INSERT INTO api_location.api_plants(id,name,capacity_kw,latitude,longitude,
+                """INSERT INTO api.api_plants(id,name,capacity_kw,latitude,longitude,
                 smp_zone,generation_source,is_demo) VALUES(%s,%s,%s,%s,%s,%s,%s,false)
                 ON CONFLICT(id) DO NOTHING""",
                 (

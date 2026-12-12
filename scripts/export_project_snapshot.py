@@ -34,14 +34,14 @@ def main():
             CROSS JOIN LATERAL unnest(fk.conkey,fk.confkey) AS k(child_att,parent_att)
             JOIN pg_attribute a ON a.attrelid=c.oid AND a.attnum=k.child_att
             JOIN pg_attribute ra ON ra.attrelid=rc.oid AND ra.attnum=k.parent_att
-            WHERE fk.contype='f' AND ns.nspname NOT LIKE 'test_%' AND ns.nspname NOT LIKE 'tcol_%'
+            WHERE fk.contype='f' AND fk.conparentid=0 AND ns.nspname NOT LIKE 'test_%' AND ns.nspname NOT LIKE 'tcol_%'
             ORDER BY ns.nspname,c.relname,fk.conname,a.attnum""").fetchall()
         tables = conn.execute("""SELECT schemaname,relname,n_live_tup FROM pg_stat_user_tables
             WHERE schemaname NOT LIKE 'test_%' AND schemaname NOT LIKE 'tcol_%' ORDER BY schemaname,relname""").fetchall()
         counted = ["forecast_auto_inputs", "forecast_auto_runs", "forecast_auto_outputs", "forecast_auto_workers",
                    "forecast_lab_runs", "forecast_lab_models", "model_versions", "model_artifact_blobs",
                    "api_weather_locations", "api_resources"]
-        counted += ["measurements","prices","service_forecasts","demo_observations","assets","providers","weather_members"]
+        counted += ["measurements","prices","service_forecasts","demo_observations","assets","providers","weather_members", "optimization_runs","dispatch_steps","distributions","actual_comparisons"]
         existing = {(schema, table) for schema, table in conn.execute("SELECT table_schema,table_name FROM information_schema.tables")}
         legacy = {new: old for old, new in TABLE_RENAMES.items()}
         resolved = {}

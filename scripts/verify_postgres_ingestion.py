@@ -7,7 +7,7 @@ from pathlib import Path
 
 from psycopg import sql
 
-from scripts.postgres_store import connect_postgres, schema_name
+from scripts.postgres_store import connect_postgres, schema_name, partition_name
 from scripts.postgres_ingest import SERVICE_SOURCES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,13 +23,13 @@ def verify():
             history = schema_name(ROOT / "data/api_history_20220101_20261031" / source)
             recent = schema_name(ROOT / "data/continuous_collection/live" / source)
             union = sql.SQL(
-                "SELECT day,resource FROM {}.records UNION SELECT day,resource FROM {}.records"
-            ).format(sql.Identifier(history), sql.Identifier(recent))
+                "SELECT day,resource FROM {} UNION SELECT day,resource FROM {}"
+            ).format(sql.Identifier("api",partition_name(history,"records")), sql.Identifier("api",partition_name(recent,"records")))
             raw = conn.execute(
                 sql.SQL("SELECT count(*),min(day),max(day) FROM ({}) t").format(union)
             ).fetchone()
             actual = conn.execute(
-                "SELECT count(*) FROM api_data.api_observations WHERE source=%s", (service,)
+                "SELECT count(*) FROM api.api_observations WHERE source=%s", (service,)
             ).fetchone()[0]
             expected = raw[0] * (1 if source in ("smp", "forecast") else 24)
             item = dict(
@@ -45,13 +45,13 @@ def verify():
         datasets = {
             name: count
             for name, count in conn.execute(
-                "SELECT dataset,count(*) FROM api_data.api_dataset_rows GROUP BY dataset"
+                "SELECT dataset,count(*) FROM api.api_dataset_rows GROUP BY dataset"
             )
         }
         expected = {
             name: count
             for name, count in conn.execute(
-                "SELECT object_name,row_count FROM ops.ops_ingestion_history WHERE namespace='source_datasets'"
+                "SELECT object_name,row_count FROM system.ops_ingestion_history WHERE namespace='source_datasets'"
             )
         }
         report.update(
@@ -59,10 +59,10 @@ def verify():
             source_dataset_total=sum(datasets.values()),
             source_datasets_match=datasets == expected,
             registered_source_resource_keys=conn.execute(
-                "SELECT count(*) FROM api_location.api_resources"
+                "SELECT count(*) FROM api.api_resources"
             ).fetchone()[0],
             runtime_state_files=conn.execute(
-                "SELECT count(*) FROM ops.ops_collector_state"
+                "SELECT count(*) FROM system.ops_collector_state"
             ).fetchone()[0],
         )
         report["passed"] &= report["source_datasets_match"]

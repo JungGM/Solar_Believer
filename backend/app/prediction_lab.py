@@ -142,8 +142,8 @@ def availability(scope_id: str, target_date: date, input_mode: Literal["live", "
     if not has_table(session, "api_weather_locations"):
         return {"coverage": {}, "latest_archive_date": None}
     normalized = session.bind.dialect.name == "postgresql" and session.scalar(text("SELECT current_schema()")) == "public"
-    if normalized and has_table(session, "weather_members", schema="api_location"):
-        locations = session.execute(text("SELECT DISTINCT location_id FROM api_location.weather_members WHERE scope_id=:scope"),
+    if normalized and has_table(session, "weather_members", schema="api"):
+        locations = session.execute(text("SELECT DISTINCT location_id FROM api.weather_members WHERE scope_id=:scope"),
                                     {"scope":scope_id}).scalars().all()
     else:
         locations = session.execute(text("SELECT location_id FROM api_weather_locations WHERE members @> CAST(:member AS jsonb)"),

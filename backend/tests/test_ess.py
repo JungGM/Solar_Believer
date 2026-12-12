@@ -159,16 +159,36 @@ def test_invalid_inputs_rejected(updates):
         SimulationRequest(**{**dict(forecast_kwh=[1, 0], prices_krw_kwh=[10, 100]), **updates})
 
 
-def test_api_computes_without_database_and_checks_soc():
-    with TestClient(app) as client:
-        request = {"forecast_kwh": [10, 0], "prices_krw_kwh": [10, 100], "battery": battery().model_dump()}
-        response = client.post("/api/v1/ess/simulate", json=request)
-        assert response.status_code == 200
-        assert response.json()["is_simulation"] is True
-        assert response.json()["actual"] is None
-        request["battery"]["min_soc"] = 0.9
-        request["battery"]["max_soc"] = 0.1
-        assert client.post("/api/v1/ess/simulate", json=request).status_code == 422
+def test_api_persists_completed_dispatch_and_checks_soc(factory):
+    from backend.app.db import get_session
+    from backend.app.ess_storage import OptimizationRun, DispatchStep
+    from sqlalchemy import select
+
+    def override():
+        with factory() as session:
+            yield session
+    app.dependency_overrides[get_session] = override
+    try:
+        with TestClient(app) as client:
+            request = {"forecast_kwh": [10, 0], "prices_krw_kwh": [10, 100], "battery": battery().model_dump()}
+            response = client.post("/api/v1/ess/simulate", json=request)
+            assert response.status_code == 200
+            result=response.json()
+            assert result["is_simulation"] is True
+            assert result["actual"] is None
+            assert result["status"] == "completed"
+            saved=client.get("/api/v1/ess/runs/"+result["run_id"]).json()
+            assert saved["status"] == "completed"
+            assert len(saved["steps"]) == 2
+            assert saved["distribution"] == result["distribution"]
+            with factory() as session:
+                assert session.get(OptimizationRun,result["run_id"]).finished_at is not None
+                assert len(session.scalars(select(DispatchStep)).all()) == 2
+            request["battery"]["min_soc"] = 0.9
+            request["battery"]["max_soc"] = 0.1
+            assert client.post("/api/v1/ess/simulate", json=request).status_code == 422
+    finally:
+        app.dependency_overrides.clear()
 
 
 def test_source_preserves_raw_units_and_requires_complete_model(factory):
@@ -253,3 +273,29 @@ def test_db_smp_region_time_revision_and_server_side_calculation(factory):
             assert client.post("/api/v1/ess/simulate", json=request).status_code == 409
     finally:
         app.dependency_overrides.pop(get_session, None)
+
+
+def test_failed_calculation_never_exposes_partial_dispatch(factory,monkeypatch):
+    from backend.app.db import get_session
+    from backend.app import ess
+    from backend.app.ess_storage import OptimizationRun, DispatchStep
+    from sqlalchemy import select
+    def override():
+        with factory() as session:
+            yield session
+    def broken(*args):
+        raise RuntimeError("calculation failed")
+    app.dependency_overrides[get_session]=override
+    monkeypatch.setattr(ess,"simulate",broken)
+    try:
+        with TestClient(app,raise_server_exceptions=False) as client:
+            assert client.post("/api/v1/ess/simulate",json={"forecast_kwh":[10,0],"prices_krw_kwh":[10,100]}).status_code==500
+            with factory() as session:
+                row=session.scalar(select(OptimizationRun))
+                assert row.status=="failed" and row.finished_at is not None
+                assert session.scalar(select(DispatchStep)) is None
+                identifier=row.id
+            body=client.get("/api/v1/ess/runs/"+identifier).json()
+            assert body["status"]=="failed" and "steps" not in body
+    finally:
+        app.dependency_overrides.clear()

@@ -20,16 +20,13 @@ def main():
     examined = 0
     found = 0
     with connect_postgres() as conn:
-        schemas = [
-            r[0]
-            for r in conn.execute(
-                "SELECT schemaname FROM pg_tables WHERE tablename='raw_responses' AND (schemaname LIKE 'collector_%' OR schemaname LIKE 'api_%')"
-            )
-        ]
-        for schema in schemas:
+        tables = [("api","raw_raw_responses"),("api","raw_usage_raw_responses")]
+        for schema,table in tables:
+            if not conn.execute("SELECT to_regclass(%s)",(schema+"."+table,)).fetchone()[0]:
+                continue
             with conn.cursor(name="export_key_scan") as cursor:
                 cursor.execute(
-                    sql.SQL("SELECT body_gzip,metadata FROM {}.raw_responses").format(sql.Identifier(schema))
+                    sql.SQL("SELECT body_gzip,metadata FROM {}").format(sql.Identifier(schema,table))
                 )
                 while rows := cursor.fetchmany(25):
                     for compressed, metadata in rows:

@@ -201,13 +201,6 @@ class UsageLedger:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.path = self.path.with_suffix("")
         self.db = open_store(self.path, "usage")
-        self.db.execute(
-            "CREATE TABLE IF NOT EXISTS calls (id TEXT PRIMARY KEY, source TEXT, at TEXT, day TEXT)"
-        )
-        self.db.execute("CREATE INDEX IF NOT EXISTS source_day ON calls(source,day)")
-        self.db.execute(
-            "CREATE TABLE IF NOT EXISTS blocks (source TEXT, day TEXT, reason TEXT, PRIMARY KEY(source,day))"
-        )
         self.db.commit()
 
     def seed(self, output):

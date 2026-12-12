@@ -1,0 +1,11 @@
+flowchart LR
+  A["api · 실측/날씨/가격/발전소"] --> M["model · 학습/평가/모델 버전"]
+  A --> P["prediction · 발전량 예측"]
+  M --> P
+  P --> D["prediction · 보정 확률분포"]
+  D --> E["ess · SDP/충방전/SOC"]
+  A --> E
+  E -. "ESS 수익 정산 연결은 후속" .-> S["settlement · 정산/VPP"]
+  A --> C["prediction · 예측/실측 비교"]
+  P --> C
+  C -. "과거 오차 기반 보정" .-> D

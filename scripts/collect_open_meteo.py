@@ -55,10 +55,10 @@ def known_locations(store):
     # A weather-only handoff retains the exact registered members even if the
     # receiving PC's generation registry has not been imported yet.
     members = [member for (items,) in store.query(
-        "SELECT members FROM api_weather.api_weather_locations"
+        "SELECT members FROM api.api_weather_locations"
     ).fetchall() for member in items]
     for source, resource, scope, metadata in store.query(
-        "SELECT source,resource,scope_id,metadata FROM api_location.api_resources"
+        "SELECT source,resource,scope_id,metadata FROM api.api_resources"
     ).fetchall():
         known = metadata.get("provider_metadata") or {}
         if known.get("latitude") and known.get("longitude"):
@@ -81,10 +81,10 @@ def known_locations(store):
                     members.append(row)
     # Reviewed provider points use the same exact source/resource identities as
     # the map. Reviewed site proxies retain their precision in the weather join.
-    if store.query("SELECT to_regclass('api_location.api_location_points')").fetchone()[0]:
+    if store.query("SELECT to_regclass('api.api_location_points')").fetchone()[0]:
         for source, resource, scope, lat, lon, status, provenance in store.query(
             "SELECT source,resource,scope_id,latitude,longitude,status,provenance "
-            "FROM api_location.api_location_points"
+            "FROM api.api_location_points"
         ).fetchall():
             # Remove old members first so a corrected/site-only/unverified
             # review cannot silently retain the former weather coordinate.
@@ -113,14 +113,14 @@ def known_locations(store):
 
 def reconcile_reviewed_locations(store):
     """Detach superseded resource joins while preserving raw weather history."""
-    if not store.query("SELECT to_regclass('api_location.api_location_points')").fetchone()[0]:
+    if not store.query("SELECT to_regclass('api.api_location_points')").fetchone()[0]:
         return
     reviewed = {(s, r): (float(lat), float(lon), status, provenance)
                 for s, r, lat, lon, status, provenance in store.query(
                     "SELECT source,resource,latitude,longitude,status,provenance "
-                    "FROM api_location.api_location_points").fetchall()}
+                    "FROM api.api_location_points").fetchall()}
     for location_id, lat, lon, members in store.query(
-            "SELECT location_id,latitude,longitude,members FROM api_weather.api_weather_locations").fetchall():
+            "SELECT location_id,latitude,longitude,members FROM api.api_weather_locations").fetchall():
         kept = []
         for member in members:
             review = reviewed.get((member.get("source"), member.get("resource_id")))
@@ -128,10 +128,10 @@ def reconcile_reviewed_locations(store):
                     and abs(float(lat) - review[0]) < 1e-7 and abs(float(lon) - review[1]) < 1e-7):
                 kept.append(member)
         if len(kept) != len(members):
-            store.query("UPDATE api_weather.api_weather_locations SET members=%s,updated_at=now() WHERE location_id=%s",
+            store.query("UPDATE api.api_weather_locations SET members=%s,updated_at=now() WHERE location_id=%s",
                         (Jsonb(kept), location_id))
             if not kept:
-                store.query("""UPDATE api_weather.api_weather_tasks SET state='location_superseded',
+                store.query("""UPDATE api.api_weather_tasks SET state='location_superseded',
                     error='Resource coordinate reviewed; raw history retained'
                     WHERE location_id=%s AND state IN ('pending','retry','running')""", (location_id,))
 
@@ -157,10 +157,10 @@ class Collector:
         end = min(self.args.end or today, today)
         reconcile_reviewed_locations(self.store)
         for location in self.locations:
-            self.store.query("""INSERT INTO api_weather.api_weather_locations VALUES(%s,%s,%s,%s,now())
+            self.store.query("""INSERT INTO api.api_weather_locations VALUES(%s,%s,%s,%s,now())
                 ON CONFLICT(location_id) DO UPDATE SET members=excluded.members,updated_at=now()""",
                 (location["location_id"], location["latitude"], location["longitude"], Jsonb(location["members"])))
-            self.store.query("UPDATE api_weather.api_weather_tasks SET state='pending',error=NULL "
+            self.store.query("UPDATE api.api_weather_tasks SET state='pending',error=NULL "
                              "WHERE location_id=%s AND state='location_superseded'", (location["location_id"],))
             for model in self.args.models:
                 if self.args.no_history:
@@ -172,7 +172,7 @@ class Collector:
                     start = max(self.args.start, date.fromisoformat(previous["end"]) + timedelta(days=1)) if previous else self.args.start
                     for first, last in chunks(start, model_end):
                         task_id = identity([stream, str(first), str(last)])
-                        self.store.query("""INSERT INTO api_weather.api_weather_tasks
+                        self.store.query("""INSERT INTO api.api_weather_tasks
                             (task_id,location_id,model,lead_days,start_date,end_date)
                             VALUES(%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING""",
                             (task_id, location["location_id"], model, lead, first, last))
@@ -186,14 +186,14 @@ class Collector:
         live_reserve = min(2000, self.args.daily_budget // 3) if not self.args.no_live else 0
         limits = [(60, 400), (3600, 4000), (86400, self.args.daily_budget - (live_reserve if mode == "historical_fixed_lead" else 0))]
         for seconds, limit in limits:
-            rows = self.store.query("SELECT at,cost FROM api_weather.api_weather_calls WHERE at>%s ORDER BY at",
+            rows = self.store.query("SELECT at,cost FROM api.api_weather_calls WHERE at>%s ORDER BY at",
                                     (at - timedelta(seconds=seconds),)).fetchall()
             total = sum(r[1] for r in rows)
             if total + cost > limit:
                 release = rows[0][0] + timedelta(seconds=seconds, microseconds=1) if rows else at + timedelta(seconds=seconds)
                 self.store.conn.commit()
                 raise QuotaWait((release - at).total_seconds())
-        call_id = self.store.query("""INSERT INTO api_weather.api_weather_calls(at,cost,mode,status)
+        call_id = self.store.query("""INSERT INTO api.api_weather_calls(at,cost,mode,status)
             VALUES(%s,%s,%s,'reserved') RETURNING id""", (at, cost, mode)).fetchone()[0]
         self.store.conn.commit()
         return call_id
@@ -209,14 +209,14 @@ class Collector:
         at = datetime.now(UTC)
         call_id = self.reserve(call_cost(start, end), task["mode"], at)
         if task.get("task_id"):
-            self.store.query("""UPDATE api_weather.api_weather_tasks SET attempts=attempts+1,due_at=%s
+            self.store.query("""UPDATE api.api_weather_tasks SET attempts=attempts+1,due_at=%s
                 WHERE task_id=%s""", (at + timedelta(minutes=5), task["task_id"]))
             self.store.conn.commit()
         try:
             response = self.session.get(PREVIOUS if lead else LIVE, params=params, timeout=(10, 60))
             response.raise_for_status()
             result = self.store.save(task, params, response.content, VARIABLES, at, datetime.now(UTC), metadata)
-            self.store.query("UPDATE api_weather.api_weather_calls SET status='received' WHERE id=%s", (call_id,))
+            self.store.query("UPDATE api.api_weather_calls SET status='received' WHERE id=%s", (call_id,))
             self.store.conn.commit()
             self.calls += 1
             self.last_error = None
@@ -227,9 +227,9 @@ class Collector:
             error = type(exc).__name__
             code = getattr(getattr(exc, "response", None), "status_code", None)
             delay = 3600 if code == 429 else min(21600, 300 * (2 ** min(task.get("attempts", 0), 6)))
-            self.store.query("UPDATE api_weather.api_weather_calls SET status=%s WHERE id=%s", (error, call_id))
+            self.store.query("UPDATE api.api_weather_calls SET status=%s WHERE id=%s", (error, call_id))
             if task.get("task_id"):
-                self.store.query("""UPDATE api_weather.api_weather_tasks SET state='error',error=%s,due_at=%s
+                self.store.query("""UPDATE api.api_weather_tasks SET state='error',error=%s,due_at=%s
                     WHERE task_id=%s""", (error, datetime.now(UTC) + timedelta(seconds=delay), task["task_id"]))
             self.store.conn.commit()
             self.last_error = error
@@ -279,7 +279,7 @@ class Collector:
         # A transport-error backoff must not spend that model's quota on GFS.
         task = self.store.query("""WITH candidates AS (
             SELECT task_id,location_id,model,lead_days,start_date,end_date,attempts,due_at
-            FROM api_weather.api_weather_tasks WHERE state IN ('pending','error')
+            FROM api.api_weather_tasks WHERE state IN ('pending','error')
             AND start_date>=%s AND end_date<=%s AND model=ANY(%s) AND location_id=ANY(%s)
             AND (model<>'jma_gsm' OR %s::date IS NULL OR end_date<=%s::date)
         ), first_model AS (
@@ -296,17 +296,17 @@ class Collector:
         values = dict(zip(("task_id", "location_id", "model", "lead_days", "start_date", "end_date", "attempts"), task))
         location = next((loc for loc in self.locations if loc["location_id"] == values["location_id"]), None)
         if location is None:
-            self.store.query("UPDATE api_weather.api_weather_tasks SET due_at=now()+interval '1 day' WHERE task_id=%s", (task[0],))
+            self.store.query("UPDATE api.api_weather_tasks SET due_at=now()+interval '1 day' WHERE task_id=%s", (task[0],))
             self.store.conn.commit()
             return False
         self.fetch({**values, "mode": "historical_fixed_lead"}, location)
         return True
 
     def report(self, state="running"):
-        row = self.store.query("""SELECT count(*),min(target_at),max(target_at) FROM api_weather.api_weather_hourly""").fetchone()
-        counts = self.store.query("SELECT state,count(*) FROM api_weather.api_weather_tasks GROUP BY state").fetchall()
-        usage = self.store.query("SELECT coalesce(sum(cost),0) FROM api_weather.api_weather_calls WHERE at>now()-interval '24 hours'").fetchone()[0]
-        locations = self.store.query("SELECT count(*),coalesce(sum(jsonb_array_length(members)),0) FROM api_weather.api_weather_locations").fetchone()
+        row = self.store.query("""SELECT count(*),min(target_at),max(target_at) FROM api.api_weather_hourly""").fetchone()
+        counts = self.store.query("SELECT state,count(*) FROM api.api_weather_tasks GROUP BY state").fetchall()
+        usage = self.store.query("SELECT coalesce(sum(cost),0) FROM api.api_weather_calls WHERE at>now()-interval '24 hours'").fetchone()[0]
+        locations = self.store.query("SELECT count(*),coalesce(sum(jsonb_array_length(members)),0) FROM api.api_weather_locations").fetchone()
         if self.locations:
             locations = (len(self.locations), sum(len(loc["members"]) for loc in self.locations))
         result = {"state": state, "pid": os.getpid(), "started_at_utc": self.started.isoformat(),
@@ -332,7 +332,7 @@ class Collector:
         model_key = "+".join(sorted(self.args.models))
         self.store.state("status:" + model_key, result)
         # Preserve the web's existing aggregate status contract.
-        reports = self.store.query("SELECT document FROM api_weather.api_weather_state WHERE key LIKE %s", ("status:%",)).fetchall()
+        reports = self.store.query("SELECT document FROM api.api_weather_state WHERE key LIKE %s", ("status:%",)).fetchall()
         aggregate = dict(result)
         aggregate["models"] = sorted({model for (report,) in reports for model in report["models"]})
         aggregate["live_models"] = sorted({model for (report,) in reports for model in report["live_models"]})
@@ -376,7 +376,7 @@ class Collector:
                     # reserved quota once pending history is drained or quota-limited.
                     fetched = self.history_one() if not self.args.no_history else False
                     if self.args.recover_missing and not self.args.no_history and not fetched:
-                        remaining = self.store.query("""SELECT count(*) FROM api_weather.api_weather_tasks
+                        remaining = self.store.query("""SELECT count(*) FROM api.api_weather_tasks
                             WHERE model=ANY(%s) AND location_id=ANY(%s)
                             AND start_date>=%s AND end_date<=%s AND state IN ('pending','error')""",
                             (self.args.models, [loc['location_id'] for loc in self.locations],

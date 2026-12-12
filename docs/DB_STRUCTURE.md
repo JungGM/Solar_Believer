@@ -1,122 +1,82 @@
-# 현재 DB 물리 구조 · 0010
+# DB 전체 구조 · 0011
 
-기준: 2026-12-13 KST. 실행 DB `solar_believer`, 코드 `C:/Users/jgm20/Solar_Believer`.
-현재 운영 영역은 **128개 기본 테이블·4개 뷰·29개 스키마**다. 테스트용 임시 스키마는 이 집계에서 제외한다.
-`public`에는 `alembic_version`만 남긴다. 기상청 전용 스키마·격자 테이블·수집기·조회 경로·기본 키 설정은 제거했다.
+2026-12-13 적용 구조. 업무 영역은 **api / model / prediction / ess / settlement / system / web**으로 통일한다. `public`에는 Alembic 버전만 둔다. 업무 스키마 7개와 public을 합해 8개다. 원본 파티션을 접은 논리 테이블은 53개(DB 버전 포함), 뷰는 4개다. 기상청은 포함하지 않는다.
 
-## 실제 저장 영역
+## 전체 영역 구조
 
-```mermaid
-flowchart TB
-    DB[(PostgreSQL · solar_believer)]
-    DB --> RAW[출처별 API 원본 스키마 18개]
-    RAW --> GENRAW[api_generation_기관_history / live / recovery]
-    RAW --> MRAW[api_market_smp_history / live · api_usage]
-    DB --> GEN[api_generation · 발전 실측]
-    GEN --> MEAS[measurements · 숫자 발전값·원천 단위]
-    DB --> MARKET[api_market · 시장]
-    MARKET --> PRICE[prices · SMP 숫자 가격]
-    DB --> WEATHER[api_weather · GFS와 JMA]
-    WEATHER --> WH[api_weather_hourly · 대용량 예보]
-    WEATHER --> WF[service_forecasts · 서비스 예보]
-    DB --> LOCATION[api_location · 발전소·원천·좌표 마스터]
-    DB --> MODELS[models · 학습·모델·파일]
-    DB --> FC[forecast · 자동 예측·실험·운영 예측]
-    DB --> OPS[ops · 상태·작업·장부·데모]
-    DB --> DATA[api_data · 원본 CSV와 통합 조회 뷰]
-    DB --> REST[settlement · 정산 / web · 웹 자산]
-```
+![DB 전체 영역 구조](architecture/database-domains.svg)
 
-출처별 원본 스키마는 원본 응답·호출·수정·이어받기 이력을 보존한다. 실제 시간별 서비스 값은 아래 독립 테이블에 저장한다.
+## 데이터 처리 흐름
 
-| 실제 저장 테이블 | 적용 후 확인 건수 | 주요 값·역할 |
-|---|---:|---|
-| `api_generation.measurements` | 4,121,736 | 발전 실측. 숫자 `raw_value`, 원천 단위 `value_unit`, 시각·발전소·출처 |
-| `api_market.prices` | 86,784 | SMP. 숫자 `price_krw_kwh`, 시장 범위와 시각 |
-| `api_weather.service_forecasts` | 159,168 | 서비스 예보. 원본 요청과 `request_id` FK 연결 |
-| `ops.demo_observations` | 3 | 실제 자료와 분리한 데모 값 |
+![수집부터 모델·예측·ESS까지 처리 흐름](architecture/data-flow.svg)
 
-건수는 확인 시점 값이며 수집으로 증가할 수 있다. 이전 공통 테이블의 **4,367,691행**은 종류별 행 수·ID 합계·원본 내용 체크섬을 비교해 동일함을 확인했다.
+SVG는 Git에 저장한 실제 이미지다. [영역 Mermaid 원본](architecture/database-domains.mmd), [흐름 Mermaid 원본](architecture/data-flow.mmd)도 함께 제공한다. SVG 재생성은 `python -m scripts.render_architecture_diagrams`이다.
 
-`api_data.api_observations`는 위 네 테이블을 `UNION ALL`로 읽는 **조회 전용 뷰**다. 저장 테이블이 아니다. 기존 웹·학습 조회를 유지하기 위한 계약이며, 수집과 작업 저장은 종류별 실제 테이블로 직접 보낸다.
+## 영역별 소유 데이터
 
-발전량의 기존 JSON 원문은 그대로 보존한다. 단위가 확인되지 않은 값을 임의로 kWh로 바꾸지 않고 `value_unit=unverified`로 둔다. 동서발전의 확인된 Wh 원천도 원천 단위를 보존한다. 기존 웹 표시 변환은 별도 계약을 따른다.
-
-## 발전소·원천 식별 관계
-
-| 테이블·뷰 | 역할 |
+| 스키마 | 실제 테이블/뷰와 역할 |
 |---|---|
-| `api_location.providers` | API 출처 키·서비스 출처 키·자료 종류. 8개 |
-| `api_location.assets` | 공통 발전소/자원 식별자 `scope_id`. 137개 |
-| `api_location.api_resources` | API 원천 자원과 공통 식별자 연결. 137개 |
-| `api_location.api_plants` | 용량·위경도·시장 지역이 등록된 발전소 정보 |
-| `api_location.api_location_points` | 원천별 검토 좌표·정확도·근거 |
-| `api_location.api_location_audits/sources` | 좌표 검토와 근거 원문 |
-| `api_location.weather_members` | 예보 지점과 기존 자원의 연결을 읽는 관계 뷰. 114개 연결 |
-| `api_location.api_location_training` | 자원과 검토 위치의 학습용 뷰 |
+| `api` | `providers`, `assets`, `api_resources`, `api_plants`, `api_location_*`: 출처·자원·발전소·위치 |
+| `api` | `measurements`: 발전 실측 / `prices`: SMP / `service_forecasts`, `api_weather_*`: GFS·JMA 예보 |
+| `api` | `collection_streams`, `raw_requests`, `raw_calls`, `raw_records`, `raw_revisions`, `raw_raw_responses`: 기관별 수집 원본 |
+| `api` | `raw_usage_calls/blocks/raw_responses`: API 할당량 장부. 원천 호출과 자료 형태가 달라 별도 관리 |
+| `api` | `api_dataset_rows`: 원본 CSV / `api_observations`: 통합 조회 전용 뷰 / `weather_members`, `api_location_training`: 파생 조회 뷰 |
+| `model` | `model_training_runs`, `model_versions`, `model_artifact_blobs`, `model_analysis_catalog/variants`: 학습·버전·파일·분석 |
+| `model` | `forecast_lab_runs/models/workers`: 모델 실험·비교 평가. 기존 이름을 유지하되 소유 영역을 모델로 통일 |
+| `prediction` | `forecast_auto_inputs/runs/outputs/workers`, `predictions`: 예측 입력·실행·결과 |
+| `prediction` | `distributions`, `actual_comparisons`: 계산에 사용한 보정 분포와 실측 비교 스냅샷 |
+| `ess` | `optimization_runs`: 입력 배터리 설정·예측 참조·계산 상태·기대 수익 / `dispatch_steps`: 시간별 충방전·SOC·경로 |
+| `settlement` | `settlements`, `vpp_portfolios/memberships/settlements`: 정산·VPP |
+| `system` | `ops_job_runs`, `ops_collector_state`, `ops_ingestion_history`, `ops_database_catalog` 뷰, `demo_observations`: 운영·상태·데모 |
+| `web` | `web_assets`: 배포 HTML·JavaScript·CSS 등 |
 
-`api_resources`의 `(service_source,scope_id)`는 UNIQUE다. 발전 실측과 자동 예측 출력은 **출처와 발전소를 묶어서** 참조한다. 존재하는 발전소라도 다른 기관의 데이터로 잘못 연결하면 FK가 막는다.
-원천 자원·발전소 등록 시 공통 식별자를 같은 트랜잭션에서 등록한다. 수집 중 새 자원이 생겨도 FK를 우회하지 않는다.
+`api_종류`에 해당하는 자료는 모두 `api.테이블`로 접근한다. 학습 모델과 실험은 모두 `model.테이블`이다. 기존 테이블명 일부의 `api_`, `model_`, `forecast_lab_` 접두어는 API/ORM/학습 계약을 보존하기 위해 유지한다. 별도 구 스키마나 호환 쓰기 뷰로 구조를 숨기지 않는다.
+
+## API 원본 통합 방식
+
+기존 기관·과거/실시간/복구별 18개 원본 스키마는 제거한다. 기관과 수집 방식은 `api.collection_streams`의 `source`, `collection_mode`, `directory`, `kind` 컬럼으로 구분한다. 기존 스키마 이름 문자열은 과거 호출 ID 및 이력과 연결하는 안정적인 `stream_id`로만 남는다.
+
+같은 원본 종류는 `api.raw_*` 부모 테이블로 통합한다. 스트림별 데이터는 모두 **같은 api 스키마 안의 파티션**으로 저장한다. 예: `api.raw_records` 아래 `api.raw_koen_live_records`. 파티션에서 기존 출처별 요청 ID와 `(day,resource)` 키를 유지해 재수집 중복 처리를 보존한다. 수집기는 자기 파티션에 쓰고 전체 감사는 부모 테이블에서 수행한다. 새 원천을 등록해도 최상위 스키마는 늘어나지 않는다.
+
+수집 원문 JSON·압축 응답과 발전 실측·시장 가격·예보의 전용 테이블은 역할이 다르다. 원문을 보존하면서 서비스 숫자값과 단위를 따로 조회한다. 확인되지 않은 발전 단위는 `unverified`로 두며 임의 kWh 환산을 하지 않는다.
+
+## 주요 연결 관계
 
 ```mermaid
 erDiagram
-    providers ||--o{ api_resources : api_source
+    providers ||--o{ api_resources : source
     assets ||--o{ api_resources : scope_id
     assets ||--o| api_plants : id
-    api_resources ||--o{ measurements : "service_source + scope_id"
-    providers ||--o{ measurements : "service_source + kind"
-    providers ||--o{ prices : "service_source + kind"
-    api_resources ||--o{ api_location_points : "source + resource"
-    api_weather_requests ||--o{ api_weather_hourly : request_id
-    api_weather_requests o|--o{ service_forecasts : request_id
-    api_resources ||--o{ forecast_auto_outputs : "service_source + scope_id"
+    api_resources ||--o{ measurements : "source + scope_id"
+    collection_streams ||--o{ raw_records : stream_id
+    collection_streams ||--o{ raw_raw_responses : stream_id
     model_training_runs o|--o{ model_versions : training_run_id
     model_versions ||--o{ forecast_auto_runs : "version + sha256"
     forecast_auto_inputs ||--o{ forecast_auto_runs : input_sha256
     forecast_auto_runs ||--o{ forecast_auto_outputs : run_id
-    forecast_lab_runs ||--o{ forecast_lab_models : experiment_id
+    forecast_auto_outputs o|--o{ optimization_runs : forecast_id
+    optimization_runs ||--o{ dispatch_steps : run_id
+    optimization_runs ||--o| distributions : ess_run_id
+    optimization_runs ||--o| actual_comparisons : ess_run_id
 ```
 
-위 선은 실제 외래키 중 주요 관계다. 전체 FK는 **23개**다.
-`weather_members`는 JSON 원본 연결을 기존 자원과 조인하는 뷰이며 독립 저장 테이블이나 FK가 아니다. 모델 파일 바이트와 모델 장부 SHA 연결 중 애플리케이션에서 검사하는 부분도 있으므로 모두 FK라고 해석하지 않는다.
+선은 주요 실제 FK다. 파티션에 상속된 FK는 부모 FK와 중복 집계하지 않아야 한다.
 
-## 모델·예측·운영 영역
+## ESS와 예측 검증
 
-| 스키마 | 테이블·역할 |
-|---|---|
-| `models` | `model_training_runs`, `model_versions`, `model_artifact_blobs`, `model_analysis_catalog`, `model_analysis_variants` |
-| `forecast` | `forecast_auto_inputs/runs/outputs/workers`, `forecast_lab_runs/models/workers`, `predictions` |
-| `ops` | `ops_job_runs`, `ops_collector_state`, `ops_ingestion_history`, `ops_database_catalog` 뷰, `demo_observations` |
-| `settlement` | `settlements`, `vpp_portfolios`, `vpp_memberships`, `vpp_settlements` |
-| `web` | `web_assets` |
-| `api_data` | `api_dataset_rows`, `api_observations` 조회 뷰 |
-| `public` | `alembic_version` |
+- 지속적인 실측이 확보된 발전소만 기존 적격성 검사로 허용한다. 발전소 전체를 ESS 대상으로 넣지 않는다. 적격 여부는 요청 시 최신 자료로 재검사한다.
+- SDP 계산 시작 시 `running`을 저장한다. 충방전/SOC·확률분포·실측 비교와 `completed` 상태는 같은 트랜잭션에서 확정한다. 실패 시 `failed`를 저장하며 부분 결과를 노출하지 않는다.
+- 결과에 `run_id`를 반환한다. `/api/v1/ess/runs/{run_id}`에서 상태와 확정 결과를 조회할 수 있다. 웹의 계산 중 표시와 완료 결과 적용 흐름은 유지한다.
+- 배터리 설정은 당시 요청 스냅샷에 저장한다. 아직 별도 배터리 자산 등록/실제 장치 제어 기능은 없다. 수동 입력 시뮬레이션은 저장된 발전소 예측과 구분해 `forecast_id=NULL`로 기록한다.
+- 과거 오차로 보정한 예측 중심 분포를 사용한다. 실측 비교는 계산 시점의 스냅샷이다. 나중에 들어온 실측은 재계산 시 새 비교로 저장하며 기존 스냅샷을 덮어쓰지 않는다.
+- ESS 수익을 기존 정산 장부에 자동 반영하는 연결은 아직 없다. 구조도에 점선으로 구분한다.
 
-자동 예측 실행의 모델 ID·SHA-256은 모델 버전 장부의 동일 조합을 FK로 참조한다. 기존 실행 이력을 다른 바이너리로 조용히 바꾸는 일을 차단한다.
-ESS 확률분포와 SDP 결과는 현재 요청 시 계산하며 별도 DB 테이블에는 저장하지 않는다. 예측·실측은 DB에서 읽는다.
+## 구조와 검증 자료
 
-## 조회 예시
+- [적용 결과](DB_UNIFIED_0011_20261213.md)
+- [SQL 스냅샷](db/schema_20261213_0011.sql)
+- [운영 건수 스냅샷](db/runtime_snapshot_20261213_0011.json)
+- [테이블·컬럼·키 카탈로그](db/catalog_20261213_0011.json)
+- `python -m scripts.db_explorer`: 실행 DB를 직접 읽는 로컬 읽기 전용 탐색기
 
-```sql
-SELECT a.name,m.observed_at,m.raw_value,m.value_unit
-FROM api_generation.measurements m
-JOIN api_location.assets a USING(scope_id)
-WHERE m.source='kospo_solar'
-ORDER BY m.observed_at DESC LIMIT 30;
-
-SELECT schema_name,relation_name,domain,estimated_rows,pg_size_pretty(total_bytes)
-FROM ops.ops_database_catalog
-ORDER BY schema_name,relation_name;
-```
-
-DB 기본 검색 경로에 실제 영역을 등록해 기존의 스키마 생략 조회도 유지한다. 쓰기는 `fact_table(kind)` 계약으로 실제 저장 테이블을 선택한다. 통합 뷰에 `INSERT ... ON CONFLICT`를 보내지 않는다.
-SQLAlchemy 모델은 API 조회 계약이며, Alembic 자동 생성은 실제 영역의 메타데이터를 사용한다. 조회 뷰를 저장 테이블로 다시 만들거나 ORM에 없는 원본/사실 테이블을 자동 삭제하지 않도록 제한했다.
-
-## 적용·검증·점검
-
-- `0009`: 기상청 전용 구조와 관련 장부 제거. 과거 테스트에 남은 별도 잔재도 정리했다.
-- `0010`: 실제 스키마 이동, 데이터 종류별 저장 분리, 숫자 파생 컬럼과 원천·발전소·모델 FK 도입.
-- 원본 내용 체크섬 보존, 기본 테이블·FK 상태, 실제 쓰기·조회·되돌리기를 검증했다. 상세 근거는 [적용 결과](DB_RESTRUCTURE_20261213.md), [JSON 기록](reports/db_restructure_20261213.json).
-- 현재 구조 전용 덤프와 카탈로그는 [db/](db/)의 `20261213` 파일을 따른다. 이전 날짜 파일은 당시 구조의 기록이다.
-- `python -m scripts.db_explorer`: `http://127.0.0.1:8765` 읽기 전용 탐색기. DB 카탈로그를 직접 읽으며 과거 정적 목록을 현재 구조처럼 표시하지 않는다.
-- 작업 폴더의 `db-inspection/actual-schema.sql`, `catalog.json`, `schema-report.html`도 새 구조로 갱신했다.
+이전 `0010` 문서와 같은 날짜의 접미사 없는 스냅샷은 당시 구조의 역사 기록이다. 현재 구조는 `0011` 자료를 따른다.
