@@ -1,5 +1,5 @@
 {
-  "id": "biu7nw",
+  "id": "r86odz",
   "slides": [
     {
       "id": "zf3hsi",
@@ -79965,8 +79965,5643 @@
       }
     },
     {
-      "id": "d8anh9",
+      "id": "rrydo0",
       "index": 16,
+      "useLayoutId": "48bf63ad-c947-45f4-8f59-f9884aef5b60",
+      "widthEmu": 12192000,
+      "heightEmu": 6858000,
+      "creationId": "558223856",
+      "elements": [
+        {
+          "id": "323194715111424",
+          "name": "Title",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{90472FCE-B2CB-4AD5-B7C8-2837D4481648}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 3200,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "17344B"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "모델 구성 ⑥ 스태킹 예시",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 3200,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "17344B"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 3200,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "17344B"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 514350,
+            "yEmu": 285750,
+            "widthEmu": 11163300,
+            "heightEmu": 609600
+          }
+        },
+        {
+          "id": "323194715111425",
+          "name": "Learning bg 0",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "EAF3F3"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{2C00C0C4-D8D0-49DB-BE59-B42C7F30F495}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1400,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "526E85"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "",
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 514350,
+            "yEmu": 1095375,
+            "widthEmu": 3238500,
+            "heightEmu": 742950
+          }
+        },
+        {
+          "id": "323194715111426",
+          "name": "Learning title 0",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{AB0717A5-6AF5-47CD-9D6E-319DB123BB2A}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1600,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "247F91"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "과거 검증 예측 + 실측",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1600,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "247F91"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1600,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "247F91"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 628650,
+            "yEmu": 1190625,
+            "widthEmu": 3009900,
+            "heightEmu": 285750
+          }
+        },
+        {
+          "id": "323194715111427",
+          "name": "Learning detail 0",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{77869A4D-1E06-40D6-8720-55F84953174C}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1200,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "526E85"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "시간 순서 OOF",
+                  "textStyle": {
+                    "bold": false,
+                    "fontSize": 1200,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "526E85"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": false,
+                "fontSize": 1200,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "526E85"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 628650,
+            "yEmu": 1543050,
+            "widthEmu": 3009900,
+            "heightEmu": 247650
+          }
+        },
+        {
+          "id": "323194715111428",
+          "name": "Learning arrow 0",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 16193,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "247F91"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0,
+            "lineStyle": {
+              "tail": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              }
+            }
+          },
+          "creationId": "{74104166-7A92-4DCA-86D0-869E8FB2BCA4}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 3752850,
+            "yEmu": 1466850,
+            "widthEmu": 723900,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "323194715111429",
+          "name": "Learning bg 1",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "EAF3F3"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{5A40F400-D859-4829-AC45-9077D1F21117}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1400,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "526E85"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "",
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 4476750,
+            "yEmu": 1095375,
+            "widthEmu": 3238500,
+            "heightEmu": 742950
+          }
+        },
+        {
+          "id": "323194715111430",
+          "name": "Learning title 1",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{0E6DE209-C317-4BE2-930C-EBCB5067D415}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1600,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "247F91"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "LAD 비중 학습",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1600,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "247F91"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1600,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "247F91"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 4591050,
+            "yEmu": 1190625,
+            "widthEmu": 3009900,
+            "heightEmu": 285750
+          }
+        },
+        {
+          "id": "323194715111431",
+          "name": "Learning detail 1",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{33E26FC6-051F-405C-8558-91F529E2E039}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1200,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "526E85"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "절대오차가 작아지도록 선택",
+                  "textStyle": {
+                    "bold": false,
+                    "fontSize": 1200,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "526E85"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": false,
+                "fontSize": 1200,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "526E85"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 4591050,
+            "yEmu": 1543050,
+            "widthEmu": 3009900,
+            "heightEmu": 247650
+          }
+        },
+        {
+          "id": "323194715111432",
+          "name": "Learning arrow 1",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 16193,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "247F91"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0,
+            "lineStyle": {
+              "tail": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              }
+            }
+          },
+          "creationId": "{77FB8AA1-2307-4291-8155-8F3391D6970B}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 7715250,
+            "yEmu": 1466850,
+            "widthEmu": 723900,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "323194715111433",
+          "name": "Learning bg 2",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "EAF3F3"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{6D3C00EB-94AE-4814-850B-4E9D255497AE}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1400,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "526E85"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "",
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 8439150,
+            "yEmu": 1095375,
+            "widthEmu": 3238500,
+            "heightEmu": 742950
+          }
+        },
+        {
+          "id": "323194715111434",
+          "name": "Learning title 2",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{8C1A57C1-1623-4AA0-A72C-945FC2F9EF12}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1600,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "247F91"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "예측에 적용할 비중 고정",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1600,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "247F91"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1600,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "247F91"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 8553450,
+            "yEmu": 1190625,
+            "widthEmu": 3009900,
+            "heightEmu": 285750
+          }
+        },
+        {
+          "id": "323194715111435",
+          "name": "Learning detail 2",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{C81B593E-3A44-47A2-9DB8-3BE8B6BF25EE}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1200,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "526E85"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "비중 ≥ 0, 비중의 합 = 1",
+                  "textStyle": {
+                    "bold": false,
+                    "fontSize": 1200,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "526E85"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": false,
+                "fontSize": 1200,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "526E85"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 8553450,
+            "yEmu": 1543050,
+            "widthEmu": 3009900,
+            "heightEmu": 247650
+          }
+        },
+        {
+          "id": "323194715111436",
+          "name": "Case",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{2B6F91C5-7532-485D-B228-485A9AEC5986}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1800,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "17344B"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "실제 적용: 신인천소내 태양광 · 2026-12-14 11~12시",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1800,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "17344B"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1800,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "17344B"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 514350,
+            "yEmu": 2057400,
+            "widthEmu": 11163300,
+            "heightEmu": 304800
+          }
+        },
+        {
+          "id": "323194715111437",
+          "name": "Column 개별 모델",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{63A9C9DB-F353-4EEB-A1DC-C204AF5E93C5}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1600,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "17344B"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "개별 모델",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1600,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "17344B"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1600,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "17344B"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 514350,
+            "yEmu": 2571750,
+            "widthEmu": 2286000,
+            "heightEmu": 285750
+          }
+        },
+        {
+          "id": "323194715111438",
+          "name": "Column 예측값",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{581EC4E5-B114-49A9-9ECF-F34EEE75171A}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1600,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "17344B"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "예측값",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1600,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "17344B"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1600,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "17344B"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 3095625,
+            "yEmu": 2571750,
+            "widthEmu": 1381125,
+            "heightEmu": 285750
+          }
+        },
+        {
+          "id": "323194715111439",
+          "name": "Column 학습된 비중",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{F7034799-E9C9-40EC-8D4B-1F7CF943CF9B}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1600,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "17344B"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "학습된 비중",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1600,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "17344B"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1600,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "17344B"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 5048250,
+            "yEmu": 2571750,
+            "widthEmu": 1381125,
+            "heightEmu": 285750
+          }
+        },
+        {
+          "id": "323194715111440",
+          "name": "Column 기여값",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{4CAAB8A7-3FD3-492A-86B9-78B56AEFA446}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1600,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "17344B"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "기여값",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1600,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "17344B"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1600,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "17344B"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 7239000,
+            "yEmu": 2571750,
+            "widthEmu": 1428750,
+            "heightEmu": 285750
+          }
+        },
+        {
+          "id": "323194715111441",
+          "name": "Model 0",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "EDF3F8"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{6A7AD6DF-14BF-484B-A714-F4BD37488231}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1300,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "286FB1"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "기본 LightGBM 4",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1300,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "286FB1"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1300,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "286FB1"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 514350,
+            "yEmu": 3028950,
+            "widthEmu": 2286000,
+            "heightEmu": 409575
+          }
+        },
+        {
+          "id": "323194715111442",
+          "name": "Prediction branch 0",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 16193,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "286FB1"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0,
+            "lineStyle": {
+              "tail": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              }
+            }
+          },
+          "creationId": "{2521AB97-C26A-4486-82C7-9480E0B1E6A5}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 2800350,
+            "yEmu": 3228975,
+            "widthEmu": 219075,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "323194715111443",
+          "name": "Prediction 0",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{75636CCD-BE74-4DA0-A2EB-7DA75241CC96}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1500,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "286FB1"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "26.645725",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1500,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "286FB1"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1500,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "286FB1"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 3095625,
+            "yEmu": 3048000,
+            "widthEmu": 1381125,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111444",
+          "name": "Multiply 0",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{C49397CC-1D78-4072-96D7-04EB279C5273}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1800,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "526E85"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "×",
+                  "textStyle": {
+                    "bold": false,
+                    "fontSize": 1800,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "526E85"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": false,
+                "fontSize": 1800,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "526E85"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 4591050,
+            "yEmu": 3048000,
+            "widthEmu": 238125,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111445",
+          "name": "Weight 0",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{71BD371E-5ACA-4F28-9CEE-3F9EA05B09EA}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1500,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "286FB1"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "0.156408",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1500,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "286FB1"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1500,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "286FB1"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 5048250,
+            "yEmu": 3048000,
+            "widthEmu": 1381125,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111446",
+          "name": "Equals 0",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{F1AC27AE-56E2-49DF-9489-6DB6D81E5890}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1800,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "526E85"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "=",
+                  "textStyle": {
+                    "bold": false,
+                    "fontSize": 1800,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "526E85"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": false,
+                "fontSize": 1800,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "526E85"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 6686550,
+            "yEmu": 3048000,
+            "widthEmu": 238125,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111447",
+          "name": "Contribution 0",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "F1F6F9"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{D90136F6-F09A-456D-882D-7CCF7C45026E}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1500,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "286FB1"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "4.167594",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1500,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "286FB1"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1500,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "286FB1"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 7239000,
+            "yEmu": 3048000,
+            "widthEmu": 1428750,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111448",
+          "name": "Contribution to sum 0",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 16193,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "286FB1"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0
+          },
+          "creationId": "{FCB120D7-3BED-433C-9698-03DC7C1FFFF2}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 8667750,
+            "yEmu": 3228975,
+            "widthEmu": 333375,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "323194715111449",
+          "name": "Model 1",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "EDF3F8"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{4B569EF6-557E-4EF1-931A-39FD132A74E4}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1300,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "247F91"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "기본 LightGBM 7",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1300,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "247F91"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1300,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "247F91"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 514350,
+            "yEmu": 3638550,
+            "widthEmu": 2286000,
+            "heightEmu": 409575
+          }
+        },
+        {
+          "id": "323194715111450",
+          "name": "Prediction branch 1",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 16193,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "247F91"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0,
+            "lineStyle": {
+              "tail": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              }
+            }
+          },
+          "creationId": "{29A3E5F1-C0F5-4B5B-9D6A-7C03E711DE80}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 2800350,
+            "yEmu": 3838575,
+            "widthEmu": 219075,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "323194715111451",
+          "name": "Prediction 1",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{5E9C35CD-71E8-4170-A192-127AA9429E37}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1500,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "247F91"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "36.778217",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1500,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "247F91"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1500,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "247F91"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 3095625,
+            "yEmu": 3657600,
+            "widthEmu": 1381125,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111452",
+          "name": "Multiply 1",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{4E19CF1B-A058-41DE-95CE-DBD73563E0B0}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1800,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "526E85"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "×",
+                  "textStyle": {
+                    "bold": false,
+                    "fontSize": 1800,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "526E85"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": false,
+                "fontSize": 1800,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "526E85"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 4591050,
+            "yEmu": 3657600,
+            "widthEmu": 238125,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111453",
+          "name": "Weight 1",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{4E7261D4-4E17-4D7E-A332-D3BC4BD706D3}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1500,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "247F91"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "0.318741",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1500,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "247F91"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1500,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "247F91"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 5048250,
+            "yEmu": 3657600,
+            "widthEmu": 1381125,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111454",
+          "name": "Equals 1",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{0DAFCA62-F433-42E9-9951-4396BC5F776F}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1800,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "526E85"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "=",
+                  "textStyle": {
+                    "bold": false,
+                    "fontSize": 1800,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "526E85"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": false,
+                "fontSize": 1800,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "526E85"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 6686550,
+            "yEmu": 3657600,
+            "widthEmu": 238125,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111455",
+          "name": "Contribution 1",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "F1F6F9"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{D4DF4D4F-385B-4547-9118-C32826E81C6A}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1500,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "247F91"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "11.722726",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1500,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "247F91"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1500,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "247F91"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 7239000,
+            "yEmu": 3657600,
+            "widthEmu": 1428750,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111456",
+          "name": "Contribution to sum 1",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 16193,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "247F91"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0
+          },
+          "creationId": "{30036400-07E4-4165-B8AF-4AE947CD9A33}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 8667750,
+            "yEmu": 3838575,
+            "widthEmu": 333375,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "323194715111457",
+          "name": "Model 2",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "EDF3F8"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{C7C5B0BF-8680-4936-A721-42ECA76001D9}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1300,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "286FB1"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "전체 입력 LightGBM L511",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1300,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "286FB1"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1300,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "286FB1"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 514350,
+            "yEmu": 4248150,
+            "widthEmu": 2286000,
+            "heightEmu": 409575
+          }
+        },
+        {
+          "id": "323194715111458",
+          "name": "Prediction branch 2",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 16193,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "286FB1"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0,
+            "lineStyle": {
+              "tail": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              }
+            }
+          },
+          "creationId": "{4F84D54C-D65F-4AF5-8F43-E49D61782B2C}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 2800350,
+            "yEmu": 4448175,
+            "widthEmu": 219075,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "323194715111459",
+          "name": "Prediction 2",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{42BAA491-FCDC-4BEC-9850-0B1C204D57F7}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1500,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "286FB1"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "29.317955",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1500,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "286FB1"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1500,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "286FB1"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 3095625,
+            "yEmu": 4267200,
+            "widthEmu": 1381125,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111460",
+          "name": "Multiply 2",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{C5B57879-3707-4C03-9091-2FE7F182F925}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1800,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "526E85"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "×",
+                  "textStyle": {
+                    "bold": false,
+                    "fontSize": 1800,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "526E85"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": false,
+                "fontSize": 1800,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "526E85"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 4591050,
+            "yEmu": 4267200,
+            "widthEmu": 238125,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111461",
+          "name": "Weight 2",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{1096063C-74CD-4123-8D3E-79390F810B32}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1500,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "286FB1"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "0.166496",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1500,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "286FB1"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1500,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "286FB1"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 5048250,
+            "yEmu": 4267200,
+            "widthEmu": 1381125,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111462",
+          "name": "Equals 2",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{65792FC6-BAB1-4496-8703-B51B09C00AB9}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1800,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "526E85"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "=",
+                  "textStyle": {
+                    "bold": false,
+                    "fontSize": 1800,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "526E85"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": false,
+                "fontSize": 1800,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "526E85"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 6686550,
+            "yEmu": 4267200,
+            "widthEmu": 238125,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111463",
+          "name": "Contribution 2",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "F1F6F9"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{26BBFD7A-BE2B-4702-BE0C-6998C3AAC67F}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1500,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "286FB1"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "4.881329",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1500,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "286FB1"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1500,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "286FB1"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 7239000,
+            "yEmu": 4267200,
+            "widthEmu": 1428750,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111464",
+          "name": "Contribution to sum 2",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 16193,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "286FB1"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0
+          },
+          "creationId": "{CC5C4FC8-66BB-4E1A-A8E8-B3C07A31574D}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 8667750,
+            "yEmu": 4448175,
+            "widthEmu": 333375,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "323194715111465",
+          "name": "Model 3",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "EDF3F8"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{43904699-5206-479C-8BA9-F6E3CC1D1A97}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1300,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "247F91"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "개별 LightGBM 중앙값",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1300,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "247F91"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1300,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "247F91"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 514350,
+            "yEmu": 4857750,
+            "widthEmu": 2286000,
+            "heightEmu": 409575
+          }
+        },
+        {
+          "id": "323194715111466",
+          "name": "Prediction branch 3",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 16193,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "247F91"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0,
+            "lineStyle": {
+              "tail": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              }
+            }
+          },
+          "creationId": "{305D1A7E-1F4F-4E6C-8F9C-48CF3896E0F4}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 2800350,
+            "yEmu": 5057775,
+            "widthEmu": 219075,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "323194715111467",
+          "name": "Prediction 3",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{D5BE9A74-859D-49AC-A085-5045D6AC40C9}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1500,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "247F91"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "17.995573",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1500,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "247F91"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1500,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "247F91"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 3095625,
+            "yEmu": 4876800,
+            "widthEmu": 1381125,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111468",
+          "name": "Multiply 3",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{3EFD8177-DA6F-4131-9360-98F43BC93DE1}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1800,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "526E85"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "×",
+                  "textStyle": {
+                    "bold": false,
+                    "fontSize": 1800,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "526E85"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": false,
+                "fontSize": 1800,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "526E85"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 4591050,
+            "yEmu": 4876800,
+            "widthEmu": 238125,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111469",
+          "name": "Weight 3",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{3E100854-2D12-4095-98EF-E19ABFD2CB26}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1500,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "247F91"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "0.108658",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1500,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "247F91"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1500,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "247F91"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 5048250,
+            "yEmu": 4876800,
+            "widthEmu": 1381125,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111470",
+          "name": "Equals 3",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{DEFFFBF3-8271-4DDD-8E75-1B2D1EAD1753}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1800,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "526E85"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "=",
+                  "textStyle": {
+                    "bold": false,
+                    "fontSize": 1800,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "526E85"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": false,
+                "fontSize": 1800,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "526E85"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 6686550,
+            "yEmu": 4876800,
+            "widthEmu": 238125,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111471",
+          "name": "Contribution 3",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "F1F6F9"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{5B59D27B-2DC5-4964-909F-53DDDA51310B}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1500,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "247F91"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "1.955360",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1500,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "247F91"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1500,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "247F91"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 7239000,
+            "yEmu": 4876800,
+            "widthEmu": 1428750,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111472",
+          "name": "Contribution to sum 3",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 16193,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "247F91"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0
+          },
+          "creationId": "{E4FC59A9-7AB3-422D-92AD-99B1D3ACDCA6}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 8667750,
+            "yEmu": 5057775,
+            "widthEmu": 333375,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "323194715111473",
+          "name": "Model 4",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "EDF3F8"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{DA62284F-171E-4C6F-AEFF-6806BF268FFA}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1300,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "286FB1"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "개별 LightGBM Q35",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1300,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "286FB1"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1300,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "286FB1"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 514350,
+            "yEmu": 5467350,
+            "widthEmu": 2286000,
+            "heightEmu": 409575
+          }
+        },
+        {
+          "id": "323194715111474",
+          "name": "Prediction branch 4",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 16193,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "286FB1"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0,
+            "lineStyle": {
+              "tail": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              }
+            }
+          },
+          "creationId": "{7EF853DF-A96D-41DE-AAB8-4706021859CA}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 2800350,
+            "yEmu": 5667375,
+            "widthEmu": 219075,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "323194715111475",
+          "name": "Prediction 4",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{8637381D-305D-4746-A759-D74A9C0D4459}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1500,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "286FB1"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "13.999200",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1500,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "286FB1"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1500,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "286FB1"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 3095625,
+            "yEmu": 5486400,
+            "widthEmu": 1381125,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111476",
+          "name": "Multiply 4",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{44EC477F-77F5-44E0-84CC-C863BD175546}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1800,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "526E85"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "×",
+                  "textStyle": {
+                    "bold": false,
+                    "fontSize": 1800,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "526E85"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": false,
+                "fontSize": 1800,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "526E85"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 4591050,
+            "yEmu": 5486400,
+            "widthEmu": 238125,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111477",
+          "name": "Weight 4",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{143E3367-68DE-4F74-9AF1-F655A7826AE1}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1500,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "286FB1"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "0.249697",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1500,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "286FB1"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1500,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "286FB1"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 5048250,
+            "yEmu": 5486400,
+            "widthEmu": 1381125,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111478",
+          "name": "Equals 4",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{CFA4285D-1E14-406D-B5D4-A20CDCE9D1DA}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1800,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "526E85"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "=",
+                  "textStyle": {
+                    "bold": false,
+                    "fontSize": 1800,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "526E85"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": false,
+                "fontSize": 1800,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "526E85"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 6686550,
+            "yEmu": 5486400,
+            "widthEmu": 238125,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111479",
+          "name": "Contribution 4",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "F1F6F9"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{E495AF83-1189-4E8E-8CFB-546BE86D88E5}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1500,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "286FB1"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "3.495563",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1500,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "286FB1"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1500,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "286FB1"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 7239000,
+            "yEmu": 5486400,
+            "widthEmu": 1428750,
+            "heightEmu": 352425
+          }
+        },
+        {
+          "id": "323194715111480",
+          "name": "Contribution to sum 4",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 16193,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "286FB1"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0
+          },
+          "creationId": "{D02A26A4-0E7F-4F46-A2F0-48E5CB227935}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 8667750,
+            "yEmu": 5667375,
+            "widthEmu": 333375,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "323194715111481",
+          "name": "Sum spine",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 16193,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "247F91"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0
+          },
+          "creationId": "{D95BEE26-BCA0-4BFC-88F6-5CCEB2E619A5}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 9001125,
+            "yEmu": 3228975,
+            "widthEmu": 0,
+            "heightEmu": 2438400
+          }
+        },
+        {
+          "id": "323194715111482",
+          "name": "Sum to result",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 16193,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "247F91"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0,
+            "lineStyle": {
+              "tail": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              }
+            }
+          },
+          "creationId": "{3DF5D0B4-2381-45F4-9079-72CFD8E1F3DA}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 9001125,
+            "yEmu": 4448175,
+            "widthEmu": 428625,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "323194715111483",
+          "name": "Result bg",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "EAF3F3"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{2BC7C81F-DE0E-4E17-9C37-53AC91E46122}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1600,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "247F91"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "",
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 9429750,
+            "yEmu": 3743325,
+            "widthEmu": 2247900,
+            "heightEmu": 1381125
+          }
+        },
+        {
+          "id": "323194715111484",
+          "name": "Result label",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{3EB85A2A-106B-4639-A0F9-12F63604E969}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1600,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "247F91"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "기여값을 모두 합산",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1600,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "247F91"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1600,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "247F91"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 9544050,
+            "yEmu": 3876675,
+            "widthEmu": 2019300,
+            "heightEmu": 295275
+          }
+        },
+        {
+          "id": "323194715111485",
+          "name": "Result value",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{FFE5DAC3-EF3A-4B17-9ACB-1878F2E37400}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 2500,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "247F91"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "26.222572",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 2500,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "247F91"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 2500,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "247F91"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 9544050,
+            "yEmu": 4381500,
+            "widthEmu": 2019300,
+            "heightEmu": 447675
+          }
+        },
+        {
+          "id": "323194715111486",
+          "name": "Result status",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{8F189246-B1E4-4C8F-A1EE-7C35220F79D9}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1200,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "526E85"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "최종 예측값",
+                  "textStyle": {
+                    "bold": false,
+                    "fontSize": 1200,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "526E85"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": false,
+                "fontSize": 1200,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "526E85"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 9544050,
+            "yEmu": 4829175,
+            "widthEmu": 2019300,
+            "heightEmu": 238125
+          }
+        },
+        {
+          "id": "323194715111487",
+          "name": "Zero weights",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{8053591D-54E9-47A6-9B4C-49A2292D759E}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1200,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "526E85"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "나머지 3개 모델은 비중이 0 또는 극소값이라 기여값 ≈ 0",
+                  "textStyle": {
+                    "bold": false,
+                    "fontSize": 1200,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "526E85"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": false,
+                "fontSize": 1200,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "526E85"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 514350,
+            "yEmu": 6257925,
+            "widthEmu": 11163300,
+            "heightEmu": 266700
+          }
+        },
+        {
+          "id": "323194715111488",
+          "name": "Rounding",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 0
+            }
+          },
+          "creationId": "{CCEEF3F2-B293-48A7-B5F0-F7D514E74976}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1050,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "526E85"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "표시값은 반올림. 원본 정밀도로 계산한 결과는 DB 저장값과 일치.",
+                  "textStyle": {
+                    "bold": false,
+                    "fontSize": 1050,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "526E85"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": false,
+                "fontSize": 1050,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "526E85"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 514350,
+            "yEmu": 6572250,
+            "widthEmu": 11163300,
+            "heightEmu": 209550
+          }
+        }
+      ],
+      "notesSlide": {
+        "id": "",
+        "elements": [
+          {
+            "id": "",
+            "name": "Slide Image Placeholder 1",
+            "type": 0,
+            "placeholderIndex": 0,
+            "placeholderType": "sldImg",
+            "zIndex": 0,
+            "paragraphs": [],
+            "effects": [],
+            "children": [],
+            "levelsStyles": [],
+            "citations": []
+          },
+          {
+            "id": "",
+            "name": "Notes Placeholder 2",
+            "type": 1,
+            "placeholderIndex": 1,
+            "placeholderType": "body",
+            "zIndex": 0,
+            "paragraphs": [
+              {
+                "id": "",
+                "runs": [
+                  {
+                    "id": "",
+                    "text": "Notes",
+                    "citations": [],
+                    "reviewMarkIds": []
+                  }
+                ],
+                "inlineNodes": []
+              },
+              {
+                "id": "",
+                "runs": [
+                  {
+                    "id": "",
+                    "text": "튜닝 예시 다음에 스태킹 예시를 독립된 장으로 추가했다. 상단은 비중을 학습하는 개념 흐름이며, 하단은 이전에 재실행 검증한 실제 모델의 적용 숫자다. 모든 원본 예측·비중·기여는 docs/presentations/assets/prediction-processing-example.json에 보존했다. 실제 저장 모델 Ver10_2, output_id 62897, run_id ab35dcfc-a7c5-47c6-9271-8a57a134fadd. 이 사례는 global LAD 비중을 선택했다. 비중이 극소인 3개를 제외한 5개의 기여를 시각화하며, 생략된 기여는1e-16미만이다. 반올림한 기여값의 합과 최종 표시값은 마지막 자리에서 차이날 수 있다. 학습 원본 OOF값을 임의로 만들지 않았다.",
+                    "citations": [],
+                    "reviewMarkIds": []
+                  }
+                ],
+                "inlineNodes": []
+              },
+              {
+                "id": "",
+                "runs": [
+                  {
+                    "id": "",
+                    "text": "",
+                    "citations": [],
+                    "reviewMarkIds": []
+                  }
+                ],
+                "inlineNodes": []
+              },
+              {
+                "id": "",
+                "runs": [
+                  {
+                    "id": "",
+                    "text": "Sources",
+                    "citations": [],
+                    "reviewMarkIds": []
+                  }
+                ],
+                "inlineNodes": []
+              },
+              {
+                "id": "",
+                "runs": [
+                  {
+                    "id": "",
+                    "text": "scripts/solar_context_ensemble.py",
+                    "citations": [],
+                    "reviewMarkIds": []
+                  }
+                ],
+                "inlineNodes": []
+              },
+              {
+                "id": "",
+                "runs": [
+                  {
+                    "id": "",
+                    "text": "scripts/solar_feedback_model.py",
+                    "citations": [],
+                    "reviewMarkIds": []
+                  }
+                ],
+                "inlineNodes": []
+              },
+              {
+                "id": "",
+                "runs": [
+                  {
+                    "id": "",
+                    "text": "docs/presentations/assets/prediction-processing-example.json",
+                    "citations": [],
+                    "reviewMarkIds": []
+                  }
+                ],
+                "inlineNodes": []
+              }
+            ],
+            "effects": [],
+            "children": [],
+            "levelsStyles": [],
+            "citations": []
+          },
+          {
+            "id": "",
+            "name": "Slide Number Placeholder 3",
+            "type": 1,
+            "placeholderIndex": 5,
+            "placeholderType": "sldNum",
+            "zIndex": 0,
+            "textStyle": {},
+            "paragraphs": [
+              {
+                "id": "",
+                "runs": [],
+                "inlineNodes": [],
+                "textStyle": {}
+              }
+            ],
+            "effects": [],
+            "children": [],
+            "levelsStyles": [],
+            "citations": []
+          }
+        ],
+        "index": 0,
+        "useLayoutId": "48bf63ad-c947-45f4-8f59-f9884aef5b60",
+        "widthEmu": 0,
+        "heightEmu": 0
+      }
+    },
+    {
+      "id": "d8anh9",
+      "index": 17,
       "useLayoutId": "48bf63ad-c947-45f4-8f59-f9884aef5b60",
       "widthEmu": 12192000,
       "heightEmu": 6858000,
@@ -82845,7 +88480,7 @@
     },
     {
       "id": "dvxq8a",
-      "index": 17,
+      "index": 18,
       "useLayoutId": "48bf63ad-c947-45f4-8f59-f9884aef5b60",
       "widthEmu": 12192000,
       "heightEmu": 6858000,
@@ -90311,7 +95946,7 @@
     },
     {
       "id": "zd3ki0",
-      "index": 18,
+      "index": 19,
       "useLayoutId": "48bf63ad-c947-45f4-8f59-f9884aef5b60",
       "widthEmu": 12192000,
       "heightEmu": 6858000,
@@ -94179,7 +99814,7 @@
     },
     {
       "id": "ue997f",
-      "index": 19,
+      "index": 20,
       "useLayoutId": "48bf63ad-c947-45f4-8f59-f9884aef5b60",
       "widthEmu": 12192000,
       "heightEmu": 6858000,
@@ -98960,7 +104595,7 @@
     },
     {
       "id": "jaotsb",
-      "index": 20,
+      "index": 21,
       "useLayoutId": "48bf63ad-c947-45f4-8f59-f9884aef5b60",
       "widthEmu": 12192000,
       "heightEmu": 6858000,
@@ -101946,7 +107581,7 @@
     },
     {
       "id": "uzgbqo",
-      "index": 21,
+      "index": 22,
       "useLayoutId": "48bf63ad-c947-45f4-8f59-f9884aef5b60",
       "widthEmu": 12192000,
       "heightEmu": 6858000,
@@ -106640,7 +112275,7 @@
     },
     {
       "id": "4boyqx",
-      "index": 22,
+      "index": 23,
       "useLayoutId": "48bf63ad-c947-45f4-8f59-f9884aef5b60",
       "widthEmu": 12192000,
       "heightEmu": 6858000,
