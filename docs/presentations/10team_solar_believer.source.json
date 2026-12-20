@@ -1,5 +1,5 @@
 {
-  "id": "642tmi",
+  "id": "9t325b",
   "slides": [
     {
       "id": "zf3hsi",
@@ -437,7 +437,7 @@
       "creationId": "948437518",
       "elements": [
         {
-          "id": "304524972523520",
+          "id": "3784027124269056",
           "name": "Title",
           "type": 5,
           "children": [],
@@ -450,6 +450,9 @@
               "gradientStops": [],
               "pictureEffects": []
             },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -457,13 +460,10 @@
                 "gradientStops": [],
                 "pictureEffects": []
               },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
+              "style": 1
+            }
           },
-          "creationId": "{105A3A91-AC85-4BB9-86F4-FC0468127C6F}",
+          "creationId": "{E94BF326-4464-4AE9-AB9E-8B4AF4D441AB}",
           "effects": [],
           "textStyle": {
             "bold": true,
@@ -528,12 +528,12 @@
           "bbox": {
             "xEmu": 514350,
             "yEmu": 285750,
-            "widthEmu": 11182350,
+            "widthEmu": 11163300,
             "heightEmu": 609600
           }
         },
         {
-          "id": "304524972523521",
+          "id": "3784027124269057",
           "name": "Docker boundary",
           "type": 5,
           "children": [],
@@ -545,34 +545,38 @@
               "type": 1,
               "color": {
                 "type": 1,
-                "value": "EDF3F8"
+                "value": "F3F7FC"
               },
               "gradientStops": [],
               "pictureEffects": []
             },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
             "line": {
-              "widthEmu": 0,
+              "widthEmu": 19050,
               "fill": {
-                "type": 0,
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "B6CCDF"
+                },
                 "gradientStops": [],
                 "pictureEffects": []
               },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
+              "style": 1
+            }
           },
-          "creationId": "{740C384C-6139-4C19-8190-9D101F23636E}",
+          "creationId": "{211840FD-60AA-462F-9957-6B27ADA07DAD}",
           "effects": [],
           "textStyle": {
             "bold": false,
-            "fontSize": 1500,
+            "fontSize": 1800,
             "fill": {
               "type": 1,
               "color": {
                 "type": 1,
-                "value": "526E85"
+                "value": "17344B"
               },
               "gradientStops": [],
               "pictureEffects": []
@@ -598,15 +602,15 @@
             }
           ],
           "bbox": {
-            "xEmu": 2952750,
-            "yEmu": 1381125,
-            "widthEmu": 8724900,
-            "heightEmu": 2857500
+            "xEmu": 2514600,
+            "yEmu": 1619250,
+            "widthEmu": 7620000,
+            "heightEmu": 2571750
           }
         },
         {
-          "id": "304524972523522",
-          "name": "Docker label",
+          "id": "3784027124269058",
+          "name": "Docker heading",
           "type": 5,
           "children": [],
           "levelsStyles": [],
@@ -618,6 +622,9 @@
               "gradientStops": [],
               "pictureEffects": []
             },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -625,22 +632,19 @@
                 "gradientStops": [],
                 "pictureEffects": []
               },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
+              "style": 1
+            }
           },
-          "creationId": "{ACEB2C6B-9D5D-47AC-B032-BA17392B4A36}",
+          "creationId": "{116E91F5-6F32-4AB0-A80A-3D78375693C3}",
           "effects": [],
           "textStyle": {
             "bold": true,
-            "fontSize": 1900,
+            "fontSize": 2200,
             "fill": {
               "type": 1,
               "color": {
                 "type": 1,
-                "value": "247F91"
+                "value": "286FB1"
               },
               "gradientStops": [],
               "pictureEffects": []
@@ -657,15 +661,15 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "Docker Compose · solar-believer",
+                  "text": "Docker Compose",
                   "textStyle": {
                     "bold": true,
-                    "fontSize": 1900,
+                    "fontSize": 2200,
                     "fill": {
                       "type": 1,
                       "color": {
                         "type": 1,
-                        "value": "247F91"
+                        "value": "286FB1"
                       },
                       "gradientStops": [],
                       "pictureEffects": []
@@ -678,12 +682,12 @@
               ],
               "textStyle": {
                 "bold": true,
-                "fontSize": 1900,
+                "fontSize": 2200,
                 "fill": {
                   "type": 1,
                   "color": {
                     "type": 1,
-                    "value": "247F91"
+                    "value": "286FB1"
                   },
                   "gradientStops": [],
                   "pictureEffects": []
@@ -694,87 +698,15 @@
             }
           ],
           "bbox": {
-            "xEmu": 3143250,
-            "yEmu": 1504950,
-            "widthEmu": 7620000,
-            "heightEmu": 304800
+            "xEmu": 2705100,
+            "yEmu": 1790700,
+            "widthEmu": 6572250,
+            "heightEmu": 400050
           }
         },
         {
-          "id": "304524972523523",
-          "name": "Node0",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "FAFBFD"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{F152C988-0F10-4F68-A6A8-4249828992D1}",
-          "effects": [],
-          "textStyle": {
-            "bold": false,
-            "fontSize": 1500,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "526E85"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "",
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 704850,
-            "yEmu": 2095500,
-            "widthEmu": 1638300,
-            "heightEmu": 1685925
-          }
-        },
-        {
-          "id": "304524972523524",
-          "name": "Node title0",
+          "id": "3784027124269059",
+          "name": "External API heading",
           "type": 5,
           "children": [],
           "levelsStyles": [],
@@ -786,6 +718,9 @@
               "gradientStops": [],
               "pictureEffects": []
             },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -793,22 +728,19 @@
                 "gradientStops": [],
                 "pictureEffects": []
               },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
+              "style": 1
+            }
           },
-          "creationId": "{D5E8D94F-70DE-456D-BCA3-9C740DA92E4F}",
+          "creationId": "{0F6D0FCB-1BE4-4AA7-B0CC-B08B34FF7C53}",
           "effects": [],
           "textStyle": {
             "bold": true,
-            "fontSize": 1700,
+            "fontSize": 1800,
             "fill": {
               "type": 1,
               "color": {
                 "type": 1,
-                "value": "17344B"
+                "value": "247F91"
               },
               "gradientStops": [],
               "pictureEffects": []
@@ -828,12 +760,12 @@
                   "text": "외부 API",
                   "textStyle": {
                     "bold": true,
-                    "fontSize": 1700,
+                    "fontSize": 1800,
                     "fill": {
                       "type": 1,
                       "color": {
                         "type": 1,
-                        "value": "17344B"
+                        "value": "247F91"
                       },
                       "gradientStops": [],
                       "pictureEffects": []
@@ -846,12 +778,12 @@
               ],
               "textStyle": {
                 "bold": true,
-                "fontSize": 1700,
+                "fontSize": 1800,
                 "fill": {
                   "type": 1,
                   "color": {
                     "type": 1,
-                    "value": "17344B"
+                    "value": "247F91"
                   },
                   "gradientStops": [],
                   "pictureEffects": []
@@ -862,15 +794,15 @@
             }
           ],
           "bbox": {
-            "xEmu": 800100,
-            "yEmu": 2228850,
-            "widthEmu": 1447800,
-            "heightEmu": 323850
+            "xEmu": 514350,
+            "yEmu": 1895475,
+            "widthEmu": 1524000,
+            "heightEmu": 333375
           }
         },
         {
-          "id": "304524972523525",
-          "name": "Node body0",
+          "id": "3784027124269060",
+          "name": "API source 0",
           "type": 5,
           "children": [],
           "levelsStyles": [],
@@ -878,10 +810,17 @@
           "shape": {
             "geometry": 5,
             "fill": {
-              "type": 0,
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "E8F2F3"
+              },
               "gradientStops": [],
               "pictureEffects": []
             },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -889,22 +828,19 @@
                 "gradientStops": [],
                 "pictureEffects": []
               },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
+              "style": 1
+            }
           },
-          "creationId": "{4E08F896-070C-4EB7-9C90-D29AE4A026A0}",
+          "creationId": "{6AF3CEDE-EF92-4021-B252-C151EC193D1D}",
           "effects": [],
           "textStyle": {
-            "bold": false,
-            "fontSize": 1300,
+            "bold": true,
+            "fontSize": 1500,
             "fill": {
               "type": 1,
               "color": {
                 "type": 1,
-                "value": "526E85"
+                "value": "247F91"
               },
               "gradientStops": [],
               "pictureEffects": []
@@ -923,13 +859,13 @@
                   "id": "",
                   "text": "발전 5사",
                   "textStyle": {
-                    "bold": false,
-                    "fontSize": 1300,
+                    "bold": true,
+                    "fontSize": 1500,
                     "fill": {
                       "type": 1,
                       "color": {
                         "type": 1,
-                        "value": "526E85"
+                        "value": "247F91"
                       },
                       "gradientStops": [],
                       "pictureEffects": []
@@ -941,13 +877,13 @@
                 }
               ],
               "textStyle": {
-                "bold": false,
-                "fontSize": 1300,
+                "bold": true,
+                "fontSize": 1500,
                 "fill": {
                   "type": 1,
                   "color": {
                     "type": 1,
-                    "value": "526E85"
+                    "value": "247F91"
                   },
                   "gradientStops": [],
                   "pictureEffects": []
@@ -955,21 +891,81 @@
                 "typeface": "Malgun Gothic"
               },
               "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 514350,
+            "yEmu": 2324100,
+            "widthEmu": 1524000,
+            "heightEmu": 342900
+          }
+        },
+        {
+          "id": "3784027124269061",
+          "name": "API source 1",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "E8F2F3"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
             },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "creationId": "{B1F85F5F-5060-46DC-ACE0-301F2DE0B6E5}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1500,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "247F91"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
             {
               "id": "",
               "runs": [
                 {
                   "id": "",
-                  "text": "GFS · JMA",
+                  "text": "GFS / JMA",
                   "textStyle": {
-                    "bold": false,
-                    "fontSize": 1300,
+                    "bold": true,
+                    "fontSize": 1500,
                     "fill": {
                       "type": 1,
                       "color": {
                         "type": 1,
-                        "value": "526E85"
+                        "value": "247F91"
                       },
                       "gradientStops": [],
                       "pictureEffects": []
@@ -981,13 +977,13 @@
                 }
               ],
               "textStyle": {
-                "bold": false,
-                "fontSize": 1300,
+                "bold": true,
+                "fontSize": 1500,
                 "fill": {
                   "type": 1,
                   "color": {
                     "type": 1,
-                    "value": "526E85"
+                    "value": "247F91"
                   },
                   "gradientStops": [],
                   "pictureEffects": []
@@ -995,7 +991,67 @@
                 "typeface": "Malgun Gothic"
               },
               "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 514350,
+            "yEmu": 2743200,
+            "widthEmu": 1524000,
+            "heightEmu": 342900
+          }
+        },
+        {
+          "id": "3784027124269062",
+          "name": "API source 2",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "E8F2F3"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
             },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "creationId": "{804180C9-5D38-4315-BC5F-8CF7AF4BE635}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1500,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "247F91"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
             {
               "id": "",
               "runs": [
@@ -1003,104 +1059,8 @@
                   "id": "",
                   "text": "KPX SMP",
                   "textStyle": {
-                    "bold": false,
-                    "fontSize": 1300,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "526E85"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1300,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "526E85"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 800100,
-            "yEmu": 2714625,
-            "widthEmu": 1447800,
-            "heightEmu": 952500
-          }
-        },
-        {
-          "id": "304524972523526",
-          "name": "Arrow0",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 0,
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{FB42192D-E1AF-4092-936E-598291B84699}",
-          "effects": [],
-          "textStyle": {
-            "bold": true,
-            "fontSize": 2600,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "247F91"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "→",
-                  "textStyle": {
                     "bold": true,
-                    "fontSize": 2600,
+                    "fontSize": 1500,
                     "fill": {
                       "type": 1,
                       "color": {
@@ -1118,7 +1078,7 @@
               ],
               "textStyle": {
                 "bold": true,
-                "fontSize": 2600,
+                "fontSize": 1500,
                 "fill": {
                   "type": 1,
                   "color": {
@@ -1134,15 +1094,15 @@
             }
           ],
           "bbox": {
-            "xEmu": 2419350,
-            "yEmu": 2714625,
-            "widthEmu": 533400,
-            "heightEmu": 428625
+            "xEmu": 514350,
+            "yEmu": 3162300,
+            "widthEmu": 1524000,
+            "heightEmu": 342900
           }
         },
         {
-          "id": "304524972523527",
-          "name": "Link0",
+          "id": "3784027124269063",
+          "name": "Collector block",
           "type": 5,
           "children": [],
           "levelsStyles": [],
@@ -1150,10 +1110,17 @@
           "shape": {
             "geometry": 5,
             "fill": {
-              "type": 0,
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "DDEFF0"
+              },
               "gradientStops": [],
               "pictureEffects": []
             },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -1161,122 +1128,19 @@
                 "gradientStops": [],
                 "pictureEffects": []
               },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{3BDA5394-5022-46AC-A80D-E6BB2365CD26}",
-          "effects": [],
-          "textStyle": {
-            "bold": true,
-            "fontSize": 1000,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "247F91"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "요청·응답",
-                  "textStyle": {
-                    "bold": true,
-                    "fontSize": 1000,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "247F91"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": true,
-                "fontSize": 1000,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "247F91"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
+              "style": 1
             }
-          ],
-          "bbox": {
-            "xEmu": 2352675,
-            "yEmu": 2400300,
-            "widthEmu": 685800,
-            "heightEmu": 400050
-          }
-        },
-        {
-          "id": "304524972523528",
-          "name": "Node1",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "FAFBFD"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
           },
-          "creationId": "{FF6C6F82-84D5-4146-BAA8-E04B08B13D6A}",
+          "creationId": "{7FA8207D-FC73-4920-8498-97E25DDC7B19}",
           "effects": [],
           "textStyle": {
             "bold": false,
-            "fontSize": 1500,
+            "fontSize": 1800,
             "fill": {
               "type": 1,
               "color": {
                 "type": 1,
-                "value": "526E85"
+                "value": "17344B"
               },
               "gradientStops": [],
               "pictureEffects": []
@@ -1302,15 +1166,15 @@
             }
           ],
           "bbox": {
-            "xEmu": 3048000,
-            "yEmu": 2095500,
-            "widthEmu": 1638300,
-            "heightEmu": 1685925
+            "xEmu": 2762250,
+            "yEmu": 2619375,
+            "widthEmu": 1381125,
+            "heightEmu": 952500
           }
         },
         {
-          "id": "304524972523529",
-          "name": "Node title1",
+          "id": "3784027124269064",
+          "name": "Collector name",
           "type": 5,
           "children": [],
           "levelsStyles": [],
@@ -1322,6 +1186,9 @@
               "gradientStops": [],
               "pictureEffects": []
             },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -1329,17 +1196,87 @@
                 "gradientStops": [],
                 "pictureEffects": []
               },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
+              "style": 1
+            }
           },
-          "creationId": "{1D65B2BC-DA2F-480E-925F-D1BFFFFF8AB7}",
+          "creationId": "{0F05DADA-C14B-415B-BD4A-2B972AB689AF}",
           "effects": [],
           "textStyle": {
             "bold": true,
-            "fontSize": 1700,
+            "fontSize": 1800,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "247F91"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "자동 수집",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1800,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "247F91"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1800,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "247F91"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 2895600,
+            "yEmu": 2971800,
+            "widthEmu": 1114425,
+            "heightEmu": 333375
+          }
+        },
+        {
+          "id": "3784027124269065",
+          "name": "Database cylinder",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 74,
             "fill": {
               "type": 1,
               "color": {
@@ -1349,75 +1286,9 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "자동 수집기",
-                  "textStyle": {
-                    "bold": true,
-                    "fontSize": 1700,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "17344B"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": true,
-                "fontSize": 1700,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "17344B"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 3143250,
-            "yEmu": 2228850,
-            "widthEmu": 1447800,
-            "heightEmu": 323850
-          }
-        },
-        {
-          "id": "304524972523530",
-          "name": "Node body1",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 0,
-              "gradientStops": [],
-              "pictureEffects": []
-            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -1425,394 +1296,19 @@
                 "gradientStops": [],
                 "pictureEffects": []
               },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
+              "style": 1
+            }
           },
-          "creationId": "{97901D06-555F-428F-9EF0-3C93618EFF45}",
+          "creationId": "{91F37FC7-C6AA-4D9E-AA43-E3010B2BE827}",
           "effects": [],
           "textStyle": {
             "bold": false,
-            "fontSize": 1300,
+            "fontSize": 1800,
             "fill": {
               "type": 1,
               "color": {
                 "type": 1,
-                "value": "526E85"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "원천별 수집",
-                  "textStyle": {
-                    "bold": false,
-                    "fontSize": 1300,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "526E85"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1300,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "526E85"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            },
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "원본·이력 보존",
-                  "textStyle": {
-                    "bold": false,
-                    "fontSize": 1300,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "526E85"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1300,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "526E85"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            },
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "예보 공개 확인",
-                  "textStyle": {
-                    "bold": false,
-                    "fontSize": 1300,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "526E85"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1300,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "526E85"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 3143250,
-            "yEmu": 2714625,
-            "widthEmu": 1447800,
-            "heightEmu": 952500
-          }
-        },
-        {
-          "id": "304524972523531",
-          "name": "Arrow1",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 0,
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{A03A8094-EE7F-4E82-8925-EDD4801B36F8}",
-          "effects": [],
-          "textStyle": {
-            "bold": true,
-            "fontSize": 2600,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "247F91"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "→",
-                  "textStyle": {
-                    "bold": true,
-                    "fontSize": 2600,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "247F91"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": true,
-                "fontSize": 2600,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "247F91"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 4762500,
-            "yEmu": 2714625,
-            "widthEmu": 533400,
-            "heightEmu": 428625
-          }
-        },
-        {
-          "id": "304524972523532",
-          "name": "Link1",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 0,
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{69558AEA-9F75-4933-9D6C-B034017DCF3B}",
-          "effects": [],
-          "textStyle": {
-            "bold": true,
-            "fontSize": 1000,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "247F91"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "정규화 저장",
-                  "textStyle": {
-                    "bold": true,
-                    "fontSize": 1000,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "247F91"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": true,
-                "fontSize": 1000,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "247F91"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 4695825,
-            "yEmu": 2400300,
-            "widthEmu": 685800,
-            "heightEmu": 400050
-          }
-        },
-        {
-          "id": "304524972523533",
-          "name": "Node2",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "FAFBFD"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{758E86A4-DDC9-4EF8-B70B-F37AF5C9AAEB}",
-          "effects": [],
-          "textStyle": {
-            "bold": false,
-            "fontSize": 1500,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "526E85"
+                "value": "17344B"
               },
               "gradientStops": [],
               "pictureEffects": []
@@ -1838,15 +1334,15 @@
             }
           ],
           "bbox": {
-            "xEmu": 5391150,
-            "yEmu": 2095500,
-            "widthEmu": 1638300,
-            "heightEmu": 1685925
+            "xEmu": 4572000,
+            "yEmu": 2619375,
+            "widthEmu": 1476375,
+            "heightEmu": 952500
           }
         },
         {
-          "id": "304524972523534",
-          "name": "Node title2",
+          "id": "3784027124269066",
+          "name": "Database name",
           "type": 5,
           "children": [],
           "levelsStyles": [],
@@ -1858,6 +1354,9 @@
               "gradientStops": [],
               "pictureEffects": []
             },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -1865,13 +1364,10 @@
                 "gradientStops": [],
                 "pictureEffects": []
               },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
+              "style": 1
+            }
           },
-          "creationId": "{29223885-B5E4-45DD-A9BB-78162166AFC7}",
+          "creationId": "{7C2E4B14-DF1C-4C05-B7AE-572DB86E862D}",
           "effects": [],
           "textStyle": {
             "bold": true,
@@ -1880,7 +1376,7 @@
               "type": 1,
               "color": {
                 "type": 1,
-                "value": "17344B"
+                "value": "FFFFFF"
               },
               "gradientStops": [],
               "pictureEffects": []
@@ -1905,7 +1401,7 @@
                       "type": 1,
                       "color": {
                         "type": 1,
-                        "value": "17344B"
+                        "value": "FFFFFF"
                       },
                       "gradientStops": [],
                       "pictureEffects": []
@@ -1923,7 +1419,7 @@
                   "type": 1,
                   "color": {
                     "type": 1,
-                    "value": "17344B"
+                    "value": "FFFFFF"
                   },
                   "gradientStops": [],
                   "pictureEffects": []
@@ -1934,15 +1430,15 @@
             }
           ],
           "bbox": {
-            "xEmu": 5486400,
-            "yEmu": 2228850,
-            "widthEmu": 1447800,
-            "heightEmu": 323850
+            "xEmu": 4686300,
+            "yEmu": 3000375,
+            "widthEmu": 1257300,
+            "heightEmu": 314325
           }
         },
         {
-          "id": "304524972523535",
-          "name": "Node body2",
+          "id": "3784027124269067",
+          "name": "API block",
           "type": 5,
           "children": [],
           "levelsStyles": [],
@@ -1950,10 +1446,17 @@
           "shape": {
             "geometry": 5,
             "fill": {
-              "type": 0,
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "E5EFFB"
+              },
               "gradientStops": [],
               "pictureEffects": []
             },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -1961,394 +1464,19 @@
                 "gradientStops": [],
                 "pictureEffects": []
               },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
+              "style": 1
+            }
           },
-          "creationId": "{2591B41B-EE19-4F0D-B32C-3D8A4D8C3961}",
+          "creationId": "{0A9C4426-FBEF-42D3-8CB4-67EE98023E1F}",
           "effects": [],
           "textStyle": {
             "bold": false,
-            "fontSize": 1300,
+            "fontSize": 1800,
             "fill": {
               "type": 1,
               "color": {
                 "type": 1,
-                "value": "526E85"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "api · model",
-                  "textStyle": {
-                    "bold": false,
-                    "fontSize": 1300,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "526E85"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1300,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "526E85"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            },
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "prediction · ess",
-                  "textStyle": {
-                    "bold": false,
-                    "fontSize": 1300,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "526E85"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1300,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "526E85"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            },
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "system · web · 정산",
-                  "textStyle": {
-                    "bold": false,
-                    "fontSize": 1300,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "526E85"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1300,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "526E85"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 5486400,
-            "yEmu": 2714625,
-            "widthEmu": 1447800,
-            "heightEmu": 952500
-          }
-        },
-        {
-          "id": "304524972523536",
-          "name": "Arrow2",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 0,
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{958E8D4E-E5FB-4E31-88B0-24CF2E994FB6}",
-          "effects": [],
-          "textStyle": {
-            "bold": true,
-            "fontSize": 2600,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "247F91"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "→",
-                  "textStyle": {
-                    "bold": true,
-                    "fontSize": 2600,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "247F91"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": true,
-                "fontSize": 2600,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "247F91"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 7105650,
-            "yEmu": 2714625,
-            "widthEmu": 533400,
-            "heightEmu": 428625
-          }
-        },
-        {
-          "id": "304524972523537",
-          "name": "Link2",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 0,
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{DC6D8220-AA10-4034-88DD-699038BF17F8}",
-          "effects": [],
-          "textStyle": {
-            "bold": true,
-            "fontSize": 1000,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "247F91"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "조회·저장",
-                  "textStyle": {
-                    "bold": true,
-                    "fontSize": 1000,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "247F91"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": true,
-                "fontSize": 1000,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "247F91"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 7038975,
-            "yEmu": 2400300,
-            "widthEmu": 685800,
-            "heightEmu": 400050
-          }
-        },
-        {
-          "id": "304524972523538",
-          "name": "Node3",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "FAFBFD"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{0B233DA3-B1BA-4B3D-9B25-44BA9657EAD0}",
-          "effects": [],
-          "textStyle": {
-            "bold": false,
-            "fontSize": 1500,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "526E85"
+                "value": "17344B"
               },
               "gradientStops": [],
               "pictureEffects": []
@@ -2374,15 +1502,15 @@
             }
           ],
           "bbox": {
-            "xEmu": 7734300,
-            "yEmu": 2095500,
-            "widthEmu": 1638300,
-            "heightEmu": 1685925
+            "xEmu": 6477000,
+            "yEmu": 2390775,
+            "widthEmu": 1476375,
+            "heightEmu": 1524000
           }
         },
         {
-          "id": "304524972523539",
-          "name": "Node title3",
+          "id": "3784027124269068",
+          "name": "API name",
           "type": 5,
           "children": [],
           "levelsStyles": [],
@@ -2394,6 +1522,9 @@
               "gradientStops": [],
               "pictureEffects": []
             },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -2401,22 +1532,19 @@
                 "gradientStops": [],
                 "pictureEffects": []
               },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
+              "style": 1
+            }
           },
-          "creationId": "{05AE8F26-86FC-4731-B738-8F283EC65691}",
+          "creationId": "{2C255297-09EF-41E2-80B5-2C0472AB4873}",
           "effects": [],
           "textStyle": {
             "bold": true,
-            "fontSize": 1700,
+            "fontSize": 1900,
             "fill": {
               "type": 1,
               "color": {
                 "type": 1,
-                "value": "17344B"
+                "value": "286FB1"
               },
               "gradientStops": [],
               "pictureEffects": []
@@ -2436,12 +1564,12 @@
                   "text": "FastAPI",
                   "textStyle": {
                     "bold": true,
-                    "fontSize": 1700,
+                    "fontSize": 1900,
                     "fill": {
                       "type": 1,
                       "color": {
                         "type": 1,
-                        "value": "17344B"
+                        "value": "286FB1"
                       },
                       "gradientStops": [],
                       "pictureEffects": []
@@ -2454,12 +1582,12 @@
               ],
               "textStyle": {
                 "bold": true,
-                "fontSize": 1700,
+                "fontSize": 1900,
                 "fill": {
                   "type": 1,
                   "color": {
                     "type": 1,
-                    "value": "17344B"
+                    "value": "286FB1"
                   },
                   "gradientStops": [],
                   "pictureEffects": []
@@ -2470,15 +1598,15 @@
             }
           ],
           "bbox": {
-            "xEmu": 7829550,
-            "yEmu": 2228850,
-            "widthEmu": 1447800,
-            "heightEmu": 323850
+            "xEmu": 6629400,
+            "yEmu": 2638425,
+            "widthEmu": 1171575,
+            "heightEmu": 333375
           }
         },
         {
-          "id": "304524972523540",
-          "name": "Node body3",
+          "id": "3784027124269069",
+          "name": "ESS block",
           "type": 5,
           "children": [],
           "levelsStyles": [],
@@ -2486,10 +1614,17 @@
           "shape": {
             "geometry": 5,
             "fill": {
-              "type": 0,
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "FFFFFF"
+              },
               "gradientStops": [],
               "pictureEffects": []
             },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -2497,394 +1632,19 @@
                 "gradientStops": [],
                 "pictureEffects": []
               },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
+              "style": 1
+            }
           },
-          "creationId": "{B15BA135-01A9-45E9-A9D5-1BE053C19E24}",
+          "creationId": "{F450FB04-F0D7-4EFD-B286-3B5791EBD91B}",
           "effects": [],
           "textStyle": {
             "bold": false,
-            "fontSize": 1300,
+            "fontSize": 1600,
             "fill": {
               "type": 1,
               "color": {
                 "type": 1,
-                "value": "526E85"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "자동예측·이력 조회",
-                  "textStyle": {
-                    "bold": false,
-                    "fontSize": 1300,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "526E85"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1300,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "526E85"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            },
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "ESS 계산·결과 저장",
-                  "textStyle": {
-                    "bold": false,
-                    "fontSize": 1300,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "526E85"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1300,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "526E85"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            },
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "DB 자산 제공",
-                  "textStyle": {
-                    "bold": false,
-                    "fontSize": 1300,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "526E85"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1300,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "526E85"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 7829550,
-            "yEmu": 2714625,
-            "widthEmu": 1447800,
-            "heightEmu": 952500
-          }
-        },
-        {
-          "id": "304524972523541",
-          "name": "Arrow3",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 0,
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{CEFFE469-E2B1-4A22-B45A-65133E865B24}",
-          "effects": [],
-          "textStyle": {
-            "bold": true,
-            "fontSize": 2600,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "247F91"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "→",
-                  "textStyle": {
-                    "bold": true,
-                    "fontSize": 2600,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "247F91"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": true,
-                "fontSize": 2600,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "247F91"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 9448800,
-            "yEmu": 2714625,
-            "widthEmu": 533400,
-            "heightEmu": 428625
-          }
-        },
-        {
-          "id": "304524972523542",
-          "name": "Link3",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 0,
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{9E640AB2-883C-445C-B024-CC8CCDD5DB42}",
-          "effects": [],
-          "textStyle": {
-            "bold": true,
-            "fontSize": 1000,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "247F91"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "HTTP 응답",
-                  "textStyle": {
-                    "bold": true,
-                    "fontSize": 1000,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "247F91"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": true,
-                "fontSize": 1000,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "247F91"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 9382125,
-            "yEmu": 2400300,
-            "widthEmu": 685800,
-            "heightEmu": 400050
-          }
-        },
-        {
-          "id": "304524972523543",
-          "name": "Node4",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "FAFBFD"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{2403B0DC-BC19-487F-BECB-9235E755BA21}",
-          "effects": [],
-          "textStyle": {
-            "bold": false,
-            "fontSize": 1500,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "526E85"
+                "value": "17344B"
               },
               "gradientStops": [],
               "pictureEffects": []
@@ -2910,15 +1670,15 @@
             }
           ],
           "bbox": {
-            "xEmu": 10077450,
-            "yEmu": 2095500,
-            "widthEmu": 1409700,
-            "heightEmu": 1685925
+            "xEmu": 6619875,
+            "yEmu": 3352800,
+            "widthEmu": 1190625,
+            "heightEmu": 400050
           }
         },
         {
-          "id": "304524972523544",
-          "name": "Node title4",
+          "id": "3784027124269070",
+          "name": "ESS name",
           "type": 5,
           "children": [],
           "levelsStyles": [],
@@ -2930,6 +1690,9 @@
               "gradientStops": [],
               "pictureEffects": []
             },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -2937,13 +1700,346 @@
                 "gradientStops": [],
                 "pictureEffects": []
               },
-              "style": 0
+              "style": 1
+            }
+          },
+          "creationId": "{9F9695BB-FB79-448D-8D4B-D27DC671B7CA}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1500,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "286FB1"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "ESS SDP",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1500,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "286FB1"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1500,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "286FB1"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 6734175,
+            "yEmu": 3448050,
+            "widthEmu": 962025,
+            "heightEmu": 285750
+          }
+        },
+        {
+          "id": "3784027124269071",
+          "name": "Frontend block",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "E5EFFB"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
             },
             "adjustmentList": [],
             "customPaths": [],
-            "customGeometryGuides": []
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
           },
-          "creationId": "{181B33E2-A06C-4534-A35C-D4CBA2160EA8}",
+          "creationId": "{575CB12D-2630-4808-BCA7-6DA34B32C3CA}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1800,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "17344B"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "",
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 8382000,
+            "yEmu": 2619375,
+            "widthEmu": 1476375,
+            "heightEmu": 952500
+          }
+        },
+        {
+          "id": "3784027124269072",
+          "name": "Frontend name",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "creationId": "{9AAD4A27-B8A9-49F3-97F4-04E6C0F9304C}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 2100,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "286FB1"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "Nginx",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 2100,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "286FB1"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 2100,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "286FB1"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 8629650,
+            "yEmu": 2971800,
+            "widthEmu": 1095375,
+            "heightEmu": 333375
+          }
+        },
+        {
+          "id": "3784027124269073",
+          "name": "Web user block",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "EDF1F5"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "creationId": "{E903B7A9-C930-4F87-BE1B-00860371F5DB}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1800,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "17344B"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "",
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 10420350,
+            "yEmu": 2619375,
+            "widthEmu": 1257300,
+            "heightEmu": 952500
+          }
+        },
+        {
+          "id": "3784027124269074",
+          "name": "Web user name",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "creationId": "{D0EA1C22-B952-4003-93D4-78A9A77D0308}",
           "effects": [],
           "textStyle": {
             "bold": true,
@@ -2969,7 +2065,47 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "웹 · Nginx",
+                  "text": "공유 웹",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1700,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "17344B"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1700,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "17344B"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            },
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "사용자",
                   "textStyle": {
                     "bold": true,
                     "fontSize": 1700,
@@ -3006,15 +2142,15 @@
             }
           ],
           "bbox": {
-            "xEmu": 10172700,
-            "yEmu": 2228850,
-            "widthEmu": 1219200,
-            "heightEmu": 323850
+            "xEmu": 10563225,
+            "yEmu": 2809875,
+            "widthEmu": 981075,
+            "heightEmu": 638175
           }
         },
         {
-          "id": "304524972523545",
-          "name": "Node body4",
+          "id": "3784027124269075",
+          "name": "Host boundary",
           "type": 5,
           "children": [],
           "levelsStyles": [],
@@ -3022,213 +2158,41 @@
           "shape": {
             "geometry": 5,
             "fill": {
-              "type": 0,
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{38611E1F-B53E-4B62-A4DF-4CE2B6CE59B5}",
-          "effects": [],
-          "textStyle": {
-            "bold": false,
-            "fontSize": 1300,
-            "fill": {
               "type": 1,
               "color": {
                 "type": 1,
-                "value": "526E85"
+                "value": "F4F0F8"
               },
               "gradientStops": [],
               "pictureEffects": []
             },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "지도·차트",
-                  "textStyle": {
-                    "bold": false,
-                    "fontSize": 1300,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "526E85"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1300,
-                "fill": {
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 19050,
+              "fill": {
+                "type": 1,
+                "color": {
                   "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "526E85"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
+                  "value": "C9BDDA"
                 },
-                "typeface": "Malgun Gothic"
+                "gradientStops": [],
+                "pictureEffects": []
               },
-              "inlineNodes": []
-            },
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "실측 비교",
-                  "textStyle": {
-                    "bold": false,
-                    "fontSize": 1300,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "526E85"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1300,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "526E85"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            },
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "ESS 수익 비교",
-                  "textStyle": {
-                    "bold": false,
-                    "fontSize": 1300,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "526E85"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1300,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "526E85"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
+              "style": 1
             }
-          ],
-          "bbox": {
-            "xEmu": 10172700,
-            "yEmu": 2714625,
-            "widthEmu": 1219200,
-            "heightEmu": 952500
-          }
-        },
-        {
-          "id": "304524972523546",
-          "name": "Host panel",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "F7F9FC"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
           },
-          "creationId": "{7B49D802-DDCC-4BFE-9B9A-32917FC41266}",
+          "creationId": "{8D08833E-BCC4-4BA2-B7A0-298ACFEE370C}",
           "effects": [],
           "textStyle": {
             "bold": false,
-            "fontSize": 1500,
+            "fontSize": 1800,
             "fill": {
               "type": 1,
               "color": {
                 "type": 1,
-                "value": "526E85"
+                "value": "17344B"
               },
               "gradientStops": [],
               "pictureEffects": []
@@ -3254,15 +2218,15 @@
             }
           ],
           "bbox": {
-            "xEmu": 514350,
-            "yEmu": 4591050,
-            "widthEmu": 11163300,
-            "heightEmu": 1657350
+            "xEmu": 2733675,
+            "yEmu": 4714875,
+            "widthEmu": 5143500,
+            "heightEmu": 1619250
           }
         },
         {
-          "id": "304524972523547",
-          "name": "Host title",
+          "id": "3784027124269076",
+          "name": "Host heading",
           "type": 5,
           "children": [],
           "levelsStyles": [],
@@ -3274,6 +2238,9 @@
               "gradientStops": [],
               "pictureEffects": []
             },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -3281,17 +2248,114 @@
                 "gradientStops": [],
                 "pictureEffects": []
               },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
+              "style": 1
+            }
           },
-          "creationId": "{F4CC88A7-7F2C-494B-9B1C-239ECDB4D836}",
+          "creationId": "{C3BE5DA9-0396-4601-8FB8-1EE2BCA151CC}",
           "effects": [],
           "textStyle": {
             "bold": true,
-            "fontSize": 1900,
+            "fontSize": 2000,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "76608F"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "호스트 Python",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 2000,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "76608F"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 2000,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "76608F"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 2924175,
+            "yEmu": 4838700,
+            "widthEmu": 4667250,
+            "heightEmu": 333375
+          }
+        },
+        {
+          "id": "3784027124269077",
+          "name": "Host module 0",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "FFFFFF"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "creationId": "{09932B05-9841-4A67-A13F-65C29DFAE197}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1700,
             "fill": {
               "type": 1,
               "color": {
@@ -3313,10 +2377,582 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "호스트 Python · 학습과 자동 추론",
+                  "text": "",
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 2924175,
+            "yEmu": 5391150,
+            "widthEmu": 1304925,
+            "heightEmu": 609600
+          }
+        },
+        {
+          "id": "3784027124269078",
+          "name": "Host module name 0",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "creationId": "{C2616274-3533-4EE2-8369-25CC5C57E2C2}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1600,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "76608F"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "특성공학",
                   "textStyle": {
                     "bold": true,
-                    "fontSize": 1900,
+                    "fontSize": 1600,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "76608F"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1600,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "76608F"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 3048000,
+            "yEmu": 5562600,
+            "widthEmu": 1095375,
+            "heightEmu": 323850
+          }
+        },
+        {
+          "id": "3784027124269079",
+          "name": "Host module 1",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "FFFFFF"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "creationId": "{CF1F8959-AE26-4A9A-8386-70FEE15DFF19}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1700,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "17344B"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "",
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 4619625,
+            "yEmu": 5391150,
+            "widthEmu": 1304925,
+            "heightEmu": 609600
+          }
+        },
+        {
+          "id": "3784027124269080",
+          "name": "Host module name 1",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "creationId": "{D310606D-F9E2-4CE1-991B-1B3FC2FED5F6}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1600,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "76608F"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "모델 학습",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1600,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "76608F"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1600,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "76608F"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 4743450,
+            "yEmu": 5562600,
+            "widthEmu": 1095375,
+            "heightEmu": 323850
+          }
+        },
+        {
+          "id": "3784027124269081",
+          "name": "Host module 2",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "FFFFFF"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "creationId": "{10A05121-6941-48E5-826D-6F0E58C1482D}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1700,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "17344B"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "",
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 6334125,
+            "yEmu": 5391150,
+            "widthEmu": 1304925,
+            "heightEmu": 609600
+          }
+        },
+        {
+          "id": "3784027124269082",
+          "name": "Host module name 2",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "creationId": "{47242A6F-5078-4725-AE47-A44EC60B9410}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1600,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "76608F"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "자동예측",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1600,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "76608F"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1600,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "76608F"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 6457950,
+            "yEmu": 5562600,
+            "widthEmu": 1095375,
+            "heightEmu": 323850
+          }
+        },
+        {
+          "id": "3784027124269083",
+          "name": "Settlement block",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "EDF1F5"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "creationId": "{9A337E28-17D9-414E-B5D7-81563B1C896C}",
+          "effects": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1700,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "17344B"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "",
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 8858250,
+            "yEmu": 5391150,
+            "widthEmu": 1524000,
+            "heightEmu": 609600
+          }
+        },
+        {
+          "id": "3784027124269084",
+          "name": "Settlement name",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "creationId": "{83173447-E216-430C-9740-6B3EA68D45B3}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1600,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "17344B"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "정산 / VPP",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1600,
                     "fill": {
                       "type": 1,
                       "color": {
@@ -3334,7 +2970,7 @@
               ],
               "textStyle": {
                 "bold": true,
-                "fontSize": 1900,
+                "fontSize": 1600,
                 "fill": {
                   "type": 1,
                   "color": {
@@ -3350,418 +2986,807 @@
             }
           ],
           "bbox": {
-            "xEmu": 704850,
-            "yEmu": 4733925,
-            "widthEmu": 5905500,
+            "xEmu": 8982075,
+            "yEmu": 5562600,
+            "widthEmu": 1276350,
             "heightEmu": 323850
           }
         },
         {
-          "id": "304524972523548",
-          "name": "Host train",
+          "id": "3784027124269085",
+          "name": "API source top",
           "type": 5,
           "children": [],
           "levelsStyles": [],
           "citations": [],
           "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 0,
-              "gradientStops": [],
-              "pictureEffects": []
-            },
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
             "line": {
-              "widthEmu": 0,
+              "widthEmu": 19050,
               "fill": {
-                "type": 0,
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "247F91"
+                },
                 "gradientStops": [],
                 "pictureEffects": []
               },
-              "style": 0
-            },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0
+          },
+          "creationId": "{84517258-B73E-4213-B593-7B04A0D1A492}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 2038350,
+            "yEmu": 2495550,
+            "widthEmu": 247650,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "3784027124269086",
+          "name": "API source middle",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
             "adjustmentList": [],
             "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{E5E097AE-B3E3-4CF5-8219-39C6C798EDA1}",
-          "effects": [],
-          "textStyle": {
-            "bold": false,
-            "fontSize": 1400,
-            "fill": {
-              "type": 1,
-              "color": {
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 19050,
+              "fill": {
                 "type": 1,
-                "value": "526E85"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "학습 → 모델·특성 설정 DB 등록",
-                  "textStyle": {
-                    "bold": false,
-                    "fontSize": 1400,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "526E85"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1400,
-                "fill": {
+                "color": {
                   "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "526E85"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
+                  "value": "247F91"
                 },
-                "typeface": "Malgun Gothic"
+                "gradientStops": [],
+                "pictureEffects": []
               },
-              "inlineNodes": []
-            },
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "학습은 외부 실행, 모델 파일은 DB 보관",
-                  "textStyle": {
-                    "bold": false,
-                    "fontSize": 1400,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "526E85"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1400,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "526E85"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
+              "style": 1
             }
-          ],
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0
+          },
+          "creationId": "{87A41013-8EFA-40C2-B974-B995B7C7E192}",
+          "effects": [],
+          "paragraphs": [],
           "bbox": {
-            "xEmu": 704850,
-            "yEmu": 5219700,
-            "widthEmu": 3333750,
+            "xEmu": 2038350,
+            "yEmu": 2914650,
+            "widthEmu": 247650,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "3784027124269087",
+          "name": "API source bottom",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 19050,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "247F91"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0
+          },
+          "creationId": "{DAB4DD15-ABC8-4F43-AB29-D327F12AD3E0}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 2038350,
+            "yEmu": 3333750,
+            "widthEmu": 247650,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "3784027124269088",
+          "name": "API source merge",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 19050,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "247F91"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0
+          },
+          "creationId": "{73B7E8F6-232F-456D-BE5E-615FBA819B91}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 2286000,
+            "yEmu": 2495550,
+            "widthEmu": 0,
             "heightEmu": 838200
           }
         },
         {
-          "id": "304524972523549",
-          "name": "Host auto",
+          "id": "3784027124269089",
+          "name": "API entry horizontal",
           "type": 5,
           "children": [],
           "levelsStyles": [],
           "citations": [],
           "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 0,
-              "gradientStops": [],
-              "pictureEffects": []
-            },
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
             "line": {
-              "widthEmu": 0,
+              "widthEmu": 19050,
               "fill": {
-                "type": 0,
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "247F91"
+                },
                 "gradientStops": [],
                 "pictureEffects": []
               },
-              "style": 0
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{F72BCF11-9B7C-468D-8C02-0F2D2C407CCA}",
-          "effects": [],
-          "textStyle": {
-            "bold": false,
-            "fontSize": 1400,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "526E85"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "15초 확인 → 입력 동결 → 등록 모델 추론",
-                  "textStyle": {
-                    "bold": false,
-                    "fontSize": 1400,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "526E85"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1400,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "526E85"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            },
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "24시간 출력 검증 → 새 실행·결과 DB 저장",
-                  "textStyle": {
-                    "bold": false,
-                    "fontSize": 1400,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "526E85"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1400,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "526E85"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
+              "style": 1
             }
-          ],
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0
+          },
+          "creationId": "{F9422A05-1FDF-4F65-9C67-A319BF1E8D38}",
+          "effects": [],
+          "paragraphs": [],
           "bbox": {
-            "xEmu": 4295775,
-            "yEmu": 5219700,
-            "widthEmu": 4286250,
-            "heightEmu": 838200
+            "xEmu": 2286000,
+            "yEmu": 2914650,
+            "widthEmu": 238125,
+            "heightEmu": 0
           }
         },
         {
-          "id": "304524972523550",
-          "name": "Host relation",
+          "id": "3784027124269090",
+          "name": "API entry vertical",
           "type": 5,
           "children": [],
           "levelsStyles": [],
           "citations": [],
           "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 0,
-              "gradientStops": [],
-              "pictureEffects": []
-            },
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
             "line": {
-              "widthEmu": 0,
+              "widthEmu": 19050,
               "fill": {
-                "type": 0,
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "247F91"
+                },
                 "gradientStops": [],
                 "pictureEffects": []
               },
-              "style": 0
-            },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0
+          },
+          "creationId": "{CC9233BA-FCB8-4F00-B0BF-52E00B2E0785}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 2524125,
+            "yEmu": 2914650,
+            "widthEmu": 0,
+            "heightEmu": 180975
+          }
+        },
+        {
+          "id": "3784027124269091",
+          "name": "API to collector",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
             "adjustmentList": [],
             "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{3BE522AD-0BDE-47B6-B5FC-185D20FCB5A3}",
-          "effects": [],
-          "textStyle": {
-            "bold": true,
-            "fontSize": 1500,
-            "fill": {
-              "type": 1,
-              "color": {
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 19050,
+              "fill": {
                 "type": 1,
-                "value": "247F91"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "↕ DB 연결",
-                  "textStyle": {
-                    "bold": true,
-                    "fontSize": 1500,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "247F91"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": true,
-                "fontSize": 1500,
-                "fill": {
+                "color": {
                   "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "247F91"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
+                  "value": "247F91"
                 },
-                "typeface": "Malgun Gothic"
+                "gradientStops": [],
+                "pictureEffects": []
               },
-              "inlineNodes": []
-            },
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "입력·모델 읽기 / 결과 쓰기",
-                  "textStyle": {
-                    "bold": true,
-                    "fontSize": 1500,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "247F91"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": true,
-                "fontSize": 1500,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "247F91"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
+              "style": 1
             }
-          ],
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0,
+            "lineStyle": {
+              "tail": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              }
+            }
+          },
+          "creationId": "{1DE7B9A2-C18C-41AB-8145-BAF1DF44B9C1}",
+          "effects": [],
+          "paragraphs": [],
           "bbox": {
-            "xEmu": 8801100,
-            "yEmu": 5143500,
-            "widthEmu": 2667000,
-            "heightEmu": 857250
+            "xEmu": 2524125,
+            "yEmu": 3095625,
+            "widthEmu": 238125,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "3784027124269092",
+          "name": "Collect to DB",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 19050,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "247F91"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0,
+            "lineStyle": {
+              "tail": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              }
+            }
+          },
+          "creationId": "{2AA4AF16-8B18-4402-BA72-9D08C10EC9B2}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 4143375,
+            "yEmu": 3095625,
+            "widthEmu": 428625,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "3784027124269093",
+          "name": "DB and FastAPI",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 19050,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "286FB1"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0,
+            "lineStyle": {
+              "head": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              },
+              "tail": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              }
+            }
+          },
+          "creationId": "{EDD6CB1A-B6EA-49AD-8DC5-0512A68D06E2}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 6048375,
+            "yEmu": 3095625,
+            "widthEmu": 428625,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "3784027124269094",
+          "name": "API and Nginx",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 19050,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "286FB1"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0,
+            "lineStyle": {
+              "head": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              },
+              "tail": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              }
+            }
+          },
+          "creationId": "{57F1E603-0DB2-465E-9530-92C7C1118BA5}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 7953375,
+            "yEmu": 3095625,
+            "widthEmu": 428625,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "3784027124269095",
+          "name": "Public website",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 19050,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "286FB1"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0,
+            "lineStyle": {
+              "head": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              },
+              "tail": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              }
+            }
+          },
+          "creationId": "{35A8DFA1-833A-4D1A-A899-DCE93F67B1D2}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 9858375,
+            "yEmu": 3095625,
+            "widthEmu": 561975,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "3784027124269096",
+          "name": "DB and host",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 19050,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "76608F"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0,
+            "lineStyle": {
+              "head": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              },
+              "tail": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              }
+            }
+          },
+          "creationId": "{FB35714D-F1C1-4B86-A211-6FD46EC86D99}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 5305425,
+            "yEmu": 3571875,
+            "widthEmu": 0,
+            "heightEmu": 1143000
+          }
+        },
+        {
+          "id": "3784027124269097",
+          "name": "Features and training",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 19050,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "76608F"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0,
+            "lineStyle": {
+              "tail": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              }
+            }
+          },
+          "creationId": "{B7E0F0DE-EF80-4B4C-B07E-35EFC3A186EA}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 4229100,
+            "yEmu": 5695950,
+            "widthEmu": 390525,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "3784027124269098",
+          "name": "Training and inference",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 19050,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "76608F"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0,
+            "lineStyle": {
+              "tail": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              }
+            }
+          },
+          "creationId": "{2F52FB18-9F27-4BA1-9783-7AE6DAFA0607}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 5924550,
+            "yEmu": 5695950,
+            "widthEmu": 409575,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "3784027124269099",
+          "name": "ESS output vertical",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 19050,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "286FB1"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0
+          },
+          "creationId": "{EF372321-7309-4BFB-A38B-BABB580E82E2}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 7210425,
+            "yEmu": 3752850,
+            "widthEmu": 0,
+            "heightEmu": 676275
+          }
+        },
+        {
+          "id": "3784027124269100",
+          "name": "ESS output horizontal",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 19050,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "286FB1"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0
+          },
+          "creationId": "{788706B4-5340-4B47-9551-DF667393096D}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 7210425,
+            "yEmu": 4429125,
+            "widthEmu": 2409825,
+            "heightEmu": 0
+          }
+        },
+        {
+          "id": "3784027124269101",
+          "name": "ESS to settlement",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 96,
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 19050,
+              "fill": {
+                "type": 1,
+                "color": {
+                  "type": 1,
+                  "value": "286FB1"
+                },
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "connector": {
+            "fromElementId": "",
+            "fromIdx": 0,
+            "toElementId": "",
+            "toIdx": 0,
+            "lineStyle": {
+              "tail": {
+                "type": 2,
+                "width": 2,
+                "length": 2
+              }
+            }
+          },
+          "creationId": "{B1E62191-97E6-4B01-9E1E-EE2D553C38F0}",
+          "effects": [],
+          "paragraphs": [],
+          "bbox": {
+            "xEmu": 9620250,
+            "yEmu": 4429125,
+            "widthEmu": 0,
+            "heightEmu": 962025
           }
         }
       ],
@@ -3805,7 +3830,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "근거: docs/AUTO_FORECAST.md, docs/DB_STRUCTURE.md, docker-compose.yml (b2a8d7e). 호스트 자동 실행기는 Windows 작업 SolarBeliever-AutoForecast이며 Docker jobs.py stub와 별개다. FastAPI ESS는 저장 예측과 DB SMP로 계산한다.",
+                    "text": "Notes",
                     "textStyle": {
                       "bold": true
                     },
@@ -3813,6 +3838,143 @@
                     "reviewMarkIds": []
                   }
                 ],
+                "inlineNodes": []
+              },
+              {
+                "id": "",
+                "runs": [
+                  {
+                    "id": "",
+                    "text": "구성요소 이름과 실행 경계, 연결 방향만 보여주는 전체 개요다. 세부 역할과 수집 조건은 뒤의 Docker/API/모델/DB 장에서 설명한다.",
+                    "citations": [],
+                    "reviewMarkIds": []
+                  }
+                ],
+                "bulletCharacter": "•",
+                "marginLeft": 228600,
+                "indent": -114300,
+                "spaceAfter": 0,
+                "inlineNodes": []
+              },
+              {
+                "id": "",
+                "runs": [
+                  {
+                    "id": "",
+                    "text": "Docker 안에는 수집, PostgreSQL, FastAPI와 그 안의 ESS 계산 모듈, Nginx를 배치했다. 모델 학습과 자동 추론은 호스트 Python에서 DB와 자료를 주고받는다.",
+                    "citations": [],
+                    "reviewMarkIds": []
+                  }
+                ],
+                "bulletCharacter": "•",
+                "marginLeft": 228600,
+                "indent": -114300,
+                "spaceAfter": 0,
+                "inlineNodes": []
+              },
+              {
+                "id": "",
+                "runs": [
+                  {
+                    "id": "",
+                    "text": "공유 웹 사용자는 HTTPS 공개 경로로 Nginx/FastAPI에 접속한다. 정산/VPP는 사업 활용 영역이다.",
+                    "citations": [],
+                    "reviewMarkIds": []
+                  }
+                ],
+                "bulletCharacter": "•",
+                "marginLeft": 228600,
+                "indent": -114300,
+                "spaceAfter": 0,
+                "inlineNodes": []
+              },
+              {
+                "id": "",
+                "runs": [
+                  {
+                    "id": "",
+                    "text": "사용자 요청에 따라 ESS→정산 자동 연결 목표 흐름을 표시했다. 기준 코드 be08643에서 자동 정산 반영은 미구현이며 이 선은 현재 구현 완료를 주장하지 않는다.",
+                    "citations": [],
+                    "reviewMarkIds": []
+                  }
+                ],
+                "bulletCharacter": "•",
+                "marginLeft": 228600,
+                "indent": -114300,
+                "spaceAfter": 0,
+                "inlineNodes": []
+              },
+              {
+                "id": "",
+                "runs": [],
+                "inlineNodes": []
+              },
+              {
+                "id": "",
+                "runs": [],
+                "inlineNodes": []
+              },
+              {
+                "id": "",
+                "runs": [
+                  {
+                    "id": "",
+                    "text": "Sources",
+                    "textStyle": {
+                      "bold": true
+                    },
+                    "citations": [],
+                    "reviewMarkIds": []
+                  }
+                ],
+                "inlineNodes": []
+              },
+              {
+                "id": "",
+                "runs": [
+                  {
+                    "id": "",
+                    "text": "compose.yaml, frontend/nginx.conf, docs/AUTO_FORECAST.md",
+                    "citations": [],
+                    "reviewMarkIds": []
+                  }
+                ],
+                "bulletCharacter": "•",
+                "marginLeft": 228600,
+                "indent": -114300,
+                "spaceAfter": 0,
+                "inlineNodes": []
+              },
+              {
+                "id": "",
+                "runs": [
+                  {
+                    "id": "",
+                    "text": "docs/DB_STRUCTURE.md, docs/architecture/data-flow.svg",
+                    "citations": [],
+                    "reviewMarkIds": []
+                  }
+                ],
+                "bulletCharacter": "•",
+                "marginLeft": 228600,
+                "indent": -114300,
+                "spaceAfter": 0,
+                "inlineNodes": []
+              },
+              {
+                "id": "",
+                "runs": [
+                  {
+                    "id": "",
+                    "text": "docs/ESS_SIMULATOR.md, docs/HTTPS_ACCESS.md",
+                    "citations": [],
+                    "reviewMarkIds": []
+                  }
+                ],
+                "bulletCharacter": "•",
+                "marginLeft": 228600,
+                "indent": -114300,
+                "spaceAfter": 0,
                 "inlineNodes": []
               }
             ],
@@ -13807,1182 +13969,6 @@
           }
         },
         {
-          "id": "754657583431694",
-          "name": "Web OFF legend",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 0,
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 1
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{0939E89D-EAF6-4575-A471-40033C9F6517}",
-          "effects": [],
-          "textStyle": {
-            "bold": true,
-            "fontSize": 1300,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "286FB1"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "웹 OFF",
-                  "textStyle": {
-                    "bold": true,
-                    "fontSize": 1300,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "286FB1"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": true,
-                "fontSize": 1300,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "286FB1"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 514350,
-            "yEmu": 6257925,
-            "widthEmu": 952500,
-            "heightEmu": 266700
-          }
-        },
-        {
-          "id": "754657583431695",
-          "name": "Web stopped state",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "E4E8ED"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 1
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{720B504D-9BC1-46DF-8440-5C535EAD1944}",
-          "effects": [],
-          "textStyle": {
-            "bold": true,
-            "fontSize": 1200,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "7C8B98"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "웹",
-                  "textStyle": {
-                    "bold": true,
-                    "fontSize": 1200,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "7C8B98"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": true,
-                "fontSize": 1200,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "7C8B98"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 1571625,
-            "yEmu": 6219825,
-            "widthEmu": 781050,
-            "heightEmu": 295275
-          }
-        },
-        {
-          "id": "754657583431696",
-          "name": "Web off collector state",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "247F91"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 1
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{58B38DEA-E88B-465C-BBBC-43D4D8303C5A}",
-          "effects": [],
-          "textStyle": {
-            "bold": true,
-            "fontSize": 1200,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "FFFFFF"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "수집",
-                  "textStyle": {
-                    "bold": true,
-                    "fontSize": 1200,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "FFFFFF"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": true,
-                "fontSize": 1200,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "FFFFFF"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 2495550,
-            "yEmu": 6219825,
-            "widthEmu": 781050,
-            "heightEmu": 295275
-          }
-        },
-        {
-          "id": "754657583431697",
-          "name": "Web off DB state",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "17344B"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 1
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{9852B567-9D56-460D-8960-118B1587C290}",
-          "effects": [],
-          "textStyle": {
-            "bold": true,
-            "fontSize": 1200,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "FFFFFF"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "DB",
-                  "textStyle": {
-                    "bold": true,
-                    "fontSize": 1200,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "FFFFFF"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": true,
-                "fontSize": 1200,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "FFFFFF"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 3419475,
-            "yEmu": 6219825,
-            "widthEmu": 781050,
-            "heightEmu": 295275
-          }
-        },
-        {
-          "id": "754657583431698",
-          "name": "Collector OFF legend",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 0,
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 1
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{A9594F79-C0F0-42EA-87D1-3EBAE3592101}",
-          "effects": [],
-          "textStyle": {
-            "bold": true,
-            "fontSize": 1300,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "247F91"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "수집 OFF",
-                  "textStyle": {
-                    "bold": true,
-                    "fontSize": 1300,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "247F91"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": true,
-                "fontSize": 1300,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "247F91"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 4953000,
-            "yEmu": 6257925,
-            "widthEmu": 1133475,
-            "heightEmu": 266700
-          }
-        },
-        {
-          "id": "754657583431699",
-          "name": "Collector off web state",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "286FB1"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 1
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{51A9516B-917C-4B9B-9704-314818CC5FE2}",
-          "effects": [],
-          "textStyle": {
-            "bold": true,
-            "fontSize": 1200,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "FFFFFF"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "웹",
-                  "textStyle": {
-                    "bold": true,
-                    "fontSize": 1200,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "FFFFFF"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": true,
-                "fontSize": 1200,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "FFFFFF"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 6191250,
-            "yEmu": 6219825,
-            "widthEmu": 781050,
-            "heightEmu": 295275
-          }
-        },
-        {
-          "id": "754657583431700",
-          "name": "Collector stopped state",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "E4E8ED"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 1
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{CFD98630-9EBD-4448-B8D1-CB5646854F36}",
-          "effects": [],
-          "textStyle": {
-            "bold": true,
-            "fontSize": 1200,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "7C8B98"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "수집",
-                  "textStyle": {
-                    "bold": true,
-                    "fontSize": 1200,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "7C8B98"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": true,
-                "fontSize": 1200,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "7C8B98"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 7115175,
-            "yEmu": 6219825,
-            "widthEmu": 781050,
-            "heightEmu": 295275
-          }
-        },
-        {
-          "id": "754657583431701",
-          "name": "Collector off DB state",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "17344B"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 1
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{AC8ADAA7-56D5-41D0-B577-7A5BA52B1C67}",
-          "effects": [],
-          "textStyle": {
-            "bold": true,
-            "fontSize": 1200,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "FFFFFF"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "DB",
-                  "textStyle": {
-                    "bold": true,
-                    "fontSize": 1200,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "FFFFFF"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": true,
-                "fontSize": 1200,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "FFFFFF"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 8039100,
-            "yEmu": 6219825,
-            "widthEmu": 781050,
-            "heightEmu": 295275
-          }
-        },
-        {
-          "id": "754657583431702",
-          "name": "Active legend",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 0,
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 1
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{2E539CCD-A669-4709-AF18-94DE659B1EDB}",
-          "effects": [],
-          "textStyle": {
-            "bold": false,
-            "fontSize": 1100,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "17344B"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "진한색  실행",
-                  "textStyle": {
-                    "bold": false,
-                    "fontSize": 1100,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "17344B"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1100,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "17344B"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 9686925,
-            "yEmu": 6200775,
-            "widthEmu": 1990725,
-            "heightEmu": 238125
-          }
-        },
-        {
-          "id": "754657583431703",
-          "name": "Stopped legend",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 0,
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 1
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{5FA6E173-6743-4750-95A9-C0B2E071AF65}",
-          "effects": [],
-          "textStyle": {
-            "bold": false,
-            "fontSize": 1100,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "7C8B98"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "회색  중지",
-                  "textStyle": {
-                    "bold": false,
-                    "fontSize": 1100,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "7C8B98"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1100,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "7C8B98"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 9686925,
-            "yEmu": 6496050,
-            "widthEmu": 1990725,
-            "heightEmu": 238125
-          }
-        },
-        {
-          "id": "754657583431704",
-          "name": "Web state explanation",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 0,
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 1
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{3F1D3B58-3FA7-423F-A05A-F79827D37601}",
-          "effects": [],
-          "textStyle": {
-            "bold": false,
-            "fontSize": 1000,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "526E85"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "웹 그룹만 중지",
-                  "textStyle": {
-                    "bold": false,
-                    "fontSize": 1000,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "526E85"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1000,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "526E85"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 1571625,
-            "yEmu": 6581775,
-            "widthEmu": 2628900,
-            "heightEmu": 190500
-          }
-        },
-        {
-          "id": "754657583431705",
-          "name": "Collector state explanation",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 0,
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 1
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": []
-          },
-          "creationId": "{0169F0BF-99A5-4CEB-995E-A5ED215D8D49}",
-          "effects": [],
-          "textStyle": {
-            "bold": false,
-            "fontSize": 1000,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "526E85"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "수집과 좌표 갱신 그룹만 중지",
-                  "textStyle": {
-                    "bold": false,
-                    "fontSize": 1000,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "526E85"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": false,
-                "fontSize": 1000,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "526E85"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 6191250,
-            "yEmu": 6581775,
-            "widthEmu": 2628900,
-            "heightEmu": 190500
-          }
-        },
-        {
           "id": "4331540456669184",
           "name": "Database name",
           "type": 5,
@@ -14991,9 +13977,6 @@
           "citations": [],
           "shape": {
             "geometry": 5,
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -15002,7 +13985,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{5EFD28DD-6707-4514-8334-E14EA4DBE0BF}",
           "effects": [],
@@ -21098,9 +20084,6 @@
           "citations": [],
           "shape": {
             "geometry": 96,
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 14288,
               "fill": {
@@ -21113,7 +20096,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "connector": {
             "fromElementId": "",
@@ -21147,9 +20133,6 @@
           "citations": [],
           "shape": {
             "geometry": 96,
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 14288,
               "fill": {
@@ -21162,7 +20145,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "connector": {
             "fromElementId": "",
@@ -21196,9 +20182,6 @@
           "citations": [],
           "shape": {
             "geometry": 96,
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 14288,
               "fill": {
@@ -21211,7 +20194,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "connector": {
             "fromElementId": "",
