@@ -1,0 +1,356 @@
+{
+  "output_id": 62897,
+  "run_id": "ab35dcfc-a7c5-47c6-9271-8a57a134fadd",
+  "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+  "source": "kospo_solar",
+  "model_id": "Ver10_2",
+  "model_sha256": "bab0f3c9b621a5873e87e304fa31fb437edcec453ea8016240956fe4b10f5296",
+  "input_sha256": "b17312b46cdc9699615e089640a01c1064446fdcce7026ccfba2d3783c82c080",
+  "date": "2026-12-14",
+  "contract": "live_fleet_v2_recent_eligible",
+  "location": {
+    "location_id": "0fddbfc005aad2d6f83bc72c",
+    "latitude": 37.5358912,
+    "longitude": 126.6085455,
+    "members": [
+      {
+        "source": "kospo",
+        "latitude": 37.5358912,
+        "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+        "longitude": 126.6085455,
+        "resource_id": "8760:1",
+        "coordinate_source": "https://nominatim.openstreetmap.org/search?q=신인천복합화력발전소&format=jsonv2",
+        "coordinate_status": "site_representative",
+        "coordinate_provenance": {
+          "accuracy": "site_representative_not_unit_location",
+          "attribution": "© OpenStreetMap contributors",
+          "review_note": "",
+          "reviewed_at": "2026-11-23",
+          "identity_source": "https://www.data.go.kr/data/15003550/fileData.do",
+          "coordinate_source": "https://nominatim.openstreetmap.org/search?q=신인천복합화력발전소&format=jsonv2",
+          "weather_join_eligible": true
+        }
+      }
+    ]
+  },
+  "predictions": [
+    {
+      "target_start": "2026-12-13T15:00:00+00:00",
+      "prediction_raw": 0.0
+    },
+    {
+      "target_start": "2026-12-13T16:00:00+00:00",
+      "prediction_raw": 0.0
+    },
+    {
+      "target_start": "2026-12-13T17:00:00+00:00",
+      "prediction_raw": 0.0
+    },
+    {
+      "target_start": "2026-12-13T18:00:00+00:00",
+      "prediction_raw": 0.0
+    },
+    {
+      "target_start": "2026-12-13T19:00:00+00:00",
+      "prediction_raw": 0.0
+    },
+    {
+      "target_start": "2026-12-13T20:00:00+00:00",
+      "prediction_raw": 0.0
+    },
+    {
+      "target_start": "2026-12-13T21:00:00+00:00",
+      "prediction_raw": 0.0
+    },
+    {
+      "target_start": "2026-12-13T22:00:00+00:00",
+      "prediction_raw": 0.05865988552268411
+    },
+    {
+      "target_start": "2026-12-13T23:00:00+00:00",
+      "prediction_raw": 1.6034127942709793
+    },
+    {
+      "target_start": "2026-12-14T00:00:00+00:00",
+      "prediction_raw": 8.08240342695666
+    },
+    {
+      "target_start": "2026-12-14T01:00:00+00:00",
+      "prediction_raw": 18.811622055546493
+    },
+    {
+      "target_start": "2026-12-14T02:00:00+00:00",
+      "prediction_raw": 26.2225718921833
+    },
+    {
+      "target_start": "2026-12-14T03:00:00+00:00",
+      "prediction_raw": 31.933251444468848
+    },
+    {
+      "target_start": "2026-12-14T04:00:00+00:00",
+      "prediction_raw": 27.473393228529922
+    },
+    {
+      "target_start": "2026-12-14T05:00:00+00:00",
+      "prediction_raw": 14.673133765123357
+    },
+    {
+      "target_start": "2026-12-14T06:00:00+00:00",
+      "prediction_raw": 7.015022093492699
+    },
+    {
+      "target_start": "2026-12-14T07:00:00+00:00",
+      "prediction_raw": 2.51597643896299
+    },
+    {
+      "target_start": "2026-12-14T08:00:00+00:00",
+      "prediction_raw": 0.3258156990445898
+    },
+    {
+      "target_start": "2026-12-14T09:00:00+00:00",
+      "prediction_raw": 0.0
+    },
+    {
+      "target_start": "2026-12-14T10:00:00+00:00",
+      "prediction_raw": 0.0
+    },
+    {
+      "target_start": "2026-12-14T11:00:00+00:00",
+      "prediction_raw": 0.0
+    },
+    {
+      "target_start": "2026-12-14T12:00:00+00:00",
+      "prediction_raw": 0.0
+    },
+    {
+      "target_start": "2026-12-14T13:00:00+00:00",
+      "prediction_raw": 0.0
+    },
+    {
+      "target_start": "2026-12-14T14:00:00+00:00",
+      "prediction_raw": 0.0
+    }
+  ],
+  "weather": [
+    {
+      "location_id": "0fddbfc005aad2d6f83bc72c",
+      "model": "gfs_global",
+      "lead": 1,
+      "target_end": "2026-12-14T03:00:00+00:00",
+      "variables": {
+        "is_day": 1,
+        "snowfall": 0.0,
+        "snow_depth": 0.0,
+        "cloud_cover": 100,
+        "dew_point_2m": -0.3,
+        "pressure_msl": 1026.7,
+        "precipitation": 0.0,
+        "temperature_2m": 6.7,
+        "wind_speed_10m": 2.56,
+        "cloud_cover_low": 100,
+        "cloud_cover_mid": 100,
+        "cloud_cover_high": 91,
+        "direct_radiation": 83.0,
+        "diffuse_radiation": 97.0,
+        "sunshine_duration": 3568.03,
+        "wind_direction_10m": 59,
+        "shortwave_radiation": 180.0,
+        "relative_humidity_2m": 61,
+        "terrestrial_radiation": 654.7,
+        "direct_normal_irradiance": 178.9
+      },
+      "request_id": "299ed717c524f2dcd681c9844f79d5fd19a16914ff9892529784a48e242e2804",
+      "received_at": "2026-12-12T17:43:04.865414+00:00",
+      "reference_at": "2026-12-12T06:00:00+00:00",
+      "mode": "live_forecast"
+    },
+    {
+      "location_id": "0fddbfc005aad2d6f83bc72c",
+      "model": "gfs_global",
+      "lead": 2,
+      "target_end": "2026-12-14T03:00:00+00:00",
+      "variables": {
+        "is_day": 1,
+        "snowfall": 0.0,
+        "snow_depth": 0.0,
+        "cloud_cover": 100,
+        "dew_point_2m": -1.6,
+        "pressure_msl": 1027.3,
+        "precipitation": 0.0,
+        "temperature_2m": 7.3,
+        "wind_speed_10m": 4.68,
+        "cloud_cover_low": 25,
+        "cloud_cover_mid": 100,
+        "cloud_cover_high": 100,
+        "direct_radiation": 166.0,
+        "diffuse_radiation": 154.0,
+        "sunshine_duration": 3600.0,
+        "wind_direction_10m": 70,
+        "shortwave_radiation": 320.0,
+        "relative_humidity_2m": 53,
+        "terrestrial_radiation": 654.7,
+        "direct_normal_irradiance": 357.9
+      },
+      "request_id": "ef905a45cf4a1eb190cca23744393662ed0968c50303dc058ed66d46a44026ce",
+      "received_at": "2026-12-12T05:42:01.353221+00:00",
+      "reference_at": "2026-12-12T00:00:00+00:00",
+      "mode": "live_forecast"
+    },
+    {
+      "location_id": "0fddbfc005aad2d6f83bc72c",
+      "model": "jma_gsm",
+      "lead": 1,
+      "target_end": "2026-12-14T03:00:00+00:00",
+      "variables": {
+        "is_day": 1,
+        "snowfall": 0.0,
+        "snow_depth": null,
+        "cloud_cover": 68,
+        "dew_point_2m": 1.5,
+        "pressure_msl": 1027.1,
+        "precipitation": 0.0,
+        "temperature_2m": 7.7,
+        "wind_speed_10m": 5.59,
+        "cloud_cover_low": 23,
+        "cloud_cover_mid": 54,
+        "cloud_cover_high": 13,
+        "direct_radiation": null,
+        "diffuse_radiation": null,
+        "sunshine_duration": null,
+        "wind_direction_10m": 47,
+        "shortwave_radiation": null,
+        "relative_humidity_2m": 65,
+        "terrestrial_radiation": 654.9,
+        "direct_normal_irradiance": null
+      },
+      "request_id": "bf41bac9e64257c9884fb5341bccaece5d46f247a79491048ccc6411c4fbf1cb",
+      "received_at": "2026-12-12T17:43:04.863909+00:00",
+      "reference_at": "2026-12-12T06:00:00+00:00",
+      "mode": "live_forecast"
+    },
+    {
+      "location_id": "0fddbfc005aad2d6f83bc72c",
+      "model": "jma_gsm",
+      "lead": 2,
+      "target_end": "2026-12-14T03:00:00+00:00",
+      "variables": {
+        "is_day": 1,
+        "snowfall": 0.0,
+        "snow_depth": null,
+        "cloud_cover": 83,
+        "dew_point_2m": 1.6,
+        "pressure_msl": 1026.6,
+        "precipitation": 0.0,
+        "temperature_2m": 7.3,
+        "wind_speed_10m": 6.4,
+        "cloud_cover_low": 7,
+        "cloud_cover_mid": 76,
+        "cloud_cover_high": 19,
+        "direct_radiation": null,
+        "diffuse_radiation": null,
+        "sunshine_duration": null,
+        "wind_direction_10m": 51,
+        "shortwave_radiation": null,
+        "relative_humidity_2m": 67,
+        "terrestrial_radiation": 654.9,
+        "direct_normal_irradiance": null
+      },
+      "request_id": "6f8951a4f330a0900771560411d8ef00a98ba7025c6f71c31238c2552f30f065",
+      "received_at": "2026-12-12T09:43:43.981230+00:00",
+      "reference_at": "2026-12-12T00:00:00+00:00",
+      "mode": "live_forecast"
+    }
+  ],
+  "replay": {
+    "target_start": "2026-12-14 02:00:00+00:00",
+    "prediction_raw": 26.2225718921833,
+    "pre_ceiling": 26.2225718921833,
+    "ceiling_ratio": null,
+    "features": {
+      "hour_sin": 0.13052618503570557,
+      "hour_cos": -0.9914448857307434,
+      "solar_elevation": 27.745155334472656,
+      "clear_ghi": 450.8489685058594,
+      "revision_temperature_2m": 0.39999961853027344,
+      "nwp_spread_temperature_2m": 1.0,
+      "gfs1_radiation_clear_ratio": 0.39924678206443787,
+      "gfs1_pv_temperature_proxy": 12.100000381469727,
+      "state_history_lag96_shape": 0.05594225227832794,
+      "state_history_zero_fraction7": 0.7016128897666931,
+      "state_history_coverage7": 0.738095223903656,
+      "history_raw_p99": 123.66323852539062
+    },
+    "experts": [
+      {
+        "index": 0,
+        "name": "물리기본특성_새학습_LightGBM_4",
+        "prediction_raw": 26.64572525024414,
+        "weight": 0.1564075994601325,
+        "contribution": 4.167593922264924
+      },
+      {
+        "index": 1,
+        "name": "물리기본특성_새학습_LightGBM_5",
+        "prediction_raw": 22.083782196044922,
+        "weight": 0.0,
+        "contribution": 0.0
+      },
+      {
+        "index": 2,
+        "name": "물리기본특성_새학습_LightGBM_3",
+        "prediction_raw": 30.0167179107666,
+        "weight": 6.677674470362548e-19,
+        "contribution": 2.0044187087680036e-17
+      },
+      {
+        "index": 3,
+        "name": "물리기본특성_새학습_LightGBM_7",
+        "prediction_raw": 36.77821731567383,
+        "weight": 0.318741012304925,
+        "contribution": 11.722726217968399
+      },
+      {
+        "index": 4,
+        "name": "전체입력_새학습_대용량_LightGBM_L511",
+        "prediction_raw": 29.317955017089844,
+        "weight": 0.16649622907694275,
+        "contribution": 4.8813289545928935
+      },
+      {
+        "index": 5,
+        "name": "발전소개별_기상발전이력_중앙값_LightGBM",
+        "prediction_raw": 17.995573043823242,
+        "weight": 0.10865784591637456,
+        "contribution": 1.9553602029726094
+      },
+      {
+        "index": 6,
+        "name": "발전소개별_기상발전이력_Q35_LightGBM",
+        "prediction_raw": 13.999199867248535,
+        "weight": 0.24969731324162514,
+        "contribution": 3.4955625943844746
+      },
+      {
+        "index": 7,
+        "name": "발전소개별_기상발전이력_Q65_LightGBM",
+        "prediction_raw": 35.3658332824707,
+        "weight": 2.5933803972306105e-19,
+        "contribution": 9.171705876648542e-18
+      }
+    ]
+  },
+  "plant_name": "신인천소내 태양광",
+  "verification": {
+    "mode": "read_only_snapshot_and_local_inference",
+    "model_sha256_matched": true,
+    "stored_output_reproduced": true,
+    "tolerance": 1e-06,
+    "code": [
+      "scripts/run_auto_forecast.py",
+      "scripts/solar_feedback_model.py",
+      "scripts/solar_dataset.py",
+      "scripts/solar_multinwp_data.py",
+      "scripts/solar_history_models.py"
+    ]
+  }
+}
