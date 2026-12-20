@@ -1,0 +1,506 @@
+{
+  "case": {
+    "plant_name": "신인천소내 태양광",
+    "scope_id": "kospo:fd6d2aecb79cc73d71d9a5e0",
+    "input_sha256": "b17312b46cdc9699615e089640a01c1064446fdcce7026ccfba2d3783c82c080",
+    "target_start": "2026-12-14T02:00:00+00:00",
+    "target_end": "2026-12-14T03:00:00+00:00"
+  },
+  "features": {
+    "hour_sin": 0.13052618503570557,
+    "hour_cos": -0.9914448857307434,
+    "solar_elevation": 27.745155334472656,
+    "clear_ghi": 450.8489685058594,
+    "revision_temperature_2m": 0.39999961853027344,
+    "nwp_spread_temperature_2m": 1.0,
+    "gfs1_radiation_clear_ratio": 0.39924678206443787,
+    "gfs1_pv_temperature_proxy": 12.100000381469727,
+    "state_history_lag96_shape": 0.05594225227832794,
+    "state_history_zero_fraction7": 0.7016128897666931,
+    "state_history_coverage7": 0.738095223903656,
+    "history_raw_p99": 123.66323852539062
+  },
+  "models": [
+    {
+      "model": "LightGBM",
+      "file": "artifacts/jma_gfs_latest_v10/trees/full_expert0.joblib",
+      "sha256": "b13583ee075dd693353ee58d19c7fd8e8de16c89b9560b2c80c14ae69ab40872",
+      "spec": {
+        "family": "lightgbm",
+        "topic": "all",
+        "response": "raw",
+        "leaves": 127,
+        "learning_rate": 0.02,
+        "iterations": 1000,
+        "name": "물리기본특성_새학습_LightGBM_4"
+      },
+      "normalized_model_output": 0.17153429434859982,
+      "output_scale": 155.33760000000004,
+      "output_factor": 1.0,
+      "prediction_raw": 26.64572525024414,
+      "input": {
+        "matrix_shape": [
+          127
+        ],
+        "input_feature_count": 127,
+        "plant_encoding": "one-hot",
+        "normalization": "physical feature vector in fitted column order"
+      },
+      "hourly_predictions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0528392530977726,
+        0.26452749967575073,
+        8.00345516204834,
+        18.29378318786621,
+        26.64572525024414,
+        36.70328903198242,
+        31.047460556030273,
+        14.044050216674805,
+        6.954408645629883,
+        0.5792068839073181,
+        0.07429315149784088,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "XGBoost",
+      "file": "artifacts/jma_gfs_latest_v10/variety_ml/full_expert0.joblib",
+      "sha256": "e47458828a60ff50abd703d9311fef9395fe0f626faa1458d0ffd74753c05d35",
+      "spec": {
+        "name": "물리기상_새학습_xgboost_depth7",
+        "family": "xgboost",
+        "topic": "all",
+        "response": "raw",
+        "features": "full",
+        "depth": 7
+      },
+      "normalized_model_output": 0.11227137595415115,
+      "output_scale": 155.33760000000004,
+      "output_factor": 1.0,
+      "prediction_raw": 17.439966201782227,
+      "input": {
+        "matrix_shape": [
+          247
+        ],
+        "input_feature_count": 247,
+        "plant_encoding": "one-hot",
+        "normalization": "physical feature vector in fitted column order"
+      },
+      "hourly_predictions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.04974004253745079,
+        1.9515193700790405,
+        7.815525054931641,
+        18.38252067565918,
+        17.439966201782227,
+        25.01595115661621,
+        22.539936065673828,
+        14.88359546661377,
+        5.276189804077148,
+        1.377364158630371,
+        0.048377957195043564,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "CatBoost",
+      "file": "artifacts/jma_gfs_latest_v10/variety_ml/full_expert1.joblib",
+      "sha256": "00407d26c4f1b63e11262c4427bc02e4085968e62f9c75246f4bb5a928cd8b96",
+      "spec": {
+        "name": "물리기상_새학습_catboost_depth7",
+        "family": "catboost",
+        "topic": "all",
+        "response": "raw",
+        "features": "full",
+        "depth": 7
+      },
+      "normalized_model_output": 0.15367724197321514,
+      "output_scale": 155.33760000000004,
+      "output_factor": 1.0,
+      "prediction_raw": 23.871854782104492,
+      "input": {
+        "matrix_shape": [
+          176
+        ],
+        "input_feature_count": 175,
+        "plant_encoding": "category",
+        "normalization": "physical feature vector in fitted column order"
+      },
+      "hourly_predictions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.046770211309194565,
+        1.1030962467193604,
+        9.502470016479492,
+        18.471773147583008,
+        23.871854782104492,
+        26.300762176513672,
+        22.177064895629883,
+        16.47191619873047,
+        4.666520118713379,
+        0.2930585443973541,
+        0.1393677443265915,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "GRU",
+      "file": "artifacts/jma_gfs_latest_v10/architectures/full_expert0.joblib",
+      "sha256": "91a8900b57154f46b61fd7aa66e4d5d94e2e02de7331a323873c3038adb513be",
+      "spec": {
+        "name": "전체기상_24시간문맥_GRU_W128",
+        "architecture": "gru",
+        "features": "compact",
+        "width": 128,
+        "dropout": 0.1,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205
+      },
+      "normalized_model_output": 0.24025774002075195,
+      "output_scale": 155.33760000000004,
+      "output_factor": 0.563561201095581,
+      "prediction_raw": 21.03270149230957,
+      "input": {
+        "sequence_shape": [
+          24,
+          26
+        ],
+        "static_shape": [
+          96
+        ],
+        "sequence_last_weather": {
+          "jma1_temperature_2m": 0.19249999523162842,
+          "jma1_cloud_cover": 0.6800000071525574,
+          "jma1_wind_speed_10m": 0.37266668677330017,
+          "jma2_temperature_2m": 0.18250000476837158,
+          "jma2_cloud_cover": 0.8299999833106995,
+          "jma2_wind_speed_10m": 0.4266666769981384,
+          "gfs1_temperature_2m": 0.16749998927116394,
+          "gfs1_cloud_cover": 1.0,
+          "gfs1_shortwave_radiation": 0.18000000715255737,
+          "gfs2_temperature_2m": 0.18250000476837158,
+          "gfs2_cloud_cover": 1.0,
+          "gfs2_shortwave_radiation": 0.3199999928474426
+        },
+        "power_lag96_normalized": 0.044535260647535324,
+        "plant_index": 76,
+        "static_example": {
+          "gfs1_temperature_2m": -0.7758476138114929,
+          "gfs1_shortwave_radiation": -0.01909516006708145,
+          "clear_ghi": 0.62019944190979
+        },
+        "normalization": "(value-training_mean)/training_std; missing indicators; 24-hour weather and lagged generation sequence"
+      },
+      "hourly_predictions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.023287618532776833,
+        1.033480167388916,
+        5.990359783172607,
+        12.80811595916748,
+        21.03270149230957,
+        40.097747802734375,
+        41.08382797241211,
+        26.00752067565918,
+        9.449762344360352,
+        1.7206045389175415,
+        0.009473173879086971,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "ResNet",
+      "file": "artifacts/jma_gfs_latest_v10/architectures/full_expert1.joblib",
+      "sha256": "6ad04bf03d3ca988b533cc282db18391a4ada980e8c290293227c2e4ab8dee64",
+      "spec": {
+        "name": "전체기상_24시간문맥_RESNET_W256",
+        "architecture": "resnet",
+        "features": "full",
+        "width": 256,
+        "dropout": 0.1,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205
+      },
+      "normalized_model_output": 0.0,
+      "output_scale": 155.33760000000004,
+      "output_factor": 0.563561201095581,
+      "prediction_raw": 0.0,
+      "input": {
+        "sequence_shape": [
+          24,
+          26
+        ],
+        "static_shape": [
+          350
+        ],
+        "sequence_last_weather": {
+          "jma1_temperature_2m": 0.19249999523162842,
+          "jma1_cloud_cover": 0.6800000071525574,
+          "jma1_wind_speed_10m": 0.37266668677330017,
+          "jma2_temperature_2m": 0.18250000476837158,
+          "jma2_cloud_cover": 0.8299999833106995,
+          "jma2_wind_speed_10m": 0.4266666769981384,
+          "gfs1_temperature_2m": 0.16749998927116394,
+          "gfs1_cloud_cover": 1.0,
+          "gfs1_shortwave_radiation": 0.18000000715255737,
+          "gfs2_temperature_2m": 0.18250000476837158,
+          "gfs2_cloud_cover": 1.0,
+          "gfs2_shortwave_radiation": 0.3199999928474426
+        },
+        "power_lag96_normalized": 0.044535260647535324,
+        "plant_index": 76,
+        "static_example": {
+          "gfs1_temperature_2m": -0.7758476138114929,
+          "gfs1_shortwave_radiation": -0.01909516006708145,
+          "clear_ghi": 0.62019944190979
+        },
+        "normalization": "(value-training_mean)/training_std; missing indicators; 24-hour weather and lagged generation sequence"
+      },
+      "hourly_predictions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "TCN",
+      "file": "artifacts/jma_gfs_latest_v10/architectures/full_expert2.joblib",
+      "sha256": "5983f2145dd4b50df34e78b06fbf4564e11c4057b8dbb4924efd654437974b6e",
+      "spec": {
+        "name": "전체기상_24시간문맥_TCN_W128",
+        "architecture": "tcn",
+        "features": "compact",
+        "width": 128,
+        "dropout": 0.1,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205
+      },
+      "normalized_model_output": 0.27638012170791626,
+      "output_scale": 155.33760000000004,
+      "output_factor": 0.563561201095581,
+      "prediction_raw": 24.194936752319336,
+      "input": {
+        "sequence_shape": [
+          24,
+          26
+        ],
+        "static_shape": [
+          96
+        ],
+        "sequence_last_weather": {
+          "jma1_temperature_2m": 0.19249999523162842,
+          "jma1_cloud_cover": 0.6800000071525574,
+          "jma1_wind_speed_10m": 0.37266668677330017,
+          "jma2_temperature_2m": 0.18250000476837158,
+          "jma2_cloud_cover": 0.8299999833106995,
+          "jma2_wind_speed_10m": 0.4266666769981384,
+          "gfs1_temperature_2m": 0.16749998927116394,
+          "gfs1_cloud_cover": 1.0,
+          "gfs1_shortwave_radiation": 0.18000000715255737,
+          "gfs2_temperature_2m": 0.18250000476837158,
+          "gfs2_cloud_cover": 1.0,
+          "gfs2_shortwave_radiation": 0.3199999928474426
+        },
+        "power_lag96_normalized": 0.044535260647535324,
+        "plant_index": 76,
+        "static_example": {
+          "gfs1_temperature_2m": -0.7758476138114929,
+          "gfs1_shortwave_radiation": -0.01909516006708145,
+          "clear_ghi": 0.62019944190979
+        },
+        "normalization": "(value-training_mean)/training_std; missing indicators; 24-hour weather and lagged generation sequence"
+      },
+      "hourly_predictions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0014926778385415673,
+        1.2100672721862793,
+        6.279052257537842,
+        15.7642183303833,
+        24.194936752319336,
+        25.40766143798828,
+        18.56267547607422,
+        10.162052154541016,
+        4.117147922515869,
+        1.000745415687561,
+        0.005865916144102812,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "MLP",
+      "file": "artifacts/jma_gfs_latest_v10/architectures/full_expert3.joblib",
+      "sha256": "532bd22dda65f5458d81be207688d532f94ffa1b04e39cc4eb7cab2f27bacbc4",
+      "spec": {
+        "name": "전체기상_24시간문맥_MLP_W128",
+        "architecture": "mlp",
+        "features": "full",
+        "width": 128,
+        "dropout": 0.1,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "response": "clear_ratio",
+        "loss": "l1",
+        "epochs": 12,
+        "full_epochs": 8,
+        "seed": 20261205
+      },
+      "normalized_model_output": 0.40546125173568726,
+      "output_scale": 155.33760000000004,
+      "output_factor": 0.563561201095581,
+      "prediction_raw": 35.49498748779297,
+      "input": {
+        "sequence_shape": [
+          24,
+          26
+        ],
+        "static_shape": [
+          350
+        ],
+        "sequence_last_weather": {
+          "jma1_temperature_2m": 0.19249999523162842,
+          "jma1_cloud_cover": 0.6800000071525574,
+          "jma1_wind_speed_10m": 0.37266668677330017,
+          "jma2_temperature_2m": 0.18250000476837158,
+          "jma2_cloud_cover": 0.8299999833106995,
+          "jma2_wind_speed_10m": 0.4266666769981384,
+          "gfs1_temperature_2m": 0.16749998927116394,
+          "gfs1_cloud_cover": 1.0,
+          "gfs1_shortwave_radiation": 0.18000000715255737,
+          "gfs2_temperature_2m": 0.18250000476837158,
+          "gfs2_cloud_cover": 1.0,
+          "gfs2_shortwave_radiation": 0.3199999928474426
+        },
+        "power_lag96_normalized": 0.044535260647535324,
+        "plant_index": 76,
+        "static_example": {
+          "gfs1_temperature_2m": -0.7758476138114929,
+          "gfs1_shortwave_radiation": -0.01909516006708145,
+          "clear_ghi": 0.62019944190979
+        },
+        "normalization": "(value-training_mean)/training_std; missing indicators; 24-hour weather and lagged generation sequence"
+      },
+      "hourly_predictions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        7.749386909949862e-09,
+        0.9662332534790039,
+        7.594008445739746,
+        21.20926284790039,
+        35.49498748779297,
+        41.72060012817383,
+        38.26464080810547,
+        24.346288681030273,
+        11.115363121032715,
+        1.9864137172698975,
+        7.641997590290828e-10,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "verification": {
+    "files_match_training_sidecar_sha256": true,
+    "same_frozen_input": true,
+    "retrained": false,
+    "database_writes": false,
+    "purpose": "independent fitted model inference examples; no new ensemble weights fitted"
+  }
+}
