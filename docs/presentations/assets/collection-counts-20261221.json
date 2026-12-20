@@ -1,0 +1,77 @@
+{
+  "measured_at": "2026-12-20T15:57:39.069229+00:00",
+  "observations": [
+    {
+      "source": "ewp_solar",
+      "kind": "generation",
+      "rows": 185472,
+      "first_at": "2022-03-31T15:00:00+00:00",
+      "last_at": "2026-06-30T14:00:00+00:00"
+    },
+    {
+      "source": "iwest_generation",
+      "kind": "generation",
+      "rows": 1981920,
+      "first_at": "2021-12-31T15:00:00+00:00",
+      "last_at": "2026-12-19T14:00:00+00:00"
+    },
+    {
+      "source": "koen_solar",
+      "kind": "generation",
+      "rows": 959208,
+      "first_at": "2021-12-31T15:00:00+00:00",
+      "last_at": "2026-11-30T14:00:00+00:00"
+    },
+    {
+      "source": "komipo_solar",
+      "kind": "generation",
+      "rows": 384072,
+      "first_at": "2023-12-25T15:00:00+00:00",
+      "last_at": "2026-11-30T14:00:00+00:00"
+    },
+    {
+      "source": "kospo_solar",
+      "kind": "generation",
+      "rows": 618048,
+      "first_at": "2021-12-31T15:00:00+00:00",
+      "last_at": "2026-12-19T14:00:00+00:00"
+    },
+    {
+      "source": "kpx_smp",
+      "kind": "market",
+      "rows": 87144,
+      "first_at": "2021-12-31T15:00:00+00:00",
+      "last_at": "2026-12-21T14:00:00+00:00"
+    }
+  ],
+  "weather": [
+    {
+      "model": "gfs_global",
+      "mode": "historical_fixed_lead",
+      "rows": 6100344,
+      "first_at": "2021-12-31T15:00:00+00:00",
+      "last_at": "2026-12-13T14:00:00+00:00"
+    },
+    {
+      "model": "gfs_global",
+      "mode": "live_forecast",
+      "rows": 67656,
+      "first_at": "2026-11-23T15:00:00+00:00",
+      "last_at": "2026-12-16T14:00:00+00:00"
+    },
+    {
+      "model": "jma_gsm",
+      "mode": "historical_fixed_lead",
+      "rows": 6706824,
+      "first_at": "2021-12-31T15:00:00+00:00",
+      "last_at": "2026-12-13T14:00:00+00:00"
+    },
+    {
+      "model": "jma_gsm",
+      "mode": "live_forecast",
+      "rows": 91512,
+      "first_at": "2026-11-23T15:00:00+00:00",
+      "last_at": "2026-12-16T14:00:00+00:00"
+    }
+  ]
+}
