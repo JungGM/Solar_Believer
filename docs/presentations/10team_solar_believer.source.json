@@ -1,5 +1,5 @@
 {
-  "id": "u2ifyl",
+  "id": "pwt5px",
   "slides": [
     {
       "id": "zf3hsi",
@@ -9308,7 +9308,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "화면 제공, 발전 예측 조회",
+                  "text": "화면과 예측 결과 조회",
                   "textStyle": {
                     "bold": true,
                     "fontSize": 1400,
@@ -9348,7 +9348,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "ESS 운영 계산",
+                  "text": "ESS 계산과 API 응답",
                   "textStyle": {
                     "bold": true,
                     "fontSize": 1400,
@@ -11555,9 +11555,6 @@
           "citations": [],
           "shape": {
             "geometry": 96,
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 19050,
               "fill": {
@@ -11570,7 +11567,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "connector": {
             "fromElementId": "",
