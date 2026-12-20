@@ -2,9 +2,9 @@
 
 편집 파일: [10team_solar_believer.pptx](10team_solar_believer.pptx)
 
-- 12장, 2026-12-13 최신 코드·DB 검증 자료를 반영해 내보냈다.
+- 13장. 최신 DB 구조와 Docker 활용 설명 2장을 반영했다.
 - 텍스트·도형·표를 편집할 수 있으며 Docker 캡처는 PPTX 내부에 포함한다.
-- 글꼴은 맑은 고딕, 코드 부분은 Consolas다.
+- 글꼴은 맑은 고딕이다.
 - 다른 PC에서는 PPTX만 내려받아 PowerPoint에서 수정하면 된다.
 - 수정 후 같은 경로에 저장하고 커밋한다. 다음 편집 전에는 먼저 pull한다.
 
@@ -14,6 +14,17 @@ JSON과 PowerPoint 수정 내용은 자동 동기화되지 않으므로 이후 �
 PostgreSQL 장은 요청대로 주제별 연결 틀만 유지했다. 자동예측 입력·실행·결과 보관,
 호스트 실행기, 최신 API·웹 메뉴와 확률분포 기반 ESS 장을 반영했다.
 Docker 캡처에서는 setup 행과 로그 부분을 잘라냈다. 원본 캡처도 자산 폴더에 보존한다.
+
+Docker 활용은 다음 2장이다. compose.yaml, Nginx 설정과 실행 스크립트를 기준으로 작성했다.
+
+1. 실제 Docker 캡처와 웹/저장/수집/보조 분류, 해당 서비스 전체 이름과 역할
+2. 공유 HTTPS 웹, Nginx/FastAPI, 수집·좌표 갱신, PostgreSQL, 예약 작업의 역할·연결 구조
+
+접속 주소는 `https://solar-believer.taild248cf.ts.net`이다.
+구조도는 역할과 자료 흐름을 중심으로 구성하고, 웹/수집 그룹에 ON/OFF 시 중지·유지 범위를 주석으로 표시했다.
+
+학습과 현재 자동예측은 호스트 Python에서 실행하며, job-scheduler의 예약 작업 틀과 구분했다.
+Docker의 실제 서비스나 실행 상태를 변경한 작업은 아니다.
 
 반영 기준은 DB 통합 코드 커밋 `be08643`(0011), [자동예측](../AUTO_FORECAST.md),
 [DB 구조](../DB_STRUCTURE.md), [DB 적용 검증](../DB_REFACTOR_VALIDATION.md),
@@ -28,5 +39,5 @@ API·모델·예측·ESS·정산·운영·웹 7개 영역 및 ESS 계산 상태/
 사용자 요청으로 PPT의 ESS → 정산은 자동 연결 흐름으로 표시했다.
 이는 목표 구조이며, 기준 코드 `be08643`에는 ESS 수익의 정산 자동 반영이 아직 구현되지 않았음을 발표자 노트에 기록했다.
 
-내보낸 12장 PPTX의 패키지·글꼴·배치 검사 및 Artifact Tool 재가져오기를 통과했다.
+내보낸 13장 PPTX의 패키지·글꼴·배치 검사 및 Artifact Tool 재가져오기를 통과했다.
 PowerPoint에서 직접 실행해 확인한 결과는 아니다.
