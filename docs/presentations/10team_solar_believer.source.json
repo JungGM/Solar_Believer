@@ -1,5 +1,5 @@
 {
-  "id": "9t325b",
+  "id": "rk8zh3",
   "slides": [
     {
       "id": "zf3hsi",
@@ -450,9 +450,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -461,7 +458,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{E94BF326-4464-4AE9-AB9E-8B4AF4D441AB}",
           "effects": [],
@@ -550,9 +550,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 19050,
               "fill": {
@@ -565,7 +562,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{211840FD-60AA-462F-9957-6B27ADA07DAD}",
           "effects": [],
@@ -622,9 +622,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -633,7 +630,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{116E91F5-6F32-4AB0-A80A-3D78375693C3}",
           "effects": [],
@@ -718,9 +718,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -729,7 +726,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{0F6D0FCB-1BE4-4AA7-B0CC-B08B34FF7C53}",
           "effects": [],
@@ -818,9 +818,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -829,7 +826,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{6AF3CEDE-EF92-4021-B252-C151EC193D1D}",
           "effects": [],
@@ -918,9 +918,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -929,7 +926,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{B1F85F5F-5060-46DC-ACE0-301F2DE0B6E5}",
           "effects": [],
@@ -1018,9 +1018,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -1029,7 +1026,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{804180C9-5D38-4315-BC5F-8CF7AF4BE635}",
           "effects": [],
@@ -1118,9 +1118,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -1129,7 +1126,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{7FA8207D-FC73-4920-8498-97E25DDC7B19}",
           "effects": [],
@@ -1186,9 +1186,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -1197,7 +1194,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{0F05DADA-C14B-415B-BD4A-2B972AB689AF}",
           "effects": [],
@@ -1286,9 +1286,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -1297,7 +1294,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{91F37FC7-C6AA-4D9E-AA43-E3010B2BE827}",
           "effects": [],
@@ -1354,9 +1354,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -1365,7 +1362,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{7C2E4B14-DF1C-4C05-B7AE-572DB86E862D}",
           "effects": [],
@@ -1454,9 +1454,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -1465,7 +1462,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{0A9C4426-FBEF-42D3-8CB4-67EE98023E1F}",
           "effects": [],
@@ -1522,9 +1522,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -1533,7 +1530,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{2C255297-09EF-41E2-80B5-2C0472AB4873}",
           "effects": [],
@@ -1622,9 +1622,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -1633,7 +1630,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{F450FB04-F0D7-4EFD-B286-3B5791EBD91B}",
           "effects": [],
@@ -1690,9 +1690,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -1701,7 +1698,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{9F9695BB-FB79-448D-8D4B-D27DC671B7CA}",
           "effects": [],
@@ -1790,9 +1790,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -1801,7 +1798,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{575CB12D-2630-4808-BCA7-6DA34B32C3CA}",
           "effects": [],
@@ -1858,9 +1858,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -1869,13 +1866,16 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{9AAD4A27-B8A9-49F3-97F4-04E6C0F9304C}",
           "effects": [],
           "textStyle": {
             "bold": true,
-            "fontSize": 2100,
+            "fontSize": 1450,
             "fill": {
               "type": 1,
               "color": {
@@ -1897,10 +1897,10 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "Nginx",
+                  "text": "웹 프런트엔드",
                   "textStyle": {
                     "bold": true,
-                    "fontSize": 2100,
+                    "fontSize": 1450,
                     "fill": {
                       "type": 1,
                       "color": {
@@ -1918,7 +1918,47 @@
               ],
               "textStyle": {
                 "bold": true,
-                "fontSize": 2100,
+                "fontSize": 1450,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "286FB1"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            },
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "(Nginx)",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1450,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "286FB1"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1450,
                 "fill": {
                   "type": 1,
                   "color": {
@@ -1934,10 +1974,10 @@
             }
           ],
           "bbox": {
-            "xEmu": 8629650,
-            "yEmu": 2971800,
-            "widthEmu": 1095375,
-            "heightEmu": 333375
+            "xEmu": 8486775,
+            "yEmu": 2838450,
+            "widthEmu": 1266825,
+            "heightEmu": 619125
           }
         },
         {
@@ -1958,9 +1998,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -1969,7 +2006,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{E903B7A9-C930-4F87-BE1B-00860371F5DB}",
           "effects": [],
@@ -2026,9 +2066,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -2037,7 +2074,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{D0EA1C22-B952-4003-93D4-78A9A77D0308}",
           "effects": [],
@@ -2166,9 +2206,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 19050,
               "fill": {
@@ -2181,7 +2218,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{8D08833E-BCC4-4BA2-B7A0-298ACFEE370C}",
           "effects": [],
@@ -2238,9 +2278,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -2249,7 +2286,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{C3BE5DA9-0396-4601-8FB8-1EE2BCA151CC}",
           "effects": [],
@@ -2338,9 +2378,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -2349,7 +2386,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{09932B05-9841-4A67-A13F-65C29DFAE197}",
           "effects": [],
@@ -2406,9 +2446,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -2417,7 +2454,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{C2616274-3533-4EE2-8369-25CC5C57E2C2}",
           "effects": [],
@@ -2506,9 +2546,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -2517,7 +2554,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{CF1F8959-AE26-4A9A-8386-70FEE15DFF19}",
           "effects": [],
@@ -2574,9 +2614,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -2585,7 +2622,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{D310606D-F9E2-4CE1-991B-1B3FC2FED5F6}",
           "effects": [],
@@ -2674,9 +2714,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -2685,7 +2722,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{10A05121-6941-48E5-826D-6F0E58C1482D}",
           "effects": [],
@@ -2742,9 +2782,6 @@
               "gradientStops": [],
               "pictureEffects": []
             },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 0,
               "fill": {
@@ -2753,7 +2790,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "creationId": "{47242A6F-5078-4725-AE47-A44EC60B9410}",
           "effects": [],
@@ -2825,174 +2865,6 @@
           }
         },
         {
-          "id": "3784027124269083",
-          "name": "Settlement block",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "EDF1F5"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 1
-            }
-          },
-          "creationId": "{9A337E28-17D9-414E-B5D7-81563B1C896C}",
-          "effects": [],
-          "textStyle": {
-            "bold": false,
-            "fontSize": 1700,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "17344B"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "",
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 8858250,
-            "yEmu": 5391150,
-            "widthEmu": 1524000,
-            "heightEmu": 609600
-          }
-        },
-        {
-          "id": "3784027124269084",
-          "name": "Settlement name",
-          "type": 5,
-          "children": [],
-          "levelsStyles": [],
-          "citations": [],
-          "shape": {
-            "geometry": 5,
-            "fill": {
-              "type": 0,
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
-            "line": {
-              "widthEmu": 0,
-              "fill": {
-                "type": 0,
-                "gradientStops": [],
-                "pictureEffects": []
-              },
-              "style": 1
-            }
-          },
-          "creationId": "{83173447-E216-430C-9740-6B3EA68D45B3}",
-          "effects": [],
-          "textStyle": {
-            "bold": true,
-            "fontSize": 1600,
-            "fill": {
-              "type": 1,
-              "color": {
-                "type": 1,
-                "value": "17344B"
-              },
-              "gradientStops": [],
-              "pictureEffects": []
-            },
-            "bottomInset": 0,
-            "leftInset": 0,
-            "rightInset": 0,
-            "topInset": 0,
-            "typeface": "Malgun Gothic"
-          },
-          "paragraphs": [
-            {
-              "id": "",
-              "runs": [
-                {
-                  "id": "",
-                  "text": "정산 / VPP",
-                  "textStyle": {
-                    "bold": true,
-                    "fontSize": 1600,
-                    "fill": {
-                      "type": 1,
-                      "color": {
-                        "type": 1,
-                        "value": "17344B"
-                      },
-                      "gradientStops": [],
-                      "pictureEffects": []
-                    },
-                    "typeface": "Malgun Gothic"
-                  },
-                  "citations": [],
-                  "reviewMarkIds": []
-                }
-              ],
-              "textStyle": {
-                "bold": true,
-                "fontSize": 1600,
-                "fill": {
-                  "type": 1,
-                  "color": {
-                    "type": 1,
-                    "value": "17344B"
-                  },
-                  "gradientStops": [],
-                  "pictureEffects": []
-                },
-                "typeface": "Malgun Gothic"
-              },
-              "inlineNodes": []
-            }
-          ],
-          "bbox": {
-            "xEmu": 8982075,
-            "yEmu": 5562600,
-            "widthEmu": 1276350,
-            "heightEmu": 323850
-          }
-        },
-        {
           "id": "3784027124269085",
           "name": "API source top",
           "type": 5,
@@ -3001,9 +2873,6 @@
           "citations": [],
           "shape": {
             "geometry": 96,
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 19050,
               "fill": {
@@ -3016,7 +2885,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "connector": {
             "fromElementId": "",
@@ -3043,9 +2915,6 @@
           "citations": [],
           "shape": {
             "geometry": 96,
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 19050,
               "fill": {
@@ -3058,7 +2927,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "connector": {
             "fromElementId": "",
@@ -3085,9 +2957,6 @@
           "citations": [],
           "shape": {
             "geometry": 96,
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 19050,
               "fill": {
@@ -3100,7 +2969,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "connector": {
             "fromElementId": "",
@@ -3127,9 +2999,6 @@
           "citations": [],
           "shape": {
             "geometry": 96,
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 19050,
               "fill": {
@@ -3142,7 +3011,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "connector": {
             "fromElementId": "",
@@ -3169,9 +3041,6 @@
           "citations": [],
           "shape": {
             "geometry": 96,
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 19050,
               "fill": {
@@ -3184,7 +3053,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "connector": {
             "fromElementId": "",
@@ -3211,9 +3083,6 @@
           "citations": [],
           "shape": {
             "geometry": 96,
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 19050,
               "fill": {
@@ -3226,7 +3095,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "connector": {
             "fromElementId": "",
@@ -3253,9 +3125,6 @@
           "citations": [],
           "shape": {
             "geometry": 96,
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 19050,
               "fill": {
@@ -3268,7 +3137,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "connector": {
             "fromElementId": "",
@@ -3302,9 +3174,6 @@
           "citations": [],
           "shape": {
             "geometry": 96,
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 19050,
               "fill": {
@@ -3317,7 +3186,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "connector": {
             "fromElementId": "",
@@ -3351,9 +3223,6 @@
           "citations": [],
           "shape": {
             "geometry": 96,
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 19050,
               "fill": {
@@ -3366,7 +3235,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "connector": {
             "fromElementId": "",
@@ -3405,9 +3277,6 @@
           "citations": [],
           "shape": {
             "geometry": 96,
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 19050,
               "fill": {
@@ -3420,7 +3289,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "connector": {
             "fromElementId": "",
@@ -3459,9 +3331,6 @@
           "citations": [],
           "shape": {
             "geometry": 96,
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 19050,
               "fill": {
@@ -3474,7 +3343,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "connector": {
             "fromElementId": "",
@@ -3513,9 +3385,6 @@
           "citations": [],
           "shape": {
             "geometry": 96,
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 19050,
               "fill": {
@@ -3528,7 +3397,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "connector": {
             "fromElementId": "",
@@ -3567,9 +3439,6 @@
           "citations": [],
           "shape": {
             "geometry": 96,
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 19050,
               "fill": {
@@ -3582,7 +3451,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "connector": {
             "fromElementId": "",
@@ -3616,9 +3488,6 @@
           "citations": [],
           "shape": {
             "geometry": 96,
-            "adjustmentList": [],
-            "customPaths": [],
-            "customGeometryGuides": [],
             "line": {
               "widthEmu": 19050,
               "fill": {
@@ -3631,7 +3500,10 @@
                 "pictureEffects": []
               },
               "style": 1
-            }
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": []
           },
           "connector": {
             "fromElementId": "",
@@ -3657,8 +3529,104 @@
           }
         },
         {
-          "id": "3784027124269099",
-          "name": "ESS output vertical",
+          "id": "2357669832687616",
+          "name": "Database settlement domain",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
+            }
+          },
+          "creationId": "{753700F7-3BF8-4437-B146-D1A90EF5CB9A}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1150,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "FFFFFF"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "정산 / VPP",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1150,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "FFFFFF"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1150,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "FFFFFF"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 4724400,
+            "yEmu": 3286125,
+            "widthEmu": 1181100,
+            "heightEmu": 228600
+          }
+        },
+        {
+          "id": "2357669832687617",
+          "name": "Shared user to website",
           "type": 5,
           "children": [],
           "levelsStyles": [],
@@ -3669,7 +3637,7 @@
             "customPaths": [],
             "customGeometryGuides": [],
             "line": {
-              "widthEmu": 19050,
+              "widthEmu": 14288,
               "fill": {
                 "type": 1,
                 "color": {
@@ -3688,105 +3656,283 @@
             "toElementId": "",
             "toIdx": 0
           },
-          "creationId": "{EF372321-7309-4BFB-A38B-BABB580E82E2}",
+          "creationId": "{1F6E41D1-3C6B-4942-86EE-7F955CB6B870}",
           "effects": [],
           "paragraphs": [],
           "bbox": {
-            "xEmu": 7210425,
-            "yEmu": 3752850,
+            "xEmu": 11049000,
+            "yEmu": 3571875,
             "widthEmu": 0,
-            "heightEmu": 676275
+            "heightEmu": 895350
           }
         },
         {
-          "id": "3784027124269100",
-          "name": "ESS output horizontal",
+          "id": "2357669832687618",
+          "name": "Shared website panel",
           "type": 5,
           "children": [],
           "levelsStyles": [],
           "citations": [],
           "shape": {
-            "geometry": 96,
+            "geometry": 5,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "EDF1F5"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
             "adjustmentList": [],
             "customPaths": [],
             "customGeometryGuides": [],
             "line": {
-              "widthEmu": 19050,
+              "widthEmu": 0,
               "fill": {
-                "type": 1,
-                "color": {
-                  "type": 1,
-                  "value": "286FB1"
-                },
+                "type": 0,
                 "gradientStops": [],
                 "pictureEffects": []
               },
               "style": 1
             }
           },
-          "connector": {
-            "fromElementId": "",
-            "fromIdx": 0,
-            "toElementId": "",
-            "toIdx": 0
-          },
-          "creationId": "{788706B4-5340-4B47-9551-DF667393096D}",
+          "creationId": "{14EAB612-8F64-4862-ACE5-70AEB9691D60}",
           "effects": [],
-          "paragraphs": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1400,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "17344B"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "",
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "inlineNodes": []
+            }
+          ],
           "bbox": {
-            "xEmu": 7210425,
-            "yEmu": 4429125,
-            "widthEmu": 2409825,
-            "heightEmu": 0
+            "xEmu": 8858250,
+            "yEmu": 4467225,
+            "widthEmu": 2819400,
+            "heightEmu": 971550
           }
         },
         {
-          "id": "3784027124269101",
-          "name": "ESS to settlement",
+          "id": "2357669832687619",
+          "name": "Shared website heading",
           "type": 5,
           "children": [],
           "levelsStyles": [],
           "citations": [],
           "shape": {
-            "geometry": 96,
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
             "adjustmentList": [],
             "customPaths": [],
             "customGeometryGuides": [],
             "line": {
-              "widthEmu": 19050,
+              "widthEmu": 0,
               "fill": {
-                "type": 1,
-                "color": {
-                  "type": 1,
-                  "value": "286FB1"
-                },
+                "type": 0,
                 "gradientStops": [],
                 "pictureEffects": []
               },
               "style": 1
             }
           },
-          "connector": {
-            "fromElementId": "",
-            "fromIdx": 0,
-            "toElementId": "",
-            "toIdx": 0,
-            "lineStyle": {
-              "tail": {
-                "type": 2,
-                "width": 2,
-                "length": 2
-              }
+          "creationId": "{E01D1E18-D153-496D-BBBE-313774216C86}",
+          "effects": [],
+          "textStyle": {
+            "bold": true,
+            "fontSize": 1700,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "17344B"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "공유 웹 사이트",
+                  "textStyle": {
+                    "bold": true,
+                    "fontSize": 1700,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "17344B"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": true,
+                "fontSize": 1700,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "17344B"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
+          "bbox": {
+            "xEmu": 9010650,
+            "yEmu": 4619625,
+            "widthEmu": 2514600,
+            "heightEmu": 285750
+          }
+        },
+        {
+          "id": "2357669832687620",
+          "name": "Shared website URL",
+          "type": 5,
+          "children": [],
+          "levelsStyles": [],
+          "citations": [],
+          "hyperlink": {
+            "uri": "https://solar-believer.taild248cf.ts.net",
+            "isExternal": true,
+            "action": ""
+          },
+          "shape": {
+            "geometry": 5,
+            "fill": {
+              "type": 0,
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "adjustmentList": [],
+            "customPaths": [],
+            "customGeometryGuides": [],
+            "line": {
+              "widthEmu": 0,
+              "fill": {
+                "type": 0,
+                "gradientStops": [],
+                "pictureEffects": []
+              },
+              "style": 1
             }
           },
-          "creationId": "{B1E62191-97E6-4B01-9E1E-EE2D553C38F0}",
+          "creationId": "{90F7A0A1-BC86-4964-A6B5-E7426EBC0563}",
           "effects": [],
-          "paragraphs": [],
+          "textStyle": {
+            "bold": false,
+            "fontSize": 1050,
+            "fill": {
+              "type": 1,
+              "color": {
+                "type": 1,
+                "value": "286FB1"
+              },
+              "gradientStops": [],
+              "pictureEffects": []
+            },
+            "bottomInset": 0,
+            "leftInset": 0,
+            "rightInset": 0,
+            "topInset": 0,
+            "typeface": "Malgun Gothic"
+          },
+          "paragraphs": [
+            {
+              "id": "",
+              "runs": [
+                {
+                  "id": "",
+                  "text": "https://solar-believer.taild248cf.ts.net",
+                  "textStyle": {
+                    "bold": false,
+                    "fontSize": 1050,
+                    "fill": {
+                      "type": 1,
+                      "color": {
+                        "type": 1,
+                        "value": "286FB1"
+                      },
+                      "gradientStops": [],
+                      "pictureEffects": []
+                    },
+                    "typeface": "Malgun Gothic"
+                  },
+                  "citations": [],
+                  "reviewMarkIds": []
+                }
+              ],
+              "textStyle": {
+                "bold": false,
+                "fontSize": 1050,
+                "fill": {
+                  "type": 1,
+                  "color": {
+                    "type": 1,
+                    "value": "286FB1"
+                  },
+                  "gradientStops": [],
+                  "pictureEffects": []
+                },
+                "typeface": "Malgun Gothic"
+              },
+              "inlineNodes": []
+            }
+          ],
           "bbox": {
-            "xEmu": 9620250,
-            "yEmu": 4429125,
-            "widthEmu": 0,
-            "heightEmu": 962025
+            "xEmu": 8972550,
+            "yEmu": 5048250,
+            "widthEmu": 2647950,
+            "heightEmu": 257175
           }
         }
       ],
@@ -3845,7 +3991,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "구성요소 이름과 실행 경계, 연결 방향만 보여주는 전체 개요다. 세부 역할과 수집 조건은 뒤의 Docker/API/모델/DB 장에서 설명한다.",
+                    "text": "전체 개요는 구성요소 이름과 연결을 표시한다. 웹 프런트엔드(Nginx)는 기존 web-frontend 컨테이너이며 요청을 FastAPI로 전달한다.",
                     "citations": [],
                     "reviewMarkIds": []
                   }
@@ -3861,7 +4007,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "Docker 안에는 수집, PostgreSQL, FastAPI와 그 안의 ESS 계산 모듈, Nginx를 배치했다. 모델 학습과 자동 추론은 호스트 Python에서 DB와 자료를 주고받는다.",
+                    "text": "정산/VPP는 별도 실행 서비스가 아니라 PostgreSQL의 settlement 업무 영역이다. DB 내부에 표시한다. ESS 수익 정산 자동 연계 구현을 주장하지 않는다.",
                     "citations": [],
                     "reviewMarkIds": []
                   }
@@ -3877,23 +4023,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "공유 웹 사용자는 HTTPS 공개 경로로 Nginx/FastAPI에 접속한다. 정산/VPP는 사업 활용 영역이다.",
-                    "citations": [],
-                    "reviewMarkIds": []
-                  }
-                ],
-                "bulletCharacter": "•",
-                "marginLeft": 228600,
-                "indent": -114300,
-                "spaceAfter": 0,
-                "inlineNodes": []
-              },
-              {
-                "id": "",
-                "runs": [
-                  {
-                    "id": "",
-                    "text": "사용자 요청에 따라 ESS→정산 자동 연결 목표 흐름을 표시했다. 기준 코드 be08643에서 자동 정산 반영은 미구현이며 이 선은 현재 구현 완료를 주장하지 않는다.",
+                    "text": "공유 웹 사이트는 https://solar-believer.taild248cf.ts.net 이며 Tailscale Funnel 공개 경로를 사용한다. 호스트 Python의 학습과 자동예측은 DB에 연결한다.",
                     "citations": [],
                     "reviewMarkIds": []
                   }
@@ -3934,7 +4064,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "compose.yaml, frontend/nginx.conf, docs/AUTO_FORECAST.md",
+                    "text": "compose.yaml, frontend/nginx.conf",
                     "citations": [],
                     "reviewMarkIds": []
                   }
@@ -3950,7 +4080,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "docs/DB_STRUCTURE.md, docs/architecture/data-flow.svg",
+                    "text": "docs/DB_STRUCTURE.md (0011, settlement 스키마)",
                     "citations": [],
                     "reviewMarkIds": []
                   }
@@ -3966,7 +4096,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "docs/ESS_SIMULATOR.md, docs/HTTPS_ACCESS.md",
+                    "text": "README.md, docs/HTTPS_ACCESS.md, docs/AUTO_FORECAST.md",
                     "citations": [],
                     "reviewMarkIds": []
                   }
