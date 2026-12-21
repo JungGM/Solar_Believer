@@ -1,0 +1,19 @@
+{
+  "captured_date_kst": "2026-12-22",
+  "site": "https://solar-believer.taild248cf.ts.net",
+  "overview_updates": {
+    "Web description 0 0": "서버·DB·수집 현황·자동예측 진행 상태",
+    "Web description 1 0": "비교 영역에서 날짜·발전소·여러 모델 선택",
+    "Web description 1 1": "1시간 배터리 설정과 수익·행동 정책 확인"
+  },
+  "slides": {
+    "home": 40,
+    "forecast": 41,
+    "ess": 42,
+    "history": 43,
+    "weather": 44,
+    "model": 45,
+    "data": 46
+  },
+  "local_source_backup": "tmp/before-web-refresh-user.pptx"
+}

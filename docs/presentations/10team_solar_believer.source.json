@@ -1,5 +1,5 @@
 {
-  "id": "mzwxsn",
+  "id": "v5ki47",
   "slides": [
     {
       "id": "zf3hsi",
@@ -214630,7 +214630,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "완료 범위·최신 실측·실행기 상태",
+                  "text": "서버·DB·수집 현황·자동예측 진행 상태",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1300,
@@ -215157,7 +215157,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "날짜·발전소·여러 모델을 선택해 실측 비교",
+                  "text": "비교 영역에서 날짜·발전소·여러 모델 선택",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1300,
@@ -215451,7 +215451,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "배터리 설정 후 충방전·SOC·수익 비교",
+                  "text": "1시간 배터리 설정과 수익·행동 정책 확인",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1300,
@@ -218087,7 +218087,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "현재 공유 웹의7개 주요메뉴를 모두묶었다. 뒤의7장은같은순서로실제뷰포트캡처와사용단계를보여준다. 홈캡처의자동예측실행기는연결확인필요상태이며정상이라고바꾸어그리지않았다. 모델화면은Ver1_2의일부로전체등록모델목록을한사진에모두표시한것은아니다.",
+                    "text": "2026-12-22 KST 최신 공유 웹을 확인해 주요 기능 안내와 사진을 갱신했다. 홈은 서버·DB·수집현황·자동예측 진행, 예측은 결과 영역의 조건 선택, ESS는1시간기준설정과결과탭, 발전이력은실측중심상세, 기상은카드/지도/그래프연동을설명한다.",
                     "textStyle": {
                       "bold": true
                     },
@@ -218132,22 +218132,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "docs/presentations/assets/web-guide-home.jpg",
-                    "textStyle": {
-                      "bold": true
-                    },
-                    "citations": [],
-                    "reviewMarkIds": []
-                  }
-                ],
-                "inlineNodes": []
-              },
-              {
-                "id": "",
-                "runs": [
-                  {
-                    "id": "",
-                    "text": "docs/presentations/assets/web-guide-scenes.json",
+                    "text": "docs/presentations/assets/web-screenshot-refresh.json",
                     "textStyle": {
                       "bold": true
                     },
@@ -218348,7 +218333,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "홈에서 자동예측 완료 범위·최신 실측·실행기 상태를 한눈에 확인",
+                  "text": "서버·DB 연결, 수집 현황과 모델별 자동예측 진행 상태를 함께 확인",
                   "textStyle": {
                     "bold": true,
                     "fontSize": 1600,
@@ -218399,19 +218384,19 @@
           "levelsStyles": [],
           "citations": [],
           "pictureAccessibility": {
-            "description": "조회 시점의 실제 운영 상태 화면"
+            "description": "2026.12.22 KST 조회 / 서버·DB 연결 정상 / 자동예측기 가동 중"
           },
           "imageReference": {
-            "id": "19df6828-3e13-4e09-8177-989df65a64eb"
+            "id": "0b1637a3-ec2e-4f61-8d97-2aff57d321cb"
           },
           "creationId": "{2E56E3D5-638D-4EDD-90D1-BD6946E784EF}",
           "effects": [],
           "paragraphs": [],
           "bbox": {
             "xEmu": 514350,
-            "yEmu": 1566267,
+            "yEmu": 1564735,
             "widthEmu": 8858250,
-            "heightEmu": 4982766
+            "heightEmu": 4985829
           }
         },
         {
@@ -218471,7 +218456,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "운영 현황 열기",
+                  "text": "연결·가동 상태 확인",
                   "textStyle": {
                     "bold": true,
                     "fontSize": 1700,
@@ -218567,7 +218552,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "왼쪽 홈 메뉴에서",
+                  "text": "서버·PostgreSQL 연결과",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1200,
@@ -218607,7 +218592,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "전체 운영 상태 확인",
+                  "text": "자동예측기 응답 확인",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1200,
@@ -218707,7 +218692,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "세 상태 카드 확인",
+                  "text": "수집 현황 확인",
                   "textStyle": {
                     "bold": true,
                     "fontSize": 1700,
@@ -218803,7 +218788,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "완료 발전소 수·필요 날짜",
+                  "text": "최신 대상 시각·DB 수신 시각",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1200,
@@ -218843,7 +218828,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "최신 실측·실행기 상태 확인",
+                  "text": "원천별 저장·수집 상태 확인",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1200,
@@ -218943,7 +218928,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "예측 화면으로 이동",
+                  "text": "모델별 진행 확인",
                   "textStyle": {
                     "bold": true,
                     "fontSize": 1700,
@@ -219039,7 +219024,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "발전량 예측 조회를 눌러",
+                  "text": "자동예측 진행 현황에서",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1200,
@@ -219079,7 +219064,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "발전소별 상세 결과 확인",
+                  "text": "모델별 완료 범위·시각 확인",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1200,
@@ -220196,7 +220181,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "실제공유웹뷰포트캡처와그화면의사용순서다. 캡처후수치를합성/교체하지않았다. 조회 시점의 실제 운영 상태 화면. 홈의연결확인필요상태도원본대로보존한다. ESS는입력화면을캡처했고이작업에서운영수익계산을새로실행/저장하지않았다. 모델관리버튼은누르지않았다.",
+                    "text": "2026-12-22 KST 실제 공유 웹을 다시 열어 확인하고 캡처했다. 2026.12.22 KST 조회 / 서버·DB 연결 정상 / 자동예측기 가동 중. 사진의 값·상태를 합성하지 않았다. 조회 조건만 바꾸고 모델 수정·삭제 및 새 ESS 계산 저장을 실행하지 않았다. 홈의 새 서버/DB·수집현황·모델별진행, 예측 비교영역의 조회조건, ESS 1시간기준설정, 이력의 실측중심상세, 기상항목카드/지도/그래프연동에 맞게 사용법을 갱신했다. ESS의 기본효율100%·열화비용0은 비교용가정이며 앞 ESS 2026-12-09 200kWh/50kW 역사적사례와 설정이 다르다. 결과탭 안내는 현재 배포 UI/코드의 수익·운영결과와 행동정책표를 설명한다.",
                     "citations": [],
                     "reviewMarkIds": []
                   }
@@ -220232,7 +220217,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "docs/presentations/assets/web-guide-home.jpg",
+                    "text": "docs/presentations/assets/web-updated-home.jpg",
                     "citations": [],
                     "reviewMarkIds": []
                   }
@@ -220484,7 +220469,7 @@
             "description": "Ver10_2·Ver10_3 비교 / 실측 24시간"
           },
           "imageReference": {
-            "id": "e5626827-abde-41c9-acb1-f83da82b9378"
+            "id": "674fa0fb-0ff4-48e0-a762-5f3e351a7d7a"
           },
           "creationId": "{DF985F17-3BFD-4E40-8762-80C52ACEC79F}",
           "effects": [],
@@ -220649,7 +220634,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "조회 날짜와 발전사 지정",
+                  "text": "비교 영역에서 날짜·발전사 지정",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1200,
@@ -220689,7 +220674,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "검색·지도에서 발전소 선택",
+                  "text": "목록·검색·지도로 발전소 선택",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1200,
@@ -222278,7 +222263,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "실제공유웹뷰포트캡처와그화면의사용순서다. 캡처후수치를합성/교체하지않았다. Ver10_2·Ver10_3 비교 / 실측 24시간. 홈의연결확인필요상태도원본대로보존한다. ESS는입력화면을캡처했고이작업에서운영수익계산을새로실행/저장하지않았다. 모델관리버튼은누르지않았다.",
+                    "text": "2026-12-22 KST 실제 공유 웹을 다시 열어 확인하고 캡처했다. Ver10_2·Ver10_3 비교 / 실측 24시간. 사진의 값·상태를 합성하지 않았다. 조회 조건만 바꾸고 모델 수정·삭제 및 새 ESS 계산 저장을 실행하지 않았다. 홈의 새 서버/DB·수집현황·모델별진행, 예측 비교영역의 조회조건, ESS 1시간기준설정, 이력의 실측중심상세, 기상항목카드/지도/그래프연동에 맞게 사용법을 갱신했다. ESS의 기본효율100%·열화비용0은 비교용가정이며 앞 ESS 2026-12-09 200kWh/50kW 역사적사례와 설정이 다르다. 결과탭 안내는 현재 배포 UI/코드의 수익·운영결과와 행동정책표를 설명한다.",
                     "citations": [],
                     "reviewMarkIds": []
                   }
@@ -222314,7 +222299,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "docs/presentations/assets/web-guide-forecast.jpg",
+                    "text": "docs/presentations/assets/web-updated-forecast.jpg",
                     "citations": [],
                     "reviewMarkIds": []
                   }
@@ -222512,7 +222497,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "저장된 예측과 SMP를 선택하고 배터리 조건에 따른 운용 결과 비교",
+                  "text": "발전소·날짜·모델과 1시간 기준 배터리 설정을 한 화면에서 확인하고 운영 결과 계산",
                   "textStyle": {
                     "bold": true,
                     "fontSize": 1600,
@@ -222563,10 +222548,10 @@
           "levelsStyles": [],
           "citations": [],
           "pictureAccessibility": {
-            "description": "안산공단태양광 / 2026.12.14 / 200kWh·50kW"
+            "description": "안산공단태양광 / 2026.12.14 / 정격 1시간 / 효율 100%·열화비용 0 기본 가정"
           },
           "imageReference": {
-            "id": "0af455e3-2dc4-41ea-bf12-1b0c11122ceb"
+            "id": "c90d8518-2b52-4a24-90fd-639f78e854a9"
           },
           "creationId": "{B24B204C-73FA-4F71-A8FB-C7ECCEF74B8C}",
           "effects": [],
@@ -222635,7 +222620,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "발전소·예측 선택",
+                  "text": "발전소·날짜 선택",
                   "textStyle": {
                     "bold": true,
                     "fontSize": 1700,
@@ -222731,7 +222716,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "실측 조건을 충족한 발전소",
+                  "text": "검색·발전소·날짜 이동으로",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1200,
@@ -222771,7 +222756,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "예측일·모델을 선택",
+                  "text": "저장 예측과 모델 선택",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1200,
@@ -222871,7 +222856,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "배터리 조건 설정",
+                  "text": "배터리 조건 확인",
                   "textStyle": {
                     "bold": true,
                     "fontSize": 1700,
@@ -222967,7 +222952,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "저장용량·충방전 출력을 입력",
+                  "text": "1시간 기준 용량·출력 설정",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1200,
@@ -223107,7 +223092,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "운영 수익 계산",
+                  "text": "계산·결과 탭 확인",
                   "textStyle": {
                     "bold": true,
                     "fontSize": 1700,
@@ -223203,7 +223188,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "계산 버튼을 누른 뒤",
+                  "text": "운영 수익 계산 후",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1200,
@@ -223243,7 +223228,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "충방전·SOC·수익을",
+                  "text": "수익·운영 결과 / 행동 정책표",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1200,
@@ -223283,7 +223268,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "즉시 판매와 비교",
+                  "text": "탭에서 결과 확인",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1200,
@@ -224400,7 +224385,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "실제공유웹뷰포트캡처와그화면의사용순서다. 캡처후수치를합성/교체하지않았다. 안산공단태양광 / 2026.12.14 / 200kWh·50kW. 홈의연결확인필요상태도원본대로보존한다. ESS는입력화면을캡처했고이작업에서운영수익계산을새로실행/저장하지않았다. 모델관리버튼은누르지않았다.",
+                    "text": "2026-12-22 KST 실제 공유 웹을 다시 열어 확인하고 캡처했다. 안산공단태양광 / 2026.12.14 / 정격 1시간 / 효율 100%·열화비용 0 기본 가정. 사진의 값·상태를 합성하지 않았다. 조회 조건만 바꾸고 모델 수정·삭제 및 새 ESS 계산 저장을 실행하지 않았다. 홈의 새 서버/DB·수집현황·모델별진행, 예측 비교영역의 조회조건, ESS 1시간기준설정, 이력의 실측중심상세, 기상항목카드/지도/그래프연동에 맞게 사용법을 갱신했다. ESS의 기본효율100%·열화비용0은 비교용가정이며 앞 ESS 2026-12-09 200kWh/50kW 역사적사례와 설정이 다르다. 결과탭 안내는 현재 배포 UI/코드의 수익·운영결과와 행동정책표를 설명한다.",
                     "citations": [],
                     "reviewMarkIds": []
                   }
@@ -224436,7 +224421,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "docs/presentations/assets/web-guide-ess.jpg",
+                    "text": "docs/presentations/assets/web-updated-ess.jpg",
                     "citations": [],
                     "reviewMarkIds": []
                   }
@@ -224634,7 +224619,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "발전기를 검색해 지도 위치·수집 상태·하루 발전량과 원본 기록 확인",
+                  "text": "발전기 상세에서 위치·실측 추이·수집 상태와 설비 정보를 집중 조회",
                   "textStyle": {
                     "bold": true,
                     "fontSize": 1600,
@@ -224688,7 +224673,7 @@
             "description": "안산공단태양광 / 2026.12.20 실측"
           },
           "imageReference": {
-            "id": "fe552334-c6e5-4392-95b7-b8de25f1804b"
+            "id": "91b04d5e-eb85-4333-b2d3-4f47d5842a0b"
           },
           "creationId": "{2ECAF444-0C5E-4B32-92D5-CA95E1967BBD}",
           "effects": [],
@@ -225229,7 +225214,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "지점·기록 확인",
+                  "text": "상세·원본 확인",
                   "textStyle": {
                     "bold": true,
                     "fontSize": 1700,
@@ -225325,7 +225310,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "지도 지점을 눌러 추이 확인",
+                  "text": "지도·목록에서 지점을 선택해",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1200,
@@ -225365,7 +225350,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "원본 기록을 펼쳐 수치 조회",
+                  "text": "실측 추이·기본 정보·원본 확인",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1200,
@@ -226482,7 +226467,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "실제공유웹뷰포트캡처와그화면의사용순서다. 캡처후수치를합성/교체하지않았다. 안산공단태양광 / 2026.12.20 실측. 홈의연결확인필요상태도원본대로보존한다. ESS는입력화면을캡처했고이작업에서운영수익계산을새로실행/저장하지않았다. 모델관리버튼은누르지않았다.",
+                    "text": "2026-12-22 KST 실제 공유 웹을 다시 열어 확인하고 캡처했다. 안산공단태양광 / 2026.12.20 실측. 사진의 값·상태를 합성하지 않았다. 조회 조건만 바꾸고 모델 수정·삭제 및 새 ESS 계산 저장을 실행하지 않았다. 홈의 새 서버/DB·수집현황·모델별진행, 예측 비교영역의 조회조건, ESS 1시간기준설정, 이력의 실측중심상세, 기상항목카드/지도/그래프연동에 맞게 사용법을 갱신했다. ESS의 기본효율100%·열화비용0은 비교용가정이며 앞 ESS 2026-12-09 200kWh/50kW 역사적사례와 설정이 다르다. 결과탭 안내는 현재 배포 UI/코드의 수익·운영결과와 행동정책표를 설명한다.",
                     "citations": [],
                     "reviewMarkIds": []
                   }
@@ -226518,7 +226503,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "docs/presentations/assets/web-guide-history.jpg",
+                    "text": "docs/presentations/assets/web-updated-history.jpg",
                     "citations": [],
                     "reviewMarkIds": []
                   }
@@ -226716,7 +226701,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "날짜·기상모델·항목·시간을 바꿔 지점별 예보와 상세 기상값 확인",
+                  "text": "기상 항목을 선택하면 지도 표시와 시간별 그래프가 같은 항목으로 함께 변경",
                   "textStyle": {
                     "bold": true,
                     "fontSize": 1600,
@@ -226767,10 +226752,10 @@
           "levelsStyles": [],
           "citations": [],
           "pictureAccessibility": {
-            "description": "2026.12.14 12시 / NOAA GFS / 경상대태양광"
+            "description": "2026.12.14 12시 / NOAA GFS / 전체 운량 카드와 지도 연동"
           },
           "imageReference": {
-            "id": "d93935bd-1d76-46de-a721-b17f41716a14"
+            "id": "ae6a5e7c-da99-4392-98d3-4710f9f379f0"
           },
           "creationId": "{C60C15EE-CA7A-4D30-89C3-B42AAD20D484}",
           "effects": [],
@@ -227075,7 +227060,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "항목·시간 변경",
+                  "text": "기상 항목 선택",
                   "textStyle": {
                     "bold": true,
                     "fontSize": 1700,
@@ -227171,7 +227156,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "기온·운량·일사 등 항목과",
+                  "text": "지도 표시 또는 항목 카드 선택",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1200,
@@ -227211,7 +227196,7 @@
               "runs": [
                 {
                   "id": "",
-                  "text": "시간 슬라이더 변경",
+                  "text": "지도 값·시간별 그래프 연동 확인",
                   "textStyle": {
                     "bold": false,
                     "fontSize": 1200,
@@ -228604,7 +228589,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "실제공유웹뷰포트캡처와그화면의사용순서다. 캡처후수치를합성/교체하지않았다. 2026.12.14 12시 / NOAA GFS / 경상대태양광. 홈의연결확인필요상태도원본대로보존한다. ESS는입력화면을캡처했고이작업에서운영수익계산을새로실행/저장하지않았다. 모델관리버튼은누르지않았다.",
+                    "text": "2026-12-22 KST 실제 공유 웹을 다시 열어 확인하고 캡처했다. 2026.12.14 12시 / NOAA GFS / 전체 운량 카드와 지도 연동. 사진의 값·상태를 합성하지 않았다. 조회 조건만 바꾸고 모델 수정·삭제 및 새 ESS 계산 저장을 실행하지 않았다. 홈의 새 서버/DB·수집현황·모델별진행, 예측 비교영역의 조회조건, ESS 1시간기준설정, 이력의 실측중심상세, 기상항목카드/지도/그래프연동에 맞게 사용법을 갱신했다. ESS의 기본효율100%·열화비용0은 비교용가정이며 앞 ESS 2026-12-09 200kWh/50kW 역사적사례와 설정이 다르다. 결과탭 안내는 현재 배포 UI/코드의 수익·운영결과와 행동정책표를 설명한다.",
                     "citations": [],
                     "reviewMarkIds": []
                   }
@@ -228640,7 +228625,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "docs/presentations/assets/web-guide-weather.jpg",
+                    "text": "docs/presentations/assets/web-updated-weather.jpg",
                     "citations": [],
                     "reviewMarkIds": []
                   }
@@ -228892,7 +228877,7 @@
             "description": "Ver1_2의 실제 구조 화면 일부"
           },
           "imageReference": {
-            "id": "5649f256-82e4-410b-9f22-329bdc67cca3"
+            "id": "abd540a1-ec5d-4c6d-87ff-e814cbb82c0e"
           },
           "creationId": "{78B96ED4-445D-4864-BBD4-9ED82E63B41E}",
           "effects": [],
@@ -230686,7 +230671,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "실제공유웹뷰포트캡처와그화면의사용순서다. 캡처후수치를합성/교체하지않았다. Ver1_2의 실제 구조 화면 일부. 홈의연결확인필요상태도원본대로보존한다. ESS는입력화면을캡처했고이작업에서운영수익계산을새로실행/저장하지않았다. 모델관리버튼은누르지않았다.",
+                    "text": "2026-12-22 KST 실제 공유 웹을 다시 열어 확인하고 캡처했다. Ver1_2의 실제 구조 화면 일부. 사진의 값·상태를 합성하지 않았다. 조회 조건만 바꾸고 모델 수정·삭제 및 새 ESS 계산 저장을 실행하지 않았다. 홈의 새 서버/DB·수집현황·모델별진행, 예측 비교영역의 조회조건, ESS 1시간기준설정, 이력의 실측중심상세, 기상항목카드/지도/그래프연동에 맞게 사용법을 갱신했다. ESS의 기본효율100%·열화비용0은 비교용가정이며 앞 ESS 2026-12-09 200kWh/50kW 역사적사례와 설정이 다르다. 결과탭 안내는 현재 배포 UI/코드의 수익·운영결과와 행동정책표를 설명한다.",
                     "citations": [],
                     "reviewMarkIds": []
                   }
@@ -230722,7 +230707,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "docs/presentations/assets/web-guide-model.jpg",
+                    "text": "docs/presentations/assets/web-updated-model.jpg",
                     "citations": [],
                     "reviewMarkIds": []
                   }
@@ -230974,7 +230959,7 @@
             "description": "SMP의 실제 수집 자료 조회 화면"
           },
           "imageReference": {
-            "id": "159d93d6-dd63-42c1-a8f0-6b37b73c14f6"
+            "id": "3d470698-6fd1-4a3e-82cd-81ae1614f2f3"
           },
           "creationId": "{A56438E7-3B90-4EB2-8D1E-FCF8A2195399}",
           "effects": [],
@@ -232808,7 +232793,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "실제공유웹뷰포트캡처와그화면의사용순서다. 캡처후수치를합성/교체하지않았다. SMP의 실제 수집 자료 조회 화면. 홈의연결확인필요상태도원본대로보존한다. ESS는입력화면을캡처했고이작업에서운영수익계산을새로실행/저장하지않았다. 모델관리버튼은누르지않았다.",
+                    "text": "2026-12-22 KST 실제 공유 웹을 다시 열어 확인하고 캡처했다. SMP의 실제 수집 자료 조회 화면. 사진의 값·상태를 합성하지 않았다. 조회 조건만 바꾸고 모델 수정·삭제 및 새 ESS 계산 저장을 실행하지 않았다. 홈의 새 서버/DB·수집현황·모델별진행, 예측 비교영역의 조회조건, ESS 1시간기준설정, 이력의 실측중심상세, 기상항목카드/지도/그래프연동에 맞게 사용법을 갱신했다. ESS의 기본효율100%·열화비용0은 비교용가정이며 앞 ESS 2026-12-09 200kWh/50kW 역사적사례와 설정이 다르다. 결과탭 안내는 현재 배포 UI/코드의 수익·운영결과와 행동정책표를 설명한다.",
                     "citations": [],
                     "reviewMarkIds": []
                   }
@@ -232844,7 +232829,7 @@
                 "runs": [
                   {
                     "id": "",
-                    "text": "docs/presentations/assets/web-guide-data.jpg",
+                    "text": "docs/presentations/assets/web-updated-data.jpg",
                     "citations": [],
                     "reviewMarkIds": []
                   }
@@ -238985,50 +238970,42 @@
     {
       "id": "e2c3c549-e0f7-4abb-81e1-4b14b3722315",
       "contentType": "image/png",
-      "data": {},
       "uri": "assets/docker-containers-cropped.png"
     },
     {
-      "id": "19df6828-3e13-4e09-8177-989df65a64eb",
+      "id": "0b1637a3-ec2e-4f61-8d97-2aff57d321cb",
       "contentType": "image/jpeg",
-      "data": {},
-      "uri": "assets/web-guide-home.jpg"
+      "uri": "assets/web-updated-home.jpg"
     },
     {
-      "id": "e5626827-abde-41c9-acb1-f83da82b9378",
+      "id": "674fa0fb-0ff4-48e0-a762-5f3e351a7d7a",
       "contentType": "image/jpeg",
-      "data": {},
-      "uri": "assets/web-guide-forecast.jpg"
+      "uri": "assets/web-updated-forecast.jpg"
     },
     {
-      "id": "0af455e3-2dc4-41ea-bf12-1b0c11122ceb",
+      "id": "c90d8518-2b52-4a24-90fd-639f78e854a9",
       "contentType": "image/jpeg",
-      "data": {},
-      "uri": "assets/web-guide-ess.jpg"
+      "uri": "assets/web-updated-ess.jpg"
     },
     {
-      "id": "fe552334-c6e5-4392-95b7-b8de25f1804b",
+      "id": "91b04d5e-eb85-4333-b2d3-4f47d5842a0b",
       "contentType": "image/jpeg",
-      "data": {},
-      "uri": "assets/web-guide-history.jpg"
+      "uri": "assets/web-updated-history.jpg"
     },
     {
-      "id": "d93935bd-1d76-46de-a721-b17f41716a14",
+      "id": "ae6a5e7c-da99-4392-98d3-4710f9f379f0",
       "contentType": "image/jpeg",
-      "data": {},
-      "uri": "assets/web-guide-weather.jpg"
+      "uri": "assets/web-updated-weather.jpg"
     },
     {
-      "id": "5649f256-82e4-410b-9f22-329bdc67cca3",
+      "id": "abd540a1-ec5d-4c6d-87ff-e814cbb82c0e",
       "contentType": "image/jpeg",
-      "data": {},
-      "uri": "assets/web-guide-model.jpg"
+      "uri": "assets/web-updated-model.jpg"
     },
     {
-      "id": "159d93d6-dd63-42c1-a8f0-6b37b73c14f6",
+      "id": "3d470698-6fd1-4a3e-82cd-81ae1614f2f3",
       "contentType": "image/jpeg",
-      "data": {},
-      "uri": "assets/web-guide-data.jpg"
+      "uri": "assets/web-updated-data.jpg"
     }
   ],
   "htmlAssets": [],
