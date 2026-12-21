@@ -519,7 +519,10 @@
 .weather-map-detail { padding: 0 20px 16px; }
 .weather-map-detail h3 { font-size: 15px; margin: 10px 0 14px; }
 .weather-map-values { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
-.weather-map-values > div { display: grid; gap: 5px; background: #f0f6f2; border-radius: 9px; padding: 12px; }
+.weather-map-values > button { display: grid; gap: 5px; background: #f0f6f2; border: 2px solid transparent; border-radius: 9px; padding: 10px; text-align: left; font: inherit; cursor: pointer; }
+.weather-map-values > button:hover { background: #e4efe8; }
+.weather-map-values > button[aria-pressed="true"] { border-color: #337b87; background: #e4eff0; }
+.weather-map-values > button:focus-visible { outline: 3px solid #337b87; outline-offset: 2px; }
 .weather-map-values span { color: #5d735f; font-size: 12px; }
 .weather-map-values strong { color: #254d53; font-size: 22px; }
 .weather-map-values small { margin-left: 5px; font-size: 12px; font-weight: 400; }
