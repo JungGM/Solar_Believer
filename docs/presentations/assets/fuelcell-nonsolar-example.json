@@ -1,0 +1,261 @@
+{
+  "target_date_kst": "2026-12-20",
+  "rows": [
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "00:00",
+      "generation_raw": 16994211
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "01:00",
+      "generation_raw": 16994211
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "02:00",
+      "generation_raw": 16979747
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "03:00",
+      "generation_raw": 16979747
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "04:00",
+      "generation_raw": 16994211
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "05:00",
+      "generation_raw": 16979747
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "06:00",
+      "generation_raw": 16979747
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "07:00",
+      "generation_raw": 16994211
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "08:00",
+      "generation_raw": 16994211
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "09:00",
+      "generation_raw": 16994211
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "10:00",
+      "generation_raw": 16994211
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "11:00",
+      "generation_raw": 17008674
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "12:00",
+      "generation_raw": 17008674
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "13:00",
+      "generation_raw": 17008674
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "14:00",
+      "generation_raw": 16994211
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "15:00",
+      "generation_raw": 16994211
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "16:00",
+      "generation_raw": 17008674
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "17:00",
+      "generation_raw": 16994211
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "18:00",
+      "generation_raw": 16994211
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "19:00",
+      "generation_raw": 16994211
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "20:00",
+      "generation_raw": 16994211
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "21:00",
+      "generation_raw": 16979747
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "22:00",
+      "generation_raw": 16994211
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "hour_kst": "23:00",
+      "generation_raw": 20626211
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "00:00",
+      "generation_raw": 11168451
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "01:00",
+      "generation_raw": 11172789
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "02:00",
+      "generation_raw": 11174236
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "03:00",
+      "generation_raw": 11174236
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "04:00",
+      "generation_raw": 11164112
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "05:00",
+      "generation_raw": 11167004
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "06:00",
+      "generation_raw": 11162665
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "07:00",
+      "generation_raw": 11169897
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "08:00",
+      "generation_raw": 11169897
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "09:00",
+      "generation_raw": 11182914
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "10:00",
+      "generation_raw": 11175682
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "11:00",
+      "generation_raw": 11174236
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "12:00",
+      "generation_raw": 11169897
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "13:00",
+      "generation_raw": 11169897
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "14:00",
+      "generation_raw": 11171343
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "15:00",
+      "generation_raw": 11167004
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "16:00",
+      "generation_raw": 11168451
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "17:00",
+      "generation_raw": 11167004
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "18:00",
+      "generation_raw": 11165558
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "19:00",
+      "generation_raw": 11155434
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "20:00",
+      "generation_raw": 11159773
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "21:00",
+      "generation_raw": 11158326
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "22:00",
+      "generation_raw": 11158326
+    },
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "hour_kst": "23:00",
+      "generation_raw": 14263326
+    }
+  ],
+  "source": "PostgreSQL api.measurements; read-only query; latest available version per source/hour",
+  "classification_source": "scripts/location_sources/reviewed_location_overrides_20261123_recent.json",
+  "resources": [
+    {
+      "scope_id": "iwest:c0a6909004df752181b81cc0",
+      "name": "화성남양연료전지",
+      "technology": "fuel_cell",
+      "weather_join_eligible": false
+    },
+    {
+      "scope_id": "iwest:54e37c628643043ad4abf1eb",
+      "name": "화성남양연료전지2단계",
+      "technology": "fuel_cell",
+      "weather_join_eligible": false
+    }
+  ]
+}
