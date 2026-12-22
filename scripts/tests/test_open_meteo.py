@@ -12,6 +12,26 @@ from scripts.open_meteo_store import Store, parse_hourly
 UTC = timezone.utc
 
 
+@pytest.mark.parametrize("namespace", [None, "tcol_example_service"])
+def test_snapshot_bulk_insert_uses_production_or_isolated_schema(monkeypatch, namespace):
+    from unittest.mock import MagicMock
+
+    if namespace is None:
+        monkeypatch.delenv("COLLECTOR_SERVICE_SCHEMA", raising=False)
+    else:
+        monkeypatch.setenv("COLLECTOR_SERVICE_SCHEMA", namespace)
+    store = object.__new__(Store)
+    store.conn = MagicMock()
+    store.query = MagicMock()
+    at = datetime(2026, 11, 22, tzinfo=UTC)
+    task = {"mode": "historical_fixed_lead", "model": "jma_gsm", "location_id": "test",
+            "lead_days": 1, "start_date": date(2022, 1, 1), "end_date": date(2022, 1, 1)}
+    store.save(task, {}, json.dumps(response_document()).encode(), ["temperature_2m"], at, at)
+    statement, rows = store.conn.cursor.return_value.__enter__.return_value.executemany.call_args.args
+    assert f'"{namespace or "api"}".api_weather_hourly' in statement.as_string()
+    assert len(rows) == 24
+
+
 def response_document(lead=1):
     origin = datetime(2022, 1, 1, tzinfo=UTC) - timedelta(hours=9)
     suffix = f'_previous_day{lead}' if lead else ''

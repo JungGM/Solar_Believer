@@ -1,0 +1,123 @@
+{
+  "battery": {
+    "capacity_kwh": 200,
+    "charge_kw": 50,
+    "discharge_kw": 50,
+    "charge_efficiency": 0.95,
+    "discharge_efficiency": 0.95,
+    "min_soc": 0.1,
+    "max_soc": 0.9,
+    "degradation_krw_per_kwh": 10
+  },
+  "method": "Independent linear program with PV-only charging and equal terminal SOC; positive observed SMP prices",
+  "results": [
+    {
+      "date": "2026-12-14",
+      "scope_id": "iwest:819f891a96f8e98b31a9285f",
+      "model_id": "Ver10_3",
+      "lp_increment_krw": 1024.6075732024347,
+      "deterministic_sdp_krw": 1024.6075732037425,
+      "sdp_central_path_krw": 1024.6075732037425,
+      "reason": "cycling",
+      "best_pair": {
+        "charge_hour": 7,
+        "discharge_hour": 9,
+        "charge_price_krw_kwh": 116.59,
+        "discharge_price_krw_kwh": 197.14,
+        "net_margin_per_charged_kwh": 42.30384999999999,
+        "break_even_sale_price_krw_kwh": 150.26592797783934
+      },
+      "deterministic_gap_krw": -1.3078533811494708e-09
+    },
+    {
+      "date": "2026-12-13",
+      "scope_id": "iwest:819f891a96f8e98b31a9285f",
+      "model_id": "Ver10_3",
+      "lp_increment_krw": 33.9030470914131,
+      "deterministic_sdp_krw": 33.90304709225893,
+      "sdp_central_path_krw": 33.90304709225893,
+      "reason": "cycling",
+      "best_pair": {
+        "charge_hour": 8,
+        "discharge_hour": 22,
+        "charge_price_krw_kwh": 94.06,
+        "discharge_price_krw_kwh": 125.98,
+        "net_margin_per_charged_kwh": 0.6119500000000002,
+        "break_even_sale_price_krw_kwh": 125.30193905817175
+      },
+      "deterministic_gap_krw": -8.458300726488233e-10
+    },
+    {
+      "date": "2026-12-12",
+      "scope_id": "iwest:819f891a96f8e98b31a9285f",
+      "model_id": "Ver10_3",
+      "lp_increment_krw": -0.0,
+      "deterministic_sdp_krw": 0.0,
+      "sdp_central_path_krw": 0.0,
+      "reason": "not_profitable",
+      "best_pair": {
+        "charge_hour": 12,
+        "discharge_hour": 23,
+        "charge_price_krw_kwh": 90.9,
+        "discharge_price_krw_kwh": 121.52,
+        "net_margin_per_charged_kwh": -0.25320000000001386,
+        "break_even_sale_price_krw_kwh": 121.80055401662051
+      },
+      "deterministic_gap_krw": -0.0
+    },
+    {
+      "date": "2026-12-11",
+      "scope_id": "iwest:819f891a96f8e98b31a9285f",
+      "model_id": "Ver10_3",
+      "lp_increment_krw": -0.0,
+      "deterministic_sdp_krw": 0.0,
+      "sdp_central_path_krw": 0.0,
+      "reason": "not_profitable",
+      "best_pair": {
+        "charge_hour": 12,
+        "discharge_hour": 16,
+        "charge_price_krw_kwh": 181.0,
+        "discharge_price_krw_kwh": 190.49,
+        "net_margin_per_charged_kwh": -28.107774999999997,
+        "break_even_sale_price_krw_kwh": 221.63434903047093
+      },
+      "deterministic_gap_krw": -0.0
+    },
+    {
+      "date": "2026-12-10",
+      "scope_id": "iwest:819f891a96f8e98b31a9285f",
+      "model_id": "Ver10_3",
+      "lp_increment_krw": -0.0,
+      "deterministic_sdp_krw": 0.0,
+      "sdp_central_path_krw": 0.0,
+      "reason": "not_profitable",
+      "best_pair": {
+        "charge_hour": 12,
+        "discharge_hour": 14,
+        "charge_price_krw_kwh": 182.62,
+        "discharge_price_krw_kwh": 190.48,
+        "net_margin_per_charged_kwh": -29.73680000000001,
+        "break_even_sale_price_krw_kwh": 223.42936288088646
+      },
+      "deterministic_gap_krw": -0.0
+    },
+    {
+      "date": "2026-12-09",
+      "scope_id": "iwest:819f891a96f8e98b31a9285f",
+      "model_id": "Ver10_3",
+      "lp_increment_krw": 5.767996941013848,
+      "deterministic_sdp_krw": 5.767996940761805,
+      "sdp_central_path_krw": 5.767996940761805,
+      "reason": "cycling",
+      "best_pair": {
+        "charge_hour": 7,
+        "discharge_hour": 9,
+        "charge_price_krw_kwh": 152.72,
+        "discharge_price_krw_kwh": 192.02,
+        "net_margin_per_charged_kwh": 1.5530499999999918,
+        "break_even_sale_price_krw_kwh": 190.29916897506925
+      },
+      "deterministic_gap_krw": 2.5204371922882274e-10
+    }
+  ]
+}

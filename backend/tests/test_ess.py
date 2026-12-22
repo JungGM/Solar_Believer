@@ -34,6 +34,15 @@ def test_flat_price_does_not_cycle_lossy_battery():
     assert result["forecast"]["dispatch"]["reason_code"] == "not_profitable"
 
 
+def test_large_pv_revenue_does_not_change_storage_actions_or_create_tie_cycles():
+    result = simulate(SimulationRequest(battery=Battery(), forecast_kwh=[1e8,1e8,0],
+        prices_krw_kwh=[100,100,100]))
+    assert result["expected_incremental_profit_krw"] == 0
+    assert result["forecast"]["charge_kwh"] == 0
+    rows = [p for p in result["policy"] if p["hour_index"] == 0 and p["soc_pct"] == 10]
+    assert all(p["action"] == "대기" for p in rows)
+
+
 def test_cheap_night_without_pv_does_not_create_grid_charging():
     result = simulate(SimulationRequest(forecast_kwh=[0, 50000, 0],
         prices_krw_kwh=[100, 181, 190.49]))["forecast"]

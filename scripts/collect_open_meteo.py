@@ -339,7 +339,8 @@ class Collector:
         aggregate["provider_statuses"] = {"+".join(report["models"]): report for (report,) in reports}
         self.store.state("status", aggregate)
         self.args.output.mkdir(parents=True, exist_ok=True)
-        temp = self.args.output / ("collector_status." + str(os.getpid()) + ".tmp")
+        # Container PIDs overlap when JMA/GFS share the same output volume.
+        temp = self.args.output / (model_key + "_collector_status." + str(os.getpid()) + ".tmp")
         temp.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
         temp.replace(self.args.output / (model_key + "_collector_status.json"))
         return result

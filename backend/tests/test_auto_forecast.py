@@ -5,6 +5,17 @@ from backend.app.auto_forecast import (AutoForecastInput, AutoForecastRun, AutoF
 from backend.app.models import Observation
 
 
+def test_worker_ready_requires_recent_successful_heartbeat():
+    from types import SimpleNamespace
+    from backend.app.auto_forecast import worker_ready
+
+    now = datetime(2026, 12, 21, tzinfo=timezone.utc)
+    assert worker_ready(SimpleNamespace(heartbeat_at=now, state={"state": "idle"}), now)
+    assert not worker_ready(SimpleNamespace(heartbeat_at=now, state={"state": "error"}), now)
+    assert not worker_ready(SimpleNamespace(heartbeat_at=now-timedelta(minutes=4), state={"state": "running"}), now)
+    assert not worker_ready(None, now)
+
+
 def test_latest_success_survives_failed_refresh_and_keeps_models_separate(factory,monkeypatch):
     monkeypatch.setattr("backend.app.auto_forecast.utcnow",lambda:datetime(2026,12,11,tzinfo=timezone.utc))
     target = date(2026,12,10)

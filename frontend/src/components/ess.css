@@ -60,7 +60,35 @@
   display: grid;
   gap: 22px;
   min-width: 0;
+  grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+  align-items: start;
 }
+.ess-fieldset .panel {min-width:0}
+.ess-fieldset .ess-selection {grid-template-columns:repeat(2,minmax(0,1fr))}
+.ess-fieldset .ess-data-status {grid-template-columns:repeat(2,minmax(0,1fr))}
+.ess-fieldset .ess-settings {grid-template-columns:repeat(3,minmax(0,1fr))}
+.ess-presets,.ess-result-nav,.ess-policy-controls {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.ess-presets>span {font-size:12px;color:#6a776e}
+.ess-presets .button {padding:7px 10px;font-size:12px;min-height:34px}
+.ess-result-anchor {scroll-margin-top:20px}
+.ess-result-placeholder {padding:28px;border:1px dashed #cbd6c9;border-radius:12px;color:#647569;background:#fafbf8}
+.ess-result-placeholder p {margin:10px 0 0;font-size:13px;line-height:1.7}
+.ess-fieldset .ess-submit {align-items:stretch;flex-direction:column}
+.ess-fieldset .ess-submit p {margin:0}
+.ess-policy-controls label {min-width:140px}
+.ess-policy-matrix {max-height:620px;overflow:auto}
+.ess-policy-matrix thead th {position:sticky;top:0;background:#f2f5ef;z-index:1}
+.ess-policy-matrix td {text-align:center}
+.ess-action {display:inline-flex;flex-direction:column;align-items:center;gap:4px;padding:7px 10px;min-width:48px;border-radius:6px;font-size:12px;font-weight:600}
+.ess-action small,.ess-cell-note {display:block;font-size:11px;font-weight:400}
+.ess-cell-note {color:#7c8980;margin-top:4px}
+.ess-action.charge {background:#e7f2e8;color:#316346}
+.ess-action.discharge {background:#fff0d9;color:#906220}
+.ess-action.idle {background:#f0f2ef;color:#6c776e}
+.ess-action.unavailable {background:#f5f5f5;color:#a3aaa3}
+.ess-diagnostics>.panel {margin-top:20px}
+@media(max-width:1150px){.ess-fieldset{grid-template-columns:1fr}}
+@media(max-width:640px){.ess-fieldset .ess-selection,.ess-fieldset .ess-settings,.ess-fieldset .ess-data-status{grid-template-columns:1fr}.ess-policy-controls{align-items:stretch;flex-direction:column}}
 .ess-settings {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

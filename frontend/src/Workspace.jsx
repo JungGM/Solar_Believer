@@ -3,7 +3,8 @@ import RecordsPanel from "./components/RecordsPanel";
 import CollectionPanel from "./components/CollectionPanel";
 import ModelAnalysis from "./components/ModelAnalysis";
 import EssSimulator from "./components/EssSimulator";
-import AutoForecast, { AutoForecastOverview } from "./components/AutoForecast";
+import AutoForecast from "./components/AutoForecast";
+import OperationsOverview from "./components/OperationsOverview";
 import { Assets, Weather } from "./components/AssetWeather";
 import { useResource, ResourceState } from "./components/WorkspaceShared";
 
@@ -12,7 +13,7 @@ export const pages = [
     id: "home",
     label: "홈 · 운영 현황",
     icon: "◫",
-    description: "전체 발전소 자동 예측과 실측 수집 현황을 확인하세요.",
+    description: "DB 연결과 수집기·자동예측기의 상태, 최신 자료 날짜를 확인하세요.",
   },
   {
     id: "forecast",
@@ -56,8 +57,8 @@ export default function Workspace({ page, revision, navigate, onRefresh }) {
   const info = pages.find((p) => p.id === page);
   const assets = useResource(page === "plants" ? "workspace/plants" : null, revision);
   return <div className="workspace-content">
-    <div className="page-title"><div><span className="eyebrow">SOLAR OPERATIONS</span><h1>{info.label}</h1>{info.description && <p>{info.description}</p>}</div><div className="page-actions"><button className="button secondary" onClick={onRefresh}>새로고침</button></div></div>
-    {page === "home" && <AutoForecastOverview navigate={navigate} revision={revision}/>}
+    <div className="page-title"><div><h1>{info.label}</h1>{info.description && <p>{info.description}</p>}</div><div className="page-actions"><button className="button secondary" onClick={onRefresh}>새로고침</button></div></div>
+    {page === "home" && <OperationsOverview navigate={navigate} revision={revision}/>}
     {page === "forecast" && <AutoForecast revision={revision}/>}
     {page === "plants" && <ResourceState resource={assets}><Assets data={assets.data} revision={revision}/></ResourceState>}
     {page === "weather" && <Weather revision={revision}/>}

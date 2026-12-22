@@ -1,0 +1,285 @@
+{
+  "checked_at": "2026-12-21T20:11:43.227032+09:00",
+  "ok": true,
+  "checks": {
+    "single_worker_owns_db_lock": true,
+    "worker_connected": true,
+    "both_weather_models_fresh": true,
+    "model_artifacts_registered": true,
+    "all_registered_models_seen": true,
+    "today_and_tomorrow_complete": true,
+    "no_latest_model_failures": true,
+    "web_page_served": true
+  },
+  "database": {
+    "name": "solar_believer",
+    "schema": "public",
+    "system_identifier": "7711014020538515491"
+  },
+  "lock_owners": [
+    {
+      "pid": 3888,
+      "application": "solar-auto-forecast",
+      "started_at": "2026-12-21T11:09:14.277296+00:00"
+    }
+  ],
+  "weather": [
+    {
+      "model": "gfs_global",
+      "received_at": "2026-12-21T10:56:58.118654+00:00",
+      "locations": 62
+    },
+    {
+      "model": "jma_gsm",
+      "received_at": "2026-12-21T10:56:57.446206+00:00",
+      "locations": 62
+    }
+  ],
+  "registered_models": 20,
+  "days": [
+    {
+      "date": "2026-12-21",
+      "eligible": 25,
+      "latest_model": "Ver10_3",
+      "latest_model_complete": 25,
+      "latest_input_cutoffs": [
+        "2026-12-21T11:08:24.952746+00:00"
+      ],
+      "models": [
+        {
+          "id": "Ver6_1",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver6_2",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver6_3",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver8_1",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver8_2",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver9_1",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver9_2",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver10_1",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver10_2",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver10_3",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver2_1",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver4_1",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver4_2",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver5_1",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver5_2",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver1_1",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver1_2",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver2_2",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver3_1",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver3_2",
+          "status": "completed",
+          "error": null
+        }
+      ],
+      "worker_ready": true,
+      "worker": {
+        "heartbeat_at": "2026-12-21T11:11:42.099477+00:00",
+        "state": "running",
+        "model_id": "Ver5_2",
+        "target_date": "2026-12-22",
+        "run_id": "65b526ba-ea5e-4540-837a-0aab1f1bbd42",
+        "pid": 8892,
+        "host": "정기명",
+        "runtime": "local"
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "eligible": 25,
+      "latest_model": "Ver10_3",
+      "latest_model_complete": 25,
+      "latest_input_cutoffs": [
+        "2026-12-21T11:08:24.952746+00:00"
+      ],
+      "models": [
+        {
+          "id": "Ver5_2",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver6_1",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver6_2",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver6_3",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver8_1",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver8_2",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver9_1",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver9_2",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver10_1",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver10_2",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver10_3",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver2_1",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver4_1",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver4_2",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver5_1",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver1_1",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver1_2",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver2_2",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver3_1",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "id": "Ver3_2",
+          "status": "completed",
+          "error": null
+        }
+      ],
+      "worker_ready": true,
+      "worker": {
+        "heartbeat_at": "2026-12-21T11:11:48.341590+00:00",
+        "state": "running",
+        "model_id": "Ver5_2",
+        "target_date": "2026-12-20",
+        "run_id": "2c9cc4e2-1d32-4cf8-a101-6f1af1c7a49d",
+        "pid": 8892,
+        "host": "정기명",
+        "runtime": "local"
+      }
+    }
+  ]
+}

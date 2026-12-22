@@ -1,2 +1,4 @@
 
 transfer/**/postgres.dump.part* -text
+*.pdf binary
+*.pptx binary

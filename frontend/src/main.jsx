@@ -52,7 +52,7 @@ function App() {
           <span>
             Solar
             <br />
-            Believer<span className="brand-small">ENERGY WORKSPACE</span>
+            Believer
           </span>
         </a>
         <div className="nav-caption">예측부터 성능 비교까지</div>
@@ -71,14 +71,6 @@ function App() {
             </button>
           ))}
         </nav>
-        <div className="aside-note">
-          <span className="dot" /> 로컬 개발 환경
-          <p>
-            발전소별 예측
-            <br />
-            모델 기반 발전량 예측
-          </p>
-        </div>
       </aside>
       <main>
         <header className="topbar">
@@ -86,9 +78,6 @@ function App() {
             Solar Believer<span>/</span>
             {pages.find((p) => p.id === view)?.label}
           </div>
-          <span className="environment-badge">
-            <i /> DEVELOPMENT
-          </span>
         </header>
         <Workspace
           page={view}
@@ -98,7 +87,7 @@ function App() {
           onRefresh={() => setRevision((r) => r + 1)}
         />
         <footer>
-          <span>SOLAR BELIEVER · ENERGY WORKSPACE</span>
+          <span>SOLAR BELIEVER</span>
           <span>한국 표준시 KST · 자동 발전량 예측과 실측 비교</span>
         </footer>
       </main>

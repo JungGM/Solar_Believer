@@ -137,7 +137,7 @@ class Store:
             import os
             from psycopg import sql
 
-            namespace = os.environ.get("COLLECTOR_SERVICE_SCHEMA", "public")
+            namespace = os.environ.get("COLLECTOR_SERVICE_SCHEMA", "api")
             statement = sql.SQL("""INSERT INTO {}.api_weather_hourly VALUES
                 (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING""").format(sql.Identifier(namespace))
             cursor.executemany(statement, [

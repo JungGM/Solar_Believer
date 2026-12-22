@@ -12,6 +12,7 @@ import logging
 from logging.handlers import RotatingFileHandler
 import os
 from pathlib import Path
+import socket
 import time
 from uuid import uuid4
 
@@ -43,7 +44,9 @@ def heartbeat(worker_id="default", **state):
         if row is None:
             row = AutoForecastWorker(id=worker_id, heartbeat_at=utcnow(), state={})
             session.add(row)
-        row.heartbeat_at, row.state = utcnow(), state
+        row.heartbeat_at, row.state = utcnow(), {
+            **state, "pid": os.getpid(), "host": socket.gethostname(), "runtime": "local" if os.name == "nt" else "container"
+        }
 
 
 def fingerprint(payload):
@@ -287,7 +290,7 @@ def execute_run(run_id, model, payload, version):
             row.coverage, row.status, row.finished_at = coverage, "waiting", utcnow()
 
 
-def run_cycle(versions=None):
+def run_cycle(versions=None, ownership_check=None):
     cutoff = utcnow()
     with connect_postgres() as conn:
         actual = conn.execute("SELECT max(observed_at) FROM api_observations WHERE kind='generation' AND NOT is_demo "
@@ -307,6 +310,8 @@ def run_cycle(versions=None):
         models = [m for m in models if m[0] in versions]
     snapshots = []
     for day in target_dates(actual,cutoff):
+        if ownership_check:
+            ownership_check()
         heartbeat(state="freezing",target_date=str(day))
         sha,payload = freeze(day,cutoff)
         with session_factory()() as session, session.begin():
@@ -320,6 +325,8 @@ def run_cycle(versions=None):
         if not (version.startswith("Ver1_") or manifest.get("verification",{}).get("final_artifact_inference_verified")):
             continue
         for day,sha,payload in snapshots:
+            if ownership_check:
+                ownership_check()
             with session_factory()() as session, session.begin():
                 run = session.scalar(select(AutoForecastRun).where(AutoForecastRun.input_sha256 == sha,
                     AutoForecastRun.model_sha256 == digest,AutoForecastRun.model_id == version))
@@ -352,6 +359,51 @@ def run_cycle(versions=None):
     return count
 
 
+def serve(versions=None, once=False, poll=15):
+    """Reconnect after startup/database outages, retaining single-worker ownership."""
+    while True:
+        try:
+            with connect_postgres() as lock:
+                if not lock.execute("SELECT pg_try_advisory_lock(731209422)").fetchone()[0]:
+                    LOG.info("Automatic forecast worker already running")
+                    return
+                lock.commit()
+                lock.execute("SELECT set_config('application_name','solar-auto-forecast',false)")
+                lock.commit()
+                heartbeat(state="starting")
+                def check_ownership():
+                    lock.execute("SELECT 1")
+                    lock.commit()
+
+                with session_factory()() as session, session.begin():
+                    live_inputs = select(AutoForecastInput.sha256).where(
+                        AutoForecastInput.payload["contract"].as_string() == CONTRACT)
+                    for row in session.scalars(select(AutoForecastRun).where(
+                            AutoForecastRun.status == "running", AutoForecastRun.input_sha256.in_(live_inputs))):
+                        row.status, row.finished_at = "interrupted", None
+                while True:
+                    # A lost lock connection must be reacquired before another cycle.
+                    check_ownership()
+                    try:
+                        run_cycle(versions, ownership_check=check_ownership)
+                    except Exception as exc:
+                        LOG.exception("Automatic forecast cycle failed")
+                        if once:
+                            raise
+                        try:
+                            heartbeat(state="error", error=f"자동 예측 처리 오류: {type(exc).__name__}")
+                        except Exception:
+                            pass
+                    if once:
+                        return
+                    time.sleep(max(5, poll))
+        except Exception:
+            LOG.exception("Automatic forecast connection failed; retrying")
+            if once:
+                raise
+            time.sleep(max(5, poll))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--once",action="store_true")
@@ -365,28 +417,7 @@ def main():
     file_log = RotatingFileHandler(log_dir / "service.log",maxBytes=5_000_000,backupCount=3,encoding="utf-8")
     file_log.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
     logging.getLogger().addHandler(file_log)
-    with connect_postgres() as lock:
-        if not lock.execute("SELECT pg_try_advisory_lock(731209422)").fetchone()[0]:
-            LOG.info("Automatic forecast worker already running")
-            return
-        lock.commit()
-        with session_factory()() as session, session.begin():
-            live_inputs=select(AutoForecastInput.sha256).where(AutoForecastInput.payload["contract"].as_string()==CONTRACT)
-            for row in session.scalars(select(AutoForecastRun).where(AutoForecastRun.status == "running",
-                    AutoForecastRun.input_sha256.in_(live_inputs))):
-                row.status,row.finished_at = "interrupted",None
-        while True:
-            try:
-                run_cycle(args.models)
-            except Exception as exc:
-                LOG.exception("Automatic forecast cycle failed")
-                try:
-                    heartbeat(state="error",error=f"자동 예측 처리 오류: {type(exc).__name__}")
-                except Exception:
-                    pass
-            if args.once:
-                break
-            time.sleep(max(5,args.poll))
+    serve(args.models, args.once, args.poll)
 
 
 if __name__ == "__main__":

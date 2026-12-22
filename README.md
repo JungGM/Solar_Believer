@@ -1,3 +1,5 @@
+> **2026-12-22 프로젝트 종료:** [최종 보고서·최종 PPT·편집 원본](docs/final/README.md). 아래의 실행·접속 설명은 종료 전 기록입니다.
+
 > 현재 DB 구조는 **0011**의 `api / model / prediction / ess / settlement / system / web`입니다. [전체 구조와 두 이미지](docs/DB_STRUCTURE.md), [적용 검증](docs/DB_UNIFIED_0011_20261213.md).
 
 # Solar Believer

@@ -694,3 +694,13 @@
 .forecast-model-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:12px; }
 .forecast-model-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(115px,1fr)); gap:8px; }
 .forecast-model-options label { display:flex; gap:8px; align-items:center; padding:8px; border-radius:7px; background:#f3f6ee; cursor:pointer; white-space:nowrap; }
+.operations-overview { display:grid; gap:20px; }
+.operations-overview .kpis { margin:0; }
+.operations-overview .metric strong { font-size:24px; overflow-wrap:anywhere; }
+.operations-table th,.operations-table td { vertical-align:top; min-width:120px; }
+.operations-table tbody th { text-align:left; font-weight:600; }
+.operations-dates { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.operations-dates > div { padding:16px; border:1px solid #e1e8dd; border-radius:10px; }
+.operations-dates dt { color:#64765e; font-size:14px; }
+.operations-dates dd { margin:8px 0 0; font-size:16px; overflow-wrap:anywhere; }
+@media(max-width:600px) { .operations-dates { grid-template-columns:1fr; } }

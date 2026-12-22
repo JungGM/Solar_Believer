@@ -1,3 +1,14 @@
+export function batterySettingsError(battery, uncertainty) {
+  const number = key => Number(battery[key]);
+  if (Object.values(battery).some(v => v === "" || !Number.isFinite(Number(v)))) return "ESS 설정에 유효한 숫자를 입력하세요.";
+  if (["capacity_kwh", "charge_kw", "discharge_kw"].some(k => number(k) <= 0 || number(k) > 1e7)) return "저장용량과 충·방전 출력은 0보다 크고 1천만 이하여야 합니다.";
+  if (["charge_efficiency", "discharge_efficiency"].some(k => number(k) <= 0 || number(k) > 1)) return "충·방전 효율은 0보다 크고 1 이하여야 합니다.";
+  if (number("min_soc") < 0 || number("max_soc") > 1 || number("max_soc") <= number("min_soc")) return "SOC는 0~1 범위이며 최대 SOC가 최소 SOC보다 커야 합니다.";
+  if (number("degradation_krw_per_kwh") < 0 || number("degradation_krw_per_kwh") > 1e6) return "열화비용은 0~100만 원/kWh 범위여야 합니다.";
+  if (uncertainty === "" || !Number.isFinite(Number(uncertainty)) || Number(uncertainty) < 0 || Number(uncertainty) > 1) return "상대 표준편차는 0~1 범위로 입력하세요.";
+  return "";
+}
+
 export function createCalculationGate() {
   let current = null;
   return {

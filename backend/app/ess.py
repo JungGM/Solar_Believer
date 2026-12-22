@@ -62,8 +62,8 @@ def prices_endpoint(target_date: date, session: DB, zone: Literal["land", "jeju"
 class Battery(BaseModel):
     model_config = ConfigDict(allow_inf_nan=False)
     capacity_kwh: float = Field(default=200, gt=0, le=1e7)
-    charge_kw: float = Field(default=50, gt=0, le=1e7)
-    discharge_kw: float = Field(default=50, gt=0, le=1e7)
+    charge_kw: float = Field(default=100, gt=0, le=1e7)
+    discharge_kw: float = Field(default=100, gt=0, le=1e7)
     charge_efficiency: float = Field(default=0.95, gt=0, le=1)
     discharge_efficiency: float = Field(default=0.95, gt=0, le=1)
     min_soc: float = Field(default=0.1, ge=0, lt=1)
@@ -129,8 +129,11 @@ def choose_action(energy, pv, price, next_values, grid, battery, remaining):
     sales = pv - charge + discharge
     wear = (charge + discharge) * b.degradation_krw_per_kwh
     future = np.interp(candidates, grid[finite], next_values[finite])
-    rewards = sales * price - wear + future
-    best = int(np.argmax(rewards))
+    # Immediate PV sale is common to every action. Optimize the storage
+    # increment instead, so large plant revenue cannot swamp tiny ESS margins.
+    rewards = (discharge - charge) * price - wear + future
+    tied = np.flatnonzero(rewards >= rewards.max() - 1e-7)
+    best = int(tied[np.argmin((charge + discharge)[tied])])
     return {"energy": float(candidates[best]), "charge": float(charge[best]),
             "discharge": float(discharge[best]), "sales": float(sales[best]),
             "wear": float(wear[best]), "value": float(rewards[best])}
@@ -202,12 +205,44 @@ def simulate(request: SimulationRequest, distribution=None):
                     "pv_scenario": scenario["label"], "scenario_probability": scenario["probability"],
                     "scenario_generation_kwh": scenario["generation_kwh"], "charge_kwh": round(action["charge"], 6),
                     "discharge_kwh": round(action["discharge"], 6),
+                    "price_krw_kwh": request.prices_krw_kwh[t],
+                    "next_soc_pct": round(100 * (b.min_soc + action["energy"] / b.capacity_kwh), 3),
                     "action": "충전" if action["charge"] > 1e-8 else "방전" if action["discharge"] > 1e-8 else "대기"})
+
+    max_generation = max(s["generation_kwh"] for h in distribution["hours"] for s in h["scenarios"])
+    generation_levels = np.linspace(0, max_generation, 9).tolist() if max_generation > 0 else [0.0]
 
     def replay(generation):
         energy = 0.0
         rows = []
+        observation_policy = []
         for t, pv in enumerate(generation):
+            start_soc = 100 * (b.min_soc + energy / b.capacity_kwh)
+            scenarios = []
+            for scenario in distribution["hours"][t]["scenarios"]:
+                conditional = choose_action(energy, scenario["generation_kwh"],
+                    request.prices_krw_kwh[t], values[t + 1], grid, b, n - t - 1)
+                if conditional is None:
+                    raise RuntimeError("No feasible conditional battery dispatch")
+                scenarios.append({"label": scenario["label"], "probability": scenario["probability"],
+                    "generation_kwh": scenario["generation_kwh"], "charge_kwh": conditional["charge"],
+                    "discharge_kwh": conditional["discharge"],
+                    "next_soc_pct": 100 * (b.min_soc + conditional["energy"] / b.capacity_kwh),
+                    "action": "충전" if conditional["charge"] > 1e-8 else "방전" if conditional["discharge"] > 1e-8 else "대기"})
+            generation_actions = []
+            for observed_pv in generation_levels:
+                conditional = choose_action(energy, observed_pv, request.prices_krw_kwh[t],
+                    values[t + 1], grid, b, n - t - 1)
+                if conditional is None:
+                    raise RuntimeError("No feasible generation-matrix dispatch")
+                generation_actions.append({"generation_kwh": observed_pv,
+                    "charge_kwh": conditional["charge"], "discharge_kwh": conditional["discharge"],
+                    "next_soc_pct": 100 * (b.min_soc + conditional["energy"] / b.capacity_kwh),
+                    "action": "충전" if conditional["charge"] > 1e-8 else "방전" if conditional["discharge"] > 1e-8 else "대기"})
+            observation_policy.append({"hour_index": t, "start_soc_pct": start_soc,
+                "start_energy_kwh": b.min_soc * b.capacity_kwh + energy,
+                "price_krw_kwh": request.prices_krw_kwh[t], "scenarios": scenarios,
+                "generation_actions": generation_actions})
             action = choose_action(energy, pv, request.prices_krw_kwh[t], values[t + 1], grid, b, n - t - 1)
             if action is None:
                 raise RuntimeError("No feasible battery dispatch")
@@ -222,7 +257,9 @@ def simulate(request: SimulationRequest, distribution=None):
         baseline = sum(r["immediate_revenue_krw"] for r in rows)
         revenue = sum(r["ess_revenue_krw"] for r in rows)
         wear = sum(r["degradation_krw"] for r in rows)
-        return {"series": rows, "immediate_revenue_krw": baseline, "ess_revenue_krw": revenue,
+        return {"series": rows, "observation_policy": observation_policy,
+            "generation_levels_kwh": generation_levels,
+            "immediate_revenue_krw": baseline, "ess_revenue_krw": revenue,
             "degradation_krw": wear, "ess_net_krw": revenue - wear,
             "incremental_profit_krw": revenue - wear - baseline,
             "incremental_pct": 100 * (revenue - wear - baseline) / baseline if baseline > 0 else None,
@@ -235,7 +272,10 @@ def simulate(request: SimulationRequest, distribution=None):
     return {"algorithm": "pv_sdp_v2_distribution", "is_simulation": True, "interval_hours": 1,
         "battery": b.model_dump(), "uncertainty_fraction": request.uncertainty_fraction,
         "distribution": distribution, "soc_steps": request.soc_steps,
-        "expected_ess_net_krw": float(values[0, 0]),
+        "expected_ess_net_krw": float(values[0, 0]) + sum(
+            request.prices_krw_kwh[t] * sum(s["generation_kwh"] * s["probability"]
+            for s in distribution["hours"][t]["scenarios"]) for t in range(n)),
+        "expected_incremental_profit_krw": float(values[0, 0]),
         "forecast": replay(request.forecast_kwh),
         "actual": replay(request.actual_kwh) if request.actual_kwh is not None else None,
         "policy": sorted(policy, key=lambda r: (r["hour_index"], r["soc_pct"], r["pv_scenario"])),

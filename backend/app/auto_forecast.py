@@ -56,6 +56,11 @@ router = APIRouter(prefix="/api/v1/auto-forecast", tags=["Automatic fleet foreca
 DB = Annotated[Session, Depends(get_session)]
 
 
+def worker_ready(worker, now):
+    return bool(worker and now - aware(worker.heartbeat_at) < timedelta(minutes=3)
+                and worker.state.get("state") != "error")
+
+
 @router.get("/options")
 def options(session: DB):
     from .models import ModelVersion
@@ -164,7 +169,7 @@ def status(session: DB, selected: date | None = Query(None, alias="date"), model
             info.update(forecast_state="excluded",forecast_reason=exclusion,forecast_hours=0,
                         forecast_total=None,forecast_model=None,forecast_cutoff=None,model_count=0,model_ids=[],forecasts=[])
     return {"date": selected, "required_through": required, "latest_actual_at": actual,
-            "worker_ready": bool(worker and now - aware(worker.heartbeat_at) < timedelta(minutes=3)),
+            "worker_ready": worker_ready(worker, now),
             "worker": {"heartbeat_at": worker.heartbeat_at, **worker.state} if worker else None,
             "plants": items, "complete_plants": sum(p["forecast_hours"] == 24 and
                 (not requested or p["model_count"]==len(requested)) for p in items),

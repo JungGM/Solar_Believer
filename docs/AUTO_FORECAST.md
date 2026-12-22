@@ -5,10 +5,25 @@
 ## 운영 흐름
 
 1. Docker의 `collect-jma`, `collect-noaa-gfs`가 최신 예보를 저장한다. 최신 수집 범위는 어제부터 3일 뒤까지이며, 오늘·다음날의 시간별 추론과 신경망의 전후 기상 문맥을 포함한다.
-2. Windows 작업 `SolarBeliever-AutoForecast`가 `.venv/Scripts/python.exe -u -m scripts.run_auto_forecast`를 실행한다. 로그인 시 시작, 비정상 종료 시 1분 뒤 재시작한다. DB 연결 장애도 실행기가 계속 재시도한다.
+2. Windows 작업 `SolarBeliever-AutoForecast`가 `.venv/Scripts/pythonw.exe -u -m scripts.auto_forecast_service`를 실행한다. 로그인 시 시작하고 5분마다 누락된 실행을 보완하며, 비정상 종료 시 1분 뒤 재시작한다. 실행 중인 작업은 중복 시작하지 않는다. 창 없는 Python의 표준 출력·오류를 먼저 파일로 연결해 모델 라이브러리 초기화 오류도 기록한다. DB 연결 장애는 실행기가 계속 재시도한다.
 3. 실행기는 15초 간격으로 확인하고 짧은 예보 수신 묶음은 합쳐 처리한다. 최신 실측일·그 다음날·오늘·내일을 대상으로 모든 등록·추론 검증 모델의 결과를 보관한다. 먼저 Ver2_1로 넓은 발전소 범위를 채운 뒤 최신 버전부터 추가 계산한다. 재학습하지 않는다.
 4. 입력 내용·모델 SHA-256으로 중복 실행을 방지한다. 신규 예보나 발전 이력, 좌표 변경은 새 입력 스냅샷과 새 결과를 만든다. 기존 결과는 덮어쓰거나 삭제하지 않는다. 중단된 실행은 다음 시작 때 복구한다.
-5. 웹의 `발전량 예측`에서 날짜·발전사·모델·발전소별 결과를 조회한다. 발전기 이력의 실측 상세에도 예측 비교를 붙였다. 기존 수동 실행·실험 비교 메뉴는 제거했다. 기존 실험 데이터는 보존했다.
+5. 웹의 `발전량 예측`에서 날짜·발전사·모델·발전소별 결과를 조회한다. 기존 수동 실행·실험 비교 메뉴는 제거했다. 기존 실험 데이터는 보존했다.
+
+## 실행 환경 점검
+
+- DB·웹·JMA/GFS 수집기는 Docker에서, 모델 추론은 Windows의 모델 의존성이 설치된 `.venv`에서 실행한다. Compose의 `job-scheduler`는 이 자동예측 실행기를 대신하지 않는다.
+- 현재 DB 저장 위치는 `api.api_weather_*`, `model.model_*`, `prediction.forecast_auto_*`이다. 기상 bulk insert도 `api`를 사용한다. JMA/GFS 상태 파일의 임시 파일명은 모델을 포함해 컨테이너 PID가 같아도 충돌하지 않는다.
+- 예측기는 PostgreSQL advisory lock `731209422`를 한 개만 유지한다. DB 세션 이름은 `solar-auto-forecast`이며, heartbeat에 실행 PID·호스트·실행 환경을 보관한다. 각 모델 배치 전 소유 연결을 확인하고 연결이 끊기면 재접속한다. 오류 heartbeat는 웹에서 정상 가동으로 표시하지 않는다.
+- `data/auto_forecast/service.log`는 회전 실행 로그, `launcher.log`는 창 없는 실행의 초기화·모델 출력이다.
+
+실행 원본 폴더에서 읽기 전용 종합 점검:
+
+```powershell
+.venv/Scripts/python.exe -m scripts.check_auto_forecast --output docs/reports/auto_forecast_runtime_check.json
+```
+
+이 명령은 웹의 실제 3000 포트, 설정된 DB, 단일 실행기 소유권, 두 기상 모델의 최신 수신, 모델 바이트 등록, 오늘·내일의 최신 모델 24시간 결과 및 최신 실패 상태를 함께 확인한다. 실패한 항목이 있으면 종료 코드는 1이다.
 
 ## DB
 

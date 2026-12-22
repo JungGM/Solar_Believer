@@ -1,9 +1,9 @@
-"""User-approved built-in collector credentials; environment overrides remain supported."""
+"""Collector credentials supplied by environment or a local untracked env file."""
 
 import os
 from pathlib import Path
 
-DATA_GO_KR_API_KEY = "b8d30a0eed788661bae141209974830dadd99294234a65dfa03fcf1a7fc1af23"
+DATA_GO_KR_API_KEY = ""
 
 
 def get_api_key(name, env_file=None, environment=None):

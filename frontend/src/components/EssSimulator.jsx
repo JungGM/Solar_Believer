@@ -12,18 +12,20 @@ import {
 } from "recharts";
 import { requestJson } from "../api";
 import { Panel, Stat, fmt, day, useResource, time } from "./WorkspaceShared";
-import { createCalculationGate, validateSimulationResult } from "./essSimulation";
+import { batterySettingsError, createCalculationGate, validateSimulationResult } from "./essSimulation";
+import EssPolicyTable from "./EssPolicyTable";
+import DateNavigator from "./DateNavigator";
 import "./ess.css";
 
 const defaults = {
   capacity_kwh: 200,
-  charge_kw: 50,
-  discharge_kw: 50,
-  charge_efficiency: 0.95,
-  discharge_efficiency: 0.95,
+  charge_kw: 200,
+  discharge_kw: 200,
+  charge_efficiency: 1,
+  discharge_efficiency: 1,
   min_soc: 0.1,
   max_soc: 0.9,
-  degradation_krw_per_kwh: 10,
+  degradation_krw_per_kwh: 0,
 };
 const fields = [
   ["capacity_kwh", "저장용량", "kWh", 0.01, 1e7, "any"],
@@ -64,10 +66,13 @@ function download(name, rows) {
 }
 function savedBattery() {
   try {
-    return {
+    const current = localStorage.getItem("solar-ess-battery-v2");
+    const saved = {
       ...defaults,
-      ...JSON.parse(localStorage.getItem("solar-ess-battery-v1") || "{}"),
+      ...JSON.parse(current || localStorage.getItem("solar-ess-battery-v1") || "{}"),
+      ...(!current ? { charge_efficiency: 1, discharge_efficiency: 1, degradation_krw_per_kwh: 0 } : {}),
     };
+    return { ...saved, charge_kw: saved.capacity_kwh, discharge_kw: saved.capacity_kwh };
   } catch {
     return defaults;
   }
@@ -92,8 +97,9 @@ export default function EssSimulator({ revision }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [view, setView] = useState("forecast");
-  const [policyHour, setPolicyHour] = useState(12);
-  const [distributionHour, setDistributionHour] = useState(12);
+  const [resultTab, setResultTab] = useState("profit");
+  const [diagnosticsOpen, setDiagnosticsOpen] = useState(false);
+  const resultAnchor = useRef(null);
   const selectionVersion = useRef(0);
   const calculation = useRef(createCalculationGate());
   useEffect(() => () => calculation.current.cancel(), []);
@@ -103,11 +109,9 @@ export default function EssSimulator({ revision }) {
     const dates = [...new Set(plantEntries.map((f) => f.target_date))]
       .sort()
       .reverse();
-    const chosenDate = dates.includes(date)
-      ? date
-      : dates.includes(day())
+    const chosenDate = date || (dates.includes(day())
         ? day()
-        : dates[0] || "";
+        : dates[0] || day());
     const models =
       index?.model_ids.filter((id) =>
         plantEntries.some(
@@ -117,7 +121,7 @@ export default function EssSimulator({ revision }) {
     return {
       scope,
       date: chosenDate,
-      model: models.includes(model) ? model : models[0] || "",
+      model: models.includes(model) ? model : models[0] || model || "",
     };
   }
   useEffect(() => {
@@ -177,6 +181,7 @@ export default function EssSimulator({ revision }) {
         if (!controller.signal.aborted) {
           setSource(data);
           setMarket(prices);
+          setLoadError("");
         }
       } catch (e) {
         if (!controller.signal.aborted) setLoadError(e.message);
@@ -189,15 +194,6 @@ export default function EssSimulator({ revision }) {
     const timer = setInterval(refresh, 60000);
     return () => { controller.abort(); clearInterval(timer); };
   }, [chosen?.key, revision, Number(uncertainty)]);
-  const dateChoices = [
-    ...new Set(
-      entries
-        .filter((f) => f.scope_id === selection.scope)
-        .map((f) => f.target_date),
-    ),
-  ]
-    .sort()
-    .reverse();
   const modelChoices =
     options.data?.model_ids.filter((id) =>
       entries.some(
@@ -212,8 +208,9 @@ export default function EssSimulator({ revision }) {
       p.id === selection.scope ||
       `${p.name} ${p.id}`.toLowerCase().includes(search.toLowerCase()),
   );
-  const ready = !options.loading && !options.error && !loading && !!chosen &&
-    source?.key === chosen.key && source?.actual_coverage?.eligible && market?.complete;
+  const blockedReason = options.loading ? "저장된 예측 목록을 불러오는 중입니다." : options.error ? `예측 목록 조회 실패: ${options.error}` : !chosen ? `${selection.date || "선택한 날짜"}에 저장된 예측이 없습니다.` : loading ? "발전량 예측과 SMP를 불러오는 중입니다." : loadError || (!source ? "발전량 예측을 불러오지 못했습니다." : !source.actual_coverage?.eligible ? "발전소의 연속 실측 조건을 확인해야 합니다." : !market?.complete ? `SMP ${market?.hours || 0}/24시간 확보 · 가격이 누락돼 계산할 수 없습니다.` : "");
+  const ready = !blockedReason && source?.key === chosen?.key;
+  useEffect(() => { if (result) resultAnchor.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }, [result?.completedAt]);
   function change(fn) {
     calculation.current.cancel();
     setBusy(false);
@@ -236,8 +233,8 @@ export default function EssSimulator({ revision }) {
     const version = selectionVersion.current;
     const ticket = calculation.current.begin();
     try {
-      if (Number(battery.max_soc) <= Number(battery.min_soc))
-        throw new Error("최대 SOC는 최소 SOC보다 커야 합니다.");
+      const invalidSettings = batterySettingsError(battery, uncertainty);
+      if (invalidSettings) throw new Error(invalidSettings);
       setBusy(true);
       const payload = {
         battery: Object.fromEntries(
@@ -269,9 +266,10 @@ export default function EssSimulator({ revision }) {
         inputNote: `${source.plant.name} · ${source.target_date} · ${source.model_id}`,
       });
       setView("forecast");
+      setResultTab("profit");
       try {
         localStorage.setItem(
-          "solar-ess-battery-v1",
+          "solar-ess-battery-v2",
           JSON.stringify(payload.battery),
         );
       } catch {
@@ -287,30 +285,16 @@ export default function EssSimulator({ revision }) {
     }
   }
   function batteryField([key, label, unit, min, max, step]) {
-    return (
-      <label key={key}>
-        {label}
-        <span className="ess-input-unit">
-          <input
-            required
-            type="number"
-            min={min}
-            max={max}
-            step={step}
-            value={battery[key]}
-            onChange={(e) =>
-              change(() => setBattery({ ...battery, [key]: e.target.value }))
-            }
-          />
-          <span>{unit}</span>
-        </span>
-      </label>
-    );
+    const percent = ["charge_efficiency", "discharge_efficiency", "min_soc", "max_soc"].includes(key);
+    const value = battery[key] === "" ? "" : percent ? Math.round(Number(battery[key])*100000)/1000 : battery[key];
+    return <label key={key}>{label}<span className="ess-input-unit"><input aria-label={label} readOnly={key === "charge_kw" || key === "discharge_kw"} required type="number" min={percent ? min*100 : min} max={percent ? max*100 : max} step={percent ? 0.1 : step} value={value} onChange={e => change(() => {
+      const next = e.target.value === "" ? "" : percent ? Number(e.target.value)/100 : e.target.value;
+      const updated = { ...battery, [key]:next };
+      if(key === "capacity_kwh") { updated.charge_kw=next; updated.discharge_kw=next; }
+      setBattery(updated);
+    })}/><span>{percent ? "%" : unit}</span></span></label>;
   }
   const shown = result?.[view];
-  const distribution = result?.distribution || source?.distribution;
-  const distributionPoint = distribution?.hours[distributionHour];
-  const comparison = source?.comparison;
   const series = shown?.series.map((r) => ({
     ...r,
     hour: `${String(r.hour_index).padStart(2, "0")}:00`,
@@ -322,14 +306,10 @@ export default function EssSimulator({ revision }) {
   }));
   return (
     <div className="ess-workspace" aria-busy={busy}>
-      <form onSubmit={submit}>
+      <form onSubmit={submit} noValidate>
         <fieldset disabled={busy} className="ess-fieldset">
-          <Panel title="연속 실측 확인 발전소 · 예측 모델">
-            <p className="workspace-note">
-              최근 7개 완료일에 매일 24시간 실측과 양수 발전이 확인되고,
-              마지막 실측이 48시간 이내인 발전소만 ESS 대상으로 표시합니다.
-              {options.data && ` 조건 충족 ${options.data.plants.length}개 · 제외 ${options.data.excluded_count || 0}개`}
-            </p>
+          <Panel title="발전소 · 날짜 · 예측 모델">
+
             <div className="ess-selection">
               <label>
                 발전소 검색
@@ -363,21 +343,17 @@ export default function EssSimulator({ revision }) {
                 </select>
               </label>
               <label>
-                예측일
-                <select
-                  aria-label="예측일"
+                <span>예측일</span>
+                <DateNavigator
+                  label="ESS 예측일"
                   value={selection.date}
-                  disabled={!dateChoices.length}
-                  onChange={(e) =>
+                  max={day(1)}
+                  onChange={(date) =>
                     choose(
-                      resolve(selection.scope, e.target.value, selection.model),
+                      resolve(selection.scope, date, selection.model),
                     )
                   }
-                >
-                  {dateChoices.map((d) => (
-                    <option key={d}>{d}</option>
-                  ))}
-                </select>
+                />
               </label>
               <label>
                 예측 모델
@@ -389,6 +365,7 @@ export default function EssSimulator({ revision }) {
                     choose({ ...selection, model: e.target.value })
                   }
                 >
+                  {!modelChoices.length && <option value={selection.model}>해당 날짜의 예측 없음</option>}
                   {modelChoices.map((id) => (
                     <option key={id}>{id}</option>
                   ))}
@@ -404,6 +381,9 @@ export default function EssSimulator({ revision }) {
               <p className="error" role="alert">
                 {options.error}
               </p>
+            )}
+            {!options.loading && entries.length > 0 && selection.date && !chosen && (
+              <p className="workspace-note" role="status">{selection.date}에 저장된 예측이 없습니다. 좌우 버튼으로 다른 날짜를 조회하세요.</p>
             )}
             {!options.loading && !options.error && !entries.length && (
               <p className="workspace-note">
@@ -458,11 +438,13 @@ export default function EssSimulator({ revision }) {
             )}
           </Panel>
           <Panel title="ESS 설정">
+            <div className="ess-presets"><span>정격 운전시간 · 1시간 고정</span><button type="button" className="button secondary" onClick={() => change(() => { setBattery({ ...defaults }); setUncertainty(0.3); })}>기본값 복원</button></div>
+            <p className="workspace-note">기본값은 충·방전 효율 100%, 열화비용 0원의 손실 없는 비교용 가정입니다.</p>
             <div className="ess-settings">
               {fields.slice(0, 3).map(batteryField)}
             </div>
             <details className="ess-advanced">
-              <summary>효율 · SOC · 열화비용 · 예측 오차 설정</summary>
+              <summary>효율 {fmt(Number(battery.charge_efficiency)*100)}% / {fmt(Number(battery.discharge_efficiency)*100)}% · SOC {fmt(Number(battery.min_soc)*100)}~{fmt(Number(battery.max_soc)*100)}% · 열화비용 설정</summary>
               <div className="ess-settings">
                 {fields.slice(3).map(batteryField)}
                 <label>
@@ -489,8 +471,9 @@ export default function EssSimulator({ revision }) {
                 방전량의 합에 적용합니다.
               </p>
             </details>
+            <p className="workspace-note">가용 에너지 {fmt(Number(battery.capacity_kwh)*(Number(battery.max_soc)-Number(battery.min_soc)),1)}kWh · 최대 출력 방전 약 {fmt(Number(battery.capacity_kwh)*(Number(battery.max_soc)-Number(battery.min_soc))*Number(battery.discharge_efficiency)/Number(battery.discharge_kw),2)}시간. 정격 운전시간은 총용량÷출력 기준입니다. 열화비용 {fmt(Number(battery.degradation_krw_per_kwh),2)}원/kWh는 충전·방전 처리량 모두에 적용하는 가정값입니다.</p>
             <div className="ess-submit">
-              <p>태양광 충전 전용 · 수집 SMP 자동 적용 · 즉시 판매와 비교</p>
+              <p className={blockedReason ? "quality-warning" : "workspace-note"} role="status">{blockedReason || "계산 가능 · 태양광 충전 전용 · 수집 SMP 자동 적용"}</p>
               <button
                 className="button"
                 type="submit"
@@ -502,6 +485,8 @@ export default function EssSimulator({ revision }) {
           </Panel>
         </fieldset>
       </form>
+      <div ref={resultAnchor} className="ess-result-anchor" />
+      {!result && !busy && <div className="ess-result-placeholder"><strong>운영 결과</strong><p>{blockedReason || "ESS 설정을 확인하고 ‘운영 수익 계산’을 누르면 추가 이익과 충방전 계획을 보여줍니다."}</p></div>}
       {busy && (
         <div className="ess-calculation-status" role="status" aria-live="polite">
           <span className="ess-spinner" aria-hidden="true" />
@@ -516,115 +501,9 @@ export default function EssSimulator({ revision }) {
           {error}
         </div>
       )}
-      {source && (
-        <details className="ess-details ess-input-details">
-          <summary>선택한 발전량 · SMP 확인</summary>
-          <p className="workspace-note">
-            {source.unit_basis} · {source.target_date} · {source.model_id}
-          </p>
-          <div className="ess-chart">
-            <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={inputSeries}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="hour" minTickGap={25} />
-                <YAxis yAxisId="energy" />
-                <YAxis yAxisId="price" orientation="right" />
-                <Tooltip formatter={(v) => fmt(v, 2)} />
-                <Legend />
-                <Line
-                  yAxisId="energy"
-                  dataKey="forecast_kwh"
-                  name="예측 발전량 kWh"
-                  stroke="#3c6b4a"
-                  dot={false}
-                />
-                <Line
-                  yAxisId="energy"
-                  dataKey="actual_kwh"
-                  name="실측 발전량 kWh"
-                  stroke="#658db1"
-                  dot={false}
-                  connectNulls={false}
-                />
-                <Line
-                  yAxisId="price"
-                  dataKey="price"
-                  name="SMP 원/kWh"
-                  stroke="#bc8c46"
-                  dot={false}
-                  connectNulls={false}
-                />
-              </ComposedChart>
-            </ResponsiveContainer>
-          </div>
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>시각</th>
-                  <th>예측 kWh</th>
-                  <th>실측 kWh</th>
-                  <th>SMP 원/kWh</th>
-                </tr>
-              </thead>
-              <tbody>
-                {inputSeries.map((r) => (
-                  <tr key={r.hour}>
-                    <th>{r.hour}</th>
-                    <td>{fmt(r.forecast_kwh, 3)}</td>
-                    <td>{fmt(r.actual_kwh, 3)}</td>
-                    <td>{fmt(r.price, 2)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </details>
-      )}
-      {distributionPoint && (
-        <Panel title="SDP 입력 · 예측 중심 발전량 확률분포">
-          <p className="workspace-note">
-            {distribution.method} · {distribution.calibration.label}
-            {" "}(표본 {distribution.calibration.sample_count}건) · 상대 표준편차 {fmt(distribution.relative_sigma * 100, 1)}%
-          </p>
-          <label className="ess-distribution-hour">분포 시각
-            <select aria-label="분포 시각" value={distributionHour} onChange={e => setDistributionHour(Number(e.target.value))}>
-              {distribution.hours.map(h => <option key={h.hour_index} value={h.hour_index}>{h.hour}</option>)}
-            </select>
-          </label>
-          <p>중심 예측 <strong>{fmt(distributionPoint.forecast_kwh, 2)} kWh</strong> ·
-            명목 80% 예측구간(연속분포 기준) {fmt(distributionPoint.p10_kwh, 2)}~{fmt(distributionPoint.p90_kwh, 2)} kWh</p>
-          <div className="ess-chart ess-distribution-chart">
-            <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={distributionPoint.scenarios.map(s => ({ ...s, percent: s.probability * 100 }))}>
-                <CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="label" />
-                <YAxis unit="%" domain={[0, 100]} /><Tooltip formatter={v => `${fmt(v, 2)}%`} />
-                <Bar dataKey="percent" name="시나리오 확률" fill="#65866d" />
-              </ComposedChart>
-            </ResponsiveContainer>
-          </div>
-          <div className="table-wrap"><table><thead><tr><th>시나리오</th><th>발전량 kWh</th><th>확률</th></tr></thead><tbody>
-            {distributionPoint.scenarios.map(s => <tr key={s.label}><th>{s.label}</th><td>{fmt(s.generation_kwh, 3)}</td><td>{fmt(s.probability * 100, 3)}%</td></tr>)}
-          </tbody></table></div>
-          <p className="workspace-note">확률 합 100%의 이산근사입니다. 음수 발전량은 0으로 제한하므로 분포 기대값({fmt(distributionPoint.expected_kwh, 2)} kWh)은 중심 예측과 다를 수 있습니다. {distribution.temporal_assumption}</p>
-        </Panel>
-      )}
-      {comparison && (
-        <Panel title="발전량 예측분포 · 실측 비교">
-          <p className="workspace-note">실측 수신 시 60초 간격으로 갱신합니다. 조회 {time(comparison.updated_at)} · 실측 {comparison.hours}/24시간. ESS 운용 수익은 계산 버튼을 누른 시점의 실측으로 계산합니다.</p>
-          <div className="ess-stats">
-            <Stat label="예측 MAE" value={fmt(comparison.mae_kwh, 2)} unit="kWh" />
-            <Stat label="예측 RMSE" value={fmt(comparison.rmse_kwh, 2)} unit="kWh" />
-            <Stat label="실측 − 예측 평균" value={fmt(comparison.bias_kwh, 2)} unit="kWh" />
-            <Stat label="80% 구간 실측 포함률" value={fmt(comparison.interval_coverage_pct, 1)} unit="%" note={`양수 예측·실측 확보 ${comparison.interval_hours}시간 기준`} />
-          </div>
-          <div className="table-wrap"><table><thead><tr><th>시각</th><th>P10 kWh</th><th>중심 예측 kWh</th><th>P90 kWh</th><th>실측 kWh</th><th>실측 − 예측</th><th>구간 비교</th></tr></thead><tbody>
-            {comparison.rows.map(r => <tr key={r.hour}><th>{r.hour}</th><td>{fmt(r.p10_kwh, 2)}</td><td>{fmt(r.forecast_kwh, 2)}</td><td>{fmt(r.p90_kwh, 2)}</td><td>{fmt(r.actual_kwh, 2)}</td><td>{fmt(r.error_kwh, 2)}</td><td>{r.inside_interval == null ? "실측 대기" : r.inside_interval ? "구간 안" : "구간 밖"}</td></tr>)}
-          </tbody></table></div>
-        </Panel>
-      )}
       {result && !busy && (
         <>
+          <div className="ess-result-nav" role="group" aria-label="ESS 결과 보기"><button className={`button ${resultTab==="profit"?"":"secondary"}`} onClick={() => setResultTab("profit")}>수익 · 운영 결과</button><button className={`button ${resultTab==="policy"?"":"secondary"}`} onClick={() => setResultTab("policy")}>행동 정책표</button></div>
           <div className="ess-results-heading">
             <div>
               <h2>즉시 판매 대비 운영이익</h2>
@@ -673,7 +552,7 @@ export default function EssSimulator({ revision }) {
               note={
                 shown.incremental_pct == null
                   ? "기준 수익이 0 이하라 증감률을 표시하지 않습니다."
-                  : `즉시 판매 대비 ${fmt(shown.incremental_pct, 2)}%`
+                  : `즉시 판매 대비 ${fmt(shown.incremental_pct, 4)}%`
               }
             />
             <Stat
@@ -683,6 +562,7 @@ export default function EssSimulator({ revision }) {
               note={`저장 손실 ${fmt(shown.loss_kwh)}kWh · SOC ${fmt(shown.initial_soc_pct)}% → 최대 ${fmt(shown.dispatch?.max_soc_pct)}% → ${fmt(shown.final_soc_pct)}%`}
             />
           </div>
+          {resultTab === "policy" ? <EssPolicyTable result={result} path={shown} onDownload={download}/> : <>
           {shown.dispatch && (
             <Panel title={shown.dispatch.status === "idle" ? "운영 상태 · 대기" : "운영 상태 · 충방전"}>
               <p role="status">{shown.dispatch.message}</p>
@@ -791,119 +671,75 @@ export default function EssSimulator({ revision }) {
               </ResponsiveContainer>
             </div>
           </Panel>
-          <Panel title="시간별 운영 내역">
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    {[
-                      "시각",
-                      "발전 kWh",
-                      "가격 원/kWh",
-                      "충전 kWh",
-                      "방전 kWh",
-                      "판매 kWh",
-                      "종료 SOC",
-                      "즉시 판매 원",
-                      "ESS 순수익 원",
-                    ].map((v) => (
-                      <th key={v}>{v}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {series.map((r) => (
-                    <tr key={r.hour}>
-                      <th>{r.hour}</th>
-                      {[
-                        r.generation_kwh,
-                        r.price_krw_kwh,
-                        r.charge_kwh,
-                        r.discharge_kwh,
-                        r.sold_kwh,
-                      ].map((v, i) => (
-                        <td key={i}>{fmt(v, 2)}</td>
-                      ))}
-                      <td>{fmt(r.soc_pct)}%</td>
-                      <td>{fmt(r.immediate_revenue_krw, 0)}</td>
-                      <td>{fmt(r.ess_net_krw, 0)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Panel>
-          <details className="ess-details">
-            <summary>SDP 행동 정책표와 계산 가정</summary>
-            <div className="ess-policy-header">
-              <label>
-                정책 시간
-                <select
-                  value={policyHour}
-                  onChange={(e) => setPolicyHour(Number(e.target.value))}
-                >
-                  {Array.from({ length: 24 }, (_, i) => (
-                    <option key={i} value={i}>
-                      {String(i).padStart(2, "0")}:00
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <button
-                className="button secondary"
-                onClick={() => download("ess-policy.csv", result.policy)}
-              >
-                전체 정책표 CSV
-              </button>
-            </div>
-            <p>
-              현재 SOC와 관측된 발전량에 따라 행동을 선택합니다.
-              시나리오별 발전량과 확률은 위 입력분포를 사용합니다. 종료 SOC에
-              도달할 수 없는 상태는 제외합니다.
-            </p>
-            <div className="table-wrap ess-policy-table">
-              <table>
-                <thead>
-                  <tr>
-                    <th>시작 SOC</th>
-                    <th>현재 발전량 시나리오</th>
-                    <th>발전량 kWh</th>
-                    <th>확률</th>
-                    <th>행동</th>
-                    <th>충전 kWh</th>
-                    <th>방전 kWh</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {result.policy
-                    .filter((r) => r.hour_index === policyHour)
-                    .map((r, i) => (
-                      <tr key={i}>
-                        <td>{fmt(r.soc_pct, 2)}%</td>
-                        <td>{r.pv_scenario}</td>
-                        <td>{fmt(r.scenario_generation_kwh, 2)}</td>
-                        <td>{fmt(r.scenario_probability * 100, 3)}%</td>
-                        <td>{r.action}</td>
-                        <td>{fmt(r.charge_kwh, 2)}</td>
-                        <td>{fmt(r.discharge_kwh, 2)}</td>
-                      </tr>
-                    ))}
-                </tbody>
-              </table>
-            </div>
-            <ul>
-              {result.assumptions.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
-            <p>
-              알고리즘: {result.algorithm} · SOC 가치함수 선형보간 · 기본 격자{" "}
-              {result.soc_steps}개 및 종료 SOC 도달 경계. 정책표 사이 SOC도
-              연속값으로 계산합니다.
-            </p>
-          </details>
+          </>}
         </>
       )}
+      {source && <details className="ess-details ess-diagnostics" open={diagnosticsOpen} onToggle={e => setDiagnosticsOpen(e.currentTarget.open)}><summary>입력 발전량 · SMP 확인</summary>{diagnosticsOpen && <>
+      {source && (
+        <div className="ess-input-content">
+          <p className="workspace-note">
+            {source.unit_basis} · {source.target_date} · {source.model_id}
+          </p>
+          <div className="ess-chart">
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={inputSeries}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="hour" minTickGap={25} />
+                <YAxis yAxisId="energy" />
+                <YAxis yAxisId="price" orientation="right" />
+                <Tooltip formatter={(v) => fmt(v, 2)} />
+                <Legend />
+                <Line
+                  yAxisId="energy"
+                  dataKey="forecast_kwh"
+                  name="예측 발전량 kWh"
+                  stroke="#3c6b4a"
+                  dot={false}
+                />
+                <Line
+                  yAxisId="energy"
+                  dataKey="actual_kwh"
+                  name="실측 발전량 kWh"
+                  stroke="#658db1"
+                  dot={false}
+                  connectNulls={false}
+                />
+                <Line
+                  yAxisId="price"
+                  dataKey="price"
+                  name="SMP 원/kWh"
+                  stroke="#bc8c46"
+                  dot={false}
+                  connectNulls={false}
+                />
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>시각</th>
+                  <th>예측 kWh</th>
+                  <th>실측 kWh</th>
+                  <th>SMP 원/kWh</th>
+                </tr>
+              </thead>
+              <tbody>
+                {inputSeries.map((r) => (
+                  <tr key={r.hour}>
+                    <th>{r.hour}</th>
+                    <td>{fmt(r.forecast_kwh, 3)}</td>
+                    <td>{fmt(r.actual_kwh, 3)}</td>
+                    <td>{fmt(r.price, 2)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+      </>}</details>}
     </div>
   );
 }

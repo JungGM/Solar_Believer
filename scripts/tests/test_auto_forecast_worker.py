@@ -46,3 +46,33 @@ def test_output_cannot_be_partial_shifted_or_nonfinite():
             validate_output(bad,frame)
     assert fingerprint({"a":1,"b":2})==fingerprint({"b":2,"a":1})
     assert fingerprint({"request_id":"new"})!=fingerprint({"request_id":"old"})
+
+
+def test_worker_retries_database_startup_and_respects_existing_owner(monkeypatch):
+    from contextlib import contextmanager
+    from scripts import run_auto_forecast as worker
+
+    attempts, sleeps = [], []
+
+    @contextmanager
+    def connect():
+        attempts.append(True)
+        if len(attempts) == 1:
+            raise ConnectionError("Database still starting")
+        yield SimpleNamespace(execute=lambda _: SimpleNamespace(fetchone=lambda: (False,)))
+
+    monkeypatch.setattr(worker, "connect_postgres", connect)
+    monkeypatch.setattr(worker.time, "sleep", sleeps.append)
+    worker.serve(poll=15)
+    assert len(attempts) == 2 and sleeps == [15]
+
+
+def test_one_shot_database_failure_is_reported(monkeypatch):
+    from scripts import run_auto_forecast as worker
+
+    def unavailable():
+        raise ConnectionError("Database unavailable")
+
+    monkeypatch.setattr(worker, "connect_postgres", unavailable)
+    with pytest.raises(ConnectionError):
+        worker.serve(once=True)
